@@ -584,6 +584,22 @@
    "case": "poland",
    "fc": [],
    "fp": "baltic-kaliningrad-suwalki"
+  },
+  {
+   "date": "2026-11-26",
+   "s": "Europe review delayed",
+   "kind": "plan",
+   "lat": 50.85,
+   "lon": 4.35,
+   "t": "Scott Oudkirk, the U.S. deputy ambassador to NATO, told allies at a closed-door meeting in Brussels this week that the announcement of the European force-posture review would slip past its tentative December 1 date, according to a November 27 report (it will not come before the December 2 NATO foreign ministers' meeting and no new date was given; the Pentagon said only that the review is ongoing)",
+   "grade": "Reported",
+   "src": "Anonymous NATO diplomats (RFE/RL; Politico)",
+   "url": "https://www.rferl.org/a/trump-putin-europe-ukraine-russia-aggression/33906739.html",
+   "case": "poland",
+   "fc": [
+    "f60"
+   ],
+   "fp": null
   }
  ]
 }

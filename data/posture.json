@@ -584,6 +584,22 @@
    "case": "poland",
    "fc": [],
    "fp": "baltic-kaliningrad-suwalki"
+  },
+  {
+   "date": "2026-11-26",
+   "s": "유럽 태세 발표 연기",
+   "kind": "plan",
+   "lat": 50.85,
+   "lon": 4.35,
+   "t": "스콧 오드커크 주NATO 미국 차석대사가 이번 주 브뤼셀 비공개 회의에서 동맹국들에 유럽 주둔 태세 검토 결과 발표가 잠정 시한인 12월 1일을 넘겨 늦어진다고 알렸다고 11월 27일 보도됨(12월 2일 NATO 외교장관회의 전에는 나오지 않고 새 일정은 밝히지 않음, 국방부는 검토가 진행 중이라고만 밝힘)",
+   "grade": "보도",
+   "src": "익명의 NATO 외교관(RFE/RL 보도, 폴리티코 보도)",
+   "url": "https://www.rferl.org/a/trump-putin-europe-ukraine-russia-aggression/33906739.html",
+   "case": "poland",
+   "fc": [
+    "f60"
+   ],
+   "fp": null
   }
  ]
 }

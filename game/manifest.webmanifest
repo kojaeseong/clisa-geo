@@ -1,0 +1,30 @@
+{
+ "id": "/game/",
+ "name": "World of Intelligence",
+ "short_name": "Intelligence",
+ "description": "클리사 정보국의 분석관이 되어 실제 국제 정세 사건을 판단해 보고하는 게임",
+ "lang": "ko",
+ "start_url": "/game/?src=app",
+ "scope": "/game/",
+ "display": "standalone",
+ "background_color": "#0B1220",
+ "theme_color": "#0B1220",
+ "icons": [
+  {
+   "src": "/game/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/game/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/game/icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
