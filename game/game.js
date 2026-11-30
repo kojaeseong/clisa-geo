@@ -182,26 +182,34 @@ function kmd(iso){var a=(iso||'').split('-');return a.length===3?(+a[1])+'월 '+
 function closedGuard(c){var it=ST[c.id]||{};if(it.state&&it.state!=='open'){location.replace('#/c/'+c.id+'/r');return true}return false}
 /* 1. 긴급 상황 */
 function vBrief(c){if(closedGuard(c))return;var fp=fpObj(c.tree.fp[0]),sev=fp?fp.sev:4,recent=c.clues.slice().sort(function(a,b){return a.d<b.d?1:-1}).slice(0,3),st=fp?fp.st:'';
- /* 2026-11-30: 한 화면에 쏟아지지 않게 3단계로 나눔(현재 상황 → 경과·최근 소식 → 왜 중요한가). 이미 본 사건은 한 번에 모두 보여 줌 */
- var seenK='clisa_game_briefseen_'+c.id,all=!!store(seenK)||reduce;
- var s1='<div class="bstep" data-s="1"><div class="nowbox"><div class="h">현재 상황 · '+kmd(c.nowAsof||c.issued)+' 기준</div><p>'+esc(c.now)+'</p></div></div>',
-  s2='<div class="bstep" data-s="2">'+(st?'<div class="asof" style="margin-top:14px;color:var(--ink-2)">그동안의 경과</div><div class="sitrep" id="sit"></div><div class="asof">경과 기준일 '+esc(kmd(LK?LK.asof:''))+' · 클리사 지오폴리틱스 분쟁 지점 보고</div>':'')+
-  '<div class="flash" id="fl"><div style="font:500 11.5px var(--mono);letter-spacing:.14em;color:var(--red)">최근 들어온 소식</div>'+recent.map(function(x){return '<div class="fl"><b>'+esc(x.ds)+'</b><span>'+esc(x.t)+'</span></div>'}).join('')+'</div></div>',
-  s3='<div class="bstep" data-s="3"><div class="stakes"><div class="h">왜 중요한가</div>'+c.meaning.stake.map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+'</div>'+
+ /* 2026-11-30: 한 화면에 쏟아지지 않게 단계로 나눔. 2026-12-01: 4단계(현재 상황·지도 → 그동안의 경과 → 최근 소식·당사국의 입장 → 왜 중요한가·다가오는 일정). 2026-12-01: 다시 열어도 늘 3단계(한꺼번에 보이면 같은 문제로 보임),
+    대신 이미 본 사건·보고한 사건은 '바로 판단 보고하기'를 1단계부터 둠. 단계마다 하나씩 더함: 1 분쟁 지점 지도, 2 당사국의 입장, 3 가장 가까운 다가오는 일정 */
+ var seenK='clisa_game_briefseen_'+c.id,all=false,back=!!store(seenK)||!!(ST[c.id]||{}).mine,R0=refOf(c),
+  today=new Date(kstToday()).toISOString().slice(0,10),
+  evd=function(d){var m=/^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(d||'');return !m?esc(d||''):m[3]?kmd(d):(+m[1])+'년 '+(+m[2])+'월'},
+  nev=(R0.events||[]).filter(function(e){return e.d&&e.d.slice(0,10)>=today.slice(0,e.d.length)&&e.d<=c.due}).sort(function(a,b){return a.d<b.d?-1:1})[0],
+  pos=(R0.nations||[]).filter(function(n){return n.frame});
+ var s1='<div class="bstep" data-s="1"><div class="nowbox"><div class="h">현재 상황 · '+kmd(c.nowAsof||c.issued)+' 기준</div><p>'+esc(c.now)+'</p></div>'+
+  '<figure class="bmap"><img src="/game/map/'+c.id+'.svg" alt="" width="640" height="300" onerror="this.parentNode.remove()"><figcaption>분쟁 지점: '+esc(c.tree.fp.map(fpName).join(', '))+'</figcaption></figure></div>',
+  s2='<div class="bstep" data-s="2">'+(st?'<div class="asof" style="margin-top:14px;color:var(--ink-2)">그동안의 경과</div><div class="sitrep" id="sit"></div><div class="asof">경과 기준일 '+esc(kmd(LK?LK.asof:''))+' · 클리사 지오폴리틱스 분쟁 지점 보고</div>':'')+'</div><div class="bstep" data-s="3">'+
+  '<div class="flash" id="fl"><div style="font:500 11.5px var(--mono);letter-spacing:.14em;color:var(--red)">최근 들어온 소식</div>'+recent.map(function(x){return '<div class="fl"><b>'+esc(x.ds)+'</b><span>'+esc(x.t)+'</span></div>'}).join('')+'</div>'+
+  (pos.length?'<div class="posbox"><div class="h">당사국의 입장</div>'+pos.map(function(n){return '<p><b>'+esc(n.name)+'</b>'+esc(n.frame)+'</p>'}).join('')+'</div>':'')+'</div>',
+  s3='<div class="bstep" data-s="4"><div class="stakes"><div class="h">왜 중요한가</div>'+c.meaning.stake.map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+'</div>'+
+  (nev?'<div class="nextev"><div class="h">다가오는 일정</div><p><b>'+evd(nev.d)+'</b>'+esc(nev.t)+'</p></div>':'')+
   '<button class="go red" type="button" data-go="#/c/'+c.id+'/i">각국 국민에게 주는 영향 보기</button><button class="ghost" type="button" data-go="#/c/'+c.id+'/p">'+((ST[c.id]||{}).mine?'판단 고치기':'바로 판단 보고하기')+'</button></div>';
  show(bar('#/cases')+steps(c,0)+'<div class="alert"><span>긴급 상황 보고</span><small>'+esc(c.no)+'</small></div>'+
  '<div class="fpname">'+esc(fp?fp.n:c.tree.caseName)+'</div><div class="sev">위험도 '+[1,2,3,4,5].map(function(i){return '<i class="'+(i<=sev?'on':'')+'"></i>'}).join('')+' '+sev+'/5</div>'+
- s1+s2+s3+'<div class="bnext"><span class="bc"></span><button class="go red" type="button" id="bnx">다음</button></div><div class="skip">화면을 누르면 글이 한 번에 모두 나옵니다</div>');
+ s1+s2+s3+'<div class="bnext"><span class="bc"></span><button class="go red" type="button" id="bnx">다음</button></div>'+(back?'<button class="ghost bskip" type="button" data-go="#/c/'+c.id+'/p">'+((ST[c.id]||{}).mine?'판단 고치기':'바로 판단 보고하기')+'</button>':'')+'<div class="skip">화면을 누르면 글이 한 번에 모두 나옵니다</div>');
  sfx('alarm');
  var wire=function(){app.querySelectorAll('.flash .fl').forEach(function(e,i){setTimeout(function(){e.classList.add('show');sfx('wire')},reduce||all?0:i*500)})},
   stake=function(){app.querySelectorAll('.stakes p').forEach(function(e,i){setTimeout(function(){e.classList.add('show')},reduce||all?0:i*600)})},
-  S=app.querySelectorAll('.bstep'),nx=app.querySelector('.bnext'),bc=nx.querySelector('.bc'),cur=1;
+  S=app.querySelectorAll('.bstep'),NS=4,nx=app.querySelector('.bnext'),bc=nx.querySelector('.bc'),cur=1;
  var go=function(n){cur=n;S.forEach(function(e){var k=+e.dataset.s;e.hidden=all?false:(k!==n)});if(!all&&n>1)window.scrollTo({top:0,behavior:'smooth'});
-  if(n===2||all){if(st){var sit=document.getElementById('sit');if(sit&&!sit.dataset.done){sit.dataset.done=1;if(all){sit.textContent=st;wire()}else typeIn(sit,st,90,wire)}}else wire()}
-  if(n===3||all)stake();
-  var last=all||n>=3;nx.hidden=last;bc.textContent=n+' / 3';if(last)store(seenK,'1')};
+  var el=app.querySelector('.bstep[data-s="'+n+'"]');if(el&&!el.dataset.done){el.dataset.done=1;var sit=el.querySelector('#sit');if(sit)typeIn(sit,st,90);if(el.querySelector('#fl'))wire();if(el.querySelector('.stakes'))stake()}
+  var last=all||n>=NS;nx.hidden=last;var bk=app.querySelector('.bskip');if(bk)bk.hidden=last;bc.textContent=n+' / '+NS;if(last)store(seenK,'1')};
  document.getElementById('bnx').onclick=function(e){e.stopPropagation();if(TYPING)TYPING.finish();sfx('page');go(cur+1)};
- go(all?3:1)}
+ if(!st){var e2=app.querySelector('.bstep[data-s="2"]');if(e2)e2.remove();S=app.querySelectorAll('.bstep');S.forEach(function(e,i){e.dataset.s=i+1});NS=S.length}
+ go(1)}
 /* 2. 각국 국민에게 주는 영향 */
 function pcls(p){return /군사/.test(p)?'mil':/핵/.test(p)?'nuc':/에너지/.test(p)?'en':''}
 function vImpact(c){if(closedGuard(c))return;var mc=mapCells(c),gs=[];mc.forEach(function(y){if(gs.indexOf(y.g)<0)gs.push(y.g)});
@@ -269,6 +277,7 @@ function vDocs(c,openK){var it=ST[c.id]||{};if(it.state&&it.state!=='open'){loca
  app.querySelectorAll('[data-open]').forEach(function(b){b.dataset.silent='1';b.onclick=function(){if(b.classList.contains('flipping'))return;sfx('flip');if(reduce){openCard(c,b.dataset.open);return}b.classList.add('flipping');setTimeout(function(){b.classList.remove('flipping');openCard(c,b.dataset.open)},260)}});
  app.querySelectorAll('.card.lock').forEach(function(lk){lk.onclick=function(){sfx('lock');toast('판단을 보고해야 열립니다')}});
  if(openK)openCard(c,openK,true)}
+var CMAX=4;/* 단서·브리핑 전문은 처음 4건만, 나머지는 'N건 더 보기'(2026-12-01) */
 function fold(root){
  root.querySelectorAll('.rs > p').forEach(function(p){if(p.children.length>1)return;var t=p.textContent;if(t.length<150)return;var m=t.match(/^([\s\S]+?(?:다|요)(?:\([^)]*\))?\.)\s+([\s\S]+)$/);if(!m||m[1].length>t.length-30)return;
   var tail=p.innerHTML.slice(p.innerHTML.indexOf(esc(m[2]).slice(0,12)));if(tail===p.innerHTML)return;p.innerHTML=esc(m[1])+' <span class="more" hidden>'+tail+'</span><button class="rdmore" type="button">이어서 읽기</button>'});
@@ -301,7 +310,7 @@ function openCard(c,k,quiet){var x=cardsOf(c).filter(function(y){return y.k===k}
  else if(k==='acad')body='<p style="font-size:14.5px;color:var(--ink-2)">이 사건을 판단할 때 쓸 수 있는 이론과 사례를 다룬 클리사 아카데미 강의입니다.</p>'+x.ref.map(function(z){return '<a class="rk2" href="'+z.u+'" target="_blank" rel="noopener"><span>강의</span>'+esc(z.t)+'</a>'}).join('');
  else if(k==='vids')body=x.ref.map(function(z){return '<a class="rk2" href="'+z.u+'" target="_blank" rel="noopener"><span>영상</span>'+esc(z.t)+'<i>'+esc(z.l||'')+'</i></a>'}).join('');
  else if(k==='crit')body='<p>'+esc(c.crit)+'</p><p style="font-size:14px;color:var(--ink-2)">결과는 이 기준에 맞는 공식 발표로만 확정합니다.</p>';
- else body=x.list.map(function(y,i){return '<div class="cable"><div class="h"><span>'+(y.d>LASTSEEN?'<span class="newtag">새 단서</span> ':'')+'전문 '+(i+1)+'/'+x.list.length+'</span><span>'+esc(y.ds)+'</span></div><div class="m"><b>출처 종류</b><span>'+esc(y.kind)+'</span></div><div class="t" data-t="'+i+'"></div>'+(y.u?'<a class="src2" href="'+y.u+'" target="_blank" rel="noopener">브리핑 원문 보기</a>':'')+'<span class="dirst '+y.dir+'">'+(y.dir==='y'?'▲ ‘예’ 근거':y.dir==='n'?'▼ ‘아니오’ 근거':(x.cls==='k-ref'?'정세 보고':'배경'))+'</span></div>'}).join('');
+ else body=x.list.map(function(y,i){return '<div class="cable"'+(i>=CMAX?' hidden':'')+'><div class="h"><span>'+(y.d>LASTSEEN?'<span class="newtag">새 단서</span> ':'')+'전문 '+(i+1)+'/'+x.list.length+'</span><span>'+esc(y.ds)+'</span></div><div class="m"><b>출처 종류</b><span>'+esc(y.kind)+'</span></div><div class="t" data-t="'+i+'"></div>'+(y.u?'<a class="src2" href="'+y.u+'" target="_blank" rel="noopener">브리핑 원문 보기</a>':'')+'<span class="dirst '+y.dir+'">'+(y.dir==='y'?'▲ ‘예’ 근거':y.dir==='n'?'▼ ‘아니오’ 근거':(x.cls==='k-ref'?'정세 보고':'배경'))+'</span></div>'}).join('')+(x.list.length>CMAX?'<button class="morebtn" type="button" id="cbm">'+(x.list.length-CMAX)+'건 더 보기</button>':'');
  box.innerHTML='<div class="open"><div class="oh"><span>'+x.t+'</span><button type="button" data-close>닫기 ✕</button></div><div class="ob">'+body+'<button class="go" type="button" data-close2>분석실로 돌아가기</button></div></div>';fold(box);
  var close=function(){if(TYPING)TYPING.finish();ov.remove()};box.querySelector('[data-close]').onclick=close;box.querySelector('[data-close2]').onclick=close;ov.addEventListener('click',function(e){if(e.target===ov)close();else if(TYPING&&!e.target.closest('button'))TYPING.finish()});
  if(k==='map'){var drawG=function(g){var L=mapCells(c).filter(function(y){return y.g===g});box.querySelector('#cells').innerHTML=L.map(function(y){var f=(c.tree.pathsFocus||[]).indexOf(y.path)>=0;return '<div class="cell'+(f?' focus':'')+'"><div class="ph"><span class="pb">'+esc(y.path)+'</span><span class="cf">'+(CONF[y.conf]||'')+'</span></div><div class="mm">'+esc(y.m)+'</div>'+(y.b?'<details><summary>근거와 출처</summary><div class="bb">'+esc(y.b)+(y.s.length?'<br>'+y.s.map(function(u){return '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u.replace(/^https?:\/\//,'').slice(0,48))+'…</a>'}).join('<br>'):'')+'</div></details>':'')+'</div>'}).join('');sfx('wire')};
@@ -309,7 +318,8 @@ function openCard(c,k,quiet){var x=cardsOf(c).filter(function(y){return y.k===k}
   var g0=box.querySelector('[data-g]');if(g0)drawG(g0.dataset.g)}
  markRead(c.id,k);var card=app.querySelector('[data-open="'+k+'"]');if(card)card.classList.add('read');
  var rc=app.querySelector('.readc span');if(rc){var rd=readSet(c.id),cs=cardsOf(c);rc.textContent='자료 '+cs.filter(function(z){return !(z.lock&&!(ST[c.id]||{}).mine)}).length+'건 중 '+cs.filter(function(z){return rd.indexOf(z.k)>=0}).length+'건 열람'}
- if(x.list){sfx('wire');var i=0;(function next(){if(i>=x.list.length)return;var el=box.querySelector('[data-t="'+i+'"]'),st=el.parentNode.querySelector('.dirst'),txt=x.list[i].t;i++;
+ if(x.list){sfx('wire');var i=0;var cbm=box.querySelector('#cbm');if(cbm)cbm.onclick=function(){if(TYPING)TYPING.finish();box.querySelectorAll('.cable[hidden]').forEach(function(e){e.hidden=false});x.list.forEach(function(y,j){if(j<CMAX)return;var el=box.querySelector('[data-t="'+j+'"]');el.textContent=y.t;el.parentNode.querySelector('.dirst').classList.add('show')});cbm.remove();sfx('page')};
+  (function next(){if(i>=x.list.length||i>=CMAX)return;var el=box.querySelector('[data-t="'+i+'"]'),st=el.parentNode.querySelector('.dirst'),txt=x.list[i].t;i++;
   if(quiet||reduce){el.textContent=txt;st.classList.add('show');next();return}
   typeIn(el,txt,70,function(){st.classList.add('show');sfx('stamp');setTimeout(next,250)})})()}
  else sfx('page')}

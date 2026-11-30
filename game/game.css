@@ -580,3 +580,20 @@ body{background-color:#11161F;background-image:radial-gradient(900px 420px at 50
 /* 2026-12-01 고침: 사건 파일끼리 붙어 보이지 않게 — 위 서류철과 다음 서류철 꼬리표 사이 간격, 아래 그림자 */
 .folder{margin-top:40px;box-shadow:0 8px 16px rgba(0,0,0,.35)}
 .wk + .folder{margin-top:34px}
+
+/* 긴급 상황 보고 단계별 추가(2026-12-01): 지도·당사국의 입장·다가오는 일정 */
+.bmap{margin:14px 0 0;border:1.5px solid var(--kraft-line);background:var(--kraft-doc)}
+.bmap img{display:block;width:100%;height:auto}
+.bmap figcaption{padding:7px 12px;font:500 12px var(--mono);letter-spacing:.06em;color:var(--kraft-ink2);border-top:1px solid var(--kraft-line)}
+.posbox,.nextev{margin-top:14px;background:var(--kraft-doc);border:1.5px solid var(--kraft-line);padding:12px 14px;color:var(--kraft-ink)}
+.posbox .h,.nextev .h{font:500 11.5px var(--mono);letter-spacing:.14em;color:#1D3E73;margin-bottom:4px}
+.posbox p,.nextev p{margin:6px 0 0;font:600 15px/1.7 var(--sans);display:grid;grid-template-columns:auto 1fr;gap:10px}
+.posbox p b,.nextev p b{font:400 15px/1.7 var(--head);white-space:nowrap}
+.nextev p b{color:#A61B22;font:500 13px/1.9 var(--mono)}
+.bskip[hidden]{display:none}
+.bskip{margin-top:10px}
+
+/* 2026-12-01: 펼친 자료 상자를 화면 아래가 아니라 가운데에 */
+.ov.sheet{align-items:center;padding:16px}
+.ov.sheet .open{max-height:86vh;border-bottom:2px solid var(--kraft-line);transform-origin:50% 50%;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.cable[hidden]{display:none}
