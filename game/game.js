@@ -45,8 +45,8 @@ function sfx(k){var c=ac();if(!c)return;var t=c.currentTime,out=c.destination;
  if(k==='promo'){osc(c,'sine',70,40,t,.9,.8,out);[392,523,659,784].forEach(function(f,i){osc(c,'triangle',f,0,t+.35+i*.12,.5,.13,out)});[523,659,784].forEach(function(f){osc(c,'triangle',f,0,t+.95,1.6,.1,out)});return}
 }
 /* 배경음(2026-12-01 고침): 화면과 상관없이 한 목록을 차례로 이어 재생(역사 게임과 같은 방식). 끝나기 3초 전부터 다음 곡을 겹쳐 넣고,
-   다음에 다시 들어오면 지난번 다음 곡부터. 곡: 1962 Deep Waters·Uneasy Motif·The Long Wait·Controlled Unease, 새 곡 The Final Count·The Final Tick */
-var BGM=true,BV=.22,MUS=['/play/1962/audio/east.mp3','/play/1962/audio/uneasy.mp3','/play/1962/audio/un.mp3','/play/1962/audio/west.mp3','/game/audio/finalcount.mp3','/game/audio/finaltick.mp3'],CUR=null;
+   다음에 다시 들어오면 지난번 다음 곡부터. 곡: 1962 Deep Waters·Uneasy Motif·The Long Wait·Controlled Unease, 새 곡 The Final Count·The Final Tick·The Four-Note Motif(2026-12-01 추가) */
+var BGM=true,BV=.22,MUS=['/play/1962/audio/east.mp3','/play/1962/audio/uneasy.mp3','/play/1962/audio/un.mp3','/play/1962/audio/west.mp3','/game/audio/finalcount.mp3','/game/audio/finaltick.mp3','/game/audio/fourmotif.mp3'],CUR=null;
 function fadeTo(a,v,ms,done){var s=a.volume,t0=performance.now();(function st(){var k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,s+(v-s)*k));if(k<1)requestAnimationFrame(st);else if(done)done()})()}
 function playNext(){var i=((+(store('clisa_game_track')||-1))+1)%MUS.length;store('clisa_game_track',String(i));var a=new Audio(MUS[i]);a.preload='auto';a.volume=0;var old=CUR;CUR=a;
  a.addEventListener('timeupdate',function(){if(CUR===a&&!a._x&&a.duration&&a.duration-a.currentTime<3){a._x=1;playNext()}});a.addEventListener('ended',function(){if(CUR===a)playNext()});a.onerror=function(){if(CUR===a&&!a._e){a._e=1;setTimeout(function(){if(CUR===a)playNext()},500)}};
@@ -414,7 +414,7 @@ function loadNotes(c,it){var box=document.getElementById('ntl');if(!box)return;
   if(tx&&mineN&&!tx.value){tx.value=mineN.txt;document.getElementById('nsv').textContent='근거 고치기';document.getElementById('ntc').textContent=tx.value.length+'/200'}
   document.getElementById('ntn').textContent=L.length?L.length+'건':'';
   var same=L.filter(function(n){return (n.lang||'ko')===LANG||n.mine}),oth=L.filter(function(n){return (n.lang||'ko')!==LANG&&!n.mine});
-  box.innerHTML=(same.length?same.map(function(n){return noteHtml(c,n)}).join(''):(oth.length?'':'<div class="pempty">아직 남긴 근거가 없습니다. 첫 근거를 남겨 보십시오.</div>'))+(oth.length?'<button class="ghost olang" type="button" id="olg">'+(LANG==='ko'?'영어로 남긴 근거 '+oth.length+'건 보기':'Notes in Korean ('+oth.length+')')+'</button><div id="olb" hidden>'+oth.map(function(n){return noteHtml(c,n)}).join('')+'</div>':'');
+  box.innerHTML=(same.length?same.map(function(n){return noteHtml(c,n)}).join(''):(oth.length?'':'<div class="pempty">'+(it.state&&it.state!=='open'?'이 사건에는 분석관이 남긴 근거가 없습니다.':'아직 남긴 근거가 없습니다. 첫 근거를 남겨 보십시오.')+'</div>'))+(oth.length?'<button class="ghost olang" type="button" id="olg">'+(LANG==='ko'?'영어로 남긴 근거 '+oth.length+'건 보기':'Notes in Korean ('+oth.length+')')+'</button><div id="olb" hidden>'+oth.map(function(n){return noteHtml(c,n)}).join('')+'</div>':'');
   var og=document.getElementById('olg');if(og)og.onclick=function(){var b=document.getElementById('olb');b.hidden=!b.hidden};wireNotes(c,it)})}
 function wireNotes(c,it){var root=document.getElementById('nts');if(!root)return;
  var tx=document.getElementById('ntx');if(tx&&!tx._w){tx._w=1;tx.oninput=function(){document.getElementById('ntc').textContent=tx.value.length+'/200'};
@@ -463,6 +463,47 @@ function vUser(pid){if(MYP&&MYP.pid===pid){location.replace('#/id');return}var U
  show(h);var fb=document.getElementById('ufb');fb.onclick=function(){var on=!U.fol;fb.disabled=true;api('/follow',{uid:UID,t:pid,on:on?1:0}).then(function(j){fb.disabled=false;if(!j.ok){toast(j.msg||'팔로우를 처리하지 못했습니다. 다시 시도해 주십시오.');return}U.fol=j.fol;U.followers=j.followers;MYP=null;sfx(j.fol?'stamp':'click');toast(j.fol?'팔로우했습니다':'팔로우를 취소했습니다');vUser(pid)})};
  if(Date.now()-U.t>60e3){delete UPC[pid]}}
 
+/* ── 내 기록 카드(2026-12-01): 맞힌 사건·순위·누적 점수·최근 판단을 그림 한 장으로, 내 공개 페이지 링크와 함께 보냄 ── */
+function rrect(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
+function wrapT(x,t,maxW,maxL){var out=[],line='';String(t).split(' ').forEach(function(w){var s=line?line+' '+w:w;if(x.measureText(s).width>maxW&&line){out.push(line);line=w}else line=s});if(line)out.push(line);if(out.length>maxL){out=out.slice(0,maxL);out[maxL-1]=out[maxL-1].replace(/.{2}$/,'')+'…'}return out}
+function profCardImage(cb){var m=me(),rows=myRows(),mineR=rows.filter(function(r){return r.mine}),res=mineR.filter(function(r){return hitOf(r)!=null}),hits=res.filter(function(r){return hitOf(r)}).length,bd=MYP&&MYP.board;
+ var W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');
+ var draw=function(emb,av){
+  x.fillStyle='#11161F';x.fillRect(0,0,W,H);
+  /* 표지 띠 */var g=x.createLinearGradient(0,0,W,360);g.addColorStop(0,'#1D3E73');g.addColorStop(.6,'#10254A');g.addColorStop(1,'#0B1220');x.fillStyle=g;x.fillRect(0,0,W,360);
+  if(emb){x.globalAlpha=.25;x.drawImage(emb,W-330,-60,400,400);x.globalAlpha=1}
+  x.fillStyle='#C9D6EE';x.font='500 28px "IBM Plex Mono", monospace';x.fillText('CLISA INTELLIGENCE BUREAU',60,80);
+  x.fillStyle='#F2C14E';x.font='400 34px "Bebas Neue", sans-serif';x.fillText('WORLD OF INTELLIGENCE · LIVE · REAL EVENTS',60,130);
+  /* 문서 */x.fillStyle='#F4ECDA';rrect(x,40,250,W-80,950,28);x.fill();
+  /* 사진 */var cx=W/2,cy=300,R=110;x.save();x.beginPath();x.arc(cx,cy,R+10,0,7);x.fillStyle='#F4ECDA';x.fill();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();
+  if(av){var s=Math.max(2*R/av.width,2*R/av.height),w=av.width*s,h=av.height*s;x.drawImage(av,cx-w/2,cy-h/2,w,h)}else{x.fillStyle='#1D3E73';x.fillRect(cx-R,cy-R,2*R,2*R);x.fillStyle='#F2D27A';x.font='400 110px "Black Han Sans", sans-serif';x.textAlign='center';x.fillText((NICK||'분').charAt(0),cx,cy+38);x.textAlign='left'}
+  x.restore();
+  x.textAlign='center';x.fillStyle='#2B2417';x.font='400 66px "PretendardHead", "Black Han Sans", sans-serif';x.fillText(NICK||'이름 없는 분석관',cx,500);
+  x.fillStyle='#5C4D33';x.font='700 36px "Pretendard Variable", sans-serif';x.fillText((m.rank[3]==='특'?'특급 ':m.rank[3]+'급 ')+m.rank[1],cx,556);
+  /* 숫자 4개 */var cells=[[m.total.toLocaleString(),'누적 점수'],[bd&&bd.rank?bd.rank.toLocaleString()+'위':'—',bd&&bd.rank?'전체 '+bd.of.toLocaleString()+'명 가운데':'순위 집계 전'],[String(mineR.length),'보고한 사건'],[res.length?hits+'/'+res.length:'—','맞힌 사건']];
+  var cw=(W-120)/4;x.strokeStyle='#C2AC80';x.lineWidth=2;x.beginPath();x.moveTo(60,600);x.lineTo(W-60,600);x.moveTo(60,770);x.lineTo(W-60,770);x.stroke();
+  cells.forEach(function(c,i){var X=60+cw*i+cw/2;if(i){x.beginPath();x.moveTo(60+cw*i,620);x.lineTo(60+cw*i,750);x.stroke()}x.fillStyle='#2B2417';x.font='400 76px "Bebas Neue", sans-serif';x.fillText(c[0],X,700);x.fillStyle='#7E6C4E';x.font='600 25px "Pretendard Variable", sans-serif';x.fillText(c[1],X,742)});
+  /* 최근 판단 3건 */x.textAlign='left';x.fillStyle='#1D3E73';x.font='800 28px "Pretendard Variable", sans-serif';x.fillText('최근 판단',80,818);
+  var rec=mineR.slice().sort(function(a,b){return (Date.parse(b.mine.up||b.mine.at)||0)-(Date.parse(a.mine.up||a.mine.at)||0)}).slice(0,3),y=878;
+  if(!rec.length){x.fillStyle='#5C4D33';x.font='600 32px "Pretendard Variable", sans-serif';x.fillText('첫 판단을 보고하고 기록을 쌓아 보십시오.',80,y+10)}
+  rec.forEach(function(r){var hit=hitOf(r);x.fillStyle='#EADFC6';rrect(x,70,y-44,W-140,100,18);x.fill();
+   x.fillStyle='#5C4D33';x.font='700 22px "Pretendard Variable", sans-serif';x.fillText('‘예’',98,y-10);x.fillStyle='#1D3E73';x.font='400 56px "Bebas Neue", sans-serif';x.fillText(r.mine.last+'%',96,y+42);
+   x.fillStyle='#2B2417';x.font='700 30px "Pretendard Variable", sans-serif';var L=wrapT(x,r.q2||'',W-420,2);L.forEach(function(t,i){x.fillText(t,250,y+(L.length>1?i*38-4:16))});
+   var tag=r.outcome==null?'진행 중':hit===true?'맞힘':hit===false?'빗나감':'결과 ‘'+(r.outcome?'예':'아니오')+'’';x.textAlign='right';x.fillStyle=hit===true?'#1B6E45':hit===false?'#A61B22':'#7E6C4E';x.font='800 28px "Pretendard Variable", sans-serif';x.fillText(tag,W-96,y+16);x.textAlign='left';y+=118});
+  /* 아래 */x.fillStyle='#F2F4F7';x.font='600 34px "Pretendard Variable", sans-serif';x.textAlign='center';x.fillText('실제 국제 정세 사건을 판단하고 겨루는 게임',cx,H-92);
+  x.fillStyle='#F2C14E';x.font='500 32px "IBM Plex Mono", monospace';x.fillText('clisa.ai/game',cx,H-40);x.textAlign='left';cb(cv)};
+ var emb=new Image(),av=null,n=PHOTO?2:1,done=function(){if(--n===0)draw(emb.complete&&emb.naturalWidth?emb:null,av)};
+ emb.onload=done;emb.onerror=function(){emb=null;done()};emb.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(emblem(240).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));
+ if(PHOTO){av=new Image();av.onload=done;av.onerror=function(){av=null;done()};av.src=PHOTO}}
+function profShare(){var m=me(),bd=MYP&&MYP.board,rows=myRows(),res=rows.filter(function(r){return hitOf(r)!=null}),hits=res.filter(function(r){return hitOf(r)}).length;
+ var url='https://clisa.ai/game/'+(MYP&&MYP.pid?'#/u/'+MYP.pid:''),text='World of Intelligence '+(m.rank[3]==='특'?'특급':m.rank[3]+'급')+' '+m.rank[1]+' '+(NICK||'이름 없는 분석관')+' · 누적 '+m.total.toLocaleString()+'점'+(bd&&bd.rank?' · 전체 '+bd.of.toLocaleString()+'명 가운데 '+bd.rank.toLocaleString()+'위':'')+(res.length?' · 맞힌 사건 '+hits+'/'+res.length:'')+'. 실제 국제 정세 사건을 판단하고 겨루는 게임입니다. 저를 팔로우하고 함께 겨뤄 보세요.';
+ var go=function(){profCardImage(function(cv){cv.toBlob(function(blob){var file=blob&&window.File?new File([blob],'woi-analyst.png',{type:'image/png'}):null;
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],text:text+' '+url}).catch(function(){});return}
+  if(navigator.share){navigator.share({title:'World of Intelligence',text:text,url:url}).catch(function(){});return}
+  if(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='woi-analyst.png';a.click()}
+  if(navigator.clipboard)navigator.clipboard.writeText(text+' '+url).then(function(){toast('기록 카드를 저장하고 문구를 복사했습니다')},function(){toast('기록 카드를 저장했습니다')})},'image/png')})};
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);else go()}
+
 /* ── 개인 페이지(2026-12-01): 페이스북 개인 페이지처럼 — 머리(표지·사진·성명·직급), 숫자 4개, 승진, 점수 추이, 근무 기록(보고마다 글 하나), 설정 ── */
 var MYP=null;
 function kdt(s,t){var d=new Date(Date.parse(s)+9*3600e3);return (d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일'+(t?' '+String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0'):'')}
@@ -509,11 +550,12 @@ function vId(){var m=me(),rows=myRows(),mineR=rows.filter(function(r){return r.m
  '<div class="prk">'+ins(m.rank[2])+' <b>'+m.rank[1]+'</b>'+(start?'<span>근무 시작일 '+kymd(start)+'</span>':'')+'</div>'+(MYP&&MYP.pid?'<div class="pfol"><button type="button" data-fl="ers">팔로워 <b>'+(MYP.followers||0)+'</b></button><button type="button" data-fl="ing">팔로잉 <b>'+(MYP.following||0)+'</b></button></div>':'')+
  '<div class="pact"><button class="go red" type="button" data-go="'+(nx==='#/id'?'#/cases':nx)+'">'+(nx==='#/id'?'사건 목록':'남은 사건 보고하기')+'</button><button class="go" type="button" data-go="#/rank">순위 보기</button></div></div>'+
  '<div class="pstat"><div><b>'+m.total.toLocaleString()+'</b><span>누적 점수</span></div><div><b>'+rk+'</b><span>'+rks+'</span></div><div><b>'+mineR.length+'</b><span>보고한 사건</span></div><div><b>'+(res.length?hits+'/'+res.length:'—')+'</b><span>맞힌 사건</span></div></div></div>'+
+ '<button class="go pshare" type="button" id="psh">내 기록 카드 보내기</button>'+
  '<section class="pcard"><h3>승진</h3>'+promoBox(m)+'</section>'+
  '<section class="pcard"><h3>점수 추이</h3>'+profChart(rows)+'</section>'+
  '<div class="pfh">근무 기록<span>'+rows.length+'건</span></div>'+(rows.length?rows.map(postHtml).join(''):'<div class="pcard pempty">아직 보고한 사건이 없습니다. 사건 목록에서 첫 판단을 보고해 주십시오.</div>')+
  '<section class="pcard"><h3>설정</h3>'+pushBox()+'<div class="pset"><button class="ghost" type="button" id="mv">다른 기기로 옮기기</button>'+(PHOTO?'<button class="ghost" type="button" data-photodel>사진 지우기</button>':'')+'</div></section>'+foot();
- show(h);var mv=document.getElementById('mv');if(mv)mv.onclick=moveSheet;pushUi(false);fillTrack();nickUi();app.querySelectorAll('[data-fl]').forEach(function(b){b.onclick=function(){followSheet(b.dataset.fl)}});
+ show(h);var mv=document.getElementById('mv');if(mv)mv.onclick=moveSheet;pushUi(false);fillTrack();nickUi();app.querySelectorAll('[data-fl]').forEach(function(b){b.onclick=function(){followSheet(b.dataset.fl)}});var ps=document.getElementById('psh');if(ps)ps.onclick=profShare;
  app.querySelectorAll('.post[data-go]').forEach(function(e){e.onkeydown=function(k){if(k.key==='Enter')location.hash=e.dataset.go}});
  if(!vId.busy&&(!MYP||Date.now()-MYP.t>60e3)){vId.busy=1;api('/me').then(function(j){vId.busy=0;if(j.ok){j.t=Date.now();MYP=j;if(j.me)ME=j.me;if(location.hash==='#/id')vId()}})}}
 function promoBox(m){var nx=m.next,isD=nx&&nx[2]===7,need=nx&&!isD?Math.max(0,nx[0]-m.total):0,w=nx&&!isD?Math.max(2,Math.min(100,(m.total-m.rank[0])/(nx[0]-m.rank[0])*100)):100,np=nx&&!isD?PCT[nx[2]]:null;

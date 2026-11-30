@@ -721,3 +721,4 @@ body{background-color:#11161F;background-image:radial-gradient(900px 420px at 50
 @media (max-width:420px){.pav.ini.big{width:104px;height:104px;margin-top:-56px}}
 .note .np small{font:700 12px var(--sans);margin-right:4px;letter-spacing:0;vertical-align:2px}
 .olang{margin-top:10px;border-radius:10px}
+.pshare{margin-top:12px;border-radius:12px}
