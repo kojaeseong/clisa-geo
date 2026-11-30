@@ -44,18 +44,15 @@ function sfx(k){var c=ac();if(!c)return;var t=c.currentTime,out=c.destination;
  if(k==='lose'){[392,330,262].forEach(function(f,i){osc(c,'triangle',f,0,t+i*.14,.35,.13,out)});return}
  if(k==='promo'){osc(c,'sine',70,40,t,.9,.8,out);[392,523,659,784].forEach(function(f,i){osc(c,'triangle',f,0,t+.35+i*.12,.5,.13,out)});[523,659,784].forEach(function(f){osc(c,'triangle',f,0,t+.95,1.6,.1,out)});return}
 }
-/* 배경음(2026-11-30 결재): 장면마다 곡 묶음을 차례로 돌리고, 끝나기 3초 전부터 다음 곡을 겹쳐 넣는다. 소리를 켠 사람만, 필요한 곡 하나씩 받는다.
-   본부: 새 곡 Weekly World Affairs → 1914 Stille vor dem Sturm / 분석실: 1962 Deep Waters·The Long Wait·Uneasy Motif·Controlled Unease
-   긴급: 새 곡 The Final Count → 1914 Grave Ostinato / 결과: 새 곡 The Final Tick → 본부 곡 */
-var BGM=true,BV=.22,MUS={hq:['/game/audio/weekly.mp3','/play/1914/audio/stille.mp3'],room:['/play/1962/audio/east.mp3','/play/1962/audio/un.mp3','/play/1962/audio/uneasy.mp3','/play/1962/audio/west.mp3'],urgent:['/game/audio/finalcount.mp3','/play/1914/audio/grave.mp3'],result:['/game/audio/finaltick.mp3','/game/audio/weekly.mp3','/play/1914/audio/stille.mp3']},
- MI={},SCENE='hq',CUR=null;
-function sceneOf(h){var m=(h||'').match(/^#\/c\/[a-z0-9]+(?:\/(i|o|d|p|r))?/);if(!m)return 'hq';if(!m[1]||m[1]==='p')return 'urgent';if(m[1]==='r')return 'result';return 'room'}
+/* 배경음(2026-12-01 고침): 화면과 상관없이 한 목록을 차례로 이어 재생(역사 게임과 같은 방식). 끝나기 3초 전부터 다음 곡을 겹쳐 넣고,
+   다음에 다시 들어오면 지난번 다음 곡부터. 곡: 1962 Deep Waters·Uneasy Motif·The Long Wait·Controlled Unease, 새 곡 The Final Count·The Final Tick */
+var BGM=true,BV=.22,MUS=['/play/1962/audio/east.mp3','/play/1962/audio/uneasy.mp3','/play/1962/audio/un.mp3','/play/1962/audio/west.mp3','/game/audio/finalcount.mp3','/game/audio/finaltick.mp3'],CUR=null;
 function fadeTo(a,v,ms,done){var s=a.volume,t0=performance.now();(function st(){var k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,s+(v-s)*k));if(k<1)requestAnimationFrame(st);else if(done)done()})()}
-function playNext(sc){var L=MUS[sc];MI[sc]=((MI[sc]==null?-1:MI[sc])+1)%L.length;var a=new Audio(L[MI[sc]]);a.preload='auto';a.volume=0;a.dataset.sc=sc;var old=CUR;CUR=a;
- a.addEventListener('timeupdate',function(){if(CUR===a&&!a._x&&a.duration&&a.duration-a.currentTime<3){a._x=1;playNext(sc)}});a.addEventListener('ended',function(){if(CUR===a)playNext(sc)});a.onerror=function(){if(CUR===a&&!a._e){a._e=1;setTimeout(function(){if(CUR===a)playNext(sc)},500)}};
+function playNext(){var i=((+(store('clisa_game_track')||-1))+1)%MUS.length;store('clisa_game_track',String(i));var a=new Audio(MUS[i]);a.preload='auto';a.volume=0;var old=CUR;CUR=a;
+ a.addEventListener('timeupdate',function(){if(CUR===a&&!a._x&&a.duration&&a.duration-a.currentTime<3){a._x=1;playNext()}});a.addEventListener('ended',function(){if(CUR===a)playNext()});a.onerror=function(){if(CUR===a&&!a._e){a._e=1;setTimeout(function(){if(CUR===a)playNext()},500)}};
  var p=a.play();if(p&&p.catch)p.catch(function(){if(CUR===a)CUR=null});fadeTo(a,BV,2500);if(old)fadeTo(old,0,2500,function(){old.pause();old.src=''})}
-function bgm(){if(!BGM)return;SCENE=sceneOf(location.hash);if(!SND.on){if(CUR){var o=CUR;CUR=null;fadeTo(o,0,600,function(){o.pause()})}return}
- if(CUR&&CUR.dataset.sc===SCENE){if(CUR.paused){var p=CUR.play();if(p&&p.catch)p.catch(function(){})}return}playNext(SCENE)}
+function bgm(){if(!BGM)return;if(!SND.on){if(CUR){var o=CUR;CUR=null;fadeTo(o,0,600,function(){o.pause()})}return}
+ if(CUR){if(CUR.paused){var p=CUR.play();if(p&&p.catch)p.catch(function(){})}return}playNext()}
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&!b.disabled&&!b.dataset.silent)sfx('click')},true);
 
 /* ── 글자 찍기 ── */
@@ -452,7 +449,7 @@ function render(){if(TYPING)TYPING.finish();document.querySelectorAll('.ov.sheet
  if(h==='#/'||h==='#')return vTitle();if(h==='#/cases')return vCases();if(h==='#/id')return vId();if(h==='#/rank')return vRank();
  if((m=h.match(/^#\/c\/([a-z0-9]+)(?:\/(i|o|d|p|r))?(?:\/(\w+))?$/))){var c=caseById(m[1]);if(!c)return vCases();if(!m[2])return vBrief(c);if(m[2]==='i')return vImpact(c);if(m[2]==='o')return vOrder(c);if(m[2]==='d')return vDocs(c,m[3]);if(m[2]==='p')return vPick(c);return vResult(c)}
  vTitle()}
-window.addEventListener('hashchange',function(){sfx('page');render();if(SND.on)bgm()});
+window.addEventListener('hashchange',function(){sfx('page');render();if(SND.on&&!CUR)bgm()});
 document.addEventListener('pointerdown',function f(){if(SND.on)bgm();document.removeEventListener('pointerdown',f)},{once:true});
 
 if(!location.hash&&window.GAME_START){try{history.replaceState(null,'',location.pathname+location.search+window.GAME_START)}catch(e){location.hash=window.GAME_START}}

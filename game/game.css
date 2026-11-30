@@ -534,3 +534,49 @@ body{background-color:var(--paper);background-image:linear-gradient(rgba(110,149
 .cover .cme{margin-top:12px;display:flex;align-items:center;gap:10px;width:100%;border:1px dashed var(--line);background:none;color:var(--ink);padding:9px 10px;font:600 14px var(--sans);text-align:left;cursor:pointer}
 .cover .cme em{margin-left:auto;font-style:normal;color:var(--muted);font-size:12.5px}
 @media (prefers-reduced-motion:reduce){.cover .emb .emb-dot{animation:none}}
+
+/* ── 2026-12-01 결재: 안2 '서류철' — 어두운 상황실 책상 위에 서류철 색(연한 흙색) 문서. 제목 서체는 Pretendard ExtraBold, 도장·띠만 Black Han Sans ── */
+@font-face{font-family:"PretendardHead";src:url(https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2/Pretendard-ExtraBold.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--head:"PretendardHead","Pretendard Variable",sans-serif;--stamp:"Black Han Sans","Pretendard Variable",sans-serif;--paper:#11161F;
+  --kraft:#DFCB9C;--kraft-2:#D3BC88;--kraft-line:#B49B6B;--kraft-ink:#2B2417;--kraft-ink2:#5C4D33;--kraft-muted:#7E6C4E}
+body{background-color:#11161F;background-image:radial-gradient(900px 420px at 50% -8%,rgba(242,193,78,.08),transparent 60%),linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:auto,24px 24px,24px 24px}
+.fpname,.case-q,.sec-h,.card .ct,.gcard .gh .who,.imp .who,.drw .dh b,.board .ctry,.order h3,.orderdoc h3,.result .h,.ob .rt{letter-spacing:-.01em}
+.alert,.alert span,.folder .st,.cable .dirst,.bigstamp,.order .seal,.orderdoc .urgent,.order .new{font-family:var(--stamp)!important}
+/* 문서(서류철) */
+.card,.cable,.open,.order,.orderdoc,.gcard,.imp,.idcard,.nowbox,.sitrep,.stakes,.flash,.cell,.folder,.paper,.dist,.result,.dirbox{
+  --card:var(--kraft);--ink:var(--kraft-ink);--ink-2:var(--kraft-ink2);--muted:var(--kraft-muted);--line:var(--kraft-line);--rule:var(--kraft-line);--rule-2:#C9B181;
+  --red:#A61B22;--blue:#1D3E73;--gold:#7A5A0E;--yes:#1B6E45;--no:#A61B22;color:var(--ink)}
+.card,.cable,.open .ob,.order,.orderdoc,.gcard,.imp,.idcard,.nowbox,.sitrep,.stakes,.cell,.folder,.paper,.dist,.result,.dirbox{background:var(--kraft);color:var(--kraft-ink);border-color:var(--kraft-line)}
+.flash{background:var(--kraft);padding:10px 12px;border:1.5px solid var(--kraft-line)}
+.folder .tab{background:var(--kraft);color:var(--kraft-ink2);border-color:var(--kraft-line)}
+.card.read,.cell .ph{background:var(--kraft-2)}
+.card.lock{background:repeating-linear-gradient(-45deg,#D6C190 0 8px,#CBB37E 8px 16px);color:var(--kraft-ink2);border-color:var(--kraft-line)}
+.cable .h,.open .oh,.idcard .hd{background:#1D3E73;color:#fff}
+.cable .t,.sitrep{color:var(--kraft-ink)}
+.cable .dirst{background:rgba(223,203,156,.85)}
+.idcard .photo2{background:#D3BC88;border-color:var(--kraft-line)}
+.idcard .photo2 .pc{background:rgba(43,36,23,.75);color:#F5EBD3}
+.promo,.ladder span,.track{background:var(--kraft-2);border-color:var(--kraft-line)}
+.stakes{border-color:#9C7A22}.stakes .h{color:#7A5A0E}
+.nowbox{border-color:#A61B22}.nowbox .h{color:#A61B22}
+.gcard .gh{color:var(--kraft-ink)}
+.cover{background:linear-gradient(180deg,#1A2232,#11161F)}
+.go{background:#1D3E73;color:#fff}.go.red{background:#C1121F;color:#fff}
+.ghost{color:#F2F4F7}
+.card .ghost,.open .ghost,.order .ghost,.idcard .ghost{color:var(--kraft-ink)}
+.rdmore{color:#1D3E73}
+.open .chips button{background:var(--kraft-2);color:var(--kraft-ink);border-color:var(--kraft-line)}
+.open .chips button.on{background:#1D3E73;border-color:#1D3E73;color:#fff}
+/* 2026-12-01 고침: 서류철 색을 조금 연하게, 문서 종류별 3가지 톤 — 서류철(사건 파일·분석실 카드·국민 집단 카드) / 문서지(펼친 자료·전문·지시서·현재 상황·경과) / 신분증·보조 칸 */
+:root{--kraft:#E8D9B6;--kraft-2:#DCCAA2;--kraft-doc:#F4ECDA;--kraft-id:#E2D2AE;--kraft-line:#C2AC80}
+.folder,.folder .tab,.card,.gcard{background:var(--kraft)}
+.card.read{background:var(--kraft-2)}
+.cable,.open .ob,.order,.orderdoc,.nowbox,.sitrep,.stakes,.flash,.imp,.cell,.dist,.result,.paper,.dirbox{background:var(--kraft-doc)}
+.gcard .imp{background:var(--kraft-doc)}
+.idcard,.cell .ph{background:var(--kraft-id)}
+.promo,.ladder span,.track,.idcard .photo2,.open .chips button{background:var(--kraft-2)}
+.cable .dirst{background:rgba(244,236,218,.88)}
+.card.lock{background:repeating-linear-gradient(-45deg,#DFCFAA 0 8px,#D5C39B 8px 16px)}
+/* 2026-12-01 고침: 사건 파일끼리 붙어 보이지 않게 — 위 서류철과 다음 서류철 꼬리표 사이 간격, 아래 그림자 */
+.folder{margin-top:40px;box-shadow:0 8px 16px rgba(0,0,0,.35)}
+.wk + .folder{margin-top:34px}
