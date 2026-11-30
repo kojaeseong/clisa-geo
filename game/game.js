@@ -108,24 +108,13 @@ function crumb(c,active){var t=c.tree;if(!t)return '';var cells=mapCells(c).filt
 /* ── 신분증 ── */
 /* 신분증 사진: 이 기기(브라우저)에만 저장하고 서버로 보내지 않는다. 없으면 기본 사람 형체 */
 var PHOTO=(function(){try{return localStorage.getItem('clisa_game_photo')||''}catch(e){return ''}})();
-var AVATAR='<svg viewBox="0 0 120 150" class="avatar" aria-hidden="true"><rect width="120" height="150" fill="#1A2740"/><circle cx="60" cy="56" r="26" fill="#3A4C6E"/><path d="M14 150c4-34 22-52 46-52s42 18 46 52z" fill="#3A4C6E"/></svg>';
+var AVATAR='<svg viewBox="0 0 120 150" class="avatar" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="150" fill="#1A2740"/><circle cx="60" cy="56" r="26" fill="#3A4C6E"/><path d="M14 150c4-34 22-52 46-52s42 18 46 52z" fill="#3A4C6E"/></svg>';
 function photoHtml(){return PHOTO?'<img src="'+PHOTO+'" alt="신분증 사진">':AVATAR}
 function setPhoto(file){if(!file||!/^image\//.test(file.type))return;var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var W=300,H=375,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d'),r=Math.max(W/im.width,H/im.height),w=im.width*r,h=im.height*r;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);
  PHOTO=cv.toDataURL('image/jpeg',.86);try{localStorage.setItem('clisa_game_photo',PHOTO)}catch(e){toast('사진을 이 기기에 저장하지 못했습니다')}sfx('stamp');render()};im.src=fr.result};fr.readAsDataURL(file)}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-photo],[data-photodel]');if(!t)return;
  if(t.hasAttribute('data-photodel')){PHOTO='';try{localStorage.removeItem('clisa_game_photo')}catch(er){}render();return}
  var f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=function(){setPhoto(f.files&&f.files[0])};f.click()});
-function idcard(){var m=me(),nx=m.next,isD=nx&&nx[2]===7,need=nx&&!isD?Math.max(0,nx[0]-m.total):0,w=nx&&!isD?Math.max(2,Math.min(100,(m.total-m.rank[0])/(nx[0]-m.rank[0])*100)):100,np=nx&&!isD?PCT[nx[2]]:null;
- var topTxt=m.top!=null?'상위 '+Math.max(1,Math.round(m.top*100))+'%':'결과 확정 '+(m.k||0)+'건 · 10건부터 순위 집계';
- var req=!nx?'<div class="req">이번 평정 기간 점수 1위를 지키면 자리를 유지합니다.</div>':isD?'<div class="req">정보국장은 1급 부국장 가운데 이번 평정 기간에 결과가 확정된 사건이 10건 이상이고 평정 기간 점수가 1위인 1명이 맡습니다.</div>':
-  '<div class="req">누적 '+nx[0].toLocaleString()+'점'+(np?' · 사건당 평균 평정 점수 상위 '+Math.round(np*100)+'% 이내'+(nx[2]===6?'(1%가 3명 미만이면 상위 3명)':''):'')+(np?'<span>현재 '+topTxt+'</span>':'')+'</div>';
- return '<div class="idcard"><div class="hd"><span>CLISA INTELLIGENCE · 신분증</span><span>NO. '+UID.slice(0,6).toUpperCase()+'</span></div>'+
- '<div class="bd2"><button class="photo2" type="button" data-photo aria-label="사진 바꾸기">'+photoHtml()+'<span class="pc">'+(PHOTO?'사진 바꾸기':'사진 올리기')+'</span></button>'+
- '<div class="who2"><div class="f">성명</div><div class="v sm">'+esc(NICK||'이름 없는 분석관')+' <button class="nick" type="button" data-nick>바꾸기</button></div>'+
- '<div class="f">직급</div><div class="v">'+ins(m.rank[2])+' '+m.rank[1]+'</div>'+(PHOTO?'<button class="phdel" type="button" data-photodel>사진 지우기</button>':'')+'</div></div>'+
- '<div class="stats"><div><b>'+m.total.toLocaleString()+'</b><span>누적 평정 점수</span></div><div><b>'+m.sealed+'/'+D.cases.length+'</b><span>이번 평정 기간에 보고한 사건</span></div><div><b>'+(m.avg!=null?(m.avg>0?'+':'')+m.avg.toFixed(1):'—')+'</b><span>사건당 평균 평정 점수'+(m.top!=null?' · 상위 '+Math.max(1,Math.round(m.top*100))+'%':'')+'</span></div></div>'+
- '<div class="promo"><div class="row"><span>'+(nx?'다음 직급 <b style="font:400 18px var(--head);color:var(--ink)">'+nx[3]+'급 '+nx[1]+'</b>'+(isD?'':'까지'):'최고 직급에 올랐습니다')+'</span>'+(nx&&!isD?'<b>'+need.toLocaleString()+'점 남음</b>':'')+'</div>'+req+
- '<div class="track"><i data-w="'+w+'"></i></div><div class="ladder">'+RANKS.concat([DIRR]).map(function(r){var cur=m.rank[2];return '<span class="'+(r[2]===cur?'now':r[2]<cur?'on':'')+'">'+r[3]+'급 '+r[1]+(r[2]===7?' · 부국장 중 평정 기간 1위':(r[0]?' · '+r[0].toLocaleString()+'점':'')+(PCT[r[2]]?' · 상위 '+Math.round(PCT[r[2]]*100)+'%':''))+'</span>'}).join('')+'</div></div></div>'}
 function fillTrack(){var i=app.querySelector('.track i');if(i)setTimeout(function(){i.style.width=i.dataset.w+'%'},120)}
 function nickUi(){var n=app.querySelector('[data-nick]');if(!n)return;n.onclick=function(){var box=document.createElement('div');box.className='ov';
  box.innerHTML='<div class="order nickbox" style="text-align:left"><div class="k">게임용 성명 등록</div><p style="font:500 14.5px/1.7 var(--sans)">인사 발령 공지와 근무성적 순위에 표시할 게임용 성명을 2~12자로 입력해 주십시오. 실명은 입력하지 마십시오. 입력한 성명은 다른 참여자에게 공개됩니다.</p><input maxlength="12" autocomplete="off" placeholder="예: 한빛나" value="'+esc(NICK)+'"><div class="msg"></div><div class="nav2"><button class="ghost" type="button" data-x>닫기</button><button class="go" type="button" data-s>등록</button></div></div>';
@@ -151,18 +140,18 @@ var EMB=0;function emblem(sz){var i=++EMB;return '<svg class="emb" width="'+sz+'
  '<path transform="translate(24 120)" d="M0.00,-6.50 L1.59,-2.18 L6.18,-2.01 L2.57,0.83 L3.82,5.26 L0.00,2.70 L-3.82,5.26 L-2.57,0.83 L-6.18,-2.01 L-1.59,-2.18Z" fill="#E8EEF7"/><path transform="translate(216 120)" d="M0.00,-6.50 L1.59,-2.18 L6.18,-2.01 L2.57,0.83 L3.82,5.26 L0.00,2.70 L-3.82,5.26 L-2.57,0.83 L-6.18,-2.01 L-1.59,-2.18Z" fill="#E8EEF7"/>'+
  '<g stroke="#3E5A8F" stroke-width="1.2" fill="none"><ellipse cx="120" cy="120" rx="66" ry="66"/><ellipse cx="120" cy="120" rx="40" ry="66"/><ellipse cx="120" cy="120" rx="14" ry="66"/><line x1="54" y1="120" x2="186" y2="120"/><ellipse cx="120" cy="120" rx="66" ry="30"/></g>'+
  '<g transform="translate(120 120)"><circle r="30" fill="#0F1E3A" stroke="#E8EEF7" stroke-width="2.5"/><circle r="21" fill="none" stroke="#E8EEF7" stroke-width="1.2" opacity=".7"/><circle r="12" fill="#16274A" stroke="#E8EEF7" stroke-width="1" opacity=".9"/><path d="M-15,-14 A20,20 0 0,1 4,-20" fill="none" stroke="#E8EEF7" stroke-width="3" stroke-linecap="round" opacity=".85"/><circle r="6" fill="#FF3B47" class="emb-dot"/></g></svg>'}
-function vTitle(){var m=me(),end=D.cases.map(function(c){return c.due}).sort().pop()||'2026-12-31';
- show('<div class="cover"><div class="ctop"><span>CLASSIFIED</span><span>EVALUATION · DEC 2026</span></div>'+emblem(150)+
+function vTitle(){var m=me(),opn=D.cases.filter(function(c){var it=ST[c.id]||{};return(!it.state||it.state==='open')&&dday(c.due)>=0}).map(function(c){return c.due}).sort(),end=opn[0]||null;
+ show('<div class="cover"><div class="ctop"><span>CLASSIFIED</span><span>EYES ONLY</span></div>'+emblem(150)+
  '<h1 class="ctl">World of<br>Intelligence</h1><div class="stampx">LIVE · REAL EVENTS</div>'+
  '<p class="hook" id="hook"></p>'+
  '<button class="go red" type="button" data-go="#/cases">'+(m.sealed?'사건 목록으로':'근무 시작')+'</button>'+
- '<div class="ctiles"><div><b>'+D.cases.length+'</b><span>사건 파일</span></div><div><b>D-'+dday(end)+'</b><span>평정 기간 마감</span></div><div><b>8</b><span>직급 단계</span></div></div>'+
- '<button class="cme" type="button" data-go="#/id">'+ins(m.rank[2])+'<span>'+m.rank[1]+' · '+(NICK?esc(NICK):'성명 미등록')+' · 누적 '+m.total.toLocaleString()+'점</span><em>신분증 ▸</em></button></div>'+
+ '<div class="ctiles"><div><b>'+D.cases.length+'</b><span>사건 파일</span></div><div><b>'+(end?'D-'+dday(end):'—')+'</b><span>가장 가까운 마감</span></div><div><b>8</b><span>직급 단계</span></div></div>'+
+ '<button class="cme" type="button" data-go="#/id">'+ins(m.rank[2])+'<span>'+m.rank[1]+' · '+(NICK?esc(NICK):'성명 미등록')+' · 누적 '+m.total.toLocaleString()+'점</span><em>내 페이지 ▸</em></button></div>'+
  '<button class="ghost" type="button" data-go="#/rank">인사 발령 공지 보기</button>'+instUi()+foot());
  typeIn(document.getElementById('hook'),'클리사 정보국은 세계 여러 나라의 정부와 기관이 정보 분석과 전망을 의뢰하는 다국적 비밀 정보기관입니다. 분석관으로서 실제로 결과가 나오는 국제 정세 사건을 맡아 판단을 보고하고, 근무성적을 쌓아 승진하십시오.',45)}
 
 /* ── 화면: 사건 목록 ── */
-function vCases(){var h=bar('#/')+'<div class="sec-h">사건 파일</div><div class="sec-s">12월 평정 기간 · 매주 월요일 정기 하달 · 큰 사건이 생기면 긴급 하달</div>',wk=null;
+function vCases(){var h=bar('#/')+'<div class="sec-h">사건 파일</div><div class="sec-s">매주 월요일 정기 하달 · 큰 사건이 생기면 긴급 하달</div>',wk=null;
  var cs=D.cases.slice().sort(function(a,b){return (b.issued||'')<(a.issued||'')?-1:(b.issued||'')>(a.issued||'')?1:(a.due<b.due?-1:a.due>b.due?1:0)});
  cs.forEach(function(c){var it=ST[c.id]||{},st='',cls='',nc=newCount(c),open=!it.state||it.state==='open';
   if(c.issued!==wk){wk=c.issued;h+=c.urgent?'<div class="wk urg">긴급 하달 · '+kst(c.issued)+'</div>':'<div class="wk">'+esc(c.wkTxt||'')+' 하달 · '+kmd(c.issued)+'</div>'}
@@ -402,11 +391,67 @@ function share(c,it){var url='https://clisa.ai/game/'+(c.slug?'c/'+c.slug+'/':''
   if(navigator.clipboard)navigator.clipboard.writeText(text+' '+url).then(function(){toast('결과 카드를 저장하고 문구를 복사했습니다')},function(){toast('결과 카드를 저장했습니다')})},'image/png')}
 
 /* ── 화면: 신분증·인사 발령 공지 ── */
-function vId(){show(bar('#/cases')+'<div class="sec-h">신분증</div><div class="sec-s">CLISA INTELLIGENCE BUREAU</div>'+idcard()+
- '<button class="go red" type="button" data-go="'+nextCase('')+'">'+(nextCase('')==='#/id'?'사건 목록':'남은 사건 파일 열기')+'</button><button class="ghost" type="button" data-go="#/rank">인사 발령 공지 보기</button>'+pushBox()+'<button class="mvbtn" type="button" id="mv">다른 기기로 옮기기</button>'+foot());var mv=document.getElementById('mv');if(mv)mv.onclick=moveSheet;pushUi(false);
- if(nextCase('')==='#/id')app.querySelector('.go.red').dataset.go='#/cases',wire();fillTrack();nickUi()}
-function vRank(){loadBoard().then(function(b){var h=bar('#/')+'<div class="sec-h">인사 발령 공지</div><div class="sec-s">클리사 정보국 인사과 · 12월 평정 기간</div>';
- if(b.ok)h+='<div class="dirbox">'+(b.dir?'<div class="lab">'+ins(7)+' 정보국장</div><div class="nm">'+esc(b.dir.nick)+'</div><div class="sm">이번 평정 기간 '+b.dir.pts.toLocaleString()+'점</div>':'<div class="lab">'+ins(7)+' 정보국장 · 공석</div><div class="sm">1급 부국장 가운데 이번 평정 기간에 결과가 확정된 사건이 10건 이상이고 평정 기간 점수가 1위인 분석관이 정보국장을 맡습니다.</div>')+'</div>';
+/* ── 개인 페이지(2026-12-01): 페이스북 개인 페이지처럼 — 머리(표지·사진·성명·직급), 숫자 4개, 승진, 점수 추이, 근무 기록(보고마다 글 하나), 설정 ── */
+var MYP=null;
+function kdt(s,t){var d=new Date(Date.parse(s)+9*3600e3);return (d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일'+(t?' '+String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0'):'')}
+function kymd(s){var d=new Date(Date.parse(s)+9*3600e3);return d.getUTCFullYear()+'년 '+(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일'}
+function kend(s){return kdt(new Date(Date.parse(s)-1000).toISOString())}
+function sgn(v){return (v>0?'+':v<0?'−':'')+Math.abs(v)}
+/* 서버의 개인 기록(/me)이 없을 때(배포 전·연결 실패)는 이번 달 사건 상태로 만든다 */
+function myRows(){if(MYP&&MYP.items)return MYP.items.map(function(it){var c=caseById(it.id);return Object.assign({no:c?c.no:'',q2:c?c.q:it.q},it)});
+ var out=[];D.cases.forEach(function(c){var it=ST[c.id];if(!it||!(it.mine||it.miss!=null))return;var r={id:c.id,no:c.no,q2:c.q,issued_at:it.issued_at,end_at:it.end_at||it.closes_at,state:it.state,outcome:it.outcome,resolved_at:it.resolved_at,n:it.n||0};
+  if(it.mine)r.mine={first:null,last:it.mine.p,k:it.mine.k||1,at:it.mine.at,up:it.mine.up||it.mine.at};
+  if(it.miss!=null)r.miss=it.miss;else if(it.mine&&it.mine.void)r.void=1;else if(it.mine&&it.mine.pts!=null)r.pts=it.mine.pts;
+  if(it.result)r.cl_pts=it.result.cl_pts;out.push(r)});return out}
+/* 맞힘: 마지막 판단이 50%보다 결과 쪽에 있었는지(50%는 셈하지 않음) */
+function hitOf(r){if(r.outcome==null||!r.mine||r.void)return null;var p=r.mine.last;if(p===50)return null;return (p>50)===(r.outcome===1)}
+function profChart(rows){var ev=rows.filter(function(r){return r.pts!=null||r.miss!=null}).map(function(r){return{t:Date.parse(r.resolved_at||r.end_at),v:r.pts!=null?r.pts:r.miss,q:r.q2,no:r.no}}).sort(function(a,b){return a.t-b.t});
+ if(!ev.length)return '<div class="pempty">결과가 확정된 사건이 생기면 누적 점수의 변화가 여기에 그려집니다.</div>';
+ var acc=0,pt=[{t:ev[0].t-864e5,y:0}];ev.forEach(function(e){acc+=e.v;pt.push({t:e.t,y:acc,e:e})});
+ var W=600,H=170,L=44,Rr=14,T=16,B=26,t0=pt[0].t,t1=pt[pt.length-1].t,ys=pt.map(function(p){return p.y}),lo=Math.min(0,Math.min.apply(null,ys)),hi=Math.max(10,Math.max.apply(null,ys));
+ var X=function(t){return L+(t1>t0?(t-t0)/(t1-t0):1)*(W-L-Rr)},Y=function(y){return T+(hi-y)/(hi-lo||1)*(H-T-B)};
+ var d=pt.map(function(p,i){return(i?'L':'M')+X(p.t).toFixed(1)+' '+Y(p.y).toFixed(1)}).join(' ');
+ var g='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+Y(0).toFixed(1)+'" y2="'+Y(0).toFixed(1)+'" class="z"/><text x="'+(L-8)+'" y="'+(Y(hi)+4).toFixed(1)+'" text-anchor="end">'+hi+'</text><text x="'+(L-8)+'" y="'+(Y(0)+4).toFixed(1)+'" text-anchor="end">0</text>'+(lo<0?'<text x="'+(L-8)+'" y="'+(Y(lo)+4).toFixed(1)+'" text-anchor="end">'+lo+'</text>':'');
+ g+='<text x="'+L+'" y="'+(H-6)+'">'+kdt(new Date(t0).toISOString())+'</text><text x="'+(W-Rr)+'" y="'+(H-6)+'" text-anchor="end">'+kdt(new Date(t1).toISOString())+'</text>';
+ g+='<path d="'+d+'" class="ln"/>'+pt.slice(1).map(function(p){return '<circle cx="'+X(p.t).toFixed(1)+'" cy="'+Y(p.y).toFixed(1)+'" r="5" class="'+(p.e.v<0?'neg':'pos')+'"><title>'+esc((p.e.no?p.e.no+' · ':'')+p.e.q)+' '+sgn(p.e.v)+'점 · 누적 '+p.y+'점</title></circle>'}).join('');
+ return '<svg class="pchart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="누적 점수 변화, 현재 '+acc+'점">'+g+'</svg>'}
+function postHtml(r){var who=esc(NICK||'이름 없는 분석관'),av='<span class="pav s">'+photoHtml()+'</span>',c=caseById(r.id),go=c?(' data-go="#/c/'+r.id+(r.mine?'/r':'')+'" role="button" tabindex="0"'):'';
+ var open=r.state==='open'&&r.outcome==null,ch=[];
+ if(r.miss!=null&&!r.mine)return '<article class="post miss"'+go+'><div class="ph">'+av+'<div class="pw"><b>'+who+'</b> <span>· 보고 누락</span><small>'+(r.end_at?kend(r.end_at)+' 마감':'')+'</small></div>'+(r.no?'<span class="pno">'+esc(r.no)+'</span>':'')+'</div><div class="pq">'+esc(r.q2)+'</div><div class="pf"><span class="chip bad"><b>'+sgn(r.miss)+'점</b></span><span class="chip">마감까지 판단을 보고하지 않음</span></div></article>';
+ var m=r.mine,hit=hitOf(r);
+ if(open)ch.push('<span class="chip">진행 중 · '+kend(r.end_at)+' 마감</span>');
+ else if(r.outcome==null)ch.push('<span class="chip">마감 · 결과 대기</span>');
+ else{ch.push('<span class="chip '+(hit===true?'ok':hit===false?'bad':'')+'">결과 ‘'+(r.outcome?'예':'아니오')+'’'+(hit===true?' · 맞힘':hit===false?' · 빗나감':'')+'</span>');
+  if(r.void)ch.push('<span class="chip">마감 뒤 보고 · 점수 없음</span>');else if(r.pts!=null)ch.push('<span class="chip '+(r.pts>0?'ok':r.pts<0?'bad':'')+'"><b>'+sgn(r.pts)+'점</b></span>');
+  if(r.cl_pts!=null&&r.pts!=null)ch.push('<span class="chip">클리사 '+sgn(r.cl_pts)+'점 · '+(r.pts>r.cl_pts?'클리사를 앞섬':r.pts<r.cl_pts?'클리사에 뒤짐':'클리사와 같음')+'</span>')}
+ if(r.n)ch.push('<span class="chip">분석관 '+r.n.toLocaleString()+'명 보고</span>');
+ return '<article class="post"'+go+'><div class="ph">'+av+'<div class="pw"><b>'+who+'</b> <span>· 판단 보고</span><small>'+kdt(m.at,1)+(m.k>1?' · '+(m.k-1)+'회 수정':'')+'</small></div>'+(r.no?'<span class="pno">'+esc(r.no)+'</span>':'')+'</div>'+
+  '<div class="pq">'+esc(r.q2)+'</div><div class="pj"><b>'+m.last+'%</b><span>‘예’일 가능성'+(m.first!=null&&m.first!==m.last?'<small>처음 '+m.first+'% → 최종 '+m.last+'%</small>':'')+'</span></div><div class="pf">'+ch.join('')+'</div></article>'}
+function vId(){var m=me(),rows=myRows(),mineR=rows.filter(function(r){return r.mine}),res=mineR.filter(function(r){return hitOf(r)!=null}),hits=res.filter(function(r){return hitOf(r)}).length;
+ var start=mineR.map(function(r){return r.mine.at}).sort()[0],bd=MYP&&MYP.board,rk=bd&&bd.rank?bd.rank.toLocaleString()+'위':'—',rks=bd&&bd.rank?'전체 '+bd.of.toLocaleString()+'명 가운데':'첫 결과가 나온 뒤 집계';
+ var last=function(r){var t=Date.parse(r.mine?r.mine.up:r.end_at)||0;if(r.resolved_at)t=Math.max(t,Date.parse(r.resolved_at)||0);return t};
+ rows.sort(function(a,b){return last(b)-last(a)});
+ var nx=nextCase(''),h=bar('#/cases')+'<div class="prof"><div class="pcover"><span>CLISA INTELLIGENCE BUREAU</span><span>NO. '+UID.slice(0,6).toUpperCase()+'</span>'+emblem(170)+'</div>'+
+ '<div class="phead"><button class="pav" type="button" data-photo aria-label="사진 바꾸기">'+photoHtml()+'<span class="pc">'+(PHOTO?'사진 바꾸기':'사진 올리기')+'</span></button>'+
+ '<div class="pname"><h2>'+esc(NICK||'이름 없는 분석관')+'</h2><button class="nick" type="button" data-nick>'+(NICK?'성명 바꾸기':'성명 등록')+'</button></div>'+
+ '<div class="prk">'+ins(m.rank[2])+' <b>'+m.rank[1]+'</b>'+(start?'<span>근무 시작일 '+kymd(start)+'</span>':'')+'</div>'+
+ '<div class="pact"><button class="go red" type="button" data-go="'+(nx==='#/id'?'#/cases':nx)+'">'+(nx==='#/id'?'사건 목록':'남은 사건 보고하기')+'</button><button class="go" type="button" data-go="#/rank">순위 보기</button></div></div>'+
+ '<div class="pstat"><div><b>'+m.total.toLocaleString()+'</b><span>누적 점수</span></div><div><b>'+rk+'</b><span>'+rks+'</span></div><div><b>'+mineR.length+'</b><span>보고한 사건</span></div><div><b>'+(res.length?hits+'/'+res.length:'—')+'</b><span>맞힌 사건</span></div></div></div>'+
+ '<section class="pcard"><h3>승진</h3>'+promoBox(m)+'</section>'+
+ '<section class="pcard"><h3>점수 추이</h3>'+profChart(rows)+'</section>'+
+ '<div class="pfh">근무 기록<span>'+rows.length+'건</span></div>'+(rows.length?rows.map(postHtml).join(''):'<div class="pcard pempty">아직 보고한 사건이 없습니다. 사건 목록에서 첫 판단을 보고해 주십시오.</div>')+
+ '<section class="pcard"><h3>설정</h3>'+pushBox()+'<div class="pset"><button class="ghost" type="button" id="mv">다른 기기로 옮기기</button>'+(PHOTO?'<button class="ghost" type="button" data-photodel>사진 지우기</button>':'')+'</div></section>'+foot();
+ show(h);var mv=document.getElementById('mv');if(mv)mv.onclick=moveSheet;pushUi(false);fillTrack();nickUi();
+ app.querySelectorAll('.post[data-go]').forEach(function(e){e.onkeydown=function(k){if(k.key==='Enter')location.hash=e.dataset.go}});
+ if(!vId.busy&&(!MYP||Date.now()-MYP.t>60e3)){vId.busy=1;api('/me').then(function(j){vId.busy=0;if(j.ok){j.t=Date.now();MYP=j;if(j.me)ME=j.me;if(location.hash==='#/id')vId()}})}}
+function promoBox(m){var nx=m.next,isD=nx&&nx[2]===7,need=nx&&!isD?Math.max(0,nx[0]-m.total):0,w=nx&&!isD?Math.max(2,Math.min(100,(m.total-m.rank[0])/(nx[0]-m.rank[0])*100)):100,np=nx&&!isD?PCT[nx[2]]:null;
+ var topTxt=m.top!=null?'상위 '+Math.max(1,Math.round(m.top*100))+'%':'결과 확정 '+(m.k||0)+'건 · 10건부터 순위 집계';
+ var req=!nx?'<div class="req">누적 점수 1위를 지키면 자리를 유지합니다.</div>':isD?'<div class="req">정보국장은 1급 부국장 가운데 결과가 확정된 사건이 10건 이상이고 누적 점수가 1위인 1명이 맡습니다.</div>':
+  '<div class="req">누적 '+nx[0].toLocaleString()+'점'+(np?' · 사건당 평균 점수 상위 '+Math.round(np*100)+'% 이내'+(nx[2]===6?'(1%가 3명 미만이면 상위 3명)':''):'')+(np?'<span>현재 '+topTxt+'</span>':'')+'</div>';
+ return '<div class="promo"><div class="row"><span>'+(nx?'다음 직급 <b class="nxr">'+nx[3]+'급 '+nx[1]+'</b>'+(isD?'':'까지'):'최고 직급에 올랐습니다')+'</span>'+(nx&&!isD?'<b>'+need.toLocaleString()+'점 남음</b>':'')+'</div>'+req+
+ '<div class="track"><i data-w="'+w+'"></i></div><div class="ladder">'+RANKS.concat([DIRR]).map(function(r){var cur=m.rank[2];return '<span class="'+(r[2]===cur?'now':r[2]<cur?'on':'')+'">'+r[3]+'급 '+r[1]+(r[2]===7?' · 부국장 중 누적 점수 1위':(r[0]?' · '+r[0].toLocaleString()+'점':'')+(PCT[r[2]]?' · 상위 '+Math.round(PCT[r[2]]*100)+'%':''))+'</span>'}).join('')+'</div></div>'}
+function vRank(){loadBoard().then(function(b){var h=bar('#/')+'<div class="sec-h">인사 발령 공지</div><div class="sec-s">클리사 정보국 인사과 · 누적 점수 기준</div>';
+ if(b.ok)h+='<div class="dirbox">'+(b.dir?'<div class="lab">'+ins(7)+' 정보국장</div><div class="nm">'+esc(b.dir.nick)+'</div><div class="sm">누적 '+b.dir.pts.toLocaleString()+'점</div>':'<div class="lab">'+ins(7)+' 정보국장 · 공석</div><div class="sm">1급 부국장 가운데 결과가 확정된 사건이 10건 이상이고 누적 점수가 1위인 분석관이 정보국장을 맡습니다.</div>')+'</div>';
  h+='<div class="lbh">근무성적 순위 · 결과가 확정된 사건의 점수 합계</div><div class="lb">';
  if(!b.ok)h+='<div class="empty">순위를 불러오지 못했습니다.</div>';
  else if(!b.top.length)h+='<div class="empty">첫 결과가 나오는 날(12월 10일 무렵)부터 순위가 매겨집니다. 현재 '+(b.players||0).toLocaleString()+'명의 분석관이 판단을 보고했습니다.</div>';
@@ -448,7 +493,7 @@ function rulesHtml(){var row=function(p){var a=pts(p,1),b=pts(p,0),f=function(v)
  '<section><h4>02 판단 고치기</h4><p>판단은 마감 전까지 언제든 고쳐 보고할 수 있습니다. 점수는 판단이 걸려 있던 기간에 비례해 매기므로, 일찍 맞힐수록 점수가 높습니다. 하달 뒤 첫 24시간은 점수 기간에 넣지 않으므로, 시간대가 다른 나라의 분석관도 같은 출발선에서 시작합니다.</p></section>'+
  '<section><h4>03 보고 누락</h4><p>게임에서 첫 판단을 보고한 뒤에 하달된 사건에 마감까지 판단을 보고하지 않으면 7점을 잃습니다.</p></section>'+
  '<section><h4>04 결과 확정과 조기 마감</h4><p>결과는 사건마다 미리 밝혀 둔 공식 발표로만 확정합니다. 결과일 전에 결과를 사실상 결정짓는 공식 발표가 나오면 그 시각에 보고 접수를 마감하고, 그 이후에 보고하거나 고친 판단은 점수 계산에서 제외합니다.</p></section>'+
- '<section><h4>05 승진</h4><p>누적 평정 점수와 사건당 평균 평정 점수 순위(결과가 확정된 사건이 10건 이상인 분석관끼리)를 함께 봅니다. 순위 조건은 승진할 때만 적용합니다. 누적 평정 점수가 현재 직급의 기준 점수 아래로 내려가면 강등됩니다. 정보국장은 1급 부국장 가운데 이번 평정 기간에 결과가 확정된 사건이 10건 이상이고 평정 기간 점수가 1위인 1명이 맡습니다.</p></section>'+
+ '<section><h4>05 승진</h4><p>누적 점수와 사건당 평균 점수 순위(결과가 확정된 사건이 10건 이상인 분석관끼리)를 함께 봅니다. 순위 조건은 승진할 때만 적용합니다. 누적 점수가 현재 직급의 기준 점수 아래로 내려가면 강등됩니다. 정보국장은 1급 부국장 가운데 결과가 확정된 사건이 10건 이상이고 누적 점수가 1위인 1명이 맡습니다.</p></section>'+
  '<section><h4>06 보상</h4><p>돈이나 경품은 걸지 않습니다.</p></section>'}
 document.addEventListener('click',function(e){var t=e.target.closest('[data-rules],[data-privacy]');if(!t)return;
  if(t.hasAttribute('data-rules'))infoSheet('운영 규칙',rulesHtml());

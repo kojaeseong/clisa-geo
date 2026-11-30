@@ -1,6 +1,6 @@
 // World of Intelligence 서비스 워커(/game/ 범위). 화면 파일은 네트워크 우선, 끊기면 저장해 둔 사본. 게임 서버 응답과 음악 파일은 저장하지 않음.
-const C='woi-20261201f';
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/game/','/game/game.css?v=20261201f','/game/game.js?v=20261201f'])).then(()=>self.skipWaiting()))});
+const C='woi-20261201g';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/game/','/game/game.css?v=20261201g','/game/game.js?v=20261201g'])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('woi-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||!u.pathname.startsWith('/game/')||u.pathname.includes('/audio/'))return;
  e.respondWith(fetch(e.request).then(r=>{if(r.ok&&!u.pathname.includes('/data/')){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('/game/'))))});
