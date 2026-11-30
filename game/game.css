@@ -722,3 +722,7 @@ body{background-color:#11161F;background-image:radial-gradient(900px 420px at 50
 .note .np small{font:700 12px var(--sans);margin-right:4px;letter-spacing:0;vertical-align:2px}
 .olang{margin-top:10px;border-radius:10px}
 .pshare{margin-top:12px;border-radius:12px}
+/* 속보 사건(2026-12-01) */
+.fcl{margin:8px 0 0;font:500 14.5px/1.65 var(--sans);display:grid;grid-template-columns:auto 1fr;gap:10px}
+.fcl b{font:500 12.5px/1.9 var(--mono);color:#A61B22;white-space:nowrap}
+.fcl a{color:#1D3E73;font-weight:700}

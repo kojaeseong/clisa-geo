@@ -150,23 +150,38 @@ function vTitle(){var m=me(),opn=D.cases.filter(function(c){var it=ST[c.id]||{};
  '<button class="ghost" type="button" data-go="#/rank">인사 발령 공지 보기</button>'+instUi()+foot());
  typeIn(document.getElementById('hook'),'클리사 정보국은 세계 여러 나라의 정부와 기관이 정보 분석과 전망을 의뢰하는 다국적 비밀 정보기관입니다. 분석관으로서 실제로 결과가 나오는 국제 정세 사건을 맡아 판단을 보고하고, 근무성적을 쌓아 승진하십시오.',45)}
 
+/* ── 속보 사건(2026-12-01): 1~7일 안에 결과가 나는 짧은 사건. 서버(/game/state)가 내준 내용으로 바로 사건 파일을 만든다. 보고하지 않아도 감점 없음 ── */
+function kdate(iso){var d=new Date(Date.parse(iso)-1000+9*3600e3);return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')}
+function mergeFlash(){Object.keys(ST).forEach(function(k){var it=ST[k];if(it.kind!=='flash'||caseById(k))return;var f=it.flash||{};
+ D.cases.push({id:k,flash:1,no:f.no||'속보',q:it.q||f.q||'',due:kdate(it.end_at||it.closes_at),issued:it.issued_at,urgent:it.urgent,crit:f.crit||'',now:f.now||'',src:f.src||'',why:f.why||'',clues:(f.clues||[]).map(function(x){return{d:x.d||'',ds:kmd(x.d||''),t:x.t||'',src:x.src||''}}),tree:null})})}
+function vFlash(c){var it=ST[c.id]||{};if(it.state&&it.state!=='open'){location.replace('#/c/'+c.id+'/r');return}
+ var cl=c.clues.slice().sort(function(a,b){return a.d<b.d?1:-1});
+ show(bar('#/cases')+'<div class="alert"><span>속보 사건</span><small>'+esc(c.no)+'</small></div>'+
+ '<div class="fileno"><span>'+esc(c.no)+' · 하달 '+kst(c.issued)+'</span><span class="dd">결과까지 D-'+dday(c.due)+'</span></div><div class="case-q" style="font-size:24px">'+esc(c.q)+'</div>'+
+ (c.now?'<div class="nowbox"><div class="h">현재 상황</div><p>'+esc(c.now)+'</p></div>':'')+
+ '<div class="paper"><div class="lab">‘예’로 보는 기준</div><div style="font:600 15.5px/1.7 var(--sans)">'+esc(c.crit)+'</div>'+(c.src?'<div class="crit">결과 확인: '+esc(c.src)+' · '+kend(it.end_at||it.closes_at)+' 마감</div>':'')+'</div>'+
+ (cl.length?'<div class="paper"><div class="lab">단서</div>'+cl.map(function(x){return '<p class="fcl"><b>'+esc(x.ds)+'</b><span>'+esc(x.t)+(x.src?' <a href="'+esc(x.src)+'" target="_blank" rel="noopener">출처</a>':'')+'</span></p>'}).join('')+'</div>':'')+
+ '<div class="warn">속보 사건은 보고하지 않아도 감점이 없습니다. 판단은 마감 전까지 언제든 고쳐 보고할 수 있습니다.</div>'+
+ '<button class="go red" type="button" data-go="#/c/'+c.id+'/p">'+(it.mine?'판단 고치기':'판단 보고하기')+'</button>'+
+ '<div class="cnt">'+(it.n?'현재 <b>'+it.n.toLocaleString()+'명</b>이 이 사건의 판단을 보고했습니다. ':'아직 판단을 보고한 분석관이 없습니다. 첫 번째로 보고해 보십시오. ')+'</div>');sfx('alarm')}
+
 /* ── 화면: 사건 목록 ── */
-function vCases(){var h=bar('#/')+'<div class="sec-h">사건 파일</div><div class="sec-s">매주 월요일 정기 하달 · 큰 사건이 생기면 긴급 하달</div>',wk=null;
+function vCases(){var h=bar('#/')+'<div class="sec-h">사건 파일</div><div class="sec-s">매주 월요일 정기 하달 · 큰 사건이 생기면 긴급 하달 · 수시로 속보 하달</div>',wk=null;
  var cs=D.cases.slice().sort(function(a,b){return (b.issued||'')<(a.issued||'')?-1:(b.issued||'')>(a.issued||'')?1:(a.due<b.due?-1:a.due>b.due?1:0)});
  cs.forEach(function(c){var it=ST[c.id]||{},st='',cls='',nc=newCount(c),open=!it.state||it.state==='open';
-  if(c.issued!==wk){wk=c.issued;h+=c.urgent?'<div class="wk urg">긴급 하달 · '+kst(c.issued)+'</div>':'<div class="wk">'+esc(c.wkTxt||'')+' 하달 · '+kmd(c.issued)+'</div>'}
+  if(c.issued!==wk){wk=c.issued;h+=c.flash?'<div class="wk urg">속보 하달 · '+kst(c.issued)+'</div>':c.urgent?'<div class="wk urg">긴급 하달 · '+kst(c.issued)+'</div>':'<div class="wk">'+esc(c.wkTxt||'')+' 하달 · '+kmd(c.issued)+'</div>'}
   if(it.outcome===0||it.outcome===1){if(it.mine&&it.mine.void){st='점수 제외';cls='ink'}else if(it.mine&&it.mine.pts!=null){st=(it.mine.pts>0?'+':it.mine.pts<0?'−':'')+Math.abs(it.mine.pts)+'점';cls=it.mine.pts>0?'green':''}else if(it.mine){st='종결';cls='ink'}else{st='종결';cls='ink'}}
   else if(it.mine&&it.mine.void){st='점수 제외';cls='ink'}else if(it.mine){st=cutOn(it)?'조기 마감':open?'보고':'마감';cls='blue'}else if(it.state&&it.state!=='open'){st=cutOn(it)?'조기 마감':'마감';cls='ink'}
   if(it.miss){st='미보고';cls=''}
   h+='<button class="folder" type="button" data-go="#/c/'+c.id+(it.mine||!open?'/r':'')+'"><span class="tab">'+c.no+'</span><div class="in">'+(st?'<span class="st '+cls+'">'+st+'</span>':'')+
-  '<div class="q" style="padding-right:'+(st?(st.length>2?'92px':'64px'):'0')+'">'+esc(c.q)+'</div><div class="meta">'+(c.urgent?'<span class="urgtag">긴급</span>':'')+'<span class="dd">결과까지 D-'+dday(c.due)+'</span><span>참여 '+((it.n||0).toLocaleString())+'명</span>'+(nc&&open?'<span class="newc">새 단서 '+nc+'</span>':'')+(it.mine?'<span>내 판단 '+it.mine.p+'%</span>':'')+(it.miss?'<span>−'+Math.abs(it.miss)+'점</span>':'')+'</div></div></button>'});
+  '<div class="q" style="padding-right:'+(st?(st.length>2?'92px':'64px'):'0')+'">'+esc(c.q)+'</div><div class="meta">'+(c.flash?'<span class="urgtag">속보</span>':c.urgent?'<span class="urgtag">긴급</span>':'')+'<span class="dd">결과까지 D-'+dday(c.due)+'</span><span>참여 '+((it.n||0).toLocaleString())+'명</span>'+(nc&&open?'<span class="newc">새 단서 '+nc+'</span>':'')+(it.mine?'<span>내 판단 '+it.mine.p+'%</span>':'')+(it.miss?'<span>−'+Math.abs(it.miss)+'점</span>':'')+'</div></div></button>'});
  show(h+foot())}
 
 /* ── 화면: 사건 브리핑 ── */
 function steps(c,cur){var n=['상황','영향','지시','분석','보고','결과'];return '<div class="prog">'+n.map(function(x,i){return '<i class="'+(i<cur?'on':i===cur?'now':'')+'"></i>'}).join('')+'</div>'}
 function fpObj(id){if(!LK)return null;for(var i=0;i<LK.fps.length;i++)if(LK.fps[i].id===id)return LK.fps[i];return null}
 function cutOn(it){return !!(it&&it.cut_at&&Date.now()>=Date.parse(it.cut_at))}
-function kst(iso){var d=new Date(Date.parse(iso)+9*3600e3),h=d.getUTCHours(),m=d.getUTCMinutes();return (d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 '+(h<12?'오전 ':'오후 ')+(h%12||12)+'시'+(m?' '+m+'분':'')}
+function kst(iso){var d=new Date(Date.parse(iso)+9*3600e3),h=d.getUTCHours(),m=d.getUTCMinutes();return (d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일 '+(h===12?'낮 12시':h===0?'밤 12시':(h<12?'오전 ':'오후 ')+(h%12)+'시')+(m?' '+m+'분':'')}
 function kmd(iso){var a=(iso||'').split('-');return a.length===3?(+a[1])+'월 '+(+a[2])+'일':''}
 function closedGuard(c){var it=ST[c.id]||{};if(it.state&&it.state!=='open'){location.replace('#/c/'+c.id+'/r');return true}return false}
 /* 1. 긴급 상황 */
@@ -317,7 +332,7 @@ function openCard(c,k,quiet){var x=cardsOf(c).filter(function(y){return y.k===k}
 function lab(v){return v<=10?'거의 없다':v<=30?'낮다':v<45?'조금 낮다':v<=55?'반반':v<70?'조금 높다':v<90?'높다':'거의 확실'}
 function vPick(c){var it=ST[c.id]||{};if(it.state&&it.state!=='open'){location.replace('#/c/'+c.id+'/r');return}
  var had=!!it.mine,p0=had?it.mine.p:50,f=remain(it);
- show(bar(had?'#/c/'+c.id+'/r':'#/c/'+c.id+'/d')+steps(c,4)+'<div class="fileno"><span>'+c.no+' · '+(had?'판단 고치기':'판단 보고')+'</span><span class="dd">D-'+dday(c.due)+'</span></div><div class="case-q" style="font-size:24px">'+esc(c.q)+'</div>'+
+ show(bar(had?'#/c/'+c.id+'/r':'#/c/'+c.id+(c.flash?'':'/d'))+steps(c,4)+'<div class="fileno"><span>'+c.no+' · '+(had?'판단 고치기':'판단 보고')+'</span><span class="dd">D-'+dday(c.due)+'</span></div><div class="case-q" style="font-size:24px">'+esc(c.q)+'</div>'+
  '<div class="dial"><div style="font:700 15px var(--sans)">'+(had?'현재 판단은 '+p0+'%입니다. 고쳐 보고할 ‘예’의 가능성은?':'당신이 보는 ‘예’의 가능성은?')+'</div><div class="big"><span class="v" id="v">'+p0+'%</span><span class="lab2" id="lab">반반</span></div>'+
  '<input type="range" min="1" max="99" step="1" value="'+p0+'" id="rg" aria-label="‘예’의 가능성"><div class="ends"><span>절대 아니다</span><span>반반</span><span>틀림없다</span></div>'+
  '<div class="stk">이 판단을 마감까지 유지하면 받는 점수</div><div class="stake"><div class="a">‘예’로 끝나면<b id="sa">0점</b></div><div class="b">‘아니오’로 끝나면<b id="sb">0점</b></div></div></div>'+
@@ -605,7 +620,7 @@ function rulesHtml(){var row=function(p){var a=pts(p,1),b=pts(p,0),f=function(v)
  return '<section><h4>01 점수</h4><p>점수는 얼마나 맞혔는지와 얼마나 확신했는지로 정합니다(브라이어 점수 방식). 확신이 클수록 맞히면 더 많이 얻고, 틀리면 더 많이 잃습니다.</p>'+
  '<table class="sct"><tr><th>판단</th><th>맞히면</th><th>틀리면</th></tr>'+[90,70,50].map(row).join('')+'</table><div class="cap">점수 기간 내내 같은 판단을 유지했을 때</div></section>'+
  '<section><h4>02 판단 고치기</h4><p>판단은 마감 전까지 언제든 고쳐 보고할 수 있습니다. 점수는 판단이 걸려 있던 기간에 비례해 매기므로, 일찍 맞힐수록 점수가 높습니다. 하달 뒤 첫 24시간은 점수 기간에 넣지 않으므로, 시간대가 다른 나라의 분석관도 같은 출발선에서 시작합니다.</p></section>'+
- '<section><h4>03 보고 누락</h4><p>게임에서 첫 판단을 보고한 뒤에 하달된 사건에 마감까지 판단을 보고하지 않으면 7점을 잃습니다.</p></section>'+
+ '<section><h4>03 보고 누락</h4><p>게임에서 첫 판단을 보고한 뒤에 하달된 사건에 마감까지 판단을 보고하지 않으면 7점을 잃습니다. 하달 뒤 1~7일 안에 결과가 나오는 속보 사건은 보고하지 않아도 감점이 없습니다.</p></section>'+
  '<section><h4>04 결과 확정과 조기 마감</h4><p>결과는 사건마다 미리 밝혀 둔 공식 발표로만 확정합니다. 결과일 전에 결과를 사실상 결정짓는 공식 발표가 나오면 그 시각에 보고 접수를 마감하고, 그 이후에 보고하거나 고친 판단은 점수 계산에서 제외합니다.</p></section>'+
  '<section><h4>05 승진</h4><p>누적 점수와 사건당 평균 점수 순위(결과가 확정된 사건이 10건 이상인 분석관끼리)를 함께 봅니다. 순위 조건은 승진할 때만 적용합니다. 누적 점수가 현재 직급의 기준 점수 아래로 내려가면 강등됩니다. 정보국장은 1급 부국장 가운데 결과가 확정된 사건이 10건 이상이고 누적 점수가 1위인 1명이 맡습니다.</p></section>'+
  '<section><h4>06 판단 근거와 댓글</h4><p>판단을 보고한 사건에는 그 판단의 근거를 남길 수 있고, 다른 분석관의 근거에 공감하거나 댓글을 달 수 있습니다. 다른 분석관의 판단과 근거는 그 사건에 판단을 보고했거나 보고 접수가 마감된 뒤에만 볼 수 있습니다. 팔로우한 분석관도 마찬가지입니다. 근거는 보고 접수가 마감되기 전까지만 남기거나 고칠 수 있습니다. 비속어·모욕, 연락처·링크·광고는 쓸 수 없으며, 3명이 신고한 글은 바로 감춰집니다.</p></section>'+
@@ -617,14 +632,14 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-rule
 /* ── 길잡이 ── */
 function render(){if(TYPING)TYPING.finish();document.querySelectorAll('.ov.sheet').forEach(function(e){e.remove()});var h=location.hash||'#/',m;
  if(h==='#/'||h==='#')return vTitle();if(h==='#/cases')return vCases();if(h==='#/id')return vId();if(h==='#/rank')return vRank();if((m=h.match(/^#\/u\/([a-f0-9]{12})$/)))return vUser(m[1]);
- if((m=h.match(/^#\/c\/([a-z0-9]+)(?:\/(i|o|d|p|r))?(?:\/(\w+))?$/))){var c=caseById(m[1]);if(!c)return vCases();if(!m[2])return vBrief(c);if(m[2]==='i')return vImpact(c);if(m[2]==='o')return vOrder(c);if(m[2]==='d')return vDocs(c,m[3]);if(m[2]==='p')return vPick(c);return vResult(c)}
+ if((m=h.match(/^#\/c\/([a-z0-9]+)(?:\/(i|o|d|p|r))?(?:\/(\w+))?$/))){var c=caseById(m[1]);if(!c)return vCases();if(c.flash&&(!m[2]||m[2]==='i'||m[2]==='o'||m[2]==='d'))return vFlash(c);if(!m[2])return vBrief(c);if(m[2]==='i')return vImpact(c);if(m[2]==='o')return vOrder(c);if(m[2]==='d')return vDocs(c,m[3]);if(m[2]==='p')return vPick(c);return vResult(c)}
  vTitle()}
 window.addEventListener('hashchange',function(){sfx('page');render();if(SND.on&&!CUR)bgm()});
 document.addEventListener('pointerdown',function f(){if(SND.on)bgm();document.removeEventListener('pointerdown',f)},{once:true});
 
 if(!location.hash&&window.GAME_START){try{history.replaceState(null,'',location.pathname+location.search+window.GAME_START)}catch(e){location.hash=window.GAME_START}}
 app.innerHTML='<div style="padding:60px 0;text-align:center;font:500 13px var(--mono);letter-spacing:.1em">자료를 불러오는 중…</div>';
-Promise.all([fetch(DATA,{cache:'no-cache'}).then(function(r){return r.json()}),loadState(),fetch('/data/links.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch(REFP,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})]).then(function(a){D=a[0];LK=a[2];REF=a[3];
+Promise.all([fetch(DATA,{cache:'no-cache'}).then(function(r){return r.json()}),loadState(),fetch('/data/links.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch(REFP,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})]).then(function(a){D=a[0];LK=a[2];REF=a[3];mergeFlash();
  if(!a[1].ok)toast('참여 현황을 불러오지 못했습니다');render();checkPromo();if(window.GAME_SHEET==='rules'&&!sessionStorageGet('woi_rules_shown')){infoSheet('운영 규칙',rulesHtml())}
  setTimeout(function(){store('clisa_game_seen',new Date(Date.now()+9*3600e3).toISOString().slice(0,10))},5000)}).catch(function(){app.innerHTML='<div class="paper">자료를 불러오지 못했습니다. 새로 고침해 주십시오.</div>'});
 })();
