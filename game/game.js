@@ -44,9 +44,18 @@ function sfx(k){var c=ac();if(!c)return;var t=c.currentTime,out=c.destination;
  if(k==='lose'){[392,330,262].forEach(function(f,i){osc(c,'triangle',f,0,t+i*.14,.35,.13,out)});return}
  if(k==='promo'){osc(c,'sine',70,40,t,.9,.8,out);[392,523,659,784].forEach(function(f,i){osc(c,'triangle',f,0,t+.35+i*.12,.5,.13,out)});[523,659,784].forEach(function(f){osc(c,'triangle',f,0,t+.95,1.6,.1,out)});return}
 }
-/* 배경음: game/audio/bgm.mp3가 있으면 소리를 켰을 때 낮게 반복 재생(대통령님 Suno 곡 예정) */
-var BGM=false;/* 곡 파일을 audio/bgm.mp3로 넣으면 true로 바꿈(그전에는 파일을 찾지 않아 404 없음) */
-function bgm(){if(!BGM)return;if(!SND.on){if(SND.bgm)SND.bgm.pause();return}if(!SND.bgm){SND.bgm=new Audio('audio/bgm.mp3');SND.bgm.loop=true;SND.bgm.volume=.22;SND.bgm.onerror=function(){SND.bgm=null}}var p=SND.bgm.play();if(p&&p.catch)p.catch(function(){})}
+/* 배경음(2026-11-30 결재): 장면마다 곡 묶음을 차례로 돌리고, 끝나기 3초 전부터 다음 곡을 겹쳐 넣는다. 소리를 켠 사람만, 필요한 곡 하나씩 받는다.
+   본부: 새 곡 Weekly World Affairs → 1914 Stille vor dem Sturm / 분석실: 1962 Deep Waters·The Long Wait·Uneasy Motif·Controlled Unease
+   긴급: 새 곡 The Final Count → 1914 Grave Ostinato / 결과: 새 곡 The Final Tick → 본부 곡 */
+var BGM=true,BV=.22,MUS={hq:['/game/audio/weekly.mp3','/play/1914/audio/stille.mp3'],room:['/play/1962/audio/east.mp3','/play/1962/audio/un.mp3','/play/1962/audio/uneasy.mp3','/play/1962/audio/west.mp3'],urgent:['/game/audio/finalcount.mp3','/play/1914/audio/grave.mp3'],result:['/game/audio/finaltick.mp3','/game/audio/weekly.mp3','/play/1914/audio/stille.mp3']},
+ MI={},SCENE='hq',CUR=null;
+function sceneOf(h){var m=(h||'').match(/^#\/c\/[a-z0-9]+(?:\/(i|o|d|p|r))?/);if(!m)return 'hq';if(!m[1]||m[1]==='p')return 'urgent';if(m[1]==='r')return 'result';return 'room'}
+function fadeTo(a,v,ms,done){var s=a.volume,t0=performance.now();(function st(){var k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,s+(v-s)*k));if(k<1)requestAnimationFrame(st);else if(done)done()})()}
+function playNext(sc){var L=MUS[sc];MI[sc]=((MI[sc]==null?-1:MI[sc])+1)%L.length;var a=new Audio(L[MI[sc]]);a.preload='auto';a.volume=0;a.dataset.sc=sc;var old=CUR;CUR=a;
+ a.addEventListener('timeupdate',function(){if(CUR===a&&!a._x&&a.duration&&a.duration-a.currentTime<3){a._x=1;playNext(sc)}});a.addEventListener('ended',function(){if(CUR===a)playNext(sc)});a.onerror=function(){if(CUR===a&&!a._e){a._e=1;setTimeout(function(){if(CUR===a)playNext(sc)},500)}};
+ var p=a.play();if(p&&p.catch)p.catch(function(){if(CUR===a)CUR=null});fadeTo(a,BV,2500);if(old)fadeTo(old,0,2500,function(){old.pause();old.src=''})}
+function bgm(){if(!BGM)return;SCENE=sceneOf(location.hash);if(!SND.on){if(CUR){var o=CUR;CUR=null;fadeTo(o,0,600,function(){o.pause()})}return}
+ if(CUR&&CUR.dataset.sc===SCENE){if(CUR.paused){var p=CUR.play();if(p&&p.catch)p.catch(function(){})}return}playNext(SCENE)}
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&!b.disabled&&!b.dataset.silent)sfx('click')},true);
 
 /* ── 글자 찍기 ── */
@@ -115,8 +124,8 @@ function idcard(){var m=me(),nx=m.next,isD=nx&&nx[2]===7,need=nx&&!isD?Math.max(
   '<div class="req">누적 '+nx[0].toLocaleString()+'점'+(np?' · 사건당 평균 평정 점수 상위 '+Math.round(np*100)+'% 이내'+(nx[2]===6?'(1%가 3명 미만이면 상위 3명)':''):'')+(np?'<span>현재 '+topTxt+'</span>':'')+'</div>';
  return '<div class="idcard"><div class="hd"><span>CLISA INTELLIGENCE · 신분증</span><span>NO. '+UID.slice(0,6).toUpperCase()+'</span></div>'+
  '<div class="bd2"><button class="photo2" type="button" data-photo aria-label="사진 바꾸기">'+photoHtml()+'<span class="pc">'+(PHOTO?'사진 바꾸기':'사진 올리기')+'</span></button>'+
- '<div class="f">성명</div><div class="v sm">'+esc(NICK||'이름 없는 분석관')+' <button class="nick" type="button" data-nick>바꾸기</button></div>'+
- '<div class="f">직급</div><div class="v">'+ins(m.rank[2])+' '+m.rank[1]+'</div>'+(PHOTO?'<button class="phdel" type="button" data-photodel>사진 지우기</button>':'')+'</div>'+
+ '<div class="who2"><div class="f">성명</div><div class="v sm">'+esc(NICK||'이름 없는 분석관')+' <button class="nick" type="button" data-nick>바꾸기</button></div>'+
+ '<div class="f">직급</div><div class="v">'+ins(m.rank[2])+' '+m.rank[1]+'</div>'+(PHOTO?'<button class="phdel" type="button" data-photodel>사진 지우기</button>':'')+'</div></div>'+
  '<div class="stats"><div><b>'+m.total.toLocaleString()+'</b><span>누적 평정 점수</span></div><div><b>'+m.sealed+'/'+D.cases.length+'</b><span>이번 평정 기간에 보고한 사건</span></div><div><b>'+(m.avg!=null?(m.avg>0?'+':'')+m.avg.toFixed(1):'—')+'</b><span>사건당 평균 평정 점수'+(m.top!=null?' · 상위 '+Math.max(1,Math.round(m.top*100))+'%':'')+'</span></div></div>'+
  '<div class="promo"><div class="row"><span>'+(nx?'다음 직급 <b style="font:400 18px var(--head);color:var(--ink)">'+nx[3]+'급 '+nx[1]+'</b>'+(isD?'':'까지'):'최고 직급에 올랐습니다')+'</span>'+(nx&&!isD?'<b>'+need.toLocaleString()+'점 남음</b>':'')+'</div>'+req+
  '<div class="track"><i data-w="'+w+'"></i></div><div class="ladder">'+RANKS.concat([DIRR]).map(function(r){var cur=m.rank[2];return '<span class="'+(r[2]===cur?'now':r[2]<cur?'on':'')+'">'+r[3]+'급 '+r[1]+(r[2]===7?' · 부국장 중 평정 기간 1위':(r[0]?' · '+r[0].toLocaleString()+'점':'')+(PCT[r[2]]?' · 상위 '+Math.round(PCT[r[2]]*100)+'%':''))+'</span>'}).join('')+'</div></div></div>'}
@@ -137,15 +146,23 @@ if('serviceWorker' in navigator&&location.pathname.indexOf('/game/')===0){naviga
 function instUi(){if(STANDALONE)return '';var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
  return '<button class="ghost" type="button" id="inst"'+(INST?'':' hidden')+'>앱으로 설치</button>'+(ios?'<div class="insttip">아이폰에서는 Safari 아래쪽의 공유 단추를 누른 뒤 ‘홈 화면에 추가’를 고르면 앱으로 설치됩니다.</div>':'')}
 document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('#inst')||!INST)return;INST.prompt();INST.userChoice.then(function(){INST=null;var b=document.getElementById('inst');if(b)b.hidden=true})});
-function vTitle(){var m=me();
- show('<div class="title"><div class="kick"><span>Clisa Intelligence Bureau</span><span>Live · 2026</span></div>'+
- '<div class="logo"><h1 class="en">World of<br>Intelligence</h1><span class="live">LIVE</span></div>'+
- '<div class="season"><span>EVALUATION · DEC 2026</span><span>사건 파일 '+D.cases.length+'건</span></div>'+
- '<p class="hook" id="hook"></p></div>'+idcard()+
- '<button class="go red" type="button" data-go="#/cases">'+(m.sealed?'사건 목록으로':'임무 받기')+'</button>'+
+/* 클리사 정보국 문장(로고) — 영문판과 함께 쓰도록 글자는 영문만, 아래쪽은 클리사 구호 'What’s coming for the world, while there’s still time'의 뒷부분(2026-11-30) */
+var EMB=0;function emblem(sz){var i=++EMB;return '<svg class="emb" width="'+sz+'" height="'+sz+'" viewBox="0 0 240 240" role="img" aria-label="Clisa Intelligence Bureau"><defs><path id="et'+i+'" d="M120,120 m-92,0 a92,92 0 1,1 184,0"/><path id="eb'+i+'" d="M120,120 m-100,0 a100,100 0 0,0 200,0"/></defs>'+
+ '<circle cx="120" cy="120" r="116" fill="#0F1E3A" stroke="#F2C14E" stroke-width="3"/><circle cx="120" cy="120" r="108" fill="none" stroke="#F2C14E" stroke-width="1"/><circle cx="120" cy="120" r="74" fill="#0B1220" stroke="#F2C14E" stroke-width="2"/>'+
+ '<text font-family="IBM Plex Mono,monospace" font-weight="600" font-size="13" letter-spacing="2.2" fill="#E8EEF7"><textPath href="#et'+i+'" startOffset="50%" text-anchor="middle">CLISA INTELLIGENCE BUREAU</textPath></text>'+
+ '<text font-family="IBM Plex Mono,monospace" font-weight="600" font-size="13" letter-spacing="3" fill="#F2C14E"><textPath href="#eb'+i+'" startOffset="50%" text-anchor="middle">WHILE THERE’S STILL TIME</textPath></text>'+
+ '<path transform="translate(24 120)" d="M0.00,-6.50 L1.59,-2.18 L6.18,-2.01 L2.57,0.83 L3.82,5.26 L0.00,2.70 L-3.82,5.26 L-2.57,0.83 L-6.18,-2.01 L-1.59,-2.18Z" fill="#E8EEF7"/><path transform="translate(216 120)" d="M0.00,-6.50 L1.59,-2.18 L6.18,-2.01 L2.57,0.83 L3.82,5.26 L0.00,2.70 L-3.82,5.26 L-2.57,0.83 L-6.18,-2.01 L-1.59,-2.18Z" fill="#E8EEF7"/>'+
+ '<g stroke="#3E5A8F" stroke-width="1.2" fill="none"><ellipse cx="120" cy="120" rx="66" ry="66"/><ellipse cx="120" cy="120" rx="40" ry="66"/><ellipse cx="120" cy="120" rx="14" ry="66"/><line x1="54" y1="120" x2="186" y2="120"/><ellipse cx="120" cy="120" rx="66" ry="30"/></g>'+
+ '<g transform="translate(120 120)"><circle r="30" fill="#0F1E3A" stroke="#E8EEF7" stroke-width="2.5"/><circle r="21" fill="none" stroke="#E8EEF7" stroke-width="1.2" opacity=".7"/><circle r="12" fill="#16274A" stroke="#E8EEF7" stroke-width="1" opacity=".9"/><path d="M-15,-14 A20,20 0 0,1 4,-20" fill="none" stroke="#E8EEF7" stroke-width="3" stroke-linecap="round" opacity=".85"/><circle r="6" fill="#FF3B47" class="emb-dot"/></g></svg>'}
+function vTitle(){var m=me(),end=D.cases.map(function(c){return c.due}).sort().pop()||'2026-12-31';
+ show('<div class="cover"><div class="ctop"><span>CLASSIFIED</span><span>EVALUATION · DEC 2026</span></div>'+emblem(150)+
+ '<h1 class="ctl">World of<br>Intelligence</h1><div class="stampx">LIVE · REAL EVENTS</div>'+
+ '<p class="hook" id="hook"></p>'+
+ '<button class="go red" type="button" data-go="#/cases">'+(m.sealed?'사건 목록으로':'근무 시작')+'</button>'+
+ '<div class="ctiles"><div><b>'+D.cases.length+'</b><span>사건 파일</span></div><div><b>D-'+dday(end)+'</b><span>평정 기간 마감</span></div><div><b>8</b><span>직급 단계</span></div></div>'+
+ '<button class="cme" type="button" data-go="#/id">'+ins(m.rank[2])+'<span>'+m.rank[1]+' · '+(NICK?esc(NICK):'성명 미등록')+' · 누적 '+m.total.toLocaleString()+'점</span><em>신분증 ▸</em></button></div>'+
  '<button class="ghost" type="button" data-go="#/rank">인사 발령 공지 보기</button>'+instUi()+foot());
- typeIn(document.getElementById('hook'),'클리사 정보국은 세계 여러 나라의 정부와 기관이 정보 분석과 전망을 의뢰하는 다국적 비밀 정보기관입니다. 당신은 이곳의 분석관으로서 12월 31일까지 실제로 결과가 나오는 국제 정세 사건을 맡습니다. 매주 월요일 새 사건이 하달됩니다. 단서를 읽고 가능성을 판단해 보고하십시오. 새 단서가 들어오면 마감 전까지 언제든 판단을 고쳐 보고할 수 있고, 일찍 맞힐수록 점수가 높습니다. 점수를 쌓아 수습 분석관에서 정보국장까지 올라가 보십시오.',55);
- fillTrack();nickUi()}
+ typeIn(document.getElementById('hook'),'클리사 정보국은 세계 여러 나라의 정부와 기관이 정보 분석과 전망을 의뢰하는 다국적 비밀 정보기관입니다. 분석관으로서 실제로 결과가 나오는 국제 정세 사건을 맡아 판단을 보고하고, 근무성적을 쌓아 승진하십시오.',45)}
 
 /* ── 화면: 사건 목록 ── */
 function vCases(){var h=bar('#/')+'<div class="sec-h">사건 파일</div><div class="sec-s">12월 평정 기간 · 매주 월요일 정기 하달 · 큰 사건이 생기면 긴급 하달</div>',wk=null;
@@ -167,15 +184,27 @@ function kst(iso){var d=new Date(Date.parse(iso)+9*3600e3),h=d.getUTCHours(),m=d
 function kmd(iso){var a=(iso||'').split('-');return a.length===3?(+a[1])+'월 '+(+a[2])+'일':''}
 function closedGuard(c){var it=ST[c.id]||{};if(it.state&&it.state!=='open'){location.replace('#/c/'+c.id+'/r');return true}return false}
 /* 1. 긴급 상황 */
-function vBrief(c){if(closedGuard(c))return;var fp=fpObj(c.tree.fp[0]),sev=fp?fp.sev:4,recent=c.clues.slice().sort(function(a,b){return a.d<b.d?1:-1}).slice(0,3);
+function vBrief(c){if(closedGuard(c))return;var fp=fpObj(c.tree.fp[0]),sev=fp?fp.sev:4,recent=c.clues.slice().sort(function(a,b){return a.d<b.d?1:-1}).slice(0,3),st=fp?fp.st:'';
+ /* 2026-11-30: 한 화면에 쏟아지지 않게 3단계로 나눔(현재 상황 → 경과·최근 소식 → 왜 중요한가). 이미 본 사건은 한 번에 모두 보여 줌 */
+ var seenK='clisa_game_briefseen_'+c.id,all=!!store(seenK)||reduce;
+ var s1='<div class="bstep" data-s="1"><div class="nowbox"><div class="h">현재 상황 · '+kmd(c.nowAsof||c.issued)+' 기준</div><p>'+esc(c.now)+'</p></div></div>',
+  s2='<div class="bstep" data-s="2">'+(st?'<div class="asof" style="margin-top:14px;color:var(--ink-2)">그동안의 경과</div><div class="sitrep" id="sit"></div><div class="asof">경과 기준일 '+esc(kmd(LK?LK.asof:''))+' · 클리사 지오폴리틱스 분쟁 지점 보고</div>':'')+
+  '<div class="flash" id="fl"><div style="font:500 11.5px var(--mono);letter-spacing:.14em;color:var(--red)">최근 들어온 소식</div>'+recent.map(function(x){return '<div class="fl"><b>'+esc(x.ds)+'</b><span>'+esc(x.t)+'</span></div>'}).join('')+'</div></div>',
+  s3='<div class="bstep" data-s="3"><div class="stakes"><div class="h">왜 중요한가</div>'+c.meaning.stake.map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+'</div>'+
+  '<button class="go red" type="button" data-go="#/c/'+c.id+'/i">각국 국민에게 주는 영향 보기</button><button class="ghost" type="button" data-go="#/c/'+c.id+'/p">'+((ST[c.id]||{}).mine?'판단 고치기':'바로 판단 보고하기')+'</button></div>';
  show(bar('#/cases')+steps(c,0)+'<div class="alert"><span>긴급 상황 보고</span><small>'+esc(c.no)+'</small></div>'+
  '<div class="fpname">'+esc(fp?fp.n:c.tree.caseName)+'</div><div class="sev">위험도 '+[1,2,3,4,5].map(function(i){return '<i class="'+(i<=sev?'on':'')+'"></i>'}).join('')+' '+sev+'/5</div>'+
- '<div class="nowbox"><div class="h">현재 상황 · '+kmd(c.nowAsof||c.issued)+' 기준</div><p>'+esc(c.now)+'</p></div>'+'<div class="asof" style="margin-top:14px;color:var(--ink-2)">그동안의 경과</div><div class="sitrep" id="sit"></div><div class="asof">경과 기준일 '+esc(kmd(LK?LK.asof:''))+' · 클리사 지오폴리틱스 분쟁 지점 보고</div>'+
- '<div class="flash" id="fl"><div style="font:500 11.5px var(--mono);letter-spacing:.14em;color:var(--red)">최근 들어온 소식</div>'+recent.map(function(x){return '<div class="fl"><b>'+esc(x.ds)+'</b><span>'+esc(x.t)+'</span></div>'}).join('')+'</div>'+
- '<div class="stakes"><div class="h">왜 중요한가</div>'+c.meaning.stake.map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+'</div>'+
- '<button class="go red" type="button" data-go="#/c/'+c.id+'/i">각국 국민에게 주는 영향 보기</button><button class="ghost" type="button" data-go="#/c/'+c.id+'/p">'+((ST[c.id]||{}).mine?'판단 고치기':'바로 판단 보고하기')+'</button><div class="skip">화면을 누르면 글이 한 번에 모두 나옵니다</div>');
- sfx('alarm');var reveal=function(){var fl=app.querySelectorAll('.flash .fl'),sp=app.querySelectorAll('.stakes p'),k=0;fl.forEach(function(e,i){setTimeout(function(){e.classList.add('show');sfx('wire')},reduce?0:i*500)});sp.forEach(function(e,i){setTimeout(function(){e.classList.add('show')},reduce?0:fl.length*500+i*600)})};
- var st=fp?fp.st:'';if(st)typeIn(document.getElementById('sit'),st,90,reveal);else reveal()}
+ s1+s2+s3+'<div class="bnext"><span class="bc"></span><button class="go red" type="button" id="bnx">다음</button></div><div class="skip">화면을 누르면 글이 한 번에 모두 나옵니다</div>');
+ sfx('alarm');
+ var wire=function(){app.querySelectorAll('.flash .fl').forEach(function(e,i){setTimeout(function(){e.classList.add('show');sfx('wire')},reduce||all?0:i*500)})},
+  stake=function(){app.querySelectorAll('.stakes p').forEach(function(e,i){setTimeout(function(){e.classList.add('show')},reduce||all?0:i*600)})},
+  S=app.querySelectorAll('.bstep'),nx=app.querySelector('.bnext'),bc=nx.querySelector('.bc'),cur=1;
+ var go=function(n){cur=n;S.forEach(function(e){var k=+e.dataset.s;e.hidden=all?false:(k!==n)});if(!all&&n>1)window.scrollTo({top:0,behavior:'smooth'});
+  if(n===2||all){if(st){var sit=document.getElementById('sit');if(sit&&!sit.dataset.done){sit.dataset.done=1;if(all){sit.textContent=st;wire()}else typeIn(sit,st,90,wire)}}else wire()}
+  if(n===3||all)stake();
+  var last=all||n>=3;nx.hidden=last;bc.textContent=n+' / 3';if(last)store(seenK,'1')};
+ document.getElementById('bnx').onclick=function(e){e.stopPropagation();if(TYPING)TYPING.finish();sfx('page');go(cur+1)};
+ go(all?3:1)}
 /* 2. 각국 국민에게 주는 영향 */
 function pcls(p){return /군사/.test(p)?'mil':/핵/.test(p)?'nuc':/에너지/.test(p)?'en':''}
 function vImpact(c){if(closedGuard(c))return;var mc=mapCells(c),gs=[];mc.forEach(function(y){if(gs.indexOf(y.g)<0)gs.push(y.g)});
@@ -423,7 +452,7 @@ function render(){if(TYPING)TYPING.finish();document.querySelectorAll('.ov.sheet
  if(h==='#/'||h==='#')return vTitle();if(h==='#/cases')return vCases();if(h==='#/id')return vId();if(h==='#/rank')return vRank();
  if((m=h.match(/^#\/c\/([a-z0-9]+)(?:\/(i|o|d|p|r))?(?:\/(\w+))?$/))){var c=caseById(m[1]);if(!c)return vCases();if(!m[2])return vBrief(c);if(m[2]==='i')return vImpact(c);if(m[2]==='o')return vOrder(c);if(m[2]==='d')return vDocs(c,m[3]);if(m[2]==='p')return vPick(c);return vResult(c)}
  vTitle()}
-window.addEventListener('hashchange',function(){sfx('page');render()});
+window.addEventListener('hashchange',function(){sfx('page');render();if(SND.on)bgm()});
 document.addEventListener('pointerdown',function f(){if(SND.on)bgm();document.removeEventListener('pointerdown',f)},{once:true});
 
 if(!location.hash&&window.GAME_START){try{history.replaceState(null,'',location.pathname+location.search+window.GAME_START)}catch(e){location.hash=window.GAME_START}}

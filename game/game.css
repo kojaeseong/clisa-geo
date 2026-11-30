@@ -497,3 +497,40 @@ body{background-color:var(--paper);background-image:linear-gradient(rgba(110,149
 /* 당사국 서랍의 나라 이름 */
 .board .ctry{grid-column:1 / -1;font:400 17px var(--head);margin:8px 0 -2px;padding-top:6px;border-top:1px dashed var(--line)}
 .board .ctry:first-child{border-top:0;margin-top:0;padding-top:0}
+
+/* 신분증: 사진 왼쪽, 성명·직급 오른쪽, 둘을 묶어 가운데(2026-11-30) */
+.idcard .bd2{flex-direction:row;justify-content:center;align-items:center;text-align:left;gap:18px;padding:16px 14px}
+.idcard .photo2{width:112px;height:140px;margin:0;flex:none}
+.idcard .who2{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.idcard .who2 .f:first-child{margin-top:0}
+.idcard .bd2 .who2 .v{justify-content:flex-start}
+.idcard .who2 .phdel{margin-top:6px;padding:0}
+@media (max-width:360px){.idcard .bd2{gap:12px}.idcard .photo2{width:96px;height:120px}}
+
+/* 긴급 상황 보고 3단계(2026-11-30) */
+.bstep[hidden]{display:none}
+.bstep{animation:bstepin .35s ease both}
+@keyframes bstepin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bnext{display:flex;align-items:center;gap:12px;margin-top:18px}
+.bnext[hidden]{display:none}
+.bnext .bc{font:500 12px var(--mono);letter-spacing:.12em;color:var(--muted);white-space:nowrap}
+.bnext .go{flex:1;margin-top:0}
+@media (prefers-reduced-motion:reduce){.bstep{animation:none}}
+
+/* 첫 화면 표지 카드(2026-11-30) */
+.cover{margin:6px 0 14px;border:2px solid var(--line);background:linear-gradient(180deg,#101B33,#0B1220);padding:22px 18px 18px;text-align:center}
+.cover .ctop{display:flex;justify-content:space-between;font:500 11px var(--mono);letter-spacing:.14em;color:var(--muted);margin-bottom:16px}
+.cover .emb{display:block;margin:0 auto;filter:drop-shadow(0 0 18px rgba(242,193,78,.18))}
+.cover .emb .emb-dot{animation:embp 2.4s ease-in-out infinite}
+@keyframes embp{0%,100%{opacity:1}50%{opacity:.35}}
+.cover .ctl{font:400 56px/.92 var(--logo);letter-spacing:.02em;margin:16px 0 4px;text-transform:uppercase;color:var(--ink)}
+.cover .stampx{display:inline-block;border:3px solid var(--red);color:var(--red);font:400 21px var(--logo);letter-spacing:.12em;padding:2px 10px;transform:rotate(-5deg);margin-top:10px;box-shadow:0 0 18px rgba(255,59,71,.35)}
+.cover .hook{text-align:left;margin:18px 2px 0;min-height:5.2em;font:600 15.5px/1.75 var(--sans)}
+.cover .go{margin-top:16px}
+.cover .ctiles{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:16px}
+.cover .ctiles div{padding:10px 6px;border-right:1px solid var(--line);text-align:left}.cover .ctiles div:last-child{border-right:0}
+.cover .ctiles b{display:block;font:400 30px/1 var(--logo);color:var(--ink)}
+.cover .ctiles span{font:500 11px var(--mono);color:var(--muted)}
+.cover .cme{margin-top:12px;display:flex;align-items:center;gap:10px;width:100%;border:1px dashed var(--line);background:none;color:var(--ink);padding:9px 10px;font:600 14px var(--sans);text-align:left;cursor:pointer}
+.cover .cme em{margin-left:auto;font-style:normal;color:var(--muted);font-size:12.5px}
+@media (prefers-reduced-motion:reduce){.cover .emb .emb-dot{animation:none}}
