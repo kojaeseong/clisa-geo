@@ -473,3 +473,27 @@ body{background-color:var(--paper);background-image:linear-gradient(rgba(110,149
 .pushbox .pst{font:600 14px/1.6 var(--sans);color:var(--ink);min-height:0}
 .pushbox .pst:empty{display:none}
 .pushbox .go{margin-top:10px}
+
+/* 한 번에 쏟아지지 않게: 이어서 읽기·더 보기·펼쳐 보기 */
+.rdmore,.morebtn{display:inline-block;background:none;border:0;padding:6px 0;margin:0 0 0 4px;font:600 14px var(--sans);color:var(--blue2,#5B8CFF);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:36px}
+.rs > ul + .rdmore,.rs > ol + .rdmore{margin:0}
+.morebtn{display:block;width:100%;margin:6px 0 14px;padding:12px;border:1.5px dashed var(--line);text-decoration:none;text-align:center;font-size:15px}
+
+/* 국민 집단별 카드(영향 화면) */
+.gboard{display:grid;gap:10px;margin-top:12px}
+.gcard{border:1.5px solid var(--line);background:var(--card);opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s}
+.gcard.show{opacity:1;transform:none}
+.gcard .gh{display:grid;grid-template-columns:1fr auto;gap:6px 10px;width:100%;text-align:left;background:none;border:0;padding:12px 14px;color:var(--ink);cursor:pointer}
+.gcard .gh .who{font:400 18px var(--head)}
+.gcard .gh .gn{font:500 12px var(--mono);color:var(--muted);align-self:center}
+.gcard .gh .gn::after{content:' ▾';display:inline-block;transition:transform .2s}
+.gcard.on .gh .gn::after{transform:rotate(180deg)}
+.gcard .gh .gp{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:4px}
+.gcard .gh .gp i{font-style:normal;color:#fff;background:var(--brand);font:400 13px var(--head);padding:2px 7px}
+.gcard .gh .gp i.mil{background:var(--red)}.gcard .gh .gp i.nuc{background:#7A1E9C}.gcard .gh .gp i.en{background:#B8860B}
+.gcard .gb{display:none;padding:0 10px 10px}
+.gcard.on .gb{display:block}
+.gcard .imp{margin-top:8px}
+/* 당사국 서랍의 나라 이름 */
+.board .ctry{grid-column:1 / -1;font:400 17px var(--head);margin:8px 0 -2px;padding-top:6px;border-top:1px dashed var(--line)}
+.board .ctry:first-child{border-top:0;margin-top:0;padding-top:0}
