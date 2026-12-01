@@ -726,3 +726,11 @@ body{background-color:#11161F;background-image:radial-gradient(900px 420px at 50
 .fcl{margin:8px 0 0;font:500 14.5px/1.65 var(--sans);display:grid;grid-template-columns:auto 1fr;gap:10px}
 .fcl b{font:500 12.5px/1.9 var(--mono);color:#A61B22;white-space:nowrap}
 .fcl a{color:#1D3E73;font-weight:700}
+
+/* 자문단(2026-12-01) */
+.card.k-adv .ck{color:var(--red)}
+.advh{font:700 15px var(--sans);padding:8px 12px;border:1.5px solid var(--ink);margin:4px 0 10px}
+.advh.y{color:var(--yes);border-color:var(--yes)}.advh.n{color:var(--no);border-color:var(--no)}
+.advp{font:600 15px var(--sans);margin:10px 0;padding:10px 12px;border:1.5px dashed var(--line)}.advp b{font:400 26px var(--logo);margin-left:6px}
+.advbox .advrow{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-top:1px solid var(--rule-2);font:600 14.5px var(--sans)}
+.advbox .advrow b{font:400 24px var(--logo)}.advbox .advrow b.y{color:var(--yes)}.advbox .advrow b.n{color:var(--no)}.advbox .advrow.me b{color:var(--ink)}

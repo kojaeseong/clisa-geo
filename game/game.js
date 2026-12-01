@@ -153,7 +153,8 @@ function vTitle(){var m=me(),opn=D.cases.filter(function(c){var it=ST[c.id]||{};
 /* ── 속보 사건(2026-12-01): 1~7일 안에 결과가 나는 짧은 사건. 서버(/game/state)가 내준 내용으로 바로 사건 파일을 만든다. 보고하지 않아도 감점 없음 ── */
 function kdate(iso){var d=new Date(Date.parse(iso)-1000+9*3600e3);return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')}
 function mergeFlash(){Object.keys(ST).forEach(function(k){var it=ST[k];if(it.kind!=='flash'||caseById(k))return;var f=it.flash||{};
- D.cases.push({id:k,flash:1,no:f.no||'속보',q:it.q||f.q||'',due:kdate(it.end_at||it.closes_at),issued:it.issued_at,urgent:it.urgent,crit:f.crit||'',now:f.now||'',src:f.src||'',why:f.why||'',clues:(f.clues||[]).map(function(x){return{d:x.d||'',ds:kmd(x.d||''),t:x.t||'',src:x.src||''}}),tree:null})})}
+ D.cases.push({id:k,flash:1,no:f.no||'속보',q:it.q||f.q||'',due:kdate(it.end_at||it.closes_at),issued:it.issued_at,urgent:it.urgent,crit:f.crit||'',now:f.now||'',src:f.src||'',why:f.why||'',clues:(f.clues||[]).map(function(x){return{d:x.d||'',ds:kmd(x.d||''),t:x.t||'',src:x.src||'',kind:x.kind||'언론 보도',dir:x.dir||'o'}}),tree:null})})}
+function hasRef(c){return Object.keys(refOf(c)).length>0}
 function vFlash(c){var it=ST[c.id]||{};if(it.state&&it.state!=='open'){location.replace('#/c/'+c.id+'/r');return}
  var cl=c.clues.slice().sort(function(a,b){return a.d<b.d?1:-1});
  show(bar('#/cases')+'<div class="alert"><span>속보 사건</span><small>'+esc(c.no)+'</small></div>'+
@@ -161,6 +162,7 @@ function vFlash(c){var it=ST[c.id]||{};if(it.state&&it.state!=='open'){location.
  (c.now?'<div class="nowbox"><div class="h">현재 상황</div><p>'+esc(c.now)+'</p></div>':'')+
  '<div class="paper"><div class="lab">‘예’로 보는 기준</div><div style="font:600 15.5px/1.7 var(--sans)">'+esc(c.crit)+'</div>'+(c.src?'<div class="crit">결과 확인: '+esc(c.src)+' · '+kend(it.end_at||it.closes_at)+' 마감</div>':'')+'</div>'+
  (cl.length?'<div class="paper"><div class="lab">단서</div>'+cl.map(function(x){return '<p class="fcl"><b>'+esc(x.ds)+'</b><span>'+esc(x.t)+(x.src?' <a href="'+esc(x.src)+'" target="_blank" rel="noopener">출처</a>':'')+'</span></p>'}).join('')+'</div>':'')+
+ (hasRef(c)?'<button class="go" type="button" data-go="#/c/'+c.id+'/d">분석실 열기(자료 '+cardsOf(c).length+'건)</button>':'')+
  '<div class="warn">속보 사건은 보고하지 않아도 감점이 없습니다. 판단은 마감 전까지 언제든 고쳐 보고할 수 있습니다.</div>'+
  '<button class="go red" type="button" data-go="#/c/'+c.id+'/p">'+(it.mine?'판단 고치기':'판단 보고하기')+'</button>'+
  '<div class="cnt">'+(it.n?'현재 <b>'+it.n.toLocaleString()+'명</b>이 이 사건의 판단을 보고했습니다. ':'아직 판단을 보고한 분석관이 없습니다. 첫 번째로 보고해 보십시오. ')+'</div>');sfx('alarm')}
@@ -239,11 +241,12 @@ function vOrder(c){if(closedGuard(c))return;var m=me(),d=new Date(Date.now()+9*3
 
 /* ── 화면: 자료 보드(카드) ── */
 var KINDS=[['공식 발표',['정부 발표','군 지휘부 명령','군 주장']],['언론 보도',['언론 보도','사진']],['발언',['발언']],['지난 기록',['기록']]];
-var DRAWERS=[['field','현장 단서','FIELD REPORTS'],['brief','정세 보고','SITUATION REPORTS'],['nation','당사국 파일','COUNTRY FILES'],['clisa','클리사 분석','CLISA ANALYSIS'],['school','교범과 영상','TRAINING & VIDEO']];
+var DRAWERS=[['field','현장 단서','FIELD REPORTS'],['adv','자문단 의견','ADVISORY BOARD'],['brief','정세 보고','SITUATION REPORTS'],['nation','당사국 파일','COUNTRY FILES'],['clisa','클리사 분석','CLISA ANALYSIS'],['school','교범과 영상','TRAINING & VIDEO']];
 function refOf(c){return REF&&REF.cases&&REF.cases[c.id]||{}}
 function cardsOf(c){var mc=mapCells(c),kc=mc.filter(function(x){return x.g==='KOR'}).length,R0=refOf(c);var cs=[];
  KINDS.forEach(function(g,i){var L=c.clues.filter(function(x){return g[1].indexOf(x.kind)>=0});if(L.length)cs.push({k:'g'+i,dr:'field',t:g[0],ck:'단서 '+L.length+'건',cls:'k-clue',list:L})});
  cs.push({k:'crit',dr:'field',t:'‘예’로 보는 기준',ck:'RULE',cls:'k-crit'});
+ (R0.adv||[]).forEach(function(a,i){cs.push({k:'a_'+i,dr:'adv',t:a.r,ck:'ADVISOR · '+(a.lean==='y'?'▲ ‘예’ 쪽':'▼ ‘아니오’ 쪽'),cls:'k-adv',sub:a.t.replace(/^([\s\S]*?[다.])\s[\s\S]*$/,'$1'),ref:a})});
  if(R0.brief&&R0.brief.length)cs.push({k:'brief',dr:'brief',t:'매일 정세 브리핑',ck:'최근 '+R0.brief.length+'건',cls:'k-ref',list:R0.brief.map(function(b){return{d:b.d,ds:kmd(b.d),kind:'클리사 지오폴리틱스 정세 브리핑',t:b.h+'. '+b.p,dir:'o',u:b.u}})});
  if(R0.events&&R0.events.length)cs.push({k:'events',dr:'brief',t:'다가오는 일정',ck:'CALENDAR · '+R0.events.length+'건',cls:'k-ref',sub:R0.events[0].t,ref:R0.events});
  if(R0.digest&&R0.digest.length)cs.push({k:'digest',dr:'brief',t:'주간 정세 요약',ck:R0.digest.length+'건',cls:'k-ref',list:R0.digest.map(function(b){return{d:'',ds:'이번 주',kind:'클리사 지오폴리틱스 주간 정세 요약',t:b.h+'. '+b.p,dir:'o'}})});
@@ -263,7 +266,7 @@ function cardsOf(c){var mc=mapCells(c),kc=mc.filter(function(x){return x.g==='KO
  return cs}
 function vDocs(c,openK){var it=ST[c.id]||{};if(it.state&&it.state!=='open'){location.replace('#/c/'+c.id+'/r');return}
  var cs=cardsOf(c),rd=readSet(c.id),locked=function(x){return x.lock&&!it.mine},readable=cs.filter(function(x){return !locked(x)}).length;
- var h=bar('#/c/'+c.id+'/o')+steps(c,3)+'<div class="fileno"><span>'+c.no+' · 분석실</span><span class="dd">D-'+dday(c.due)+'</span></div><div class="case-q" style="font-size:24px;margin-bottom:4px">'+esc(c.q)+'</div>'+crumb(c)+
+ var h=bar('#/c/'+c.id+(c.flash?'':'/o'))+steps(c,3)+'<div class="fileno"><span>'+c.no+' · 분석실</span><span class="dd">D-'+dday(c.due)+'</span></div><div class="case-q" style="font-size:24px;margin-bottom:4px">'+esc(c.q)+'</div>'+crumb(c)+
  '<div class="readc"><span>자료 '+readable+'건 중 '+cs.filter(function(x){return rd.indexOf(x.k)>=0}).length+'건 열람</span><span>카드를 누르면 펼쳐집니다</span></div>';
  DRAWERS.forEach(function(dw){var L=cs.filter(function(x){return x.dr===dw[0]});if(!L.length)return;
   h+='<div class="drw"><div class="dh"><b>'+dw[1]+'</b><span>'+dw[2]+'</span></div><div class="board">';var lastIso=null;
@@ -276,7 +279,7 @@ function vDocs(c,openK){var it=ST[c.id]||{};if(it.state&&it.state!=='open'){loca
  h+='<div class="drw"><div class="board">';
  h+=(it.mine&&it.cl!=null?'<div class="paper wide"><div class="lab">클리사 지오폴리틱스의 판단 · '+it.cl+'%</div><div class="why" style="margin:0">'+esc(c.why)+'</div></div></div>':'<div class="card lock wide"><div><div class="ck">CLASSIFIED</div><div class="ct">🔒 클리사 지오폴리틱스의 판단과 근거</div></div><div class="cm">판단을 보고하면 공개됩니다</div></div></div>')+'</div>'+
  '<button class="go red" type="button" data-go="#/c/'+c.id+'/p">'+(it.mine?'판단 고치기':'판단 보고하러 가기')+'</button>'+
- '<div class="foot">원문: '+c.src.map(function(s){return '<a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>'}).join(' · ')+'</div>';
+ '<div class="foot">원문: '+(Array.isArray(c.src)?c.src:[]).map(function(s){return '<a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>'}).join(' · ')+'</div>';
  show(h);
  app.querySelectorAll('[data-open]').forEach(function(b){b.dataset.silent='1';b.onclick=function(){if(b.classList.contains('flipping'))return;sfx('flip');if(reduce){openCard(c,b.dataset.open);return}b.classList.add('flipping');setTimeout(function(){b.classList.remove('flipping');openCard(c,b.dataset.open)},260)}});
  app.querySelectorAll('.card.lock').forEach(function(lk){lk.onclick=function(){sfx('lock');toast('판단을 보고해야 열립니다')}});
@@ -299,20 +302,21 @@ function openCard(c,k,quiet){var x=cardsOf(c).filter(function(y){return y.k===k}
   sec('이 사안을 보는 눈',n.frame?'<p>'+esc(n.frame)+'</p>':'')+sec('전략 방향',(n.strategy?'<p>'+esc(n.strategy)+'</p>':'')+ul(n.goals))+sec('넘지 않으려는 선',ul(n.red));
   if(x.part==='s')body+=sec('최근 신호',n.signals&&n.signals.length?'<ul class="sig">'+n.signals.map(function(z){return '<li><span class="w '+z.w+'">'+(z.w==='did'?'행동':'발언')+'</span><b>'+esc(z.k||'')+'</b> '+esc(z.t)+' <i>'+esc(z.d||'')+'</i></li>'}).join('')+'</ul>':'')+
   sec('전략의 동인',n.driver?'<p>'+esc(n.driver)+'</p>':'')+sec('주시할 신호',ul(n.watch));
-  body+='<div class="rl"><a href="'+n.cu+'" target="_blank" rel="noopener">나라 분석 전체 보기</a>'+(n.pu?' · <a href="'+n.pu+'" target="_blank" rel="noopener">권력 구조</a>':'')+(n.lu?' · <a href="'+n.lu+'" target="_blank" rel="noopener">'+esc(n.ln||'결정권자')+'</a>':'')+'</div>'}
+  if(n.cu)body+='<div class="rl"><a href="'+n.cu+'" target="_blank" rel="noopener">나라 분석 전체 보기</a>'+(n.pu?' · <a href="'+n.pu+'" target="_blank" rel="noopener">권력 구조</a>':'')+(n.lu?' · <a href="'+n.lu+'" target="_blank" rel="noopener">'+esc(n.ln||'결정권자')+'</a>':'')+'</div>'}
  else if(x.pw){var w=x.pw,sc=function(t,b){return b?'<div class="rs"><h5>'+t+'</h5><p>'+esc(b)+'</p></div>':''};
   body=x.part==='m'?sc('군 통수 체계',w.cmd)+sc('군사력',w.cap)+(w.mu?'<div class="rl"><a href="'+w.mu+'" target="_blank" rel="noopener">'+esc(w.mt||'군')+' 전체 보기</a></div>':''):
   sc('현재 정치 지형',w.comp)+sc('누가 움직이나',w.who)+(w.issue?'<div class="rs"><h5>이 사안의 쟁점 · '+esc(w.issue.h)+'</h5><p>'+esc(w.issue.p)+'</p></div>':'')+(w.pu?'<div class="rl"><a href="'+w.pu+'" target="_blank" rel="noopener">'+esc(w.t||'권력 구조')+' 전체 보기</a></div>':'')}
  else if(k==='events')body=x.ref.map(function(z){return '<div class="rs"><h5>'+esc(/^\d{4}-\d\d-\d\d$/.test(z.d)?kmd(z.d):z.d)+'</h5><p>'+esc(z.t)+(z.src?' <span style="color:var(--muted);font-size:13px">('+esc(z.src)+')</span>':'')+'</p></div>'}).join('')+'<p style="font-size:13.5px;color:var(--ink-2)">이 날짜 전후로 판단을 바꿀 소식이 나올 수 있습니다.</p>';
  else if(k.indexOf('pr_')===0)body=x.ref.map(function(z){return '<div class="prec"><div class="pe">'+esc(z.pe)+'</div>'+(z.f?'<div class="rs"><h5>무슨 일이었나</h5><p>'+esc(z.f)+'</p></div>':'')+(z.o?'<div class="rs"><h5>어떻게 끝났나</h5><p>'+esc(z.o)+'</p></div>':'')+(z.w?'<div class="rs"><h5>결과를 결정지은 요인</h5><p>'+esc(z.w)+'</p></div>':'')+(z.df?'<div class="rs"><h5>현재와 다른 점</h5><p>'+esc(z.df)+'</p></div>':'')+'</div>'}).join('');
  else if(k.indexOf('c_')===0){var cx=x.ref;body='<p style="font-size:14px;color:var(--ink-2)">'+esc(cx.note)+'</p><div class="rs"><h5>그 나라가 앞세우는 목표</h5><ul>'+cx.goals.map(function(z){return '<li>'+esc(z)+'</li>'}).join('')+'</ul></div><div class="rs"><h5>그 나라 처지에서 본 선택의 순서</h5><ol>'+cx.ranked.map(function(z){return '<li>'+esc(z)+'</li>'}).join('')+'</ol></div>'+(cx.read?'<div class="rs"><h5>클리사 지오폴리틱스의 해석</h5><p>'+esc(cx.read)+'</p></div>':'')}
- else if(k.indexOf('pb_')===0)body=x.ref.map(function(z){return '<div class="prec"><div class="pe">'+esc(z.who)+'</div><p class="rt" style="font-size:18px!important">'+esc(z.q)+'</p><div class="rs"><h5>'+esc(z.u||'추이')+'</h5><p style="font-family:var(--mono)">'+esc(z.se)+'</p></div>'+(z.rd?'<div class="rs"><h5>읽는 법</h5><p>'+esc(z.rd)+'</p></div>':'')+(z.la?'<div class="cap" style="font-size:12.5px;color:var(--muted)">최근 조사: '+esc(z.la)+'</div>':'')+'</div>'}).join('');
+ else if(k.indexOf('pb_')===0)body=x.ref.map(function(z){return '<div class="prec"><div class="pe">'+esc(z.who.replace(/ · /g,', '))+'</div><p class="rt" style="font-size:18px!important">'+esc(z.q)+'</p><div class="rs"><h5>'+esc(z.u||'추이')+'</h5><p style="font-family:var(--mono)">'+esc(z.se)+'</p></div>'+(z.rd?'<div class="rs"><h5>읽는 법</h5><p>'+esc(z.rd)+'</p></div>':'')+(z.la?'<div class="cap" style="font-size:12.5px;color:var(--muted)">최근 조사: '+esc(z.la)+'</div>':'')+'</div>'}).join('');
  else if(k==='case'){var r=x.ref;body='<p class="rt">'+esc(r.t)+'</p>'+(r.q?'<div class="rs"><h5>핵심 질문</h5><p>'+esc(r.q)+'</p></div>':'')+(r.eq?'<div class="rs"><h5>맞물린 구조</h5><p>'+esc(r.eq)+'</p></div>':'')+(r.a?'<div class="rs"><h5>한국에 대한 함의</h5><p>'+esc(r.a)+'</p></div>':'')+
   (r.ins&&r.ins.length?'<div class="rs"><h5>클리사 지오폴리틱스의 통찰</h5><ul>'+r.ins.map(function(z){return '<li>'+esc(z)+'</li>'}).join('')+'</ul></div>':'')+'<div class="rl"><a href="'+r.u+'" target="_blank" rel="noopener">사안 분석 전체 보기</a></div>'}
  else if(k==='concl'){var r2=x.ref;body=r2.items.map(function(z){return '<div class="rs"><p>'+esc(z)+'</p></div>'}).join('')+'<div class="rl"><a href="'+r2.u+'" target="_blank" rel="noopener">사안 분석 전체 보기</a></div>'}
  else if(k.indexOf('f_')===0){var f=x.ref;body='<p class="rt">'+esc(f.t)+'</p><div class="rs"><p>'+esc(f.p)+'</p></div><div class="rl"><a href="'+f.u+'" target="_blank" rel="noopener">특집 전문 보기</a>'+(f.v?' · <a href="'+f.u+'" target="_blank" rel="noopener">'+esc(f.v)+'</a>':'')+'</div>'}
  else if(k==='acad')body='<p style="font-size:14.5px;color:var(--ink-2)">이 사건을 판단할 때 쓸 수 있는 이론과 사례를 다룬 클리사 아카데미 강의입니다.</p>'+x.ref.map(function(z){return '<a class="rk2" href="'+z.u+'" target="_blank" rel="noopener"><span>강의</span>'+esc(z.t)+'</a>'}).join('');
  else if(k==='vids')body=x.ref.map(function(z){return '<a class="rk2" href="'+z.u+'" target="_blank" rel="noopener"><span>영상</span>'+esc(z.t)+'<i>'+esc(z.l||'')+'</i></a>'}).join('');
+ else if(k.indexOf('a_')===0){var av=x.ref,mineA=(ST[c.id]||{}).mine;body='<div class="advh '+av.lean+'">'+(av.lean==='y'?'▲ ‘예’ 쪽으로 봅니다':'▼ ‘아니오’ 쪽으로 봅니다')+'</div><div class="rs"><p>'+esc(av.t)+'</p></div>'+(mineA?'<div class="advp">이 자문관의 판단 <b>'+av.p+'%</b></div>':'<div class="advp lock">🔒 이 자문관의 확률은 판단을 보고하면 공개됩니다</div>')+'<p style="font-size:12.5px;color:var(--muted)">자문관은 클리사 지오폴리틱스의 자료를 바탕으로 관점별 의견을 정리한 가상의 인물입니다.</p>'}
  else if(k==='crit')body='<p>'+esc(c.crit)+'</p><p style="font-size:14px;color:var(--ink-2)">결과는 이 기준에 맞는 공식 발표로만 확정합니다.</p>';
  else body=x.list.map(function(y,i){return '<div class="cable"'+(i>=CMAX?' hidden':'')+'><div class="h"><span>'+(y.d>LASTSEEN?'<span class="newtag">새 단서</span> ':'')+'전문 '+(i+1)+'/'+x.list.length+'</span><span>'+esc(y.ds)+'</span></div><div class="m"><b>출처 종류</b><span>'+esc(y.kind)+'</span></div><div class="t" data-t="'+i+'"></div>'+(y.u?'<a class="src2" href="'+y.u+'" target="_blank" rel="noopener">브리핑 원문 보기</a>':'')+'<span class="dirst '+y.dir+'">'+(y.dir==='y'?'▲ ‘예’ 근거':y.dir==='n'?'▼ ‘아니오’ 근거':(x.cls==='k-ref'?'정세 보고':'배경'))+'</span></div>'}).join('')+(x.list.length>CMAX?'<button class="morebtn" type="button" id="cbm">'+(x.list.length-CMAX)+'건 더 보기</button>':'');
  box.innerHTML='<div class="open"><div class="oh"><span>'+x.t+'</span><button type="button" data-close>닫기 ✕</button></div><div class="ob">'+body+'<button class="go" type="button" data-close2>분석실로 돌아가기</button></div></div>';fold(box);
@@ -358,6 +362,7 @@ function distHtml(it,p){var d=it.dist;if(!d)return '';
  return '<div class="dist"><div class="t">분석관 '+d.n.toLocaleString()+'명의 판단 분포</div><div class="hist">'+d.bins.map(function(v,i){return '<i class="'+(i===myb?'me':'')+'" style="height:'+Math.max(3,v/mx*100)+'%"></i>'}).join('')+
  '<span class="ln c" style="left:'+pos(it.cl)+'"></span>'+(p!=null?'<span class="ln m" style="left:'+pos(p)+'"></span>':'')+'<span class="mk c" style="left:'+lp(it.cl)+'">클리사 '+it.cl+'%</span>'+(p!=null?'<span class="mk m" style="left:'+lp(p)+';'+(near?'bottom:-36px':'')+'">나 '+p+'%</span>':'')+'</div>'+
  '<div class="s" style="'+(near?'margin-top:30px':'')+'">분석관의 <b>'+pct(d.yes)+'%</b>가 ‘예’일 가능성을 51% 이상으로 봤고, 중간값은 <b>'+d.median+'%</b>입니다.'+(p!=null?' 분석관의 '+pct(d.below)+'%는 당신보다 ‘예’일 가능성을 낮게 봤습니다.':'')+(minor?'<span class="minor">소수파</span>맞히면 분석관 대부분을 이깁니다.':'')+'</div></div>'}
+function advBox(c,p){var A=refOf(c).adv||[];if(!A.length||p==null)return '';return '<div class="paper advbox"><div class="lab">자문단의 판단</div>'+A.map(function(a){return '<div class="advrow"><span>'+esc(a.r)+'</span><b class="'+a.lean+'">'+a.p+'%</b></div>'}).join('')+'<div class="advrow me"><span>나</span><b>'+p+'%</b></div></div>'}
 function countUp(el,to,ms){if(reduce||!el){if(el)el.textContent=to;return}var t0=performance.now(),from=0;(function f(t){var k=Math.min(1,(t-t0)/ms);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}
 function vResult(c){var it=ST[c.id];if(!it){location.replace('#/c/'+c.id);return}
  var p=it.mine?it.mine.p:null,js=(store('clisa_game_justsealed')||'').split('|'),just=js[0]===c.id,first=js[1]==='1',open=!it.state||it.state==='open',h=bar('#/cases')+steps(c,5)+'<div class="fileno"><span>'+c.no+'</span><span class="dd">'+(it.outcome==null?'결과까지 D-'+dday(c.due):'종결')+'</span></div><div class="case-q" style="font-size:24px">'+esc(c.q)+'</div>';
@@ -372,7 +377,7 @@ function vResult(c){var it=ST[c.id];if(!it){location.replace('#/c/'+c.id);return
  if(it.outcome===0||it.outcome===1){var o=it.outcome,cl=it.result?it.result.cl_pts:null;
   if(p!=null&&!it.mine.void){var mp=it.mine.pts,rs=it.result||{},up=rs.better!=null?Math.max(1,pct(rs.better)):null;h+='<div class="result '+(mp>0?'win':'lose')+'"><div class="h">결과: '+(o?'예':'아니오')+(up!=null?' · 분석관 '+(rs.n||0).toLocaleString()+'명 중 상위 '+up+'%':'')+'</div><div class="pt">'+(mp>0?'+':mp<0?'−':'')+Math.abs(mp)+'</div><div class="s">점 · 판단이 걸려 있던 기간에 비례해 매긴 점수입니다.</div><div class="s2">참고: 클리사 지오폴리틱스 '+(cl>0?'+':cl<0?'−':'')+Math.abs(cl)+'점</div></div>'}
   else h+='<div class="paper"><div class="lab">결과</div><div style="font:400 26px var(--head)">'+(o?'예':'아니오')+'</div><div class="crit">'+esc(kmd(it.resolved_at)||it.resolved_at||'')+' 확정</div></div>'}
- h+=distHtml(it,p)+'<div class="paper"><div class="lab">클리사 지오폴리틱스의 근거</div><div class="why" style="margin:0">'+esc(c.why)+'</div></div>';
+ h+=distHtml(it,p)+advBox(c,p)+'<div class="paper"><div class="lab">클리사 지오폴리틱스의 근거</div><div class="why" style="margin:0">'+esc(c.why)+'</div></div>';
  if(p!=null||!open)h+=notesBox(c,it);
  if(p!=null&&open)h+='<div class="nav2"><button class="ghost" type="button" data-go="#/c/'+c.id+'/d">분석실 다시 보기</button><button class="go red" type="button" data-go="#/c/'+c.id+'/p">판단 고치기</button></div>';
  if(p!=null)h+=pushBox();
@@ -632,7 +637,7 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-rule
 /* ── 길잡이 ── */
 function render(){if(TYPING)TYPING.finish();document.querySelectorAll('.ov.sheet').forEach(function(e){e.remove()});var h=location.hash||'#/',m;
  if(h==='#/'||h==='#')return vTitle();if(h==='#/cases')return vCases();if(h==='#/id')return vId();if(h==='#/rank')return vRank();if((m=h.match(/^#\/u\/([a-f0-9]{12})$/)))return vUser(m[1]);
- if((m=h.match(/^#\/c\/([a-z0-9]+)(?:\/(i|o|d|p|r))?(?:\/(\w+))?$/))){var c=caseById(m[1]);if(!c)return vCases();if(c.flash&&(!m[2]||m[2]==='i'||m[2]==='o'||m[2]==='d'))return vFlash(c);if(!m[2])return vBrief(c);if(m[2]==='i')return vImpact(c);if(m[2]==='o')return vOrder(c);if(m[2]==='d')return vDocs(c,m[3]);if(m[2]==='p')return vPick(c);return vResult(c)}
+ if((m=h.match(/^#\/c\/([a-z0-9]+)(?:\/(i|o|d|p|r))?(?:\/(\w+))?$/))){var c=caseById(m[1]);if(!c)return vCases();if(c.flash&&(!m[2]||m[2]==='i'||m[2]==='o'||(m[2]==='d'&&!hasRef(c))))return vFlash(c);if(!m[2])return vBrief(c);if(m[2]==='i')return vImpact(c);if(m[2]==='o')return vOrder(c);if(m[2]==='d')return vDocs(c,m[3]);if(m[2]==='p')return vPick(c);return vResult(c)}
  vTitle()}
 window.addEventListener('hashchange',function(){sfx('page');render();if(SND.on&&!CUR)bgm()});
 document.addEventListener('pointerdown',function f(){if(SND.on)bgm();document.removeEventListener('pointerdown',f)},{once:true});
