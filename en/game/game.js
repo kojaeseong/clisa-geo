@@ -169,7 +169,7 @@ function vFlash(c){var it=ST[c.id]||{};if(it.state&&it.state!=='open'){location.
  (c.now?'<div class="nowbox"><div class="h">Current situation</div><p>'+esc(c.now)+'</p></div>':'')+
  '<div class="paper"><div class="lab">What counts as “yes”</div><div style="font:600 15.5px/1.7 var(--sans)">'+esc(c.crit)+'</div>'+(c.src?'<div class="crit">Resolution source: '+esc(c.src)+' · Closes '+kend(it.end_at||it.closes_at)+'</div>':'')+'</div>'+
  (cl.length?'<div class="paper"><div class="lab">Clues</div>'+cl.map(function(x){return '<p class="fcl"><b>'+esc(x.ds)+'</b><span>'+esc(x.t)+(x.src?' <a href="'+esc(x.src)+'" target="_blank" rel="noopener">Source</a>':'')+'</span></p>'}).join('')+'</div>':'')+
- (hasRef(c)?'<button class="go" type="button" data-go="#/c/'+c.id+'/d">Open the analysis room ('+cardsOf(c).length+' files)</button>':'')+
+ (meetOf(c)?'<button class="go" type="button" data-go="#/c/'+c.id+'/m">Join the briefing ('+meetOf(c).voices.length+' officers)</button>':'')+(hasRef(c)?'<button class="go" type="button" data-go="#/c/'+c.id+'/d">Open the analysis room ('+cardsOf(c).length+' files)</button>':'')+
  '<div class="warn">Skipping a flash case won’t cost you any points. You can revise your assessment at any time before the deadline.</div>'+
  '<button class="go red" type="button" data-go="#/c/'+c.id+'/p">'+(it.mine?'Revise assessment':'Submit assessment')+'</button>'+
  '<div class="cnt">'+(it.n?'<b>'+n0(it.n)+(it.n===1?' analyst has':' analysts have')+'</b> weighed in on this case. ':'No one has weighed in yet. Be the first. ')+'</div>');sfx('alarm')}
@@ -242,8 +242,29 @@ function vOrder(c){if(closedGuard(c))return;var m=me(),d=new Date(Date.now()+9*3
  '<h3>Request for Assessment</h3><table><tr><td>From</td><td>The Director</td></tr><tr><td>To</td><td>'+esc(m.rank[1]+' '+(NICK||''))+'</td></tr><tr><td>Case</td><td>'+esc(c.no)+' · Issue: '+esc(c.tree.caseName)+'</td></tr><tr><td>Deadline</td><td>'+esc(c.dueTxt)+' ('+dl(dday(c.due)).toLowerCase()+')</td></tr></table>'+
  '<div class="ord" id="ord"></div><div class="ctx"><b>Requested by</b> '+esc(c.req.by)+'<br>'+esc(c.req.t)+'</div><div class="sign">The Director</div></div>'+
  '<div class="case-q" style="font-size:22px;margin-top:18px">'+esc(c.q)+'</div>'+
- '<button class="go red" type="button" data-go="#/c/'+c.id+'/d">Accept · Go to the analysis room</button>');
+ '<button class="go red" type="button" data-go="#/c/'+c.id+(meetOf(c)?'/m">Accept · Go to the briefing':'/d">Accept · Go to the analysis room')+'</button>');
  sfx('page');setTimeout(function(){sfx('stamp')},reduce?0:450);typeIn(document.getElementById('ord'),c.order,40)}
+
+
+function meAddr(){var i=me().rank[2];return i>=6?'Deputy Director':i>=4?'chief':'analyst'}
+function adr(t){var a=meAddr();return String(t).replace(/\{Addr\}/g,a.charAt(0).toUpperCase()+a.slice(1)).replace(/\{addr\}/g,a)}
+function meetOf(c){var R0=refOf(c);return R0.meet&&R0.meet.voices&&R0.meet.voices.length?R0.meet:null}
+function vMeet(c){var it=ST[c.id]||{};if(it.state&&it.state!=='open'){location.replace('#/c/'+c.id+'/r');return}var M=meetOf(c);if(!M){location.replace('#/c/'+c.id+(c.flash?'':'/d'));return}
+ var V=M.voices,mk='clisa_game_meet_'+c.id,seen=!!store(mk),k=0;
+ var vh=function(v){return '<div class="mv r-'+esc(v.r)+'"><div class="mw"><b>'+esc(v.who)+'</b>'+(v.r==='y'?'<i class="y">▲ Leans yes</i>':v.r==='n'?'<i class="n">▼ Leans no</i>':v.r==='red'?'<i class="rd">Counterpoint</i>':'')+'</div><div class="mt"></div></div>'};
+ show(bar(c.flash?'#/c/'+c.id:'#/c/'+c.id+'/o')+(c.flash?'':steps(c,2))+'<div class="alert"><span>Briefing</span><small>'+esc(c.no)+'</small></div>'+
+  '<div class="case-q" style="font-size:22px;margin-bottom:10px">'+esc(c.q)+'</div><div class="mscene">'+esc(adr(M.scene))+'</div><div id="mvs" class="mvs"></div><div id="mnext"></div><div id="mend"></div>');
+ var box=document.getElementById('mvs'),nx=document.getElementById('mnext'),end=document.getElementById('mend');
+ function fin(){nx.innerHTML='';store(mk,'1');
+  end.innerHTML='<div class="mopt"><div class="lab">What each call means</div>'+M.options.map(function(o){return '<div class="mo"><div class="mh"><b>'+esc(o.h)+'</b><span>'+esc(o.p)+'</span></div><p>'+esc(o.t)+'</p></div>'}).join('')+
+   '<div class="mv r-chief mclose"><div class="mw"><b>Director</b></div><div class="mt">'+esc(adr(M.close))+'</div></div></div>'+
+   '<button class="go" type="button" data-go="#/c/'+c.id+'/d">Review the case files</button><button class="go red" type="button" data-go="#/c/'+c.id+'/p">'+(it.mine?'Revise your assessment':'File your assessment')+'</button>';
+  end.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){location.hash=b.dataset.go}})}
+ function add(instant){var v=V[k],w=document.createElement('div');w.innerHTML=vh(v);var d=w.firstChild;box.appendChild(d);var t=d.querySelector('.mt');k++;
+  var after=function(){if(k<V.length){nx.innerHTML='<button class="go mnx" type="button">Next speaker ('+k+'/'+V.length+')</button><button class="mskip" type="button">Show all at once</button>';nx.querySelector('.mnx').onclick=function(){sfx('flip');add()};nx.querySelector('.mskip').onclick=all}else fin()};
+  var vt=adr(v.t);if(instant){t.textContent=vt;after()}else{nx.innerHTML='<button class="mskip" type="button">Skip</button>';nx.querySelector('.mskip').onclick=function(){if(TYPING)TYPING.finish()};typeIn(t,vt,70,after);if(k>1)d.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}}
+ function all(){if(TYPING)TYPING.finish();while(k<V.length)add(true)}
+ if(seen)all();else add();sfx('page')}
 
 
 var KINDS=[['Official statements',['Government statement','Military order','Military claim']],['News reports',['News report','Photo']],['Remarks',['Remarks']],['History',['History']]];
@@ -642,7 +663,7 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-rule
 
 function render(){if(TYPING)TYPING.finish();document.querySelectorAll('.ov.sheet').forEach(function(e){e.remove()});var h=location.hash||'#/',m;
  if(h==='#/'||h==='#')return vTitle();if(h==='#/cases')return vCases();if(h==='#/id')return vId();if(h==='#/rank')return vRank();if((m=h.match(/^#\/u\/([a-f0-9]{12})$/)))return vUser(m[1]);
- if((m=h.match(/^#\/c\/([a-z0-9]+)(?:\/(i|o|d|p|r))?(?:\/(\w+))?$/))){var c=caseById(m[1]);if(!c)return vCases();if(c.flash&&(!m[2]||m[2]==='i'||m[2]==='o'||(m[2]==='d'&&!hasRef(c))))return vFlash(c);if(!m[2])return vBrief(c);if(m[2]==='i')return vImpact(c);if(m[2]==='o')return vOrder(c);if(m[2]==='d')return vDocs(c,m[3]);if(m[2]==='p')return vPick(c);return vResult(c)}
+ if((m=h.match(/^#\/c\/([a-z0-9]+)(?:\/(i|o|m|d|p|r))?(?:\/(\w+))?$/))){var c=caseById(m[1]);if(!c)return vCases();if(c.flash&&(!m[2]||m[2]==='i'||m[2]==='o'||(m[2]==='d'&&!hasRef(c))))return vFlash(c);if(!m[2])return vBrief(c);if(m[2]==='i')return vImpact(c);if(m[2]==='o')return vOrder(c);if(m[2]==='m')return vMeet(c);if(m[2]==='d')return vDocs(c,m[3]);if(m[2]==='p')return vPick(c);return vResult(c)}
  vTitle()}
 window.addEventListener('hashchange',function(){sfx('page');render();if(SND.on&&!CUR)bgm()});
 document.addEventListener('pointerdown',function f(){if(SND.on)bgm();document.removeEventListener('pointerdown',f)},{once:true});

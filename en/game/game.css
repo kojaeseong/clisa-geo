@@ -734,6 +734,26 @@ body{background-color:#11161F;background-image:radial-gradient(900px 420px at 50
 .advp{font:600 15px var(--sans);margin:10px 0;padding:10px 12px;border:1.5px dashed var(--line)}.advp b{font:400 26px var(--logo);margin-left:6px}
 .advbox .advrow{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-top:1px solid var(--rule-2);font:600 14.5px var(--sans)}
 .advbox .advrow b{font:400 24px var(--logo)}.advbox .advrow b.y{color:var(--yes)}.advbox .advrow b.n{color:var(--no)}.advbox .advrow.me b{color:var(--ink)}
+/* 상황 회의(2026-12-01) */
+.mscene{font:500 15.5px/1.8 var(--sans);color:var(--ink-2);border:1px solid var(--rule,#cfc7b4);padding:12px 14px;margin:6px 0 14px;background:rgba(0,0,0,.02)}
+.mvs{display:grid;gap:12px}
+.mv{border:1.5px solid var(--ink);padding:10px 13px 12px;background:var(--paper,#fbf7ee)}
+.mv .mw{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.mv .mw b{font:700 14px var(--sans)}
+.mv .mw i{font:600 11px var(--mono);font-style:normal;padding:1px 6px;border:1px solid currentColor}
+.mv .mw i.y{color:#1D5FBF}.mv .mw i.n{color:#B23A2E}.mv .mw i.rd{color:#7A4FA0}
+.mv .mt{font:500 15.5px/1.8 var(--sans);color:var(--ink);white-space:pre-wrap}
+.mv.r-chief{border-color:var(--red)}.mv.r-chief .mw b{color:var(--red)}
+.mv.r-y{border-color:#1D5FBF}.mv.r-n{border-color:#B23A2E}.mv.r-red{border-color:#7A4FA0}
+.mv.r-ctx,.mv.r-life{border-color:var(--ink-2)}
+.mskip{display:block;margin:8px auto 0;background:none;border:0;color:var(--muted);font:500 13px var(--sans);text-decoration:underline;padding:6px}
+.mopt{border:1.5px solid var(--ink);padding:12px 14px;margin-top:16px;background:var(--paper,#fbf7ee)}
+.mopt .lab{font:600 12px var(--mono);letter-spacing:.12em;color:var(--red);margin-bottom:8px}
+.mo{border:1px solid var(--rule,#cfc7b4);padding:9px 12px;margin-bottom:8px}
+.mo .mh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.mo .mh b{font:700 15px var(--sans)}.mo .mh span{font:600 13px var(--mono);color:var(--ink-2)}
+.mo p{margin:4px 0 0;font:500 14.5px/1.7 var(--sans);color:var(--ink)}
+.mopt .mclose{margin-top:10px}
 /* English edition overrides */
 .card.read::after{content:"READ"}
 .ins{letter-spacing:0;font-weight:700}

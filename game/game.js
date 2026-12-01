@@ -162,7 +162,7 @@ function vFlash(c){var it=ST[c.id]||{};if(it.state&&it.state!=='open'){location.
  (c.now?'<div class="nowbox"><div class="h">현재 상황</div><p>'+esc(c.now)+'</p></div>':'')+
  '<div class="paper"><div class="lab">‘예’로 보는 기준</div><div style="font:600 15.5px/1.7 var(--sans)">'+esc(c.crit)+'</div>'+(c.src?'<div class="crit">결과 확인: '+esc(c.src)+' · '+kend(it.end_at||it.closes_at)+' 마감</div>':'')+'</div>'+
  (cl.length?'<div class="paper"><div class="lab">단서</div>'+cl.map(function(x){return '<p class="fcl"><b>'+esc(x.ds)+'</b><span>'+esc(x.t)+(x.src?' <a href="'+esc(x.src)+'" target="_blank" rel="noopener">출처</a>':'')+'</span></p>'}).join('')+'</div>':'')+
- (hasRef(c)?'<button class="go" type="button" data-go="#/c/'+c.id+'/d">분석실 열기(자료 '+cardsOf(c).length+'건)</button>':'')+
+ (meetOf(c)?'<button class="go" type="button" data-go="#/c/'+c.id+'/m">상황 회의 열기(담당관 '+meetOf(c).voices.length+'명)</button>':'')+(hasRef(c)?'<button class="go" type="button" data-go="#/c/'+c.id+'/d">분석실 열기(자료 '+cardsOf(c).length+'건)</button>':'')+
  '<div class="warn">속보 사건은 보고하지 않아도 감점이 없습니다. 판단은 마감 전까지 언제든 고쳐 보고할 수 있습니다.</div>'+
  '<button class="go red" type="button" data-go="#/c/'+c.id+'/p">'+(it.mine?'판단 고치기':'판단 보고하기')+'</button>'+
  '<div class="cnt">'+(it.n?'현재 <b>'+it.n.toLocaleString()+'명</b>이 이 사건의 판단을 보고했습니다. ':'아직 판단을 보고한 분석관이 없습니다. 첫 번째로 보고해 보십시오. ')+'</div>');sfx('alarm')}
@@ -236,8 +236,29 @@ function vOrder(c){if(closedGuard(c))return;var m=me(),d=new Date(Date.now()+9*3
  '<h3>판단 보고 지시</h3><table><tr><td>발신</td><td>정보국장</td></tr><tr><td>수신</td><td>'+esc(m.rank[3]+'급 '+m.rank[1]+' '+(NICK||''))+'</td></tr><tr><td>사건</td><td>'+esc(c.no)+' · 사안: '+esc(c.tree.caseName)+'</td></tr><tr><td>보고 시한</td><td>'+esc(c.dueTxt)+' (D-'+dday(c.due)+')</td></tr></table>'+
  '<div class="ord" id="ord"></div><div class="ctx"><b>의뢰 기관</b> '+esc(c.req.by)+'<br>'+esc(c.req.t)+'</div><div class="sign">정보국장</div></div>'+
  '<div class="case-q" style="font-size:22px;margin-top:18px">'+esc(c.q)+'</div>'+
- '<button class="go red" type="button" data-go="#/c/'+c.id+'/d">임무 수락 · 분석실로</button>');
+ '<button class="go red" type="button" data-go="#/c/'+c.id+(meetOf(c)?'/m">임무 수락, 상황 회의로':'/d">임무 수락, 분석실로')+'</button>');
  sfx('page');setTimeout(function(){sfx('stamp')},reduce?0:450);typeIn(document.getElementById('ord'),c.order,40)}
+
+/* ── 화면: 상황 회의(2026-12-01 운영자 지시: 1914·1962 게임처럼 담당관들이 차례로 말하며 사건의 맥락과 의미, 선택지의 뜻을 알려 줌) ── */
+function meAddr(){var r=me().rank;return (r[2]===0?'분석관':r[1])+'님'}
+function adr(t){return String(t).replace(/\{님\}/g,meAddr())}
+function meetOf(c){var R0=refOf(c);return R0.meet&&R0.meet.voices&&R0.meet.voices.length?R0.meet:null}
+function vMeet(c){var it=ST[c.id]||{};if(it.state&&it.state!=='open'){location.replace('#/c/'+c.id+'/r');return}var M=meetOf(c);if(!M){location.replace('#/c/'+c.id+(c.flash?'':'/d'));return}
+ var V=M.voices,mk='clisa_game_meet_'+c.id,seen=!!store(mk),k=0;
+ var vh=function(v){return '<div class="mv r-'+esc(v.r)+'"><div class="mw"><b>'+esc(v.who)+'</b>'+(v.r==='y'?'<i class="y">▲ 가능성 높게</i>':v.r==='n'?'<i class="n">▼ 가능성 낮게</i>':v.r==='red'?'<i class="rd">반론</i>':'')+'</div><div class="mt"></div></div>'};
+ show(bar(c.flash?'#/c/'+c.id:'#/c/'+c.id+'/o')+(c.flash?'':steps(c,2))+'<div class="alert"><span>상황 회의</span><small>'+esc(c.no)+'</small></div>'+
+  '<div class="case-q" style="font-size:22px;margin-bottom:10px">'+esc(c.q)+'</div><div class="mscene">'+esc(adr(M.scene))+'</div><div id="mvs" class="mvs"></div><div id="mnext"></div><div id="mend"></div>');
+ var box=document.getElementById('mvs'),nx=document.getElementById('mnext'),end=document.getElementById('mend');
+ function fin(){nx.innerHTML='';store(mk,'1');
+  end.innerHTML='<div class="mopt"><div class="lab">선택지의 의미</div>'+M.options.map(function(o){return '<div class="mo"><div class="mh"><b>'+esc(o.h)+'</b><span>'+esc(o.p)+'</span></div><p>'+esc(o.t)+'</p></div>'}).join('')+
+   '<div class="mv r-chief mclose"><div class="mw"><b>정보국장</b></div><div class="mt">'+esc(adr(M.close))+'</div></div></div>'+
+   '<button class="go" type="button" data-go="#/c/'+c.id+'/d">분석실에서 자료 보기</button><button class="go red" type="button" data-go="#/c/'+c.id+'/p">'+(it.mine?'판단 고치기':'판단 보고하러 가기')+'</button>';
+  end.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){location.hash=b.dataset.go}})}
+ function add(instant){var v=V[k],w=document.createElement('div');w.innerHTML=vh(v);var d=w.firstChild;box.appendChild(d);var t=d.querySelector('.mt');k++;
+  var after=function(){if(k<V.length){nx.innerHTML='<button class="go mnx" type="button">다음 발언 듣기 ('+k+'/'+V.length+')</button><button class="mskip" type="button">남은 발언 한꺼번에 보기</button>';nx.querySelector('.mnx').onclick=function(){sfx('flip');add()};nx.querySelector('.mskip').onclick=all}else fin()};
+  var vt=adr(v.t);if(instant){t.textContent=vt;after()}else{nx.innerHTML='<button class="mskip" type="button">건너뛰기</button>';nx.querySelector('.mskip').onclick=function(){if(TYPING)TYPING.finish()};typeIn(t,vt,70,after);if(k>1)d.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}}
+ function all(){if(TYPING)TYPING.finish();while(k<V.length)add(true)}
+ if(seen)all();else add();sfx('page')}
 
 /* ── 화면: 자료 보드(카드) ── */
 var KINDS=[['공식 발표',['정부 발표','군 지휘부 명령','군 주장']],['언론 보도',['언론 보도','사진']],['발언',['발언']],['지난 기록',['기록']]];
@@ -246,7 +267,7 @@ function refOf(c){return REF&&REF.cases&&REF.cases[c.id]||{}}
 function cardsOf(c){var mc=mapCells(c),kc=mc.filter(function(x){return x.g==='KOR'}).length,R0=refOf(c);var cs=[];
  KINDS.forEach(function(g,i){var L=c.clues.filter(function(x){return g[1].indexOf(x.kind)>=0});if(L.length)cs.push({k:'g'+i,dr:'field',t:g[0],ck:'단서 '+L.length+'건',cls:'k-clue',list:L})});
  cs.push({k:'crit',dr:'field',t:'‘예’로 보는 기준',ck:'RULE',cls:'k-crit'});
- (R0.adv||[]).forEach(function(a,i){cs.push({k:'a_'+i,dr:'adv',t:a.r,ck:'ADVISOR · '+(a.lean==='y'?'▲ ‘예’ 쪽':'▼ ‘아니오’ 쪽'),cls:'k-adv',sub:a.t.replace(/^([\s\S]*?[다.])\s[\s\S]*$/,'$1'),ref:a})});
+ (R0.adv||[]).forEach(function(a,i){cs.push({k:'a_'+i,dr:'adv',t:a.r,ck:'ADVISOR · '+(a.lean==='y'?'▲ 가능성 높게':'▼ 가능성 낮게'),cls:'k-adv',sub:a.t.replace(/^([\s\S]*?[다.])\s[\s\S]*$/,'$1'),ref:a})});
  if(R0.brief&&R0.brief.length)cs.push({k:'brief',dr:'brief',t:'매일 정세 브리핑',ck:'최근 '+R0.brief.length+'건',cls:'k-ref',list:R0.brief.map(function(b){return{d:b.d,ds:kmd(b.d),kind:'클리사 지오폴리틱스 정세 브리핑',t:b.h+'. '+b.p,dir:'o',u:b.u}})});
  if(R0.events&&R0.events.length)cs.push({k:'events',dr:'brief',t:'다가오는 일정',ck:'CALENDAR · '+R0.events.length+'건',cls:'k-ref',sub:R0.events[0].t,ref:R0.events});
  if(R0.digest&&R0.digest.length)cs.push({k:'digest',dr:'brief',t:'주간 정세 요약',ck:R0.digest.length+'건',cls:'k-ref',list:R0.digest.map(function(b){return{d:'',ds:'이번 주',kind:'클리사 지오폴리틱스 주간 정세 요약',t:b.h+'. '+b.p,dir:'o'}})});
@@ -316,7 +337,7 @@ function openCard(c,k,quiet){var x=cardsOf(c).filter(function(y){return y.k===k}
  else if(k.indexOf('f_')===0){var f=x.ref;body='<p class="rt">'+esc(f.t)+'</p><div class="rs"><p>'+esc(f.p)+'</p></div><div class="rl"><a href="'+f.u+'" target="_blank" rel="noopener">특집 전문 보기</a>'+(f.v?' · <a href="'+f.u+'" target="_blank" rel="noopener">'+esc(f.v)+'</a>':'')+'</div>'}
  else if(k==='acad')body='<p style="font-size:14.5px;color:var(--ink-2)">이 사건을 판단할 때 쓸 수 있는 이론과 사례를 다룬 클리사 아카데미 강의입니다.</p>'+x.ref.map(function(z){return '<a class="rk2" href="'+z.u+'" target="_blank" rel="noopener"><span>강의</span>'+esc(z.t)+'</a>'}).join('');
  else if(k==='vids')body=x.ref.map(function(z){return '<a class="rk2" href="'+z.u+'" target="_blank" rel="noopener"><span>영상</span>'+esc(z.t)+'<i>'+esc(z.l||'')+'</i></a>'}).join('');
- else if(k.indexOf('a_')===0){var av=x.ref,mineA=(ST[c.id]||{}).mine;body='<div class="advh '+av.lean+'">'+(av.lean==='y'?'▲ ‘예’ 쪽으로 봅니다':'▼ ‘아니오’ 쪽으로 봅니다')+'</div><div class="rs"><p>'+esc(av.t)+'</p></div>'+(mineA?'<div class="advp">이 자문관의 판단 <b>'+av.p+'%</b></div>':'<div class="advp lock">🔒 이 자문관의 확률은 판단을 보고하면 공개됩니다</div>')+'<p style="font-size:12.5px;color:var(--muted)">자문관은 클리사 지오폴리틱스의 자료를 바탕으로 관점별 의견을 정리한 가상의 인물입니다.</p>'}
+ else if(k.indexOf('a_')===0){var av=x.ref,mineA=(ST[c.id]||{}).mine;body='<div class="advh '+av.lean+'">'+(av.lean==='y'?'▲ 가능성을 높게 봅니다':'▼ 가능성을 낮게 봅니다')+'</div><div class="rs"><p>'+esc(av.t)+'</p></div>'+(mineA?'<div class="advp">이 자문관의 판단 <b>'+av.p+'%</b></div>':'<div class="advp lock">🔒 이 자문관의 확률은 판단을 보고하면 공개됩니다</div>')+'<p style="font-size:12.5px;color:var(--muted)">자문관은 클리사 지오폴리틱스의 자료를 바탕으로 관점별 의견을 정리한 가상의 인물입니다.</p>'}
  else if(k==='crit')body='<p>'+esc(c.crit)+'</p><p style="font-size:14px;color:var(--ink-2)">결과는 이 기준에 맞는 공식 발표로만 확정합니다.</p>';
  else body=x.list.map(function(y,i){return '<div class="cable"'+(i>=CMAX?' hidden':'')+'><div class="h"><span>'+(y.d>LASTSEEN?'<span class="newtag">새 단서</span> ':'')+'전문 '+(i+1)+'/'+x.list.length+'</span><span>'+esc(y.ds)+'</span></div><div class="m"><b>출처 종류</b><span>'+esc(y.kind)+'</span></div><div class="t" data-t="'+i+'"></div>'+(y.u?'<a class="src2" href="'+y.u+'" target="_blank" rel="noopener">브리핑 원문 보기</a>':'')+'<span class="dirst '+y.dir+'">'+(y.dir==='y'?'▲ ‘예’ 근거':y.dir==='n'?'▼ ‘아니오’ 근거':(x.cls==='k-ref'?'정세 보고':'배경'))+'</span></div>'}).join('')+(x.list.length>CMAX?'<button class="morebtn" type="button" id="cbm">'+(x.list.length-CMAX)+'건 더 보기</button>':'');
  box.innerHTML='<div class="open"><div class="oh"><span>'+x.t+'</span><button type="button" data-close>닫기 ✕</button></div><div class="ob">'+body+'<button class="go" type="button" data-close2>분석실로 돌아가기</button></div></div>';fold(box);
@@ -637,7 +658,7 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-rule
 /* ── 길잡이 ── */
 function render(){if(TYPING)TYPING.finish();document.querySelectorAll('.ov.sheet').forEach(function(e){e.remove()});var h=location.hash||'#/',m;
  if(h==='#/'||h==='#')return vTitle();if(h==='#/cases')return vCases();if(h==='#/id')return vId();if(h==='#/rank')return vRank();if((m=h.match(/^#\/u\/([a-f0-9]{12})$/)))return vUser(m[1]);
- if((m=h.match(/^#\/c\/([a-z0-9]+)(?:\/(i|o|d|p|r))?(?:\/(\w+))?$/))){var c=caseById(m[1]);if(!c)return vCases();if(c.flash&&(!m[2]||m[2]==='i'||m[2]==='o'||(m[2]==='d'&&!hasRef(c))))return vFlash(c);if(!m[2])return vBrief(c);if(m[2]==='i')return vImpact(c);if(m[2]==='o')return vOrder(c);if(m[2]==='d')return vDocs(c,m[3]);if(m[2]==='p')return vPick(c);return vResult(c)}
+ if((m=h.match(/^#\/c\/([a-z0-9]+)(?:\/(i|o|m|d|p|r))?(?:\/(\w+))?$/))){var c=caseById(m[1]);if(!c)return vCases();if(c.flash&&(!m[2]||m[2]==='i'||m[2]==='o'||(m[2]==='d'&&!hasRef(c))))return vFlash(c);if(!m[2])return vBrief(c);if(m[2]==='i')return vImpact(c);if(m[2]==='o')return vOrder(c);if(m[2]==='m')return vMeet(c);if(m[2]==='d')return vDocs(c,m[3]);if(m[2]==='p')return vPick(c);return vResult(c)}
  vTitle()}
 window.addEventListener('hashchange',function(){sfx('page');render();if(SND.on&&!CUR)bgm()});
 document.addEventListener('pointerdown',function f(){if(SND.on)bgm();document.removeEventListener('pointerdown',f)},{once:true});
