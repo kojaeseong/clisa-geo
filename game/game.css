@@ -754,3 +754,6 @@ body{background-color:#11161F;background-image:radial-gradient(900px 420px at 50
 .mo .mh b{font:700 15px var(--sans)}.mo .mh span{font:600 13px var(--mono);color:var(--ink-2)}
 .mo p{margin:4px 0 0;font:500 14.5px/1.7 var(--sans);color:var(--ink)}
 .mopt .mclose{margin-top:10px}
+/* 성명 입력란: 짙은 바탕에 짙은 글씨라 안 보이던 것 고침(2026-12-01) */
+.nickbox input,.nickbox textarea,#mvin{background:#FBF6EA;color:var(--kraft-ink);border:1.5px solid var(--kraft-line);caret-color:var(--kraft-ink)}
+.nickbox input::placeholder,.nickbox textarea::placeholder,#mvin::placeholder{color:var(--kraft-muted)}
