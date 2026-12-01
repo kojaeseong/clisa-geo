@@ -416,7 +416,7 @@ function cardImage(c,it){var W=1080,H=1350,cv=document.createElement('canvas');c
  x.fillStyle='#0B1220';x.fillRect(0,0,W,H);x.fillStyle='#E8EEF7';x.fillRect(60,60,W-120,8);x.fillRect(60,76,W-120,3);
  x.font='500 30px "IBM Plex Mono", monospace';x.fillText('CLISA INTELLIGENCE · LIVE',60,130);x.textAlign='right';x.fillText(c.no,W-60,130);x.textAlign='left';
  x.font='400 128px "Bebas Neue", sans-serif';x.fillText('WORLD OF',60,240);x.fillText('INTELLIGENCE',60,350);
- x.save();x.translate(820,200);x.rotate(-0.12);x.strokeStyle='#FF3B47';x.lineWidth=8;x.strokeRect(-10,-60,190,80);x.fillStyle='#FF3B47';x.font='400 64px "Bebas Neue", sans-serif';x.fillText('LIVE',14,8);x.restore();
+ x.save();x.translate(870,248);x.rotate(-0.12);x.font='400 72px "Bebas Neue", sans-serif';var sw=x.measureText('LIVE').width;x.strokeStyle='#FF3B47';x.lineWidth=7;x.strokeRect(-sw/2-26,-48,sw+52,96);x.lineWidth=2;x.strokeRect(-sw/2-15,-37,sw+30,74);x.fillStyle='#FF3B47';x.textAlign='center';x.textBaseline='middle';x.fillText('LIVE',0,5);x.restore();x.textAlign='left';x.textBaseline='alphabetic';
  x.fillStyle='#E8EEF7';x.font='400 62px "Black Han Sans", sans-serif';var words=c.q.split(' '),line='',y=440;words.forEach(function(w){var t=line?line+' '+w:w;if(x.measureText(t).width>W-120){x.fillText(line,60,y);y+=80;line=w}else line=t});x.fillText(line,60,y);
  y+=120;x.fillStyle='#131D33';x.strokeStyle='#33415C';x.lineWidth=4;x.fillRect(60,y,450,300);x.strokeRect(60,y,450,300);x.fillStyle='#1F4FD8';x.fillRect(570,y,450,300);
  x.fillStyle='#E8EEF7';x.font='400 190px "Bebas Neue", sans-serif';x.textAlign='center';x.fillText(it.mine.p+'%',285,y+210);x.fillStyle='#fff';x.fillText((it.dist&&it.dist.median!=null?it.dist.median:it.mine.p)+'%',795,y+210);
