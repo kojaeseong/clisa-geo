@@ -587,7 +587,7 @@ function vRank(){loadBoard().then(function(b){var h=bar('#/')+'<div class="sec-h
  else{b.top.forEach(function(r){var lv=r.dir?7:r.lv!=null?r.lv:0;if(r.lv==null)for(var i=0;i<RANKS.length;i++)if(r.pts>=RANKS[i][0])lv=i;h+='<div class="row'+(r.me?' me':'')+(r.pid?' go2':'')+'"'+(r.pid?' data-go="'+(r.me?'#/id':'#/u/'+r.pid)+'" role="button" tabindex="0"':'')+'><span class="n">'+r.rank+'</span><span>'+ins(lv)+' '+(r.me?'<b style="font:700 15px var(--sans)">나</b> · ':'')+esc(r.nick)+'</span><b>'+r.pts+'</b></div>'});
   if(b.me&&!b.top.some(function(r){return r.me}))h+='<div class="row me"><span class="n">'+b.me.rank+'</span><span>'+ins(me().rank[2])+' 나</span><b>'+b.me.pts+'</b></div>'}
  show(h+'</div><button class="go red" type="button" data-go="#/cases">사건 목록</button>'+foot())})}
-function foot(){return '<div class="foot2"><button type="button" data-rules>운영 규칙</button><i>·</i><button type="button" data-privacy>개인정보 처리</button><i>·</i><a href="/">클리사 지오폴리틱스</a><i>·</i><a href="/play/">역사 게임</a></div>'}
+function foot(){return '<div class="foot2"><button type="button" data-rules>운영 규칙</button><i>·</i><button type="button" data-privacy>개인정보 처리</button><i>·</i><a href="/">클리사 지오폴리틱스</a><i>·</i><a href="/play/">역사 게임</a><i>·</i><a href="/en/game/" hreflang="en" lang="en">English</a></div>'}
 /* ── 새 사건 알림(게임 앱 알림) ── */
 var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),STANDALONE=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 function pushOk(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}

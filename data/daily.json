@@ -1,6 +1,185 @@
 {
  "issues": [
   {
+   "date": "2026-12-01",
+   "items": [
+    {
+     "case": "korea",
+     "h": "김정은, 국빈 방문차 전용열차로 평양 출발…최선희 동행",
+     "fact": "조선중앙통신은 1일 김정은 국무위원장이 30일 저녁 전용열차로 평양을 떠나 중국 국빈 방문길에 올랐으며 조용원 당 비서와 최선희 외무상 등이 동행했다고 보도했습니다. 중국 외교부는 시진핑 국가주석이 환영식·회담·연회를 연다고 밝혔으나 베이징 도착과 회담 시각은 공개하지 않았습니다(연합뉴스·알자지라).",
+     "fc": [
+      {
+       "id": "f05",
+       "e": "none"
+      },
+      {
+       "id": "f22",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "korea"
+     ],
+     "pull": [
+      [
+       "korea",
+       "R",
+       "중·러의 북한 끌어안기"
+      ]
+     ],
+     "src": [
+      "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261201/n-korean-leader-expected-in-beijing-later-tuesday-for-talks-with-xi",
+      "https://www.aljazeera.com/news/2026/12/1/north-korean-leader-kim-travels-to-china-for-first-state-visit"
+     ],
+     "loc": {
+      "lat": 39.03,
+      "lon": 125.75,
+      "place": "평양(북한)",
+      "isos": [
+       "PRK",
+       "CHN"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "러시아, 드론 139대로 우크라이나 공격…6개 주 에너지 시설 피해",
+     "fact": "우크라이나 공군은 러시아가 29일 오후 6시부터 30일 오전 7시 30분(현지 시각)까지 드론 139대로 공격해 104대를 격추하거나 무력화했다고 밝혔고, 세르히 코레츠키 우크라이나 총리는 드니프로페트로우스크·지토미르·키로보흐라드·미콜라이우·리우네·수미주의 변전소 등 에너지 시설이 피해를 입었다고 밝혔습니다(우크린폼·SOFX).",
+     "fc": [],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "ukraine",
+       "R",
+       "러시아의 공습 지속"
+      ]
+     ],
+     "src": [
+      "https://ukrinform.net/rubric-ato/4189909-air-defense-forces-down-104-drones-launched-by-russia-agaist-ukraine-overnight.html",
+      "https://www.sofx.com/russia-strikes-energy-facilities-across-six-ukrainian-regions-after-79-hits-last-week/"
+     ],
+     "loc": {
+      "isos": [
+       "RUS",
+       "UKR"
+      ]
+     }
+    },
+    {
+     "case": "poland",
+     "h": "에스토니아, 1일부터 러시아와의 도로 국경 검문소 무기한 폐쇄",
+     "fact": "에스토니아 정부는 11월 20일 명령(제195호)으로 1일부터 나르바·코이둘라·루하마·사차 등 러시아와의 모든 도로 국경 검문소에서 사람과 차량의 통행을 막기로 했다고 경찰·국경수비청과 정부 위기 안내 누리집이 밝혔습니다. 폐쇄 기한은 정하지 않았고 6개월 뒤 정부가 다시 검토합니다.",
+     "fc": [],
+     "fp": [
+      "baltic-kaliningrad-suwalki"
+     ],
+     "pull": [],
+     "src": [
+      "https://kriis.ee/en/suspension-border-crossings",
+      "https://www.politsei.ee/en/news/the-road-border-crossings-between-estonia-and-russia-will-be-closed-from-1-december-13972"
+     ],
+     "loc": {
+      "lat": 59.38,
+      "lon": 28.19,
+      "place": "나르바(에스토니아)",
+      "isos": [
+       "EST",
+       "RUS"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "젤렌스키, 키이우서 NATO 유럽연합군 최고사령관·EU 대표단과 안보 보장 협의",
+     "fact": "볼로디미르 젤렌스키 우크라이나 대통령은 30일 키이우에서 알렉서스 그린케위치 NATO 유럽연합군 최고사령관(미군 대장)과 EU 대표단을 만난 뒤 저녁 연설에서 안보 보장의 구체적 내용이 늘었다고 말했고, 트럼프 대통령과의 새 회담을 준비해야 한다고 밝혔습니다(키이우인디펜던트·로이터).",
+     "fc": [
+      {
+       "id": "f01",
+       "e": "none"
+      },
+      {
+       "id": "f83",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [],
+     "src": [
+      "https://kyivindependent.com/security-guarantees-taking-on-a-more-concrete-form-zelensky-says-following-talks-with-top-nato-official/",
+      "https://www.arabnews.com/world/ukraines-zelensky-discusses-security-guarantees-with-top-nato-commander-3014681"
+     ],
+     "loc": {
+      "lat": 50.45,
+      "lon": 30.52,
+      "place": "키이우(우크라이나)",
+      "isos": [
+       "UKR",
+       "USA",
+       "EUR"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "두테르테 전 필리핀 대통령, ICC 반인도 범죄 재판 개시",
+     "fact": "국제형사재판소(ICC)는 30일 네덜란드 헤이그에서 로드리고 두테르테 전 필리핀 대통령의 '마약과의 전쟁' 살해 사건 재판을 열었습니다. 두테르테는 반인도 범죄 3개 혐의에 대해 법정에서 직접 무죄를 주장했고, 나자트 샤밈 칸 부소추관은 그가 범죄 혐의자 살해 계획의 설계자라고 주장했습니다(AP·AFP).",
+     "fc": [],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://www.dawn.com/news/2048266/rodrigo-duterte-pleads-not-guilty-at-start-of-blockbuster-icc-trial",
+      "https://www.justsecurity.org/166170/166170/"
+     ],
+     "loc": {
+      "lat": 52.08,
+      "lon": 4.3,
+      "place": "헤이그(네덜란드)",
+      "isos": [
+       "PHL",
+       "NLD"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "알렉세이 리하초프 로사톰 사장은 자포리자 원전의 페로스플라브나야-1 송전선(330kV) 수리를 위해 12월 5일부터 국지 휴전이 이뤄질 수 있다며 러시아는 이를 확인했으나 우크라이나는 확인하지 않았다고 말했고, 원전은 외부 전력이 끊겨 디젤 발전기로 가동되고 있습니다(인테르팍스 인용 키프린폼).",
+     "src": [
+      "https://www.kiprinform.com/en/news/russia-proposes-local-ceasefire-from-5-december-to-repair-power-line-at-zaporizhzhia-nuclear-plant/"
+     ],
+     "case": "ukraine",
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": []
+    },
+    {
+     "t": "에스마일 바가이 이란 외무부 대변인은 12월 모스크바에서 열릴 수 있는 회의에 관한 질문에 답하며 러시아의 호르무즈 해협 안보 구상을 환영했습니다(걸프뉴스, 11월 30일 보도).",
+     "src": [
+      "https://gulfnews.com/world/mena/middle-east-conflict-what-uae-residents-should-know-this-evening-november-30-2026-1.500766525"
+     ],
+     "case": "iran",
+     "fp": [
+      "iran-war"
+     ],
+     "pull": []
+    },
+    {
+     "t": "우크라이나를 포함한 9개국이 30일 룩셈부르크에서 캐나다가 주도하는 다자 국방 금융기관인 국방·안보·회복력 은행의 설립 협정에 서명했습니다(키이우인디펜던트).",
+     "src": [
+      "https://kyivindependent.com/founding-articles-for-canada-led-global-defense-bank-signed-by-9-countries-including-ukraine/"
+     ],
+     "case": null,
+     "fp": [],
+     "pull": []
+    }
+   ]
+  },
+  {
    "date": "2026-11-30",
    "items": [
     {
@@ -6091,240 +6270,6 @@
       "https://www.hankookilbo.com/news/article/A2026102809220003565"
      ],
      "case": "korea",
-     "fp": [
-      "korea"
-     ]
-    }
-   ]
-  },
-  {
-   "date": "2026-10-27",
-   "items": [
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "h": "러·우, 멜라니아 트럼프 중재로 헤르손주 올레시키 일대 국지 휴전 발효",
-     "fact": "드미트로 루비네츠 우크라이나 의회 인권위원은 27일 오전 3시(키이우 시각) 올레시키 일대에서 인도적 지원과 주민 대피를 위한 휴전이 발효됐다고 밝혔고, 러시아 국방부도 모스크바 시각 4시부터 헤르손 방면의 사격을 멈췄다고 발표했습니다. AP는 휴전이 적어도 토요일까지 이어지며 미국이 중재하는 러·우 협상이 다음 달 다시 열릴 예정이라고 보도했습니다.",
-     "fc": [
-      {
-       "id": "f02",
-       "e": "down"
-      },
-      {
-       "id": "f01",
-       "e": "none"
-      },
-      {
-       "id": "f28",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://kyivindependent.com/local-ceasefire-in-besieged-oleshky-begins-ukrainian-russian-officials-say/",
-      "https://www.wral.com/news/ap/f2614-localized-russia-ukraine-ceasefire-takes-effect-in-oleshky-in-deal-brokered-by-melania-trump/",
-      "https://en.iz.ru/en/2191155/2026-10-27/what-happened-night-october-27-main-thing"
-     ],
-     "loc": {
-      "lat": 46.62,
-      "lon": 32.72,
-      "place": "올레시키(우크라이나 헤르손주)",
-      "isos": [
-       "UKR",
-       "RUS",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "h": "러시아, 키이우에 탄도미사일 공격…1명 사망·대학 기숙사 학생 등 10명 부상",
-     "fact": "26일 밤(현지 시각) 러시아의 탄도미사일 공격으로 키이우에서 1명이 숨지고 대학 기숙사 학생 등 10명이 다쳤다고 비탈리 클리치코 키이우 시장이 밝혔습니다. 우크라이나 공군은 브랸스크 방면에서 발사된 탄도미사일 여러 발이 키이우로 향한다고 경보했고, 학교와 의료시설 등이 피해를 입었습니다.",
-     "fc": [],
-     "src": [
-      "https://www.ukrinform.net/rubric-ato/4178447-russian-ballistic-missile-attack-on-kyiv-kills-one-injures-10-and-damages-medical-facilities-and-school.html",
-      "https://kyivindependent.com/paramedics-caught-under-fire-as-russian-ballistic-missiles-slam-kyiv/"
-     ],
-     "loc": {
-      "lat": 50.45,
-      "lon": 30.52,
-      "place": "키이우(우크라이나)",
-      "isos": [
-       "UKR",
-       "RUS"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "사우디·튀르키예·파키스탄 대표단, 테헤란서 이란 지도부와 회담…대화 이어 가기로",
-     "fact": "칼리드 빈 살만 사우디아라비아 국방장관, 아심 무니르 파키스탄 육군참모총장, 이브라힘 칼른 튀르키예 국가정보청장이 26일 테헤란에서 마수드 페제시키안 대통령 등 이란 지도부와 만났습니다. 이란 국영 매체는 네 나라가 협력 강화를 위한 대화를 이어 가기로 했다고 전했고, 구체적 합의는 발표되지 않았습니다.",
-     "fc": [
-      {
-       "id": "f03",
-       "e": "none"
-      },
-      {
-       "id": "f38",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.aljazeera.com/news/2026/10/27/iran-saudi-turkiye-and-pakistan-agree-to-more-talks-amid-houthi-attacks",
-      "https://www.trtworld.com/article/580f8aaf943f",
-      "https://www.arabnews.com/saudi-arabia/saudi-defense-minister-meets-with-iranian-president-at-makkah-pact-talks-in-tehran-3008284"
-     ],
-     "loc": {
-      "lat": 35.69,
-      "lon": 51.39,
-      "place": "테헤란(이란)",
-      "isos": [
-       "IRN",
-       "SAU",
-       "TUR",
-       "PAK"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "red-sea-bab-el-mandeb",
-      "iran-war"
-     ],
-     "h": "이집트 하원, 후티 공격받는 사우디 방어 지원 권한을 시시 대통령에 부여",
-     "fact": "이집트 하원은 26일 압델 파타 시시 대통령이 사우디아라비아를 지원하는 데 필요한 조치를 할 수 있도록 승인했다고 알아흐람이 보도했습니다. 승인은 사우디가 요청할 경우를 전제로 하며, 앞서 시시 대통령은 지원이 사우디 영토와 국경의 방어에 한정되고 예멘 공격은 포함하지 않는다고 밝힌 바 있습니다.",
-     "fc": [
-      {
-       "id": "f75",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.dawn.com/news/2039982/egypt-approves-military-support-for-saudi-arabia-after-houthi-attacks-escalate",
-      "https://www.aljazeera.com/news/2026/10/26/egyptian-parliament-authorises-military-aid-for-saudi-arabia"
-     ],
-     "loc": {
-      "lat": 30.04,
-      "lon": 31.24,
-      "place": "카이로(이집트)",
-      "isos": [
-       "EGY",
-       "SAU",
-       "YEM"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "이란군 총참모장, 남부 해역 지정 항로 벗어난 선박은 피해 입을 것이라고 경고",
-     "fact": "알리 압돌라히 이란군 총참모장은 26일 오만해 연안을 방문해 어떤 이유로든 지정 항로를 벗어나거나 이란의 절차를 무시하는 선박은 스스로 위험을 자초해 심각한 피해를 입을 것이라고 말했다고 프레스TV가 보도했습니다.",
-     "fc": [
-      {
-       "id": "f03",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.presstv.co.uk/Detail/2026/10/26/779268/vessels-violating-iran%E2%80%99s-protocols-in-southern-waters-will-suffer-damage-top-commander"
-     ],
-     "loc": {
-      "isos": [
-       "IRN"
-      ]
-     }
-    },
-    {
-     "case": "poland",
-     "fp": [
-      "russia-hybrid-campaign-western-europe"
-     ],
-     "h": "루마니아 정보청, 9월 브라쇼브 무기공장 인근 화재를 러시아 조종 사보타주로 발표",
-     "fact": "루마니아 정보청(SRI)과 조직범죄·테러수사국(DIICOT)은 26일 9월 14일 브라쇼브의 국영 무기회사 로마름 자회사 카르필 인근에서 난 화재가 러시아가 조종한 사보타주망의 소행이라고 발표했습니다. 용의자 3명(벨라루스인 2명, 우크라이나인 1명) 가운데 2명은 독일에서 체포됐고, 사상자는 보도되지 않았습니다.",
-     "fc": [
-      {
-       "id": "f62",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://hotnews.ro/retea-de-sabotaj-coordonata-din-rusia-implicata-in-incendiul-de-la-platforma-carfil-din-brasov-anunta-sri-tintele-retelei-si-cum-are-loc-recrutarea-2387182",
-      "https://kyivindependent.com/russian-sabotage-network-behind-romanian-arson-attack-officials-say/"
-     ],
-     "loc": {
-      "lat": 45.65,
-      "lon": 25.61,
-      "place": "브라쇼브(루마니아)",
-      "isos": [
-       "ROU",
-       "RUS"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "fp": [
-      "syria"
-     ],
-     "h": "요르단, 교회 총격 사건 뒤 시리아 남부 공습…시리아는 사전 조율 부인",
-     "fact": "요르단군은 26일 시리아 정부와 조율해 시리아 남동부의 무장세력 은신처를 공습했다고 밝혔으나, 시리아 정부는 사전 조율이나 통보가 없었다고 반박했습니다. 시리아 민방위대는 다라·스웨이다주에서 어린이 3명을 포함해 최소 7명이 숨졌다고 밝혔습니다.",
-     "fc": [],
-     "src": [
-      "https://www.aljazeera.com/news/2026/10/26/jordan-launches-air-strikes-in-syria-in-response-to-a-fatal-church-shooting"
-     ],
-     "loc": {
-      "isos": [
-       "JOR",
-       "SYR"
-      ]
-     }
-    }
-   ],
-   "more": [
-    {
-     "t": "사우디 주도 연합군은 27일 새벽 동부주를 겨냥한 후티 탄도미사일 3발과 남부로 향하던 드론 4대를 요격했으며 사상자는 없다고 밝혔습니다.",
-     "src": [
-      "https://www.aljazeera.com/news/2026/10/27/iran-saudi-turkiye-and-pakistan-agree-to-more-talks-amid-houthi-attacks",
-      "https://kuwaittimes.com/article/52459/world/coalition-intercepts-3-houthi-missiles-toward-eastern-province-4-drones/"
-     ],
-     "fp": [
-      "red-sea-bab-el-mandeb",
-      "iran-war"
-     ]
-    },
-    {
-     "t": "트럼프 대통령은 26일 미시시피 유세에서 이란과의 전쟁은 미국이 아니라 이란이 시작했다고 말했습니다.",
-     "src": [
-      "https://foxnews.com/live-news/iran-war-news-trump-israel-saudi-october-26"
-     ],
-     "fp": [
-      "iran-war"
-     ]
-    },
-    {
-     "t": "페제시키안 이란 대통령은 가스수출국포럼 정상회의에 참석하려고 모스크바에 도착했으며, 푸틴 대통령과 회담할 예정입니다.",
-     "src": [
-      "https://www.anews.com.tr/world/2026/10/27/iranian-president-arrives-in-russia-for-gas-exporters-summit",
-      "https://www.aa.com.tr/en/world/iranian-president-to-visit-russia-for-gas-summit-meet-putin/4100852"
-     ],
-     "fp": []
-    },
-    {
-     "t": "합동참모본부는 27일 황해도 개풍군 해안에 드러난 북한 자주포를 구형으로 파악하고 있으며 그 의도를 면밀히 살피고 있다고 밝혔습니다.",
-     "src": [
-      "https://www.segye.com/newsView/20261027510056",
-      "https://www.news1.kr/diplomacy/defense-diplomacy/6333145"
-     ],
      "fp": [
       "korea"
      ]

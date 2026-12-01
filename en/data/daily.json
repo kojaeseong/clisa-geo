@@ -1,6 +1,185 @@
 {
  "issues": [
   {
+   "date": "2026-12-01",
+   "items": [
+    {
+     "case": "korea",
+     "h": "Kim Jong Un leaves Pyongyang by private train for state visit to China, with Choe Son Hui",
+     "fact": "North Korea's KCNA reported on December 1 that Kim Jong Un left Pyongyang by private train on the evening of November 30 for a state visit to China, accompanied by party secretary Jo Yong Won and Foreign Minister Choe Son Hui, among others. China's Foreign Ministry said Chinese President Xi Jinping will host a welcome ceremony, talks and a banquet, but it did not say when Kim would arrive in Beijing or when the talks would take place (Yonhap, Al Jazeera).",
+     "fc": [
+      {
+       "id": "f05",
+       "e": "none"
+      },
+      {
+       "id": "f22",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "korea"
+     ],
+     "pull": [
+      [
+       "korea",
+       "R",
+       "중·러의 북한 끌어안기"
+      ]
+     ],
+     "src": [
+      "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261201/n-korean-leader-expected-in-beijing-later-tuesday-for-talks-with-xi",
+      "https://www.aljazeera.com/news/2026/12/1/north-korean-leader-kim-travels-to-china-for-first-state-visit"
+     ],
+     "loc": {
+      "lat": 39.03,
+      "lon": 125.75,
+      "place": "Pyongyang (North Korea)",
+      "isos": [
+       "PRK",
+       "CHN"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "Russia strikes Ukraine with 139 drones, damaging energy facilities in six regions",
+     "fact": "Ukraine's air force said Russia launched 139 drones between 6 p.m. November 29 and 7:30 a.m. November 30, local time, and that 104 were shot down or neutralized. Prime Minister Serhii Koretskyi said substations and other energy facilities were damaged in the Dnipropetrovsk, Zhytomyr, Kirovohrad, Mykolaiv, Rivne and Sumy regions (Ukrinform, SOFX).",
+     "fc": [],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "ukraine",
+       "R",
+       "러시아의 공습 지속"
+      ]
+     ],
+     "src": [
+      "https://ukrinform.net/rubric-ato/4189909-air-defense-forces-down-104-drones-launched-by-russia-agaist-ukraine-overnight.html",
+      "https://www.sofx.com/russia-strikes-energy-facilities-across-six-ukrainian-regions-after-79-hits-last-week/"
+     ],
+     "loc": {
+      "isos": [
+       "RUS",
+       "UKR"
+      ]
+     }
+    },
+    {
+     "case": "poland",
+     "h": "Estonia to close all road border crossings with Russia indefinitely from December 1",
+     "fact": "Estonia will bar people and vehicles from all its road border crossings with Russia, including Narva, Koidula, Luhamaa and Saatse, starting December 1 under a November 20 government order (No. 195), according to the Police and Border Guard Board and the government's crisis information site. The closure has no end date, and the government will review it in six months.",
+     "fc": [],
+     "fp": [
+      "baltic-kaliningrad-suwalki"
+     ],
+     "pull": [],
+     "src": [
+      "https://kriis.ee/en/suspension-border-crossings",
+      "https://www.politsei.ee/en/news/the-road-border-crossings-between-estonia-and-russia-will-be-closed-from-1-december-13972"
+     ],
+     "loc": {
+      "lat": 59.38,
+      "lon": 28.19,
+      "place": "Narva (Estonia)",
+      "isos": [
+       "EST",
+       "RUS"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "Zelensky discusses security guarantees in Kyiv with NATO's top commander, EU delegation",
+     "fact": "Ukrainian President Volodymyr Zelensky met in Kyiv on November 30 with Gen. Alexus Grynkewich, the U.S. general who serves as NATO's Supreme Allied Commander Europe, and with an EU delegation. In his evening address, he said the security guarantees had become more concrete and that preparations are needed for a new meeting with President Trump (Kyiv Independent, Reuters).",
+     "fc": [
+      {
+       "id": "f01",
+       "e": "none"
+      },
+      {
+       "id": "f83",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [],
+     "src": [
+      "https://kyivindependent.com/security-guarantees-taking-on-a-more-concrete-form-zelensky-says-following-talks-with-top-nato-official/",
+      "https://www.arabnews.com/world/ukraines-zelensky-discusses-security-guarantees-with-top-nato-commander-3014681"
+     ],
+     "loc": {
+      "lat": 50.45,
+      "lon": 30.52,
+      "place": "Kyiv (Ukraine)",
+      "isos": [
+       "UKR",
+       "USA",
+       "EUR"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "ICC opens Duterte's crimes-against-humanity trial",
+     "fact": "The International Criminal Court opened the trial of former Philippine President Rodrigo Duterte in The Hague on November 30 over killings in his \"war on drugs.\" Duterte pleaded not guilty in person to three counts of crimes against humanity, and Deputy Prosecutor Nazhat Shameem Khan alleged that he was the architect of a plan to kill suspected criminals (AP, AFP).",
+     "fc": [],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://www.dawn.com/news/2048266/rodrigo-duterte-pleads-not-guilty-at-start-of-blockbuster-icc-trial",
+      "https://www.justsecurity.org/166170/166170/"
+     ],
+     "loc": {
+      "lat": 52.08,
+      "lon": 4.3,
+      "place": "The Hague (Netherlands)",
+      "isos": [
+       "PHL",
+       "NLD"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "Rosatom chief Alexei Likhachev said a local ceasefire could take effect starting December 5 to allow repairs to the Zaporizhzhia nuclear plant's 330-kilovolt Ferrosplavnaya-1 power line, adding that Russia had confirmed it but Ukraine had not. The plant has lost off-site power and is running on diesel generators (Interfax, via Kiprinform).",
+     "src": [
+      "https://www.kiprinform.com/en/news/russia-proposes-local-ceasefire-from-5-december-to-repair-power-line-at-zaporizhzhia-nuclear-plant/"
+     ],
+     "case": "ukraine",
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": []
+    },
+    {
+     "t": "Iranian Foreign Ministry spokesman Esmaeil Baghaei welcomed Russia's security initiative for the Strait of Hormuz while answering a question about a possible meeting in Moscow in December (Gulf News, reported November 30).",
+     "src": [
+      "https://gulfnews.com/world/mena/middle-east-conflict-what-uae-residents-should-know-this-evening-november-30-2026-1.500766525"
+     ],
+     "case": "iran",
+     "fp": [
+      "iran-war"
+     ],
+     "pull": []
+    },
+    {
+     "t": "Nine countries, including Ukraine, signed the founding agreement of the Canada-led Defence, Security and Resilience Bank, a multilateral defense lender, in Luxembourg on November 30 (Kyiv Independent).",
+     "src": [
+      "https://kyivindependent.com/founding-articles-for-canada-led-global-defense-bank-signed-by-9-countries-including-ukraine/"
+     ],
+     "case": null,
+     "fp": [],
+     "pull": []
+    }
+   ]
+  },
+  {
    "date": "2026-11-30",
    "items": [
     {
@@ -6091,240 +6270,6 @@
       "https://www.hankookilbo.com/news/article/A2026102809220003565"
      ],
      "case": "korea",
-     "fp": [
-      "korea"
-     ]
-    }
-   ]
-  },
-  {
-   "date": "2026-10-27",
-   "items": [
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "h": "Russia and Ukraine begin local ceasefire around Oleshky, brokered by Melania Trump",
-     "fact": "Ukraine's parliamentary human rights commissioner, Dmytro Lubinets, said a ceasefire to allow aid deliveries and civilian evacuations took effect around Oleshky in Kherson Oblast at 3 a.m. Kyiv time on October 27, and Russia's Defense Ministry said its forces stopped firing in the Kherson direction at 4 a.m. Moscow time. The AP reported that the pause is due to last at least through Saturday and that a new round of U.S.-brokered Russia-Ukraine talks is expected next month.",
-     "fc": [
-      {
-       "id": "f02",
-       "e": "down"
-      },
-      {
-       "id": "f01",
-       "e": "none"
-      },
-      {
-       "id": "f28",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://kyivindependent.com/local-ceasefire-in-besieged-oleshky-begins-ukrainian-russian-officials-say/",
-      "https://www.wral.com/news/ap/f2614-localized-russia-ukraine-ceasefire-takes-effect-in-oleshky-in-deal-brokered-by-melania-trump/",
-      "https://en.iz.ru/en/2191155/2026-10-27/what-happened-night-october-27-main-thing"
-     ],
-     "loc": {
-      "lat": 46.62,
-      "lon": 32.72,
-      "place": "Oleshky (Kherson Oblast, Ukraine)",
-      "isos": [
-       "UKR",
-       "RUS",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "h": "Russian ballistic missile strike on Kyiv kills one, injures 10 including university dorm students",
-     "fact": "A Russian ballistic missile attack on Kyiv late on October 26 killed one person and injured 10, including students in a university dormitory, Mayor Vitali Klitschko said. Ukraine's Air Force had warned that several ballistic missiles launched from the direction of Bryansk were heading for the capital; schools and medical facilities were among the sites damaged.",
-     "fc": [],
-     "src": [
-      "https://www.ukrinform.net/rubric-ato/4178447-russian-ballistic-missile-attack-on-kyiv-kills-one-injures-10-and-damages-medical-facilities-and-school.html",
-      "https://kyivindependent.com/paramedics-caught-under-fire-as-russian-ballistic-missiles-slam-kyiv/"
-     ],
-     "loc": {
-      "lat": 50.45,
-      "lon": 30.52,
-      "place": "Kyiv (Ukraine)",
-      "isos": [
-       "UKR",
-       "RUS"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "Saudi, Turkish and Pakistani security chiefs meet Iran's leaders in Tehran, agree to keep talking",
-     "fact": "Saudi Defense Minister Khalid bin Salman, Pakistani army chief Asim Munir and Turkish intelligence chief Ibrahim Kalin met President Masoud Pezeshkian and other Iranian leaders in Tehran on October 26. Iranian state media said the four countries agreed to continue talks on strengthening cooperation; no concrete agreement was announced.",
-     "fc": [
-      {
-       "id": "f03",
-       "e": "none"
-      },
-      {
-       "id": "f38",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.aljazeera.com/news/2026/10/27/iran-saudi-turkiye-and-pakistan-agree-to-more-talks-amid-houthi-attacks",
-      "https://www.trtworld.com/article/580f8aaf943f",
-      "https://www.arabnews.com/saudi-arabia/saudi-defense-minister-meets-with-iranian-president-at-makkah-pact-talks-in-tehran-3008284"
-     ],
-     "loc": {
-      "lat": 35.69,
-      "lon": 51.39,
-      "place": "Tehran (Iran)",
-      "isos": [
-       "IRN",
-       "SAU",
-       "TUR",
-       "PAK"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "red-sea-bab-el-mandeb",
-      "iran-war"
-     ],
-     "h": "Egypt's parliament authorizes Sisi to help defend Saudi Arabia against Houthi attacks",
-     "fact": "Egypt's House of Representatives on October 26 authorized President Abdel Fattah el-Sisi to take the measures needed to support Saudi Arabia, Al-Ahram reported. The authorization is conditional on a request from Riyadh, and Sisi had said earlier that any support would be limited to defending Saudi territory and borders and would not include attacks on Yemen.",
-     "fc": [
-      {
-       "id": "f75",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.dawn.com/news/2039982/egypt-approves-military-support-for-saudi-arabia-after-houthi-attacks-escalate",
-      "https://www.aljazeera.com/news/2026/10/26/egyptian-parliament-authorises-military-aid-for-saudi-arabia"
-     ],
-     "loc": {
-      "lat": 30.04,
-      "lon": 31.24,
-      "place": "Cairo (Egypt)",
-      "isos": [
-       "EGY",
-       "SAU",
-       "YEM"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "Iran's military chief warns ships that stray from designated routes in southern waters will face damage",
-     "fact": "Maj. Gen. Ali Abdollahi, chief of the general staff of Iran's armed forces, said on October 26 during a visit to the Gulf of Oman coast that any vessel that, for any reason, strays from designated routes or ignores Iranian procedures is putting itself at risk and will suffer serious damage, Press TV reported.",
-     "fc": [
-      {
-       "id": "f03",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.presstv.co.uk/Detail/2026/10/26/779268/vessels-violating-iran%E2%80%99s-protocols-in-southern-waters-will-suffer-damage-top-commander"
-     ],
-     "loc": {
-      "isos": [
-       "IRN"
-      ]
-     }
-    },
-    {
-     "case": "poland",
-     "fp": [
-      "russia-hybrid-campaign-western-europe"
-     ],
-     "h": "Romanian intelligence blames September fire near Brasov arms plant on Russian-run sabotage network",
-     "fact": "The Romanian Intelligence Service (SRI) and anti-organized crime and terrorism prosecutors (DIICOT) said on October 26 that a fire on September 14 near Carfil, a subsidiary of state arms maker Romarm in Brasov, was the work of a Russian-directed sabotage network. Two of the three suspects (two Belarusians and a Ukrainian) were arrested in Germany; no casualties were reported.",
-     "fc": [
-      {
-       "id": "f62",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://hotnews.ro/retea-de-sabotaj-coordonata-din-rusia-implicata-in-incendiul-de-la-platforma-carfil-din-brasov-anunta-sri-tintele-retelei-si-cum-are-loc-recrutarea-2387182",
-      "https://kyivindependent.com/russian-sabotage-network-behind-romanian-arson-attack-officials-say/"
-     ],
-     "loc": {
-      "lat": 45.65,
-      "lon": 25.61,
-      "place": "Brasov (Romania)",
-      "isos": [
-       "ROU",
-       "RUS"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "fp": [
-      "syria"
-     ],
-     "h": "Jordan strikes southern Syria after church shooting; Damascus denies prior coordination",
-     "fact": "Jordan's armed forces said they struck hideouts of armed groups in southeastern Syria on October 26 in coordination with the Syrian government, but Damascus disputed that, saying there had been no prior coordination or notice. Syria's Civil Defense said at least seven people, including three children, were killed in Daraa and Sweida provinces.",
-     "fc": [],
-     "src": [
-      "https://www.aljazeera.com/news/2026/10/26/jordan-launches-air-strikes-in-syria-in-response-to-a-fatal-church-shooting"
-     ],
-     "loc": {
-      "isos": [
-       "JOR",
-       "SYR"
-      ]
-     }
-    }
-   ],
-   "more": [
-    {
-     "t": "The Saudi-led coalition said it intercepted three Houthi ballistic missiles aimed at the Eastern Province and four drones headed for southern Saudi Arabia early on October 27. No casualties were reported.",
-     "src": [
-      "https://www.aljazeera.com/news/2026/10/27/iran-saudi-turkiye-and-pakistan-agree-to-more-talks-amid-houthi-attacks",
-      "https://kuwaittimes.com/article/52459/world/coalition-intercepts-3-houthi-missiles-toward-eastern-province-4-drones/"
-     ],
-     "fp": [
-      "red-sea-bab-el-mandeb",
-      "iran-war"
-     ]
-    },
-    {
-     "t": "At a rally in Mississippi on October 26, President Trump said the war with Iran was started by Iran, not the United States.",
-     "src": [
-      "https://foxnews.com/live-news/iran-war-news-trump-israel-saudi-october-26"
-     ],
-     "fp": [
-      "iran-war"
-     ]
-    },
-    {
-     "t": "Iranian President Masoud Pezeshkian arrived in Moscow for the Gas Exporting Countries Forum summit and is expected to meet Russian President Vladimir Putin.",
-     "src": [
-      "https://www.anews.com.tr/world/2026/10/27/iranian-president-arrives-in-russia-for-gas-exporters-summit",
-      "https://www.aa.com.tr/en/world/iranian-president-to-visit-russia-for-gas-summit-meet-putin/4100852"
-     ],
-     "fp": []
-    },
-    {
-     "t": "South Korea's Joint Chiefs of Staff said on October 27 that it assesses the North Korean self-propelled guns spotted along the coast of Kaepung County in Hwanghae Province to be older models and is closely watching the intent behind their exposure.",
-     "src": [
-      "https://www.segye.com/newsView/20261027510056",
-      "https://www.news1.kr/diplomacy/defense-diplomacy/6333145"
-     ],
      "fp": [
       "korea"
      ]
