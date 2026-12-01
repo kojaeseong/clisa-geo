@@ -311,20 +311,19 @@
   ]
  },
  "fleet": {
-  "asof": "2026-11-23",
+  "asof": "2026-11-30",
   "src": "USNI News Fleet Tracker (approximate positions based on Navy and public information)",
-  "url": "https://news.usni.org/2026/11/23/usni-news-fleet-and-marine-tracker-nov-23-2026",
+  "url": "https://news.usni.org/2026/11/30/usni-news-fleet-and-marine-tracker-nov-30-2026",
   "items": [
    {
     "name": "USS George Washington",
-    "g": "Indian Ocean",
+    "g": "South China Sea",
     "type": "cv",
     "home": "Yokosuka (Japan)",
     "fwd": true,
-    "lat": -10.0,
-    "lon": 75.0,
-    "where": "Indian Ocean · left the U.S. 5th Fleet area, operating in the 7th Fleet area",
-    "note": "The carrier forward-deployed in Japan has left the Middle East (5th Fleet area)"
+    "lat": 12.0,
+    "lon": 113.0,
+    "where": "South China Sea · transited the Singapore Strait eastbound on November 29"
    },
    {
     "name": "USS George H.W. Bush",
@@ -355,12 +354,12 @@
    },
    {
     "name": "USS Makin Island amphibious ready group",
-    "g": "Singapore",
+    "g": "Indian Ocean",
     "type": "ar",
     "home": "San Diego",
-    "lat": 1.3,
-    "lon": 103.8,
-    "where": "In port at Singapore · transited the Strait of Johor on November 20",
+    "lat": -10.0,
+    "lon": 75.0,
+    "where": "Indian Ocean · departed Singapore on November 24 (per ship spotters)",
     "note": "USS Anchorage, part of the group, is in Yokosuka"
    },
    {
