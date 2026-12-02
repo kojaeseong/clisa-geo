@@ -518,7 +518,7 @@ function loadNotes(c,it){var box=document.getElementById('ntl');if(!box)return;
   var L=j.notes||[],mineN=L.filter(function(n){return n.mine})[0],tx=document.getElementById('ntx');
   if(tx&&mineN&&!tx.value){tx.value=mineN.txt;document.getElementById('nsv').textContent='근거 고치기';document.getElementById('ntc').textContent=tx.value.length+'/200'}
   document.getElementById('ntn').textContent=L.length?L.length+'건':'';
-  var same=L.filter(function(n){return (n.lang||'ko')===LANG||n.mine}),oth=L.filter(function(n){return (n.lang||'ko')!==LANG&&!n.mine});
+  var same=L,oth=[];/* 2026-12-03 운영자 결정: 국문·영문 근거를 언어로 나누지 않고 함께 보여 준다 */
   box.innerHTML=(same.length?same.map(function(n){return noteHtml(c,n)}).join(''):(oth.length?'':'<div class="pempty">'+(it.state&&it.state!=='open'?'이 사건에는 분석관이 남긴 근거가 없습니다.':'아직 남긴 근거가 없습니다. 첫 근거를 남겨 보십시오.')+'</div>'))+(oth.length?'<button class="ghost olang" type="button" id="olg">'+(LANG==='ko'?'영어로 남긴 근거 '+oth.length+'건 보기':'Notes in Korean ('+oth.length+')')+'</button><div id="olb" hidden>'+oth.map(function(n){return noteHtml(c,n)}).join('')+'</div>':'');
   var og=document.getElementById('olg');if(og)og.onclick=function(){var b=document.getElementById('olb');b.hidden=!b.hidden};wireNotes(c,it)})}
 function wireNotes(c,it){var root=document.getElementById('nts');if(!root)return;

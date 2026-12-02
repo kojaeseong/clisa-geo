@@ -523,7 +523,7 @@ function loadNotes(c,it){var box=document.getElementById('ntl');if(!box)return;
   var L=j.notes||[],mineN=L.filter(function(n){return n.mine})[0],tx=document.getElementById('ntx');
   if(tx&&mineN&&!tx.value){tx.value=mineN.txt;document.getElementById('nsv').textContent='Edit reasoning';document.getElementById('ntc').textContent=tx.value.length+'/200'}
   document.getElementById('ntn').textContent=L.length?String(L.length):'';
-  var same=L.filter(function(n){return (n.lang||'ko')===LANG||n.mine}),oth=L.filter(function(n){return (n.lang||'ko')!==LANG&&!n.mine});
+  var same=L,oth=[];
   box.innerHTML=(same.length?same.map(function(n){return noteHtml(c,n)}).join(''):(oth.length?'':'<div class="pempty">'+(it.state&&it.state!=='open'?'No analyst left any reasoning on this case.':'No reasoning yet. Be the first to explain your call.')+'</div>'))+(oth.length?'<button class="ghost olang" type="button" id="olg">'+('Show '+oth.length+' in Korean')+'</button><div id="olb" hidden>'+oth.map(function(n){return noteHtml(c,n)}).join('')+'</div>':'');
   var og=document.getElementById('olg');if(og)og.onclick=function(){var b=document.getElementById('olb');b.hidden=!b.hidden};wireNotes(c,it)})}
 function wireNotes(c,it){var root=document.getElementById('nts');if(!root)return;
