@@ -201,6 +201,22 @@
    ],
    "clues": [
     {
+     "d": "2026-12-01",
+     "ds": "12월 1일",
+     "dir": "n",
+     "kind": "기록",
+     "t": "러시아가 탄도미사일 4발과 순항미사일 36발, 드론 100여 대로 공격함. 키이우에서 5명이 숨짐.",
+     "src": "https://www.ukrinform.net/rubric-ato/4190507-air-defense-forces-down-23-cruise-missiles-six-banderols-used-by-russia-in-attack-on-ukraine.html"
+    },
+    {
+     "d": "2026-11-30",
+     "ds": "11월 30일",
+     "dir": "o",
+     "kind": "발언",
+     "t": "젤렌스키 대통령은 NATO 유럽연합군 최고사령관과 EU 대표단을 만난 뒤 안보 보장의 구체적 내용이 늘었다며, 트럼프 대통령과의 새 회담을 준비해야 한다고 말함.",
+     "src": "https://kyivindependent.com/security-guarantees-taking-on-a-more-concrete-form-zelensky-says-following-talks-with-top-nato-official/"
+    },
+    {
      "d": "2026-11-29",
      "ds": "11월 29일",
      "dir": "y",
@@ -288,6 +304,14 @@
    ],
    "clues": [
     {
+     "d": "2026-12-01",
+     "ds": "12월 1일",
+     "dir": "n",
+     "kind": "언론 보도",
+     "t": "혁명수비대, 유조선 3척이 호르무즈에서 기뢰에 부딪혔다고 주장(독립 확인 없음). 트럼프 대통령은 이란과의 합의를 전혀 원하지 않는다고 말함.",
+     "src": "https://www.aljazeera.com/news/2026/12/2/iran-threatens-gulf-oil-exports-as-trump-says-hes-not-looking-for-a-deal"
+    },
+    {
      "d": "2026-11-23",
      "ds": "11월 23일",
      "dir": "n",
@@ -369,6 +393,14 @@
     ]
    ],
    "clues": [
+    {
+     "d": "2026-12-01",
+     "ds": "12월 1일",
+     "dir": "o",
+     "kind": "발언",
+     "t": "트럼프 대통령은 이란과의 합의를 전혀 원하지 않는다고 말함. 갈리바프 이란 국회의장은 미국에 해상봉쇄 중단을 요구함.",
+     "src": "https://www.aljazeera.com/news/2026/12/2/iran-threatens-gulf-oil-exports-as-trump-says-hes-not-looking-for-a-deal"
+    },
     {
      "d": "2026-11-22",
      "ds": "11월 22일",
