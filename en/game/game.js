@@ -479,7 +479,7 @@ function vResult(c){var it=ST[c.id];if(!it){location.replace('#/c/'+c.id);return
   if(first&&!NICK&&!store('clisa_game_nickask')){store('clisa_game_nickask','1');var here=location.hash;setTimeout(function(){if(location.hash!==here)return;location.hash='#/id';toast('Choose a codename for the Personnel Bulletin')},2600)}}
  if(it.outcome!=null&&p!=null&&!it.mine.void&&!store('clisa_game_seenres_'+c.id)){store('clisa_game_seenres_'+c.id,'1');sfx(it.mine.pts>it.result.cl_pts?'win':'lose');checkPromo()}
  var sb=document.getElementById('share');if(sb)sb.onclick=function(){share(c,it)};pushUi(true);if(document.getElementById('nts')){wireNotes(c,it);loadNotes(c,it)}}
-function nextCase(id){for(var i=0;i<D.cases.length;i++){var c=D.cases[i],it=ST[c.id]||{};if(c.id!==id&&!it.mine&&(!it.state||it.state==='open'))return '#/c/'+c.id}return '#/id'}
+function nextCase(id){var L=D.cases.slice().sort(byNo);for(var i=0;i<L.length;i++){var c=L[i],it=ST[c.id]||{};if(c.id!==id&&!it.mine&&(!it.state||it.state==='open'))return '#/c/'+c.id}return '#/id'}
 
 
 function cardImage(c,it){var W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');
