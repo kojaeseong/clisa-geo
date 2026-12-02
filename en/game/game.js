@@ -187,7 +187,7 @@ function vCases(){var h=bar('#/')+'<div class="sec-h">Case files</div><div class
   else if(it.mine&&it.mine.void){st='Not scored';cls='ink'}else if(it.mine){st=cutOn(it)?'Closed early':open?'Filed':'Closed';cls='blue'}else if(it.state&&it.state!=='open'){st=cutOn(it)?'Closed early':'Closed';cls='ink'}
   if(it.miss){st='Missed';cls=''}
   h+='<button class="folder" type="button" data-go="#/c/'+c.id+(it.mine||!open?'/r':'')+'"><span class="tab">'+c.no+'</span><div class="in">'+(st?'<span class="st '+cls+'">'+st+'</span>':'')+
-  '<div class="q" style="padding-right:'+(st?(st.length>6?'112px':'76px'):'0')+'">'+esc(c.q)+'</div><div class="meta">'+(c.flash?'<span class="urgtag">FLASH</span>':c.urgent?'<span class="urgtag">URGENT</span>':'')+'<span class="dd">Outcome '+dd(dday(c.due))+'</span><span>'+n0(it.n||0)+' filed</span>'+(nc&&open?'<span class="newc">'+nc+' new '+(nc===1?'clue':'clues')+'</span>':'')+(it.mine?'<span>Your call: '+it.mine.p+'%</span>':'')+(it.miss?'<span>−'+Math.abs(it.miss)+' pts</span>':'')+'</div></div></button>'});
+  '<div class="q" style="padding-right:'+(st?(st.length>6?'112px':'76px'):'0')+'">'+esc(c.q)+'</div><div class="meta">'+(c.flash?'<span class="urgtag">FLASH</span>':c.urgent?'<span class="urgtag">URGENT</span>':'')+((it.outcome===0||it.outcome===1)?'<span class="dd">Outcome: '+(it.outcome?'Yes':'No')+'</span>':'<span class="dd">Outcome '+dd(dday(c.due))+'</span>')+'<span>'+n0(it.n||0)+' filed</span>'+(nc&&open?'<span class="newc">'+nc+' new '+(nc===1?'clue':'clues')+'</span>':'')+(it.mine?'<span>Your call: '+it.mine.p+'%</span>':'')+(it.miss?'<span>−'+Math.abs(it.miss)+' pts</span>':'')+'</div></div></button>'});
  show(h+foot());authStrip()}
 
 

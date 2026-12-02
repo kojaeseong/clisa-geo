@@ -180,7 +180,7 @@ function vCases(){var h=bar('#/')+'<div class="sec-h">사건 파일</div><div cl
   else if(it.mine&&it.mine.void){st='점수 제외';cls='ink'}else if(it.mine){st=cutOn(it)?'조기 마감':open?'보고':'마감';cls='blue'}else if(it.state&&it.state!=='open'){st=cutOn(it)?'조기 마감':'마감';cls='ink'}
   if(it.miss){st='미보고';cls=''}
   h+='<button class="folder" type="button" data-go="#/c/'+c.id+(it.mine||!open?'/r':'')+'"><span class="tab">'+c.no+'</span><div class="in">'+(st?'<span class="st '+cls+'">'+st+'</span>':'')+
-  '<div class="q" style="padding-right:'+(st?(st.length>2?'92px':'64px'):'0')+'">'+esc(c.q)+'</div><div class="meta">'+(c.flash?'<span class="urgtag">속보</span>':c.urgent?'<span class="urgtag">긴급</span>':'')+'<span class="dd">결과까지 D-'+dday(c.due)+'</span><span>참여 '+((it.n||0).toLocaleString())+'명</span>'+(nc&&open?'<span class="newc">새 단서 '+nc+'</span>':'')+(it.mine?'<span>내 판단 '+it.mine.p+'%</span>':'')+(it.miss?'<span>−'+Math.abs(it.miss)+'점</span>':'')+'</div></div></button>'});
+  '<div class="q" style="padding-right:'+(st?(st.length>2?'92px':'64px'):'0')+'">'+esc(c.q)+'</div><div class="meta">'+(c.flash?'<span class="urgtag">속보</span>':c.urgent?'<span class="urgtag">긴급</span>':'')+((it.outcome===0||it.outcome===1)?'<span class="dd">결과: '+(it.outcome?'예':'아니오')+'</span>':'<span class="dd">결과까지 D-'+dday(c.due)+'</span>')+'<span>참여 '+((it.n||0).toLocaleString())+'명</span>'+(nc&&open?'<span class="newc">새 단서 '+nc+'</span>':'')+(it.mine?'<span>내 판단 '+it.mine.p+'%</span>':'')+(it.miss?'<span>−'+Math.abs(it.miss)+'점</span>':'')+'</div></div></button>'});
  show(h+foot());authStrip()}
 
 /* ── 화면: 사건 브리핑 ── */
