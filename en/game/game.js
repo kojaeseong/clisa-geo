@@ -71,7 +71,7 @@ app.addEventListener('click',function(e){if(TYPING&&!e.target.closest('button'))
 
 function api(path,body){var q=body?'':(path.indexOf('?')>0?'&':'?')+'uid='+UID+'&season='+SEASON+'&lang=en';if(body&&!body.lang)body.lang='en';
  return fetch(API+path+q,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{}).then(function(r){return r.json().catch(function(){return{ok:false}}).then(function(j){if(!r.ok&&!j.msg)j.msg='Couldn’t reach the server. Please try again in a moment.';return j})}).catch(function(){return{ok:false,msg:'Couldn’t reach the server. Please try again in a moment.'}})}
-function loadState(){return api('/state').then(function(j){if(j.ok){(j.items||[]).forEach(function(it){ST[it.id]=it});if(j.me)ME=j.me}return j})}
+function loadState(){return api('/state').then(function(j){if(j.ok){(j.items||[]).forEach(function(it){ST[it.id]=it});if(j.me)ME=j.me;phPull()}return j})}
 function loadBoard(){return api('/board').then(function(j){if(j.ok){BOARD=j;if(j.career)ME=j.career}return j})}
 
 
@@ -95,7 +95,7 @@ function bar(back){var m=me();return '<div class="bar">'+(back?'<button class="b
 function wire(){app.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){location.hash=b.dataset.go}});
  var s=app.querySelector('[data-snd]');if(s)s.onclick=function(){SND.on=!SND.on;store('clisa_game_sound',SND.on?'on':'off');s.textContent=SND.on?'Sound on':'Sound off';if(SND.on)sfx('click');bgm()}}
 function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('show')},2200)}
-function show(html,cls){app.innerHTML='<div class="scr '+(cls||'')+'">'+html+'</div>';wire();window.scrollTo(0,0)}
+function show(html,cls){app.innerHTML='<div class="scr '+(cls||'')+'">'+html+'</div>';wire();phNote();window.scrollTo(0,0)}
 function caseById(id){for(var i=0;i<D.cases.length;i++)if(D.cases[i].id===id)return D.cases[i]}
 
 function noKey(id){var c=caseById(id)||{},m=String(c.no||'').match(/(\d+)/);return [c.flash?0:1,m?+m[1]:999]}
@@ -121,10 +121,19 @@ function crumb(c,active){var t=c.tree;if(!t)return '';var mc0=mapCells(c),g0=VG&
 var PHOTO=(function(){try{return localStorage.getItem('clisa_game_photo')||''}catch(e){return ''}})();
 var AVATAR='<svg viewBox="0 0 120 150" class="avatar" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="150" fill="#1A2740"/><circle cx="60" cy="56" r="26" fill="#3A4C6E"/><path d="M14 150c4-34 22-52 46-52s42 18 46 52z" fill="#3A4C6E"/></svg>';
 function photoHtml(){return PHOTO?'<img src="'+PHOTO+'" alt="ID photo">':AVATAR}
+
+var PHT={pre:'Your photo is visible to other analysts. Please upload only a photo that represents you. Reported photos are hidden until they’re reviewed.',fail:'Couldn’t save your photo to the server. It’s visible only on this device.',flag:'Report photo',flagged:'Report received. The photo is hidden until it’s reviewed.',privT:'Privacy',priv:'Your ID photo is stored on our server at a reduced size and shown to other players. Tapping “Remove photo” also deletes it from the server.',rule:'Your ID photo must be one that represents you. Photos that break the rules may be removed.'};
+function avp(pid,nick,cls){return '<span class="pav '+(cls||'s')+' ini">'+ini(nick)+(pid?'<img class="phx" src="'+API+'/ph/'+pid+'" alt="">':'')+'</span>'}
+function phPush(){if(!UID||!PHOTO)return;api('/photo',{uid:UID,img:PHOTO}).then(function(j){if(!j.ok)toast(PHT.fail)})}
+function phPull(){if(PHOTO||!UID)return;api('/photo/me').then(function(j){if(j&&j.ok&&j.img&&!PHOTO){PHOTO=j.img;try{localStorage.setItem('clisa_game_photo',PHOTO)}catch(e){}if(D&&/^#\/id/.test(location.hash))render()}})}
+function phNote(){var h=app.querySelector('.prof .phead [data-photo]');if(h&&!app.querySelector('.phnote'))h.closest('.phead').insertAdjacentHTML('beforeend','<p class="phnote">'+PHT.pre+'</p>')}
+function phFlagWire(pid){var b=document.getElementById('phflag');if(!b)return;b.onclick=function(){b.disabled=true;api('/flag',{uid:UID,kind:'photo',a:pid}).then(function(j){if(!j.ok){b.disabled=false;toast(j.msg||PHT.fail);return}var im=app.querySelector('.phead .phx');if(im)im.remove();b.hidden=true;sfx('click');toast(PHT.flagged)})}}
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('phx'))t.remove()},true);
+document.addEventListener('load',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('phx')&&t.closest('.phead')){var b=document.getElementById('phflag');if(b)b.hidden=false}},true);
 function setPhoto(file){if(!file||!/^image\//.test(file.type))return;var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var W=300,H=375,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d'),r=Math.max(W/im.width,H/im.height),w=im.width*r,h=im.height*r;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);
- PHOTO=cv.toDataURL('image/jpeg',.86);try{localStorage.setItem('clisa_game_photo',PHOTO)}catch(e){toast('Couldn’t save the photo to this device')}sfx('stamp');render()};im.src=fr.result};fr.readAsDataURL(file)}
+ PHOTO=cv.toDataURL('image/jpeg',.86);try{localStorage.setItem('clisa_game_photo',PHOTO)}catch(e){toast('Couldn’t save the photo to this device')}sfx('stamp');render();phPush()};im.src=fr.result};fr.readAsDataURL(file)}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-photo],[data-photodel]');if(!t)return;
- if(t.hasAttribute('data-photodel')){PHOTO='';try{localStorage.removeItem('clisa_game_photo')}catch(er){}render();return}
+ if(t.hasAttribute('data-photodel')){PHOTO='';try{localStorage.removeItem('clisa_game_photo')}catch(er){}if(UID)api('/photo/del',{uid:UID});render();return}
  var f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=function(){setPhoto(f.files&&f.files[0])};f.click()});
 function fillTrack(){var i=app.querySelector('.track i');if(i)setTimeout(function(){i.style.width=i.dataset.w+'%'},120)}
 function nickUi(){var n=app.querySelector('[data-nick]');if(!n)return;n.onclick=function(){var box=document.createElement('div');box.className='ov';
@@ -496,13 +505,13 @@ function share(c,it){var url='https://clisa.ai/en/game/'+(c.slug?'c/'+c.slug+'/'
 
 
 function ini(n){n=String(n||'?').trim();return esc(n.charAt(0)||'?')}
-function avi(nick,mine){return mine?'<span class="pav s">'+photoHtml()+'</span>':'<span class="pav s ini">'+ini(nick)+'</span>'}
+function avi(nick,mine,pid){return mine?'<span class="pav s">'+photoHtml()+'</span>':avp(pid,nick,'s')}
 function ago(s){var t=(Date.now()-Date.parse(s))/1e3;if(t<60)return 'just now';if(t<3600)return Math.floor(t/60)+'m ago';if(t<86400)return Math.floor(t/3600)+'h ago';return kdt(s)}
 function noteHtml(c,n){var lvb=ins(n.lv===7?7:n.lv||0);
- return '<article class="note" data-a="'+n.pid+'"><div class="ph">'+avi(n.nick,n.mine)+'<div class="pw"><button class="who" type="button" data-u="'+n.pid+'">'+esc(n.mine?(NICK||n.nick):n.nick)+'</button> '+lvb+(n.fol?'<span class="fb">Following</span>':'')+'<small>'+ago(n.at)+'</small></div><span class="np"><small>Yes</small>'+n.p+'%</span></div>'+
+ return '<article class="note" data-a="'+n.pid+'"><div class="ph">'+avi(n.nick,n.mine,n.pid)+'<div class="pw"><button class="who" type="button" data-u="'+n.pid+'">'+esc(n.mine?(NICK||n.nick):n.nick)+'</button> '+lvb+(n.fol?'<span class="fb">Following</span>':'')+'<small>'+ago(n.at)+'</small></div><span class="np"><small>Yes</small>'+n.p+'%</span></div>'+
  '<div class="nt">'+esc(n.txt)+'</div><div class="na"><button type="button" class="lk'+(n.liked?' on':'')+'"'+(n.mine?' disabled':'')+'>Like <b>'+n.likes+'</b></button><button type="button" class="cm">Comments <b>'+n.cmts+'</b></button>'+
  (n.mine?'':'<button type="button" class="fl">'+(n.fol?'Unfollow':'Follow')+'</button><button type="button" class="rp" aria-label="Report">Report</button>')+'</div><div class="cl" hidden></div></article>'}
-function cmtHtml(x){return '<div class="cmt" data-id="'+x.id+'">'+avi(x.nick,x.mine)+'<div class="cb"><button class="who" type="button" data-u="'+x.pid+'">'+esc(x.mine?(NICK||x.nick):x.nick)+'</button> '+ins(x.lv||0)+'<span>'+ago(x.at)+'</span><p>'+esc(x.txt)+'</p>'+(x.mine?'<button type="button" class="cdel">Delete</button>':'<button type="button" class="crp">Report</button>')+'</div></div>'}
+function cmtHtml(x){return '<div class="cmt" data-id="'+x.id+'">'+avi(x.nick,x.mine,x.pid)+'<div class="cb"><button class="who" type="button" data-u="'+x.pid+'">'+esc(x.mine?(NICK||x.nick):x.nick)+'</button> '+ins(x.lv||0)+'<span>'+ago(x.at)+'</span><p>'+esc(x.txt)+'</p>'+(x.mine?'<button type="button" class="cdel">Delete</button>':'<button type="button" class="crp">Report</button>')+'</div></div>'}
 function notesBox(c,it){var open=!it.state||it.state==='open',mine=it.mine;
  return '<section class="nts" id="nts"><div class="ntsh">Analysts’ reasoning<span id="ntn"></span></div>'+
  (mine&&open?'<div class="nme"><textarea id="ntx" maxlength="200" rows="3" placeholder="Explain your assessment in a sentence or two. Other analysts will see it."></textarea><div class="nmr"><span id="ntc">0/200</span><button class="go" type="button" id="nsv">Post reasoning</button></div><div class="msg" id="nms"></div></div>':'')+
@@ -542,7 +551,7 @@ function flagIt(b){var ov=document.createElement('div');ov.className='ov';ov.inn
 
 function followSheet(w){infoSheet(w==='ers'?'Analysts following you':'Analysts you follow','<section id="fls"><p>Loading…</p></section>');
  api('/follows?w='+w).then(function(j){var s=document.getElementById('fls');if(!s)return;var L=(j.ok&&j.list)||[];
-  s.innerHTML=L.length?L.map(function(x){return '<button class="frow" type="button" data-u="'+x.pid+'"><span class="pav s ini">'+ini(x.nick)+'</span><b>'+esc(x.nick)+'</b> '+ins(x.lv||0)+'</button>'}).join(''):'<p>'+(w==='ers'?'No one is following you yet.':'You aren’t following anyone yet. Tap a name in the reasoning section to open that analyst’s profile.')+'</p>';
+  s.innerHTML=L.length?L.map(function(x){return '<button class="frow" type="button" data-u="'+x.pid+'">'+avp(x.pid,x.nick,'s')+'<b>'+esc(x.nick)+'</b> '+ins(x.lv||0)+'</button>'}).join(''):'<p>'+(w==='ers'?'No one is following you yet.':'You aren’t following anyone yet. Tap a name in the reasoning section to open that analyst’s profile.')+'</p>';
   s.querySelectorAll('[data-u]').forEach(function(e){e.onclick=function(){document.querySelectorAll('.ov.sheet').forEach(function(o){o.remove()});location.hash='#/u/'+e.dataset.u}})})}
 
 var UPC={};
@@ -554,14 +563,14 @@ function vUser(pid){if(MYP&&MYP.pid===pid){location.replace('#/id');return}var U
  rows.sort(function(a,b){var ta=Date.parse(a.resolved_at||(a.mine&&a.mine.at)||a.end_at)||0,tb=Date.parse(b.resolved_at||(b.mine&&b.mine.at)||b.end_at)||0;return tb-ta});
  var rn=RANKS[Math.min(lv,6)];var rname=lv===7?DIRR:rn;
  var h=bar('#/rank')+'<div class="prof"><div class="pcover"><span>CLISA INTELLIGENCE BUREAU</span><span>ANALYST</span>'+emblem(170)+'</div>'+
- '<div class="phead"><span class="pav ini big">'+ini(U.nick)+'</span><div class="pname"><h2>'+esc(U.nick)+'</h2></div>'+
+ '<div class="phead">'+avp(pid,U.nick,'big')+'<div class="pname"><h2>'+esc(U.nick)+'</h2><button class="nick" type="button" id="phflag" hidden>'+PHT.flag+'</button></div>'+
  '<div class="prk">'+ins(lv)+' <b>'+rname[1]+'</b>'+(U.since?'<span>On duty since '+kymd(U.since)+'</span>':'')+'</div>'+
  '<div class="pfol"><span><b id="ufc">'+U.followers+'</b> '+(U.followers===1?'follower':'followers')+'</span><span><b>'+U.following+'</b> following</span></div>'+
  '<div class="pact one"><button class="go'+(U.fol?'':' red')+'" type="button" id="ufb">'+(U.fol?'Unfollow':'Follow')+'</button></div></div>'+
  '<div class="pstat"><div><b>'+n0(U.pts||0)+'</b><span>Total points</span></div><div><b>'+rk+'</b><span>'+(U.board&&U.board.rank?'of '+n0(U.board.of)+' analysts':'Ranked after the first outcome')+'</span></div><div><b>'+rows.filter(function(r){return r.mine}).length+'</b><span>Visible reports</span></div><div><b>'+(res.length?hits+'/'+res.length:'—')+'</b><span>Called right</span></div></div></div>'+
  '<div class="pfh">Service record<span>'+rows.length+'</span></div>'+(U.hidden?'<div class="lockn">'+(U.hidden===1?'Their assessment on 1 open case is':'Their assessments on '+U.hidden+' open cases are')+' hidden until you file on '+(U.hidden===1?'that case':'those cases')+'.</div>':'')+
- (rows.length?rows.slice().sort(byNo).map(function(r){return postHtml(r,U.nick)}).join(''):'<div class="pcard pempty">Nothing to show yet.</div>')+foot();
- show(h);var fb=document.getElementById('ufb');fb.onclick=function(){var on=!U.fol;fb.disabled=true;api('/follow',{uid:UID,t:pid,on:on?1:0}).then(function(j){fb.disabled=false;if(!j.ok){toast(j.msg||'Couldn’t update follow. Please try again.');return}U.fol=j.fol;U.followers=j.followers;MYP=null;sfx(j.fol?'stamp':'click');toast(j.fol?'Following':'Unfollowed');vUser(pid)})};
+ (rows.length?rows.slice().sort(byNo).map(function(r){return postHtml(r,U.nick,pid)}).join(''):'<div class="pcard pempty">Nothing to show yet.</div>')+foot();
+ show(h);phFlagWire(pid);var fb=document.getElementById('ufb');fb.onclick=function(){var on=!U.fol;fb.disabled=true;api('/follow',{uid:UID,t:pid,on:on?1:0}).then(function(j){fb.disabled=false;if(!j.ok){toast(j.msg||'Couldn’t update follow. Please try again.');return}U.fol=j.fol;U.followers=j.followers;MYP=null;sfx(j.fol?'stamp':'click');toast(j.fol?'Following':'Unfollowed');vUser(pid)})};
  if(Date.now()-U.t>60e3){delete UPC[pid]}}
 
 
@@ -629,7 +638,7 @@ function profChart(rows){var ev=rows.filter(function(r){return r.pts!=null||r.mi
  g+='<text x="'+L+'" y="'+(H-6)+'">'+kdt(new Date(t0).toISOString())+'</text><text x="'+(W-Rr)+'" y="'+(H-6)+'" text-anchor="end">'+kdt(new Date(t1).toISOString())+'</text>';
  g+='<path d="'+d+'" class="ln"/>'+pt.slice(1).map(function(p){return '<circle cx="'+X(p.t).toFixed(1)+'" cy="'+Y(p.y).toFixed(1)+'" r="5" class="'+(p.e.v<0?'neg':'pos')+'"><title>'+esc((p.e.no?p.e.no+' · ':'')+p.e.q)+' '+sgn(p.e.v)+' pts · total '+p.y+' pts</title></circle>'}).join('');
  return '<svg class="pchart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Running score, now '+acc+' points">'+g+'</svg>'}
-function postHtml(r,other){var who=esc(other||NICK||'Unnamed analyst'),av=other?'<span class="pav s ini">'+ini(other)+'</span>':'<span class="pav s">'+photoHtml()+'</span>',c=caseById(r.id),go=c?(' data-go="#/c/'+r.id+(r.mine?'/r':'')+'" role="button" tabindex="0"'):'';
+function postHtml(r,other,opid){var who=esc(other||NICK||'Unnamed analyst'),av=other?avp(opid,other,'s'):'<span class="pav s">'+photoHtml()+'</span>',c=caseById(r.id),go=c?(' data-go="#/c/'+r.id+(r.mine?'/r':'')+'" role="button" tabindex="0"'):'';
  var open=r.state==='open'&&r.outcome==null,ch=[];
  if(r.miss!=null&&!r.mine)return '<article class="post miss"'+go+'><div class="ph">'+av+'<div class="pw"><b>'+who+'</b> <span>· missed a case</span><small>'+(r.end_at?'closed '+kend(r.end_at):'')+'</small></div>'+(r.no?'<span class="pno">'+esc(r.no)+'</span>':'')+'</div><div class="pq">'+esc(r.q2)+'</div><div class="pf"><span class="chip bad"><b>'+sgn(r.miss)+' pts</b></span><span class="chip">No assessment filed by the deadline</span></div></article>';
  if(!r.mine)return '';var m=r.mine,hit=hitOf(r);
@@ -670,7 +679,7 @@ function vRank(){loadBoard().then(function(b){var h=bar('#/')+'<div class="sec-h
  h+='<div class="lbh">Performance rankings · total points on resolved cases</div><div class="lb">';
  if(!b.ok)h+='<div class="empty">Couldn’t load the rankings.</div>';
  else if(!b.top.length)h+='<div class="empty">Rankings begin when the first outcome is in (around December 10). '+n0(b.players||0)+((b.players||0)===1?' analyst has':' analysts have')+' filed so far.</div>';
- else{b.top.forEach(function(r){var lv=r.dir?7:r.lv!=null?r.lv:0;if(r.lv==null)for(var i=0;i<RANKS.length;i++)if(r.pts>=RANKS[i][0])lv=i;h+='<div class="row'+(r.me?' me':'')+(r.pid?' go2':'')+'"'+(r.pid?' data-go="'+(r.me?'#/id':'#/u/'+r.pid)+'" role="button" tabindex="0"':'')+'><span class="n">'+r.rank+'</span><span>'+ins(lv)+' '+(r.me?'<b style="font:700 15px var(--sans)">You</b> · ':'')+esc(r.nick)+'</span><b>'+r.pts+'</b></div>'});
+ else{b.top.forEach(function(r){var lv=r.dir?7:r.lv!=null?r.lv:0;if(r.lv==null)for(var i=0;i<RANKS.length;i++)if(r.pts>=RANKS[i][0])lv=i;h+='<div class="row'+(r.me?' me':'')+(r.pid?' go2':'')+'"'+(r.pid?' data-go="'+(r.me?'#/id':'#/u/'+r.pid)+'" role="button" tabindex="0"':'')+'><span class="n">'+r.rank+'</span><span>'+(r.me?'<span class="pav xs">'+photoHtml()+'</span>':r.pid?avp(r.pid,r.nick,'xs'):'')+ins(lv)+' '+(r.me?'<b style="font:700 15px var(--sans)">You</b> · ':'')+esc(r.nick)+'</span><b>'+r.pts+'</b></div>'});
   if(b.me&&!b.top.some(function(r){return r.me}))h+='<div class="row me"><span class="n">'+b.me.rank+'</span><span>'+ins(me().rank[2])+' You</span><b>'+b.me.pts+'</b></div>'}
  show(h+'</div><button class="go red" type="button" data-go="#/cases">Case files</button>'+foot())})}
 function foot(){return '<div class="foot2"><button type="button" data-rules>Rules</button><i>·</i><button type="button" data-privacy>Privacy</button><i>·</i><a href="/en/">Clisa Geopolitics</a><i>·</i><a href="/en/play/">History games</a><i>·</i><a href="/game/" hreflang="ko" lang="ko">한국어</a></div>'}
@@ -739,6 +748,8 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-rule
  if(t.hasAttribute('data-rules'))infoSheet('Rules',rulesHtml());
  else infoSheet('Privacy','<section><p>To keep your record, this page stores a random ID number in your browser. The server stores only that number, your codename, the probabilities you chose and when, and the reasoning, comments, likes and follows you leave. We never ask for your real name or email address. Your reasoning and comments, and your follower and following counts, are visible to other players. If you turn on case alerts, the server also stores your device’s push address and time zone, and deletes them when you turn alerts off.</p></section>')});
 
+var _infoSheet0=infoSheet;infoSheet=function(t,h){if(t===PHT.privT&&h.indexOf(PHT.priv)<0)h=h.replace(/<\/p><\/section>\s*$/,' '+PHT.priv+'</p></section>');return _infoSheet0(t,h)};
+var _rules0=rulesHtml;rulesHtml=function(){return _rules0().replace(/(<h4>06[\s\S]*?)(<\/p><\/section>)/,'$1 '+PHT.rule+'$2')};
 
 function render(){if(TYPING)TYPING.finish();document.querySelectorAll('.ov.sheet').forEach(function(e){e.remove()});var h=location.hash||'#/',m;
  if(h==='#/'||h==='#')return vTitle();if(h==='#/cases')return vCases();if(h==='#/id')return vId();if(h==='#/rank')return vRank();if((m=h.match(/^#\/u\/([a-f0-9]{12})$/)))return vUser(m[1]);

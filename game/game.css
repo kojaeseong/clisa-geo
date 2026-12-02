@@ -841,3 +841,10 @@ body{background-color:#11161F;background-image:radial-gradient(900px 420px at 50
 /* 사건 목록 도장 대비(2026-12-02): 어두운 바탕 위 어두운 글씨 → 밝은 종이 바탕 */
 .folder .st{background:#F7F0DE;border-width:2.5px;font-size:18px;padding:5px 8px 4px}
 .folder .st.ink{border-color:var(--kraft-ink);color:var(--kraft-ink)}
+/* 신분증 사진 공개(2026-12-02) */
+.pav.ini{position:relative;overflow:hidden}
+.pav .phx{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.pav.xs{display:inline-block;width:22px;height:22px;margin:0 6px 0 0;border:0;box-shadow:none;vertical-align:middle;font-size:11px;line-height:22px;text-align:center}
+.pav.xs img,.pav.xs svg{width:100%;height:100%}
+.phnote{flex-basis:100%;margin:10px 4px 0;font:400 12px/1.5 var(--sans);color:var(--muted);text-align:center}
+.phead #phflag{margin-top:4px}

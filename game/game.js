@@ -66,7 +66,7 @@ app.addEventListener('click',function(e){if(TYPING&&!e.target.closest('button'))
 /* ── 서버 ── */
 function api(path,body){var q=body?'':(path.indexOf('?')>0?'&':'?')+'uid='+UID+'&season='+SEASON;
  return fetch(API+path+q,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{}).then(function(r){return r.json().catch(function(){return{ok:false}}).then(function(j){if(!r.ok&&!j.msg)j.msg='서버와 연결하지 못했습니다. 잠시 뒤에 다시 시도해 주십시오.';return j})}).catch(function(){return{ok:false,msg:'서버와 연결하지 못했습니다. 잠시 뒤에 다시 시도해 주십시오.'}})}
-function loadState(){return api('/state').then(function(j){if(j.ok){(j.items||[]).forEach(function(it){ST[it.id]=it});if(j.me)ME=j.me}return j})}
+function loadState(){return api('/state').then(function(j){if(j.ok){(j.items||[]).forEach(function(it){ST[it.id]=it});if(j.me)ME=j.me;phPull()}return j})}
 function loadBoard(){return api('/board').then(function(j){if(j.ok){BOARD=j;if(j.career)ME=j.career}return j})}
 
 /* ── 직급 ── */
@@ -90,7 +90,7 @@ function bar(back){var m=me();return '<div class="bar">'+(back?'<button class="b
 function wire(){app.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){location.hash=b.dataset.go}});
  var s=app.querySelector('[data-snd]');if(s)s.onclick=function(){SND.on=!SND.on;store('clisa_game_sound',SND.on?'on':'off');s.textContent=SND.on?'소리 켬':'소리 끔';if(SND.on)sfx('click');bgm()}}
 function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('show')},2200)}
-function show(html,cls){app.innerHTML='<div class="scr '+(cls||'')+'">'+html+'</div>';wire();window.scrollTo(0,0)}
+function show(html,cls){app.innerHTML='<div class="scr '+(cls||'')+'">'+html+'</div>';wire();phNote();window.scrollTo(0,0)}
 function caseById(id){for(var i=0;i<D.cases.length;i++)if(D.cases[i].id===id)return D.cases[i]}
 /* 번호 순서: 속보 먼저, 그다음 사건 파일, 각각 번호 순 */
 function noKey(id){var c=caseById(id)||{},m=String(c.no||'').match(/(\d+)/);return [c.flash?0:1,m?+m[1]:999]}
@@ -114,10 +114,19 @@ function crumb(c,active){var t=c.tree;if(!t)return '';var cells=mapCells(c).filt
 var PHOTO=(function(){try{return localStorage.getItem('clisa_game_photo')||''}catch(e){return ''}})();
 var AVATAR='<svg viewBox="0 0 120 150" class="avatar" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="150" fill="#1A2740"/><circle cx="60" cy="56" r="26" fill="#3A4C6E"/><path d="M14 150c4-34 22-52 46-52s42 18 46 52z" fill="#3A4C6E"/></svg>';
 function photoHtml(){return PHOTO?'<img src="'+PHOTO+'" alt="신분증 사진">':AVATAR}
+/* 신분증 사진 서버 보관과 공개(2026-12-02 운영자 결정): 작게 줄인 사진을 서버에 두고 다른 분석관에게 보여 준다. 신고된 사진은 확인 전까지 가린다 */
+var PHT={pre:'사진은 다른 분석관에게 공개됩니다. 본인을 나타내는 사진만 올려 주십시오. 신고된 사진은 확인 전까지 가려집니다.',fail:'사진을 서버에 저장하지 못했습니다. 이 기기에서만 보입니다.',flag:'사진 신고',flagged:'신고를 접수했습니다. 확인 전까지 사진을 가립니다.',privT:'개인정보 처리',priv:'신분증 사진은 작게 줄여 서버에 저장하고 다른 참여자에게 공개합니다. \'사진 지우기\'를 누르면 서버에서도 지웁니다.',rule:'신분증 사진은 본인을 나타내는 사진만 올릴 수 있으며, 규칙에 어긋난 사진은 지울 수 있습니다.'};
+function avp(pid,nick,cls){return '<span class="pav '+(cls||'s')+' ini">'+ini(nick)+(pid?'<img class="phx" src="'+API+'/ph/'+pid+'" alt="">':'')+'</span>'}
+function phPush(){if(!UID||!PHOTO)return;api('/photo',{uid:UID,img:PHOTO}).then(function(j){if(!j.ok)toast(PHT.fail)})}
+function phPull(){if(PHOTO||!UID)return;api('/photo/me').then(function(j){if(j&&j.ok&&j.img&&!PHOTO){PHOTO=j.img;try{localStorage.setItem('clisa_game_photo',PHOTO)}catch(e){}if(D&&/^#\/id/.test(location.hash))render()}})}
+function phNote(){var h=app.querySelector('.prof .phead [data-photo]');if(h&&!app.querySelector('.phnote'))h.closest('.phead').insertAdjacentHTML('beforeend','<p class="phnote">'+PHT.pre+'</p>')}
+function phFlagWire(pid){var b=document.getElementById('phflag');if(!b)return;b.onclick=function(){b.disabled=true;api('/flag',{uid:UID,kind:'photo',a:pid}).then(function(j){if(!j.ok){b.disabled=false;toast(j.msg||PHT.fail);return}var im=app.querySelector('.phead .phx');if(im)im.remove();b.hidden=true;sfx('click');toast(PHT.flagged)})}}
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('phx'))t.remove()},true);
+document.addEventListener('load',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('phx')&&t.closest('.phead')){var b=document.getElementById('phflag');if(b)b.hidden=false}},true);
 function setPhoto(file){if(!file||!/^image\//.test(file.type))return;var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var W=300,H=375,cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d'),r=Math.max(W/im.width,H/im.height),w=im.width*r,h=im.height*r;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);
- PHOTO=cv.toDataURL('image/jpeg',.86);try{localStorage.setItem('clisa_game_photo',PHOTO)}catch(e){toast('사진을 이 기기에 저장하지 못했습니다')}sfx('stamp');render()};im.src=fr.result};fr.readAsDataURL(file)}
+ PHOTO=cv.toDataURL('image/jpeg',.86);try{localStorage.setItem('clisa_game_photo',PHOTO)}catch(e){toast('사진을 이 기기에 저장하지 못했습니다')}sfx('stamp');render();phPush()};im.src=fr.result};fr.readAsDataURL(file)}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-photo],[data-photodel]');if(!t)return;
- if(t.hasAttribute('data-photodel')){PHOTO='';try{localStorage.removeItem('clisa_game_photo')}catch(er){}render();return}
+ if(t.hasAttribute('data-photodel')){PHOTO='';try{localStorage.removeItem('clisa_game_photo')}catch(er){}if(UID)api('/photo/del',{uid:UID});render();return}
  var f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=function(){setPhoto(f.files&&f.files[0])};f.click()});
 function fillTrack(){var i=app.querySelector('.track i');if(i)setTimeout(function(){i.style.width=i.dataset.w+'%'},120)}
 function nickUi(){var n=app.querySelector('[data-nick]');if(!n)return;n.onclick=function(){var box=document.createElement('div');box.className='ov';
@@ -491,13 +500,13 @@ function share(c,it){var url='https://clisa.ai/game/'+(c.slug?'c/'+c.slug+'/':''
 /* ── 분석관 판단 근거·공감·댓글·팔로우(2026-12-01 '나안') ──
    다른 분석관의 판단과 근거는 그 사건에 내가 판단을 보고한 뒤이거나 마감 뒤에만 보인다(서버가 막음). */
 function ini(n){n=String(n||'?').trim();return esc(n.charAt(0)||'?')}
-function avi(nick,mine){return mine?'<span class="pav s">'+photoHtml()+'</span>':'<span class="pav s ini">'+ini(nick)+'</span>'}
+function avi(nick,mine,pid){return mine?'<span class="pav s">'+photoHtml()+'</span>':avp(pid,nick,'s')}
 function ago(s){var t=(Date.now()-Date.parse(s))/1e3;if(t<60)return '방금';if(t<3600)return Math.floor(t/60)+'분 전';if(t<86400)return Math.floor(t/3600)+'시간 전';return kdt(s)}
 function noteHtml(c,n){var lvb=ins(n.lv===7?7:n.lv||0);
- return '<article class="note" data-a="'+n.pid+'"><div class="ph">'+avi(n.nick,n.mine)+'<div class="pw"><button class="who" type="button" data-u="'+n.pid+'">'+esc(n.mine?(NICK||n.nick):n.nick)+'</button> '+lvb+(n.fol?'<span class="fb">팔로우 중</span>':'')+'<small>'+ago(n.at)+'</small></div><span class="np"><small>‘예’</small>'+n.p+'%</span></div>'+
+ return '<article class="note" data-a="'+n.pid+'"><div class="ph">'+avi(n.nick,n.mine,n.pid)+'<div class="pw"><button class="who" type="button" data-u="'+n.pid+'">'+esc(n.mine?(NICK||n.nick):n.nick)+'</button> '+lvb+(n.fol?'<span class="fb">팔로우 중</span>':'')+'<small>'+ago(n.at)+'</small></div><span class="np"><small>‘예’</small>'+n.p+'%</span></div>'+
  '<div class="nt">'+esc(n.txt)+'</div><div class="na"><button type="button" class="lk'+(n.liked?' on':'')+'"'+(n.mine?' disabled':'')+'>공감 <b>'+n.likes+'</b></button><button type="button" class="cm">댓글 <b>'+n.cmts+'</b></button>'+
  (n.mine?'':'<button type="button" class="fl">'+(n.fol?'팔로우 취소':'팔로우')+'</button><button type="button" class="rp" aria-label="신고">신고</button>')+'</div><div class="cl" hidden></div></article>'}
-function cmtHtml(x){return '<div class="cmt" data-id="'+x.id+'">'+avi(x.nick,x.mine)+'<div class="cb"><button class="who" type="button" data-u="'+x.pid+'">'+esc(x.mine?(NICK||x.nick):x.nick)+'</button> '+ins(x.lv||0)+'<span>'+ago(x.at)+'</span><p>'+esc(x.txt)+'</p>'+(x.mine?'<button type="button" class="cdel">지우기</button>':'<button type="button" class="crp">신고</button>')+'</div></div>'}
+function cmtHtml(x){return '<div class="cmt" data-id="'+x.id+'">'+avi(x.nick,x.mine,x.pid)+'<div class="cb"><button class="who" type="button" data-u="'+x.pid+'">'+esc(x.mine?(NICK||x.nick):x.nick)+'</button> '+ins(x.lv||0)+'<span>'+ago(x.at)+'</span><p>'+esc(x.txt)+'</p>'+(x.mine?'<button type="button" class="cdel">지우기</button>':'<button type="button" class="crp">신고</button>')+'</div></div>'}
 function notesBox(c,it){var open=!it.state||it.state==='open',mine=it.mine;
  return '<section class="nts" id="nts"><div class="ntsh">분석관 판단 근거<span id="ntn"></span></div>'+
  (mine&&open?'<div class="nme"><textarea id="ntx" maxlength="200" rows="3" placeholder="이 판단의 근거를 한두 문장으로 남겨 주십시오. 다른 분석관에게 공개됩니다."></textarea><div class="nmr"><span id="ntc">0/200</span><button class="go" type="button" id="nsv">근거 올리기</button></div><div class="msg" id="nms"></div></div>':'')+
@@ -537,7 +546,7 @@ function flagIt(b){var ov=document.createElement('div');ov.className='ov';ov.inn
 /* 팔로워·팔로잉 목록 */
 function followSheet(w){infoSheet(w==='ers'?'나를 팔로우하는 분석관':'내가 팔로우하는 분석관','<section id="fls"><p>불러오는 중…</p></section>');
  api('/follows?w='+w).then(function(j){var s=document.getElementById('fls');if(!s)return;var L=(j.ok&&j.list)||[];
-  s.innerHTML=L.length?L.map(function(x){return '<button class="frow" type="button" data-u="'+x.pid+'"><span class="pav s ini">'+ini(x.nick)+'</span><b>'+esc(x.nick)+'</b> '+ins(x.lv||0)+'</button>'}).join(''):'<p>'+(w==='ers'?'아직 나를 팔로우하는 분석관이 없습니다.':'아직 팔로우한 분석관이 없습니다. 판단 근거에서 이름을 누르면 그 분석관의 페이지가 열립니다.')+'</p>';
+  s.innerHTML=L.length?L.map(function(x){return '<button class="frow" type="button" data-u="'+x.pid+'">'+avp(x.pid,x.nick,'s')+'<b>'+esc(x.nick)+'</b> '+ins(x.lv||0)+'</button>'}).join(''):'<p>'+(w==='ers'?'아직 나를 팔로우하는 분석관이 없습니다.':'아직 팔로우한 분석관이 없습니다. 판단 근거에서 이름을 누르면 그 분석관의 페이지가 열립니다.')+'</p>';
   s.querySelectorAll('[data-u]').forEach(function(e){e.onclick=function(){document.querySelectorAll('.ov.sheet').forEach(function(o){o.remove()});location.hash='#/u/'+e.dataset.u}})})}
 /* 다른 분석관의 페이지 */
 var UPC={};
@@ -549,14 +558,14 @@ function vUser(pid){if(MYP&&MYP.pid===pid){location.replace('#/id');return}var U
  rows.sort(function(a,b){var ta=Date.parse(a.resolved_at||(a.mine&&a.mine.at)||a.end_at)||0,tb=Date.parse(b.resolved_at||(b.mine&&b.mine.at)||b.end_at)||0;return tb-ta});
  var rn=RANKS[Math.min(lv,6)];var rname=lv===7?DIRR:rn;
  var h=bar('#/rank')+'<div class="prof"><div class="pcover"><span>CLISA INTELLIGENCE BUREAU</span><span>ANALYST</span>'+emblem(170)+'</div>'+
- '<div class="phead"><span class="pav ini big">'+ini(U.nick)+'</span><div class="pname"><h2>'+esc(U.nick)+'</h2></div>'+
+ '<div class="phead">'+avp(pid,U.nick,'big')+'<div class="pname"><h2>'+esc(U.nick)+'</h2><button class="nick" type="button" id="phflag" hidden>'+PHT.flag+'</button></div>'+
  '<div class="prk">'+ins(lv)+' <b>'+rname[1]+'</b>'+(U.since?'<span>근무 시작일 '+kymd(U.since)+'</span>':'')+'</div>'+
  '<div class="pfol"><span>팔로워 <b id="ufc">'+U.followers+'</b></span><span>팔로잉 <b>'+U.following+'</b></span></div>'+
  '<div class="pact one"><button class="go'+(U.fol?'':' red')+'" type="button" id="ufb">'+(U.fol?'팔로우 취소':'팔로우')+'</button></div></div>'+
  '<div class="pstat"><div><b>'+(U.pts||0).toLocaleString()+'</b><span>누적 점수</span></div><div><b>'+rk+'</b><span>'+(U.board&&U.board.rank?'전체 '+U.board.of.toLocaleString()+'명 가운데':'첫 결과가 나온 뒤 집계')+'</span></div><div><b>'+rows.filter(function(r){return r.mine}).length+'</b><span>볼 수 있는 보고</span></div><div><b>'+(res.length?hits+'/'+res.length:'—')+'</b><span>맞힌 사건</span></div></div></div>'+
  '<div class="pfh">근무 기록<span>'+rows.length+'건</span></div>'+(U.hidden?'<div class="lockn">진행 중인 사건 '+U.hidden+'건의 판단은 그 사건에 판단을 보고하면 볼 수 있습니다.</div>':'')+
- (rows.length?rows.slice().sort(byNo).map(function(r){return postHtml(r,U.nick)}).join(''):'<div class="pcard pempty">볼 수 있는 기록이 없습니다.</div>')+foot();
- show(h);var fb=document.getElementById('ufb');fb.onclick=function(){var on=!U.fol;fb.disabled=true;api('/follow',{uid:UID,t:pid,on:on?1:0}).then(function(j){fb.disabled=false;if(!j.ok){toast(j.msg||'팔로우를 처리하지 못했습니다. 다시 시도해 주십시오.');return}U.fol=j.fol;U.followers=j.followers;MYP=null;sfx(j.fol?'stamp':'click');toast(j.fol?'팔로우했습니다':'팔로우를 취소했습니다');vUser(pid)})};
+ (rows.length?rows.slice().sort(byNo).map(function(r){return postHtml(r,U.nick,pid)}).join(''):'<div class="pcard pempty">볼 수 있는 기록이 없습니다.</div>')+foot();
+ show(h);phFlagWire(pid);var fb=document.getElementById('ufb');fb.onclick=function(){var on=!U.fol;fb.disabled=true;api('/follow',{uid:UID,t:pid,on:on?1:0}).then(function(j){fb.disabled=false;if(!j.ok){toast(j.msg||'팔로우를 처리하지 못했습니다. 다시 시도해 주십시오.');return}U.fol=j.fol;U.followers=j.followers;MYP=null;sfx(j.fol?'stamp':'click');toast(j.fol?'팔로우했습니다':'팔로우를 취소했습니다');vUser(pid)})};
  if(Date.now()-U.t>60e3){delete UPC[pid]}}
 
 /* ── 내 기록 카드(2026-12-01): 맞힌 사건·순위·누적 점수·최근 판단을 그림 한 장으로, 내 공개 페이지 링크와 함께 보냄 ── */
@@ -624,7 +633,7 @@ function profChart(rows){var ev=rows.filter(function(r){return r.pts!=null||r.mi
  g+='<text x="'+L+'" y="'+(H-6)+'">'+kdt(new Date(t0).toISOString())+'</text><text x="'+(W-Rr)+'" y="'+(H-6)+'" text-anchor="end">'+kdt(new Date(t1).toISOString())+'</text>';
  g+='<path d="'+d+'" class="ln"/>'+pt.slice(1).map(function(p){return '<circle cx="'+X(p.t).toFixed(1)+'" cy="'+Y(p.y).toFixed(1)+'" r="5" class="'+(p.e.v<0?'neg':'pos')+'"><title>'+esc((p.e.no?p.e.no+' · ':'')+p.e.q)+' '+sgn(p.e.v)+'점 · 누적 '+p.y+'점</title></circle>'}).join('');
  return '<svg class="pchart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="누적 점수 변화, 현재 '+acc+'점">'+g+'</svg>'}
-function postHtml(r,other){var who=esc(other||NICK||'이름 없는 분석관'),av=other?'<span class="pav s ini">'+ini(other)+'</span>':'<span class="pav s">'+photoHtml()+'</span>',c=caseById(r.id),go=c?(' data-go="#/c/'+r.id+(r.mine?'/r':'')+'" role="button" tabindex="0"'):'';
+function postHtml(r,other,opid){var who=esc(other||NICK||'이름 없는 분석관'),av=other?avp(opid,other,'s'):'<span class="pav s">'+photoHtml()+'</span>',c=caseById(r.id),go=c?(' data-go="#/c/'+r.id+(r.mine?'/r':'')+'" role="button" tabindex="0"'):'';
  var open=r.state==='open'&&r.outcome==null,ch=[];
  if(r.miss!=null&&!r.mine)return '<article class="post miss"'+go+'><div class="ph">'+av+'<div class="pw"><b>'+who+'</b> <span>· 보고 누락</span><small>'+(r.end_at?kend(r.end_at)+' 마감':'')+'</small></div>'+(r.no?'<span class="pno">'+esc(r.no)+'</span>':'')+'</div><div class="pq">'+esc(r.q2)+'</div><div class="pf"><span class="chip bad"><b>'+sgn(r.miss)+'점</b></span><span class="chip">마감까지 판단을 보고하지 않음</span></div></article>';
  if(!r.mine)return '';var m=r.mine,hit=hitOf(r);
@@ -665,7 +674,7 @@ function vRank(){loadBoard().then(function(b){var h=bar('#/')+'<div class="sec-h
  h+='<div class="lbh">근무성적 순위 · 결과가 확정된 사건의 점수 합계</div><div class="lb">';
  if(!b.ok)h+='<div class="empty">순위를 불러오지 못했습니다.</div>';
  else if(!b.top.length)h+='<div class="empty">첫 결과가 나오는 날(12월 10일 무렵)부터 순위가 매겨집니다. 현재 '+(b.players||0).toLocaleString()+'명의 분석관이 판단을 보고했습니다.</div>';
- else{b.top.forEach(function(r){var lv=r.dir?7:r.lv!=null?r.lv:0;if(r.lv==null)for(var i=0;i<RANKS.length;i++)if(r.pts>=RANKS[i][0])lv=i;h+='<div class="row'+(r.me?' me':'')+(r.pid?' go2':'')+'"'+(r.pid?' data-go="'+(r.me?'#/id':'#/u/'+r.pid)+'" role="button" tabindex="0"':'')+'><span class="n">'+r.rank+'</span><span>'+ins(lv)+' '+(r.me?'<b style="font:700 15px var(--sans)">나</b> · ':'')+esc(r.nick)+'</span><b>'+r.pts+'</b></div>'});
+ else{b.top.forEach(function(r){var lv=r.dir?7:r.lv!=null?r.lv:0;if(r.lv==null)for(var i=0;i<RANKS.length;i++)if(r.pts>=RANKS[i][0])lv=i;h+='<div class="row'+(r.me?' me':'')+(r.pid?' go2':'')+'"'+(r.pid?' data-go="'+(r.me?'#/id':'#/u/'+r.pid)+'" role="button" tabindex="0"':'')+'><span class="n">'+r.rank+'</span><span>'+(r.me?'<span class="pav xs">'+photoHtml()+'</span>':r.pid?avp(r.pid,r.nick,'xs'):'')+ins(lv)+' '+(r.me?'<b style="font:700 15px var(--sans)">나</b> · ':'')+esc(r.nick)+'</span><b>'+r.pts+'</b></div>'});
   if(b.me&&!b.top.some(function(r){return r.me}))h+='<div class="row me"><span class="n">'+b.me.rank+'</span><span>'+ins(me().rank[2])+' 나</span><b>'+b.me.pts+'</b></div>'}
  show(h+'</div><button class="go red" type="button" data-go="#/cases">사건 목록</button>'+foot())})}
 function foot(){return '<div class="foot2"><button type="button" data-rules>운영 규칙</button><i>·</i><button type="button" data-privacy>개인정보 처리</button><i>·</i><a href="/">클리사 지오폴리틱스</a><i>·</i><a href="/play/">역사 게임</a><i>·</i><a href="/en/game/" hreflang="en" lang="en">English</a></div>'}
@@ -734,6 +743,8 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-rule
  if(t.hasAttribute('data-rules'))infoSheet('운영 규칙',rulesHtml());
  else infoSheet('개인정보 처리','<section><p>이 화면은 기록을 이어 가기 위해 이 브라우저에 무작위 식별 번호를 저장합니다. 서버에는 그 번호와 게임용 성명, 고른 가능성과 그 시각, 남긴 판단 근거·댓글·공감·팔로우만 저장하며 실명·이메일은 받지 않습니다. 판단 근거와 댓글, 팔로워·팔로잉 수는 다른 참여자에게 공개됩니다. 사건 알림을 켜면 알림을 받을 기기의 수신 주소와 시간대도 저장하며, 알림을 끄면 이를 지웁니다.</p></section>')});
 
+var _infoSheet0=infoSheet;infoSheet=function(t,h){if(t===PHT.privT&&h.indexOf(PHT.priv)<0)h=h.replace(/<\/p><\/section>\s*$/,' '+PHT.priv+'</p></section>');return _infoSheet0(t,h)};
+var _rules0=rulesHtml;rulesHtml=function(){return _rules0().replace(/(<h4>06[\s\S]*?)(<\/p><\/section>)/,'$1 '+PHT.rule+'$2')};
 /* ── 길잡이 ── */
 function render(){if(TYPING)TYPING.finish();document.querySelectorAll('.ov.sheet').forEach(function(e){e.remove()});var h=location.hash||'#/',m;
  if(h==='#/'||h==='#')return vTitle();if(h==='#/cases')return vCases();if(h==='#/id')return vId();if(h==='#/rank')return vRank();if((m=h.match(/^#\/u\/([a-f0-9]{12})$/)))return vUser(m[1]);
