@@ -51,7 +51,7 @@ function sfx(k){var c=ac();if(!c)return;var t=c.currentTime,out=c.destination;
  if(k==='promo'){osc(c,'sine',70,40,t,.9,.8,out);[392,523,659,784].forEach(function(f,i){osc(c,'triangle',f,0,t+.35+i*.12,.5,.13,out)});[523,659,784].forEach(function(f){osc(c,'triangle',f,0,t+.95,1.6,.1,out)});return}
 }
 
-var BGM=true,BV=.22,MUS=['/play/1962/audio/east.mp3','/play/1962/audio/uneasy.mp3','/play/1962/audio/un.mp3','/play/1962/audio/west.mp3','/game/audio/finalcount.mp3','/game/audio/finaltick.mp3','/game/audio/fourmotif.mp3'],CUR=null;
+var BGM=true,BV=.22,MUS=['/play/1962/audio/east.mp3','/play/1962/audio/uneasy.mp3','/play/1962/audio/un.mp3','/play/1962/audio/west.mp3','/game/audio/calculated.mp3','/game/audio/finalcount.mp3','/game/audio/finaltick.mp3','/game/audio/fourmotif.mp3'],CUR=null;
 function fadeTo(a,v,ms,done){var s=a.volume,t0=performance.now();(function st(){var k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,s+(v-s)*k));if(k<1)requestAnimationFrame(st);else if(done)done()})()}
 function playNext(){var i=((+(store('clisa_game_track')||-1))+1)%MUS.length;store('clisa_game_track',String(i));var a=new Audio(MUS[i]);a.preload='auto';a.volume=0;var old=CUR;CUR=a;
  a.addEventListener('timeupdate',function(){if(CUR===a&&!a._x&&a.duration&&a.duration-a.currentTime<3){a._x=1;playNext()}});a.addEventListener('ended',function(){if(CUR===a)playNext()});a.onerror=function(){if(CUR===a&&!a._e){a._e=1;setTimeout(function(){if(CUR===a)playNext()},500)}};

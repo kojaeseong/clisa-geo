@@ -46,7 +46,7 @@ function sfx(k){var c=ac();if(!c)return;var t=c.currentTime,out=c.destination;
 }
 /* 배경음(2026-12-01 고침): 화면과 상관없이 한 목록을 차례로 이어 재생(역사 게임과 같은 방식). 끝나기 3초 전부터 다음 곡을 겹쳐 넣고,
    다음에 다시 들어오면 지난번 다음 곡부터. 곡: 1962 Deep Waters·Uneasy Motif·The Long Wait·Controlled Unease, 새 곡 The Final Count·The Final Tick·The Four-Note Motif(2026-12-01 추가) */
-var BGM=true,BV=.22,MUS=['/play/1962/audio/east.mp3','/play/1962/audio/uneasy.mp3','/play/1962/audio/un.mp3','/play/1962/audio/west.mp3','/game/audio/finalcount.mp3','/game/audio/finaltick.mp3','/game/audio/fourmotif.mp3'],CUR=null;
+var BGM=true,BV=.22,MUS=['/play/1962/audio/east.mp3','/play/1962/audio/uneasy.mp3','/play/1962/audio/un.mp3','/play/1962/audio/west.mp3','/game/audio/calculated.mp3','/game/audio/finalcount.mp3','/game/audio/finaltick.mp3','/game/audio/fourmotif.mp3'],CUR=null;
 function fadeTo(a,v,ms,done){var s=a.volume,t0=performance.now();(function st(){var k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,s+(v-s)*k));if(k<1)requestAnimationFrame(st);else if(done)done()})()}
 function playNext(){var i=((+(store('clisa_game_track')||-1))+1)%MUS.length;store('clisa_game_track',String(i));var a=new Audio(MUS[i]);a.preload='auto';a.volume=0;var old=CUR;CUR=a;
  a.addEventListener('timeupdate',function(){if(CUR===a&&!a._x&&a.duration&&a.duration-a.currentTime<3){a._x=1;playNext()}});a.addEventListener('ended',function(){if(CUR===a)playNext()});a.onerror=function(){if(CUR===a&&!a._e){a._e=1;setTimeout(function(){if(CUR===a)playNext()},500)}};
