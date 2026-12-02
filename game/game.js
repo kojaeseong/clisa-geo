@@ -92,6 +92,10 @@ function wire(){app.querySelectorAll('[data-go]').forEach(function(b){b.onclick=
 function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('show')},2200)}
 function show(html,cls){app.innerHTML='<div class="scr '+(cls||'')+'">'+html+'</div>';wire();window.scrollTo(0,0)}
 function caseById(id){for(var i=0;i<D.cases.length;i++)if(D.cases[i].id===id)return D.cases[i]}
+/* 번호 순서: 속보 먼저, 그다음 사건 파일, 각각 번호 순 */
+function noKey(id){var c=caseById(id)||{},m=String(c.no||'').match(/(\d+)/);return [c.flash?0:1,m?+m[1]:999]}
+function byNo(a,b){var x=noKey(a.id),y=noKey(b.id);return x[0]-y[0]||x[1]-y[1]}
+function caseShut(c){var it=ST[c.id]||{};return it.outcome===0||it.outcome===1||!!(it.state&&it.state!=='open')}
 function readSet(id){try{return JSON.parse(store('clisa_game_read_'+id)||'[]')}catch(e){return[]}}
 function markRead(id,k){var r=readSet(id);if(r.indexOf(k)<0){r.push(k);store('clisa_game_read_'+id,JSON.stringify(r))}}
 function newCount(c){return c.clues.filter(function(x){return x.d>LASTSEEN}).length}
@@ -169,9 +173,9 @@ function vFlash(c){var it=ST[c.id]||{};if(it.state&&it.state!=='open'){location.
 
 /* ── 화면: 사건 목록 ── */
 function vCases(){var h=bar('#/')+'<div class="sec-h">사건 파일</div><div class="sec-s">매주 월요일 정기 하달 · 큰 사건이 생기면 긴급 하달 · 수시로 속보 하달</div><div id="astrip"></div>',wk=null;
- var cs=D.cases.slice().sort(function(a,b){return (b.issued||'')<(a.issued||'')?-1:(b.issued||'')>(a.issued||'')?1:(a.due<b.due?-1:a.due>b.due?1:0)});
+ var cs=D.cases.slice().sort(function(a,b){return (caseShut(a)?1:0)-(caseShut(b)?1:0)||byNo(a,b)});
  cs.forEach(function(c){var it=ST[c.id]||{},st='',cls='',nc=newCount(c),open=!it.state||it.state==='open';
-  if(c.issued!==wk){wk=c.issued;h+=c.flash?'<div class="wk urg">속보 하달 · '+kst(c.issued)+'</div>':c.urgent?'<div class="wk urg">긴급 하달 · '+kst(c.issued)+'</div>':'<div class="wk">'+esc(c.wkTxt||'')+' 하달 · '+kmd(c.issued)+'</div>'}
+  var g=caseShut(c)?'x':c.flash?'f':'c';if(g!==wk){wk=g;h+=g==='f'?'<div class="wk urg">속보</div>':g==='c'?'<div class="wk">사건 파일</div>':'<div class="wk">마감된 사건</div>'}
   if(it.outcome===0||it.outcome===1){if(it.mine&&it.mine.void){st='점수 제외';cls='ink'}else if(it.mine&&it.mine.pts!=null){st=(it.mine.pts>0?'+':it.mine.pts<0?'−':'')+Math.abs(it.mine.pts)+'점';cls=it.mine.pts>0?'green':''}else if(it.mine){st='종결';cls='ink'}else{st='종결';cls='ink'}}
   else if(it.mine&&it.mine.void){st='점수 제외';cls='ink'}else if(it.mine){st=cutOn(it)?'조기 마감':open?'보고':'마감';cls='blue'}else if(it.state&&it.state!=='open'){st=cutOn(it)?'조기 마감':'마감';cls='ink'}
   if(it.miss){st='미보고';cls=''}
@@ -551,7 +555,7 @@ function vUser(pid){if(MYP&&MYP.pid===pid){location.replace('#/id');return}var U
  '<div class="pact one"><button class="go'+(U.fol?'':' red')+'" type="button" id="ufb">'+(U.fol?'팔로우 취소':'팔로우')+'</button></div></div>'+
  '<div class="pstat"><div><b>'+(U.pts||0).toLocaleString()+'</b><span>누적 점수</span></div><div><b>'+rk+'</b><span>'+(U.board&&U.board.rank?'전체 '+U.board.of.toLocaleString()+'명 가운데':'첫 결과가 나온 뒤 집계')+'</span></div><div><b>'+rows.filter(function(r){return r.mine}).length+'</b><span>볼 수 있는 보고</span></div><div><b>'+(res.length?hits+'/'+res.length:'—')+'</b><span>맞힌 사건</span></div></div></div>'+
  '<div class="pfh">근무 기록<span>'+rows.length+'건</span></div>'+(U.hidden?'<div class="lockn">진행 중인 사건 '+U.hidden+'건의 판단은 그 사건에 판단을 보고하면 볼 수 있습니다.</div>':'')+
- (rows.length?rows.map(function(r){return postHtml(r,U.nick)}).join(''):'<div class="pcard pempty">볼 수 있는 기록이 없습니다.</div>')+foot();
+ (rows.length?rows.slice().sort(byNo).map(function(r){return postHtml(r,U.nick)}).join(''):'<div class="pcard pempty">볼 수 있는 기록이 없습니다.</div>')+foot();
  show(h);var fb=document.getElementById('ufb');fb.onclick=function(){var on=!U.fol;fb.disabled=true;api('/follow',{uid:UID,t:pid,on:on?1:0}).then(function(j){fb.disabled=false;if(!j.ok){toast(j.msg||'팔로우를 처리하지 못했습니다. 다시 시도해 주십시오.');return}U.fol=j.fol;U.followers=j.followers;MYP=null;sfx(j.fol?'stamp':'click');toast(j.fol?'팔로우했습니다':'팔로우를 취소했습니다');vUser(pid)})};
  if(Date.now()-U.t>60e3){delete UPC[pid]}}
 
@@ -645,7 +649,7 @@ function vId(){var m=me(),rows=myRows(),mineR=rows.filter(function(r){return r.m
  authBox()+'<button class="go pshare" type="button" id="psh">내 기록 카드 보내기</button>'+
  '<section class="pcard"><h3>승진</h3>'+promoBox(m)+'</section>'+
  '<section class="pcard"><h3>점수 추이</h3>'+profChart(rows)+'</section>'+
- '<div class="pfh">근무 기록<span>'+rows.length+'건</span></div>'+(rows.length?rows.map(function(r){return postHtml(r)}).join(''):'<div class="pcard pempty">아직 보고한 사건이 없습니다. 사건 목록에서 첫 판단을 보고해 주십시오.</div>')+
+ '<div class="pfh">근무 기록<span>'+rows.length+'건</span></div>'+(rows.length?rows.slice().sort(byNo).map(function(r){return postHtml(r)}).join(''):'<div class="pcard pempty">아직 보고한 사건이 없습니다. 사건 목록에서 첫 판단을 보고해 주십시오.</div>')+
  '<section class="pcard"><h3>설정</h3>'+pushBox()+(PHOTO?'<div class="pset"><button class="ghost" type="button" data-photodel>사진 지우기</button></div>':'')+'</section>'+foot();
  show(h);var mv=document.getElementById('mv');if(mv)mv.onclick=moveSheet;authUi();pushUi(false);fillTrack();nickUi();app.querySelectorAll('[data-fl]').forEach(function(b){b.onclick=function(){followSheet(b.dataset.fl)}});var ps=document.getElementById('psh');if(ps)ps.onclick=profShare;
  app.querySelectorAll('.post[data-go]').forEach(function(e){e.onkeydown=function(k){if(k.key==='Enter')location.hash=e.dataset.go}});

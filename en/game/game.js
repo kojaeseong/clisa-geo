@@ -97,6 +97,10 @@ function wire(){app.querySelectorAll('[data-go]').forEach(function(b){b.onclick=
 function toast(t){var e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('show')},2200)}
 function show(html,cls){app.innerHTML='<div class="scr '+(cls||'')+'">'+html+'</div>';wire();window.scrollTo(0,0)}
 function caseById(id){for(var i=0;i<D.cases.length;i++)if(D.cases[i].id===id)return D.cases[i]}
+
+function noKey(id){var c=caseById(id)||{},m=String(c.no||'').match(/(\d+)/);return [c.flash?0:1,m?+m[1]:999]}
+function byNo(a,b){var x=noKey(a.id),y=noKey(b.id);return x[0]-y[0]||x[1]-y[1]}
+function caseShut(c){var it=ST[c.id]||{};return it.outcome===0||it.outcome===1||!!(it.state&&it.state!=='open')}
 function readSet(id){try{return JSON.parse(store('clisa_game_read_'+id)||'[]')}catch(e){return[]}}
 function markRead(id,k){var r=readSet(id);if(r.indexOf(k)<0){r.push(k);store('clisa_game_read_'+id,JSON.stringify(r))}}
 function newCount(c){return c.clues.filter(function(x){return x.d>LASTSEEN}).length}
@@ -176,9 +180,9 @@ function vFlash(c){var it=ST[c.id]||{};if(it.state&&it.state!=='open'){location.
 
 
 function vCases(){var h=bar('#/')+'<div class="sec-h">Case files</div><div class="sec-s">New cases every Monday · urgent cases when big news breaks · flash cases as events unfold</div><div id="astrip"></div>',wk=null;
- var cs=D.cases.slice().sort(function(a,b){return (b.issued||'')<(a.issued||'')?-1:(b.issued||'')>(a.issued||'')?1:(a.due<b.due?-1:a.due>b.due?1:0)});
+ var cs=D.cases.slice().sort(function(a,b){return (caseShut(a)?1:0)-(caseShut(b)?1:0)||byNo(a,b)});
  cs.forEach(function(c){var it=ST[c.id]||{},st='',cls='',nc=newCount(c),open=!it.state||it.state==='open';
-  if(c.issued!==wk){wk=c.issued;h+=c.flash?'<div class="wk urg">Flash · Issued '+kst(c.issued)+'</div>':c.urgent?'<div class="wk urg">Urgent · Issued '+kst(c.issued)+'</div>':'<div class="wk">'+esc(c.wkTxt||'')+' · Issued '+kmd(c.issued)+'</div>'}
+  var g=caseShut(c)?'x':c.flash?'f':'c';if(g!==wk){wk=g;h+=g==='f'?'<div class="wk urg">Flash</div>':g==='c'?'<div class="wk">Case files</div>':'<div class="wk">Closed</div>'}
   if(it.outcome===0||it.outcome===1){if(it.mine&&it.mine.void){st='Not scored';cls='ink'}else if(it.mine&&it.mine.pts!=null){st=(it.mine.pts>0?'+':it.mine.pts<0?'−':'')+Math.abs(it.mine.pts)+' pts';cls=it.mine.pts>0?'green':''}else if(it.mine){st='Closed';cls='ink'}else{st='Closed';cls='ink'}}
   else if(it.mine&&it.mine.void){st='Not scored';cls='ink'}else if(it.mine){st=cutOn(it)?'Closed early':open?'Filed':'Closed';cls='blue'}else if(it.state&&it.state!=='open'){st=cutOn(it)?'Closed early':'Closed';cls='ink'}
   if(it.miss){st='Missed';cls=''}
@@ -556,7 +560,7 @@ function vUser(pid){if(MYP&&MYP.pid===pid){location.replace('#/id');return}var U
  '<div class="pact one"><button class="go'+(U.fol?'':' red')+'" type="button" id="ufb">'+(U.fol?'Unfollow':'Follow')+'</button></div></div>'+
  '<div class="pstat"><div><b>'+n0(U.pts||0)+'</b><span>Total points</span></div><div><b>'+rk+'</b><span>'+(U.board&&U.board.rank?'of '+n0(U.board.of)+' analysts':'Ranked after the first outcome')+'</span></div><div><b>'+rows.filter(function(r){return r.mine}).length+'</b><span>Visible reports</span></div><div><b>'+(res.length?hits+'/'+res.length:'—')+'</b><span>Called right</span></div></div></div>'+
  '<div class="pfh">Service record<span>'+rows.length+'</span></div>'+(U.hidden?'<div class="lockn">'+(U.hidden===1?'Their assessment on 1 open case is':'Their assessments on '+U.hidden+' open cases are')+' hidden until you file on '+(U.hidden===1?'that case':'those cases')+'.</div>':'')+
- (rows.length?rows.map(function(r){return postHtml(r,U.nick)}).join(''):'<div class="pcard pempty">Nothing to show yet.</div>')+foot();
+ (rows.length?rows.slice().sort(byNo).map(function(r){return postHtml(r,U.nick)}).join(''):'<div class="pcard pempty">Nothing to show yet.</div>')+foot();
  show(h);var fb=document.getElementById('ufb');fb.onclick=function(){var on=!U.fol;fb.disabled=true;api('/follow',{uid:UID,t:pid,on:on?1:0}).then(function(j){fb.disabled=false;if(!j.ok){toast(j.msg||'Couldn’t update follow. Please try again.');return}U.fol=j.fol;U.followers=j.followers;MYP=null;sfx(j.fol?'stamp':'click');toast(j.fol?'Following':'Unfollowed');vUser(pid)})};
  if(Date.now()-U.t>60e3){delete UPC[pid]}}
 
@@ -650,7 +654,7 @@ function vId(){var m=me(),rows=myRows(),mineR=rows.filter(function(r){return r.m
  authBox()+'<button class="go pshare" type="button" id="psh">Share my record card</button>'+
  '<section class="pcard"><h3>Promotion</h3>'+promoBox(m)+'</section>'+
  '<section class="pcard"><h3>Score history</h3>'+profChart(rows)+'</section>'+
- '<div class="pfh">Service record<span>'+rows.length+'</span></div>'+(rows.length?rows.map(function(r){return postHtml(r)}).join(''):'<div class="pcard pempty">You haven’t filed on any case yet. Pick one from the case files to get started.</div>')+
+ '<div class="pfh">Service record<span>'+rows.length+'</span></div>'+(rows.length?rows.slice().sort(byNo).map(function(r){return postHtml(r)}).join(''):'<div class="pcard pempty">You haven’t filed on any case yet. Pick one from the case files to get started.</div>')+
  '<section class="pcard"><h3>Settings</h3>'+pushBox()+(PHOTO?'<div class="pset"><button class="ghost" type="button" data-photodel>Remove photo</button></div>':'')+'</section>'+foot();
  show(h);var mv=document.getElementById('mv');if(mv)mv.onclick=moveSheet;authUi();pushUi(false);fillTrack();nickUi();app.querySelectorAll('[data-fl]').forEach(function(b){b.onclick=function(){followSheet(b.dataset.fl)}});var ps=document.getElementById('psh');if(ps)ps.onclick=profShare;
  app.querySelectorAll('.post[data-go]').forEach(function(e){e.onkeydown=function(k){if(k.key==='Enter')location.hash=e.dataset.go}});
