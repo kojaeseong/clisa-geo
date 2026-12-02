@@ -645,7 +645,7 @@ function vId(){var m=me(),rows=myRows(),mineR=rows.filter(function(r){return r.m
  authBox()+'<button class="go pshare" type="button" id="psh">내 기록 카드 보내기</button>'+
  '<section class="pcard"><h3>승진</h3>'+promoBox(m)+'</section>'+
  '<section class="pcard"><h3>점수 추이</h3>'+profChart(rows)+'</section>'+
- '<div class="pfh">근무 기록<span>'+rows.length+'건</span></div>'+(rows.length?rows.map(postHtml).join(''):'<div class="pcard pempty">아직 보고한 사건이 없습니다. 사건 목록에서 첫 판단을 보고해 주십시오.</div>')+
+ '<div class="pfh">근무 기록<span>'+rows.length+'건</span></div>'+(rows.length?rows.map(function(r){return postHtml(r)}).join(''):'<div class="pcard pempty">아직 보고한 사건이 없습니다. 사건 목록에서 첫 판단을 보고해 주십시오.</div>')+
  '<section class="pcard"><h3>설정</h3>'+pushBox()+(PHOTO?'<div class="pset"><button class="ghost" type="button" data-photodel>사진 지우기</button></div>':'')+'</section>'+foot();
  show(h);var mv=document.getElementById('mv');if(mv)mv.onclick=moveSheet;authUi();pushUi(false);fillTrack();nickUi();app.querySelectorAll('[data-fl]').forEach(function(b){b.onclick=function(){followSheet(b.dataset.fl)}});var ps=document.getElementById('psh');if(ps)ps.onclick=profShare;
  app.querySelectorAll('.post[data-go]').forEach(function(e){e.onkeydown=function(k){if(k.key==='Enter')location.hash=e.dataset.go}});

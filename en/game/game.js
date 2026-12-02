@@ -650,7 +650,7 @@ function vId(){var m=me(),rows=myRows(),mineR=rows.filter(function(r){return r.m
  authBox()+'<button class="go pshare" type="button" id="psh">Share my record card</button>'+
  '<section class="pcard"><h3>Promotion</h3>'+promoBox(m)+'</section>'+
  '<section class="pcard"><h3>Score history</h3>'+profChart(rows)+'</section>'+
- '<div class="pfh">Service record<span>'+rows.length+'</span></div>'+(rows.length?rows.map(postHtml).join(''):'<div class="pcard pempty">You haven’t filed on any case yet. Pick one from the case files to get started.</div>')+
+ '<div class="pfh">Service record<span>'+rows.length+'</span></div>'+(rows.length?rows.map(function(r){return postHtml(r)}).join(''):'<div class="pcard pempty">You haven’t filed on any case yet. Pick one from the case files to get started.</div>')+
  '<section class="pcard"><h3>Settings</h3>'+pushBox()+(PHOTO?'<div class="pset"><button class="ghost" type="button" data-photodel>Remove photo</button></div>':'')+'</section>'+foot();
  show(h);var mv=document.getElementById('mv');if(mv)mv.onclick=moveSheet;authUi();pushUi(false);fillTrack();nickUi();app.querySelectorAll('[data-fl]').forEach(function(b){b.onclick=function(){followSheet(b.dataset.fl)}});var ps=document.getElementById('psh');if(ps)ps.onclick=profShare;
  app.querySelectorAll('.post[data-go]').forEach(function(e){e.onkeydown=function(k){if(k.key==='Enter')location.hash=e.dataset.go}});
