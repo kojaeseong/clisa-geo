@@ -71,7 +71,8 @@ app.addEventListener('click',function(e){if(TYPING&&!e.target.closest('button'))
 
 function api(path,body){var q=body?'':(path.indexOf('?')>0?'&':'?')+'uid='+UID+'&season='+SEASON+'&lang=en';if(body&&!body.lang)body.lang='en';
  return fetch(API+path+q,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{}).then(function(r){return r.json().catch(function(){return{ok:false}}).then(function(j){if(!r.ok&&!j.msg)j.msg='Couldn’t reach the server. Please try again in a moment.';return j})}).catch(function(){return{ok:false,msg:'Couldn’t reach the server. Please try again in a moment.'}})}
-function loadState(){return api('/state').then(function(j){if(j.ok){(j.items||[]).forEach(function(it){ST[it.id]=it});if(j.me)ME=j.me;phPull()}return j})}
+function loadState(){return api('/state').then(function(j){if(j.ok){(j.items||[]).forEach(function(it){ST[it.id]=it});if(j.me)ME=j.me;SGS=j.sg||null;phPull()}return j})}
+var SGS=null;
 function loadBoard(){return api('/board').then(function(j){if(j.ok){BOARD=j;if(j.career)ME=j.career}return j})}
 
 
@@ -811,13 +812,14 @@ function rpHook(){var m=/^#\/c\/([a-z0-9]+)(\/r)?/.exec(location.hash||'');if(!m
  var me2=document.getElementById('mend');if(me2&&window.MutationObserver)new MutationObserver(function(){rpSwap(me2,id)}).observe(me2,{childList:true})}
 var _show1=show;show=function(h,c){_show1(h,c);try{rpHook()}catch(e){}};
 
-var SGOK={t:'The question you suggested has been issued as a new case.',x:'Close'};
-function sgOk(){if(!NICK||!D||!D.cases)return;var h=location.hash||'';
- D.cases.forEach(function(c){var it=ST[c.id]||{};if(it.by&&it.by===NICK&&h.indexOf('#/c/'+c.id)===0)store('woi_sgok_'+c.id,'1')});
+var SGOK={t:'The question you suggested has been issued as a new case.',x:'Close',w:function(n){return n===1?'We’re still reviewing the other question you suggested.':'We’re still reviewing the other '+(['','one','two','three','four','five','six','seven','eight','nine'][n]||n)+' questions you suggested.'}};
+function sgMine(c){var it=ST[c.id]||{};return (SGS&&SGS.a&&SGS.a.indexOf(c.id)>=0)||!!(NICK&&it.by&&it.by===NICK)}
+function sgOk(){if(!D||!D.cases)return;var h=location.hash||'';
+ D.cases.forEach(function(c){if(sgMine(c)&&h.indexOf('#/c/'+c.id)===0)store('woi_sgok_'+c.id,'1')});
  if(document.getElementById('sgok'))return;
- var c=D.cases.filter(function(c){var it=ST[c.id]||{};return it.by&&it.by===NICK&&!store('woi_sgok_'+c.id)})[0];if(!c)return;
+ var c=D.cases.filter(function(c){return sgMine(c)&&!store('woi_sgok_'+c.id)})[0];if(!c)return;
  var e=document.createElement('div');e.className='sgok';e.id='sgok';e.setAttribute('role','status');
- e.innerHTML='<button type="button" class="x" aria-label="'+SGOK.x+'">✕</button><b>'+SGOK.t+'</b><span class="q">'+esc(c.q)+'</span>';
+ e.innerHTML='<button type="button" class="x" aria-label="'+SGOK.x+'">✕</button><b>'+SGOK.t+'</b><span class="q">'+esc(c.q)+'</span>'+(SGS&&SGS.w>0?'<span class="w">'+SGOK.w(SGS.w)+'</span>':'');
  var f=app.firstElementChild;if(f&&f.nextSibling)app.insertBefore(e,f.nextSibling);else app.insertBefore(e,app.firstChild);
  e.onclick=function(ev){store('woi_sgok_'+c.id,'1');e.remove();if(ev.target&&ev.target.classList.contains('x')){sfx('click');return}sfx('page');location.hash='#/c/'+c.id};sfx('stamp')}
 var _show2=show;show=function(h,c){_show2(h,c);try{sgOk()}catch(e){}};

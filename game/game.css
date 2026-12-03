@@ -875,3 +875,4 @@ body{background-color:#11161F;background-image:radial-gradient(900px 420px at 50
 .sgok .x{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;background:transparent;color:var(--kraft-ink);font:600 16px var(--sans);cursor:pointer}
 @keyframes sgokin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.sgok{animation:none}}
+.sgok .w{display:block;margin-top:8px;font:600 13px/1.5 var(--sans);color:var(--red)}
