@@ -758,6 +758,26 @@ function render(){if(TYPING)TYPING.finish();document.querySelectorAll('.ov.sheet
 window.addEventListener('hashchange',function(){sfx('page');render();if(SND.on&&!CUR)bgm()});
 document.addEventListener('pointerdown',function f(){if(SND.on)bgm();document.removeEventListener('pointerdown',f)},{once:true});
 
+
+var SGT={btn:'Suggest a question',lead:'Suggest a new question about world affairs. If it’s adopted, we’ll issue it as a new case and credit you by name in the case file.',q:'Question',qh:'A one-sentence question that can be answered yes or no',qp:'Will Russia and Ukraine sign a ceasefire by March 31, 2027?',due:'Deadline',src:'Where to check the outcome',srcp:'e.g., government statements, major wire service reports',send:'Send suggestion',done:'We’ve received your suggestion. If it’s adopted, we’ll send you an alert.',by:function(n){return 'Suggested by Analyst '+n},need:'Please fill in the question, the deadline and where to check the outcome.',fail:'Please try again in a moment.',priv:'Anything you send through the question suggestion box is used only to review it for adoption and to build case files.'};
+function sgDay(n){var d=new Date(Date.now()+9*3600e3+n*864e5);return d.toISOString().slice(0,10)}
+function sgBox(){return '<section class="sgbox" id="sgbox"><button class="ghost" type="button" id="sgopen">'+SGT.btn+'</button><p class="sglead">'+SGT.lead+'</p>'+
+ '<form id="sgf" hidden novalidate><label><b>'+SGT.q+'</b><small>'+SGT.qh+'</small><textarea name="q" rows="3" maxlength="200" placeholder="'+esc(SGT.qp)+'"></textarea></label>'+
+ '<label><b>'+SGT.due+'</b><input name="due" type="date" min="'+sgDay(7)+'" max="'+sgDay(365)+'"></label>'+
+ '<label><b>'+SGT.src+'</b><input name="src" type="text" maxlength="200" placeholder="'+esc(SGT.srcp)+'"></label>'+
+ '<input name="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="sghp"><button class="go" type="submit">'+SGT.send+'</button></form><p class="sgdone" hidden>'+SGT.done+'</p></section>'}
+function sgHook(){var h=location.hash||'',m=/^#\/c\/([^\/]+)/.exec(h);
+ if(/^#\/cases/.test(h)){var f=app.querySelector('.foot2');if(f&&!app.querySelector('#sgbox'))f.insertAdjacentHTML('beforebegin',sgBox());
+  [].forEach.call(app.querySelectorAll('.folder[data-go]'),function(b){var id=(/#\/c\/([^\/]+)/.exec(b.getAttribute('data-go'))||[])[1],it=id&&ST[id];if(it&&it.by){var mt=b.querySelector('.meta');if(mt&&!mt.querySelector('.sgby'))mt.insertAdjacentHTML('beforeend','<span class="sgby">'+esc(SGT.by(it.by))+'</span>')}})}
+ else if(m&&ST[m[1]]&&ST[m[1]].by){var q=app.querySelector('.case-q');if(q&&!app.querySelector('.sgby'))q.insertAdjacentHTML('afterend','<div class="sgby sgbyc">'+esc(SGT.by(ST[m[1]].by))+'</div>')}}
+var _show0=show;show=function(h,c){_show0(h,c);try{sgHook()}catch(e){}};
+document.addEventListener('click',function(e){if(e.target&&e.target.id==='sgopen'){var f=document.getElementById('sgf');if(f){f.hidden=!f.hidden;if(!f.hidden)f.q.focus()}}});
+document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='sgf')return;e.preventDefault();
+ var q=f.q.value.trim(),due=f.due.value,src=f.src.value.trim();if(q.length<10||!due||src.length<2){toast(SGT.need);return}
+ var b=f.querySelector('button[type=submit]');b.disabled=true;
+ api('/sugg',{uid:UID,q:q,due:due,src:src,hp:f.hp.value,lang:LANG}).then(function(j){b.disabled=false;if(j&&j.ok){f.hidden=true;var d=document.querySelector('#sgbox .sgdone');if(d)d.hidden=false;var o=document.getElementById('sgopen');if(o)o.hidden=true;sfx('stamp')}else toast((j&&j.msg)||SGT.fail)},function(){b.disabled=false;toast(SGT.fail)})});
+var _infoSheet1=infoSheet;infoSheet=function(t,h){if(t===PHT.privT&&h.indexOf(SGT.priv)<0)h=h.replace(/<\/p><\/section>\s*$/,' '+SGT.priv+'</p></section>');return _infoSheet1(t,h)};
+
 if(!location.hash&&window.GAME_START){try{history.replaceState(null,'',location.pathname+location.search+window.GAME_START)}catch(e){location.hash=window.GAME_START}}
 app.innerHTML='<div style="padding:60px 0;text-align:center;font:500 13px var(--mono);letter-spacing:.1em">LOADING FILES…</div>';
 Promise.all([fetch(DATA,{cache:'no-cache'}).then(function(r){return r.json()}),loadState(),fetch('/en/data/links.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch(REFP,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})]).then(function(a){D=a[0];LK=a[2];REF=a[3];mergeFlash();

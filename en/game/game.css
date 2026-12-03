@@ -851,6 +851,22 @@ body{background-color:#11161F;background-image:radial-gradient(900px 420px at 50
 /* 설정 칸의 앱 설치 단추(2026-12-03) */
 .pcard>#inst{display:block;width:100%;margin:12px 0 0;color:var(--kraft-ink);border-color:var(--kraft-line);background:var(--kraft-2);border-radius:8px;min-height:44px;font-size:14px}
 .pcard>#inst[hidden]{display:none}
+/* 질문 제안함(2026-12-03) */
+.sgbox{margin:40px 0 8px;background:var(--kraft-doc);border-radius:12px;padding:16px;box-shadow:0 4px 12px rgba(0,0,0,.28);color:var(--kraft-ink)}
+.sgbox #sgopen{display:block;width:100%;margin:0;color:var(--kraft-ink);border-color:var(--kraft-line);background:var(--kraft-2);border-radius:8px;min-height:44px;font-size:15px;font-weight:700}
+.sgbox #sgopen[hidden]{display:none}
+.sgbox .sglead{margin:10px 0 0;font:500 13.5px/1.65 var(--sans);color:var(--kraft-ink)}
+.sgbox form{margin-top:12px;display:grid;gap:12px}
+.sgbox form[hidden]{display:none}
+.sgbox label{display:grid;gap:4px;font:600 13px var(--sans);color:var(--kraft-ink)}
+.sgbox label small{font:500 12px var(--sans);opacity:.8}
+.sgbox textarea,.sgbox input{width:100%;box-sizing:border-box;font:500 15px/1.5 var(--sans);padding:10px 12px;border:1.5px solid var(--kraft-line);border-radius:8px;background:#FBF7EE;color:#1a1a1a}
+.sgbox .sghp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.sgbox .go{margin:0}
+.sgbox .sgdone{margin:12px 0 0;font:600 14px/1.6 var(--sans);color:var(--kraft-ink)}
+.sgbox .sgdone[hidden]{display:none}
+.folder .meta .sgby{color:var(--ink-2)}
+.sgbyc{margin:8px 0 0;font:500 12.5px var(--mono);letter-spacing:.04em;color:var(--gold)}
 /* English edition overrides */
 .card.read::after{content:"READ"}
 .ins{letter-spacing:0;font-weight:700}
