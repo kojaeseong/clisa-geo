@@ -269,8 +269,8 @@ function vMeet(c){var it=ST[c.id]||{};if(it.state&&it.state!=='open'){location.r
   end.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){location.hash=b.dataset.go}})}
  function add(instant){var v=V[k],w=document.createElement('div');w.innerHTML=vh(v);var d=w.firstChild;box.appendChild(d);var t=d.querySelector('.mt');k++;
   var after=function(){if(k<V.length){nx.innerHTML='<button class="go mnx" type="button">다음 발언 듣기 ('+k+'/'+V.length+')</button><button class="mskip" type="button">남은 발언 한꺼번에 보기</button>';nx.querySelector('.mnx').onclick=function(){sfx('flip');add()};nx.querySelector('.mskip').onclick=all}else fin()};
-  var vt=adr(v.t);if(instant){t.textContent=vt;after()}else{nx.innerHTML='<button class="mskip" type="button">건너뛰기</button>';nx.querySelector('.mskip').onclick=function(){if(TYPING)TYPING.finish()};typeIn(t,vt,70,after);if(k>1)d.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}}
- function all(){if(TYPING)TYPING.finish();while(k<V.length)add(true)}
+  var vt=adr(v.t);if(instant){t.textContent=vt;after()}else{nx.innerHTML='<button class="mskip" type="button">건너뛰기</button>';nx.querySelector('.mskip').onclick=function(){voStop();if(TYPING)TYPING.finish()};voPlay(c.id,k-1);typeIn(t,vt,voCps(c.id,k-1,vt),after);if(k>1)d.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}}
+ function all(){voStop();if(TYPING)TYPING.finish();while(k<V.length)add(true)}
  if(seen)all();else add();sfx('page')}
 
 /* ── 화면: 자료 보드(카드) ── */
@@ -772,7 +772,16 @@ function evt(k){var key='woi_ev_'+k;try{if(sessionStorage.getItem(key))return;se
  try{fetch(API+'/ev',{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({uid:UID,ev:k,lang:LANG,ch:evCh()})}).catch(function(){})}catch(e){}}
 function evHook(){var h=location.hash||'';if(/^#\/c\/[^\/]+/.test(h))evt('case');if(/^#\/c\/[^\/]+\/p$/.test(h))evt('pick')}
 (function(){var f=!store('clisa_game_seen')&&!store('clisa_game_ev1');evt('visit');if(f){evt('first');store('clisa_game_ev1','1')}})();
-var _show0=show;show=function(h,c){_show0(h,c);try{sgHook()}catch(e){}try{evHook()}catch(e){}};
+/* ── 상황 회의 음성(2026-12-03 운영자 결재: 담당관마다 분명히 다른 목소리) ── 음성 목록(vo.json)이 있는 판(현재 영문판)에서만 소리를 켠 경우 발언마다 읽어 주고, 글자는 음성 길이에 맞춰 찍는다. 배경음악은 그동안 줄인다 */
+var VO=null,VA=null;try{fetch((location.pathname.indexOf('/en/')===0?'/en':'')+'/game/audio/meet/vo.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(j){VO=j}).catch(function(){})}catch(e){}
+function voGet(cid,i){return SND.on&&VO&&VO[cid]&&VO[cid][i]||null}
+function voCps(cid,i,txt){var v=voGet(cid,i);return v?Math.max(8,txt.length/Math.max(1,v.d-0.3)):70}
+function voDuck(on){if(typeof CUR!=='undefined'&&CUR){try{fadeTo(CUR,on?BV*0.35:BV,400)}catch(e){}}}
+function voStop(){if(VA){var a=VA;VA=null;try{a.pause()}catch(e){}voDuck(false)}}
+function voPlay(cid,i){voStop();var v=voGet(cid,i);if(!v)return;var a=new Audio(v.f);VA=a;voDuck(true);a.onended=function(){if(VA===a){VA=null;voDuck(false)}};var p=a.play();if(p&&p.catch)p.catch(function(){if(VA===a){VA=null;voDuck(false)}})}
+var _sfx0=sfx;sfx=function(k){if(k==='key'&&VA)return;return _sfx0.apply(this,arguments)};
+var _bgm0=bgm;bgm=function(){if(!SND.on)voStop();return _bgm0.apply(this,arguments)};
+var _show0=show;show=function(h,c){voStop();_show0(h,c);try{sgHook()}catch(e){}try{evHook()}catch(e){}};
 document.addEventListener('click',function(e){if(e.target&&e.target.id==='sgopen'){var f=document.getElementById('sgf');if(f){f.hidden=!f.hidden;if(!f.hidden)f.q.focus()}}});
 document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='sgf')return;e.preventDefault();
  var q=f.q.value.trim(),due=f.due.value,src=f.src.value.trim();if(q.length<10||!due||src.length<2){toast(SGT.need);return}
