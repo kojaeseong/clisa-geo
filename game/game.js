@@ -788,6 +788,24 @@ document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='sgf
  var b=f.querySelector('button[type=submit]');b.disabled=true;
  api('/sugg',{uid:UID,q:q,due:due,src:src,hp:f.hp.value,lang:LANG}).then(function(j){b.disabled=false;if(j&&j.ok){f.hidden=true;var d=document.querySelector('#sgbox .sgdone');if(d)d.hidden=false;var o=document.getElementById('sgopen');if(o)o.hidden=true;sfx('stamp')}else toast((j&&j.msg)||SGT.fail)},function(){b.disabled=false;toast(SGT.fail)})});
 var _infoSheet1=infoSheet;infoSheet=function(t,h){if(t===PHT.privT&&h.indexOf(SGT.priv)<0)h=h.replace(/<\/p><\/section>\s*$/,' '+SGT.priv+'</p></section>');return _infoSheet1(t,h)};
+/* ── 사건 처음부터 다시 보기(2026-12-04 운영자 결재) ── 결과 화면에서 상황 브리핑부터 다시 진행한다(상황 회의는 음성과 함께 처음부터). 보고 기록과 점수는 그대로 둔다.
+   마감된 사건도 다시 볼 수 있고, 그때는 판단 단추 자리에 결과 화면으로 돌아가는 단추를 둔다 */
+var RPT={btn:'사건 처음부터 다시 보기',back:'결과 화면으로 돌아가기'};
+var RPL={},RPON=null;try{RPL=JSON.parse(sessionStorage.getItem('woi_rpl')||'{}')||{}}catch(e){}
+function rpSave(){try{sessionStorage.setItem('woi_rpl',JSON.stringify(RPL))}catch(e){}}
+function rpShut(id){var it=ST[id]||{};return !!(it.state&&it.state!=='open')}
+var _render1=render;render=function(){var m=/^#\/c\/([a-z0-9]+)(?:\/(?:i|o|m|d)(?:\/\w+)?)?$/.exec(location.hash||''),it=m&&RPL[m[1]]&&rpShut(m[1])?ST[m[1]]:null,s;RPON=it?m[1]:null;
+ if(!it)return _render1();s=it.state;it.state='open';try{return _render1()}finally{it.state=s}};
+function rpSwap(root,id){root.querySelectorAll('[data-go$="/p"]').forEach(function(b){b.dataset.go='#/c/'+id+'/r';b.textContent=RPT.back;b.hidden=false})}
+function rpHook(){var m=/^#\/c\/([a-z0-9]+)(\/r)?/.exec(location.hash||'');if(!m||!caseById(m[1]))return;var id=m[1];
+ if(m[2]){if(document.getElementById('rpgo'))return;delete RPL[id];rpSave();
+  var navs=[].slice.call(app.querySelectorAll('.nav2')),dn=navs.filter(function(n){return n.querySelector('[data-go$="/d"]')})[0],last=navs[navs.length-1];if(!last)return;
+  var b=document.createElement('button');b.className='ghost';b.type='button';b.id='rpgo';b.textContent=RPT.btn;
+  b.onclick=function(){RPL[id]=1;rpSave();try{localStorage.removeItem('clisa_game_meet_'+id)}catch(e){}sfx('page');location.hash='#/c/'+id};
+  if(dn)dn.parentNode.insertBefore(b,dn.nextSibling);else last.parentNode.insertBefore(b,last);return}
+ if(!(RPL[id]&&(RPON===id||rpShut(id))))return;rpSwap(app,id);
+ var me2=document.getElementById('mend');if(me2&&window.MutationObserver)new MutationObserver(function(){rpSwap(me2,id)}).observe(me2,{childList:true})}
+var _show1=show;show=function(h,c){_show1(h,c);try{rpHook()}catch(e){}};
 
 if(!location.hash&&window.GAME_START){try{history.replaceState(null,'',location.pathname+location.search+window.GAME_START)}catch(e){location.hash=window.GAME_START}}
 app.innerHTML='<div style="padding:60px 0;text-align:center;font:500 13px var(--mono);letter-spacing:.1em">자료를 불러오는 중…</div>';

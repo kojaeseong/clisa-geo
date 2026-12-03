@@ -794,6 +794,23 @@ document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='sgf
  api('/sugg',{uid:UID,q:q,due:due,src:src,hp:f.hp.value,lang:LANG}).then(function(j){b.disabled=false;if(j&&j.ok){f.hidden=true;var d=document.querySelector('#sgbox .sgdone');if(d)d.hidden=false;var o=document.getElementById('sgopen');if(o)o.hidden=true;sfx('stamp')}else toast((j&&j.msg)||SGT.fail)},function(){b.disabled=false;toast(SGT.fail)})});
 var _infoSheet1=infoSheet;infoSheet=function(t,h){if(t===PHT.privT&&h.indexOf(SGT.priv)<0)h=h.replace(/<\/p><\/section>\s*$/,' '+SGT.priv+'</p></section>');return _infoSheet1(t,h)};
 
+var RPT={btn:'Replay this case from the start',back:'Back to results'};
+var RPL={},RPON=null;try{RPL=JSON.parse(sessionStorage.getItem('woi_rpl')||'{}')||{}}catch(e){}
+function rpSave(){try{sessionStorage.setItem('woi_rpl',JSON.stringify(RPL))}catch(e){}}
+function rpShut(id){var it=ST[id]||{};return !!(it.state&&it.state!=='open')}
+var _render1=render;render=function(){var m=/^#\/c\/([a-z0-9]+)(?:\/(?:i|o|m|d)(?:\/\w+)?)?$/.exec(location.hash||''),it=m&&RPL[m[1]]&&rpShut(m[1])?ST[m[1]]:null,s;RPON=it?m[1]:null;
+ if(!it)return _render1();s=it.state;it.state='open';try{return _render1()}finally{it.state=s}};
+function rpSwap(root,id){root.querySelectorAll('[data-go$="/p"]').forEach(function(b){b.dataset.go='#/c/'+id+'/r';b.textContent=RPT.back;b.hidden=false})}
+function rpHook(){var m=/^#\/c\/([a-z0-9]+)(\/r)?/.exec(location.hash||'');if(!m||!caseById(m[1]))return;var id=m[1];
+ if(m[2]){if(document.getElementById('rpgo'))return;delete RPL[id];rpSave();
+  var navs=[].slice.call(app.querySelectorAll('.nav2')),dn=navs.filter(function(n){return n.querySelector('[data-go$="/d"]')})[0],last=navs[navs.length-1];if(!last)return;
+  var b=document.createElement('button');b.className='ghost';b.type='button';b.id='rpgo';b.textContent=RPT.btn;
+  b.onclick=function(){RPL[id]=1;rpSave();try{localStorage.removeItem('clisa_game_meet_'+id)}catch(e){}sfx('page');location.hash='#/c/'+id};
+  if(dn)dn.parentNode.insertBefore(b,dn.nextSibling);else last.parentNode.insertBefore(b,last);return}
+ if(!(RPL[id]&&(RPON===id||rpShut(id))))return;rpSwap(app,id);
+ var me2=document.getElementById('mend');if(me2&&window.MutationObserver)new MutationObserver(function(){rpSwap(me2,id)}).observe(me2,{childList:true})}
+var _show1=show;show=function(h,c){_show1(h,c);try{rpHook()}catch(e){}};
+
 if(!location.hash&&window.GAME_START){try{history.replaceState(null,'',location.pathname+location.search+window.GAME_START)}catch(e){location.hash=window.GAME_START}}
 app.innerHTML='<div style="padding:60px 0;text-align:center;font:500 13px var(--mono);letter-spacing:.1em">LOADING FILES…</div>';
 Promise.all([fetch(DATA,{cache:'no-cache'}).then(function(r){return r.json()}),loadState(),fetch('/en/data/links.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch(REFP,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})]).then(function(a){D=a[0];LK=a[2];REF=a[3];mergeFlash();
