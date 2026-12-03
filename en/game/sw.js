@@ -1,6 +1,6 @@
 // World of Intelligence service worker (scope /en/game/). Network first for pages, cached copy when offline. Game server responses and music are never cached.
-const C='woien-20261204en1';
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/en/game/','/en/game/game.css?v=20261204en1','/en/game/game.js?v=20261204en1'])).then(()=>self.skipWaiting()))});
+const C='woien-20261204en2';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/en/game/','/en/game/game.css?v=20261204en2','/en/game/game.js?v=20261204en2'])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('woien-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||!u.pathname.startsWith('/en/game/')||u.pathname.includes('/audio/'))return;
  e.respondWith(fetch(e.request).then(r=>{if(r.ok&&!u.pathname.includes('/data/')){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('/en/game/'))))});

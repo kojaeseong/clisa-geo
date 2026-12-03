@@ -811,6 +811,27 @@ function rpHook(){var m=/^#\/c\/([a-z0-9]+)(\/r)?/.exec(location.hash||'');if(!m
  var me2=document.getElementById('mend');if(me2&&window.MutationObserver)new MutationObserver(function(){rpSwap(me2,id)}).observe(me2,{childList:true})}
 var _show1=show;show=function(h,c){_show1(h,c);try{rpHook()}catch(e){}};
 
+var SGOK={t:'The question you suggested has been issued as a new case.',x:'Close'};
+function sgOk(){if(!NICK||!D||!D.cases)return;var h=location.hash||'';
+ D.cases.forEach(function(c){var it=ST[c.id]||{};if(it.by&&it.by===NICK&&h.indexOf('#/c/'+c.id)===0)store('woi_sgok_'+c.id,'1')});
+ if(document.getElementById('sgok'))return;
+ var c=D.cases.filter(function(c){var it=ST[c.id]||{};return it.by&&it.by===NICK&&!store('woi_sgok_'+c.id)})[0];if(!c)return;
+ var e=document.createElement('div');e.className='sgok';e.id='sgok';e.setAttribute('role','status');
+ e.innerHTML='<button type="button" class="x" aria-label="'+SGOK.x+'">✕</button><b>'+SGOK.t+'</b><span class="q">'+esc(c.q)+'</span>';
+ var f=app.firstElementChild;if(f&&f.nextSibling)app.insertBefore(e,f.nextSibling);else app.insertBefore(e,app.firstChild);
+ e.onclick=function(ev){store('woi_sgok_'+c.id,'1');e.remove();if(ev.target&&ev.target.classList.contains('x')){sfx('click');return}sfx('page');location.hash='#/c/'+c.id};sfx('stamp')}
+var _show2=show;show=function(h,c){_show2(h,c);try{sgOk()}catch(e){}};
+var MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function sgDate(t){var m=/(\d{4})\s*\uB144\s*(\d{1,2})\s*\uC6D4\s*(\d{1,2})\s*\uC77C/.exec(t),y,mo,d;
+ if(m){y=+m[1];mo=+m[2];d=+m[3]}else if((m=/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})\b/i.exec(t))){y=+m[3];mo=MON[m[1].toLowerCase()];d=+m[2]}
+ else if((m=/\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?,?\s+(\d{4})\b/i.exec(t))){y=+m[3];mo=MON[m[2].toLowerCase()];d=+m[1]}
+ else return '';var s=y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0');return isNaN(Date.parse(s))?'':s}
+document.addEventListener('input',function(e){var f=e.target&&e.target.form;if(!f||f.id!=='sgf')return;
+ if(e.target.name==='due'){f.dataset.dueSet='1';return}
+ if(e.target.name==='q'&&!f.dataset.dueSet){var d=sgDate(f.q.value);if(d&&d>=f.due.min&&d<=f.due.max)f.due.value=d}});
+document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='sgf')return;var v=f.q.value.trim();
+ if((v.match(/["“”]/g)||[]).length===1)f.q.value=v.replace(/^["“”]\s*|\s*["“”]$/g,'')},true);
+
 if(!location.hash&&window.GAME_START){try{history.replaceState(null,'',location.pathname+location.search+window.GAME_START)}catch(e){location.hash=window.GAME_START}}
 app.innerHTML='<div style="padding:60px 0;text-align:center;font:500 13px var(--mono);letter-spacing:.1em">LOADING FILES…</div>';
 Promise.all([fetch(DATA,{cache:'no-cache'}).then(function(r){return r.json()}),loadState(),fetch('/en/data/links.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch(REFP,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})]).then(function(a){D=a[0];LK=a[2];REF=a[3];mergeFlash();
