@@ -142,8 +142,8 @@ function sessionStorageGet(k){try{var v=sessionStorage.getItem(k);sessionStorage
 var INST=null,STANDALONE=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();INST=e;var b=document.getElementById('inst');if(b)b.hidden=false});
 if('serviceWorker' in navigator&&location.pathname.indexOf('/game/')===0){navigator.serviceWorker.register('/game/sw.js',{scope:'/game/'}).then(function(){setTimeout(pushSync,4000)}).catch(function(){})}
-function instUi(){if(STANDALONE)return '';var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
- return '<button class="ghost" type="button" id="inst"'+(INST?'':' hidden')+'>앱으로 설치</button>'+(ios?'<div class="insttip">아이폰에서는 Safari 아래쪽의 공유 단추를 누른 뒤 ‘홈 화면에 추가’를 고르면 앱으로 설치됩니다.</div>':'')}
+function instUi(noTip){if(STANDALONE)return '';var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ return '<button class="ghost" type="button" id="inst"'+(INST?'':' hidden')+'>앱으로 설치하기</button>'+(ios&&!noTip?'<div class="insttip">아이폰에서는 사파리 아래쪽의 공유 단추를 누른 뒤 ‘홈 화면에 추가’를 골라 주십시오. 홈 화면에 설치해야 사건 알림을 받을 수 있습니다.</div>':'')}
 document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('#inst')||!INST)return;INST.prompt();INST.userChoice.then(function(){INST=null;var b=document.getElementById('inst');if(b)b.hidden=true})});
 /* 클리사 정보국 문장(로고) — 영문판과 함께 쓰도록 글자는 영문만, 아래쪽은 클리사 구호 'What’s coming for the world, while there’s still time'의 뒷부분(2026-11-30) */
 var EMB=0;function emblem(sz){var i=++EMB;return '<svg class="emb" width="'+sz+'" height="'+sz+'" viewBox="0 0 240 240" role="img" aria-label="Clisa Intelligence Bureau"><defs><path id="et'+i+'" d="M120,120 m-92,0 a92,92 0 1,1 184,0"/><path id="eb'+i+'" d="M120,120 m-100,0 a100,100 0 0,0 200,0"/></defs>'+
@@ -659,7 +659,7 @@ function vId(){var m=me(),rows=myRows(),mineR=rows.filter(function(r){return r.m
  '<section class="pcard"><h3>승진</h3>'+promoBox(m)+'</section>'+
  '<section class="pcard"><h3>점수 추이</h3>'+profChart(rows)+'</section>'+
  '<div class="pfh">근무 기록<span>'+rows.length+'건</span></div>'+(rows.length?rows.slice().sort(byNo).map(function(r){return postHtml(r)}).join(''):'<div class="pcard pempty">아직 보고한 사건이 없습니다. 사건 목록에서 첫 판단을 보고해 주십시오.</div>')+
- '<section class="pcard"><h3>설정</h3>'+pushBox()+(PHOTO?'<div class="pset"><button class="ghost" type="button" data-photodel>사진 지우기</button></div>':'')+'</section>'+foot();
+ '<section class="pcard"><h3>설정</h3>'+pushBox()+instUi(1)+(PHOTO?'<div class="pset"><button class="ghost" type="button" data-photodel>사진 지우기</button></div>':'')+'</section>'+foot();
  show(h);var mv=document.getElementById('mv');if(mv)mv.onclick=moveSheet;authUi();pushUi(false);fillTrack();nickUi();app.querySelectorAll('[data-fl]').forEach(function(b){b.onclick=function(){followSheet(b.dataset.fl)}});var ps=document.getElementById('psh');if(ps)ps.onclick=profShare;
  app.querySelectorAll('.post[data-go]').forEach(function(e){e.onkeydown=function(k){if(k.key==='Enter')location.hash=e.dataset.go}});
  if(!vId.busy&&(!MYP||Date.now()-MYP.t>60e3)){vId.busy=1;api('/me').then(function(j){vId.busy=0;if(j.ok){j.t=Date.now();MYP=j;if(j.me)ME=j.me;if(location.hash==='#/id')vId()}})}}
@@ -691,7 +691,7 @@ function pushOff(){return pushSub().then(function(s){if(!s)return;var ep=s.endpo
 function pushBox(){return '<div class="pushbox" id="pb"><div class="k">사건 알림</div><p>새 사건이 하달되거나, 보고한 사건의 결과가 나오거나, 보고하지 않은 사건의 마감이 하루 남으면 알려 드립니다. 기기 시각으로 밤 10시부터 아침 8시까지는 보내지 않습니다.</p><div class="pst"></div><button class="go" type="button" style="display:none">알림 받기</button></div>'}
 function pushUi(hideOn){var box=document.getElementById('pb');if(!box)return;var st=box.querySelector('.pst'),bt=box.querySelector('button');
  var set=function(msg,label){st.textContent=msg||'';if(label){bt.textContent=label;bt.style.display=''}else bt.style.display='none'};
- if(!pushOk()){if(IOS&&!STANDALONE)set('iPhone과 iPad에서는 이 게임을 홈 화면에 추가해야 알림을 받을 수 있습니다.');else set('이 브라우저에서는 알림을 받을 수 없습니다.');return}
+ if(!pushOk()){if(IOS&&!STANDALONE)set('아이폰에서는 사파리 아래쪽의 공유 단추를 누른 뒤 ‘홈 화면에 추가’를 골라 주십시오. 홈 화면에 설치해야 사건 알림을 받을 수 있습니다.');else set('이 브라우저에서는 알림을 받을 수 없습니다.');return}
  if(Notification.permission==='denied'){set('이 사이트의 알림이 브라우저 설정에서 차단되어 있습니다. 브라우저 설정에서 알림을 허용한 뒤 다시 눌러 주십시오.');return}
  pushSub().then(function(sub){if(sub&&Notification.permission==='granted'){if(hideOn){box.remove();return}set('알림을 받고 있습니다.','알림 끄기');bt.onclick=function(){bt.disabled=true;pushOff().then(function(){toast('알림을 껐습니다');sfx('click');pushUi(hideOn)},function(){toast('알림을 끄지 못했습니다. 잠시 뒤 다시 시도해 주십시오.')}).then(function(){bt.disabled=false})}}
   else{set('','알림 받기');bt.onclick=function(){bt.disabled=true;pushOn().then(function(){toast('알림을 켰습니다');sfx('stamp');pushUi(false)},function(e){if(e&&e.message==='perm'&&Notification.permission==='denied')pushUi(hideOn);else toast('알림을 켜지 못했습니다. 잠시 뒤 다시 시도해 주십시오.')}).then(function(){bt.disabled=false})}}})}

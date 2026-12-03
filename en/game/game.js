@@ -149,8 +149,8 @@ function sessionStorageGet(k){try{var v=sessionStorage.getItem(k);sessionStorage
 var INST=null,STANDALONE=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();INST=e;var b=document.getElementById('inst');if(b)b.hidden=false});
 if('serviceWorker' in navigator&&location.pathname.indexOf('/en/game/')===0){navigator.serviceWorker.register('/en/game/sw.js',{scope:'/en/game/'}).then(function(){setTimeout(pushSync,4000)}).catch(function(){})}
-function instUi(){if(STANDALONE)return '';var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
- return '<button class="ghost" type="button" id="inst"'+(INST?'':' hidden')+'>Install the app</button>'+(ios?'<div class="insttip">On iPhone, tap the Share button in Safari, then choose “Add to Home Screen” to install it as an app.</div>':'')}
+function instUi(noTip){if(STANDALONE)return '';var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ return '<button class="ghost" type="button" id="inst"'+(INST?'':' hidden')+'>Install the app</button>'+(ios&&!noTip?'<div class="insttip">On iPhone, tap the Share button at the bottom of Safari, then choose “Add to Home Screen.” You’ll only get case alerts once the game is on your Home Screen.</div>':'')}
 document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('#inst')||!INST)return;INST.prompt();INST.userChoice.then(function(){INST=null;var b=document.getElementById('inst');if(b)b.hidden=true})});
 
 var EMB=0;function emblem(sz){var i=++EMB;return '<svg class="emb" width="'+sz+'" height="'+sz+'" viewBox="0 0 240 240" role="img" aria-label="Clisa Intelligence Bureau"><defs><path id="et'+i+'" d="M120,120 m-92,0 a92,92 0 1,1 184,0"/><path id="eb'+i+'" d="M120,120 m-100,0 a100,100 0 0,0 200,0"/></defs>'+
@@ -664,7 +664,7 @@ function vId(){var m=me(),rows=myRows(),mineR=rows.filter(function(r){return r.m
  '<section class="pcard"><h3>Promotion</h3>'+promoBox(m)+'</section>'+
  '<section class="pcard"><h3>Score history</h3>'+profChart(rows)+'</section>'+
  '<div class="pfh">Service record<span>'+rows.length+'</span></div>'+(rows.length?rows.slice().sort(byNo).map(function(r){return postHtml(r)}).join(''):'<div class="pcard pempty">You haven’t filed on any case yet. Pick one from the case files to get started.</div>')+
- '<section class="pcard"><h3>Settings</h3>'+pushBox()+(PHOTO?'<div class="pset"><button class="ghost" type="button" data-photodel>Remove photo</button></div>':'')+'</section>'+foot();
+ '<section class="pcard"><h3>Settings</h3>'+pushBox()+instUi(1)+(PHOTO?'<div class="pset"><button class="ghost" type="button" data-photodel>Remove photo</button></div>':'')+'</section>'+foot();
  show(h);var mv=document.getElementById('mv');if(mv)mv.onclick=moveSheet;authUi();pushUi(false);fillTrack();nickUi();app.querySelectorAll('[data-fl]').forEach(function(b){b.onclick=function(){followSheet(b.dataset.fl)}});var ps=document.getElementById('psh');if(ps)ps.onclick=profShare;
  app.querySelectorAll('.post[data-go]').forEach(function(e){e.onkeydown=function(k){if(k.key==='Enter')location.hash=e.dataset.go}});
  if(!vId.busy&&(!MYP||Date.now()-MYP.t>60e3)){vId.busy=1;api('/me').then(function(j){vId.busy=0;if(j.ok){j.t=Date.now();MYP=j;if(j.me)ME=j.me;if(location.hash==='#/id')vId()}})}}
@@ -696,7 +696,7 @@ function pushOff(){return pushSub().then(function(s){if(!s)return;var ep=s.endpo
 function pushBox(){return '<div class="pushbox" id="pb"><div class="k">Case alerts</div><p>Get notified when a new case is issued, when an outcome comes in on a case you filed, or when a case you haven’t filed on has one day left. No alerts between 10 p.m. and 8 a.m. your device’s time.</p><div class="pst"></div><button class="go" type="button" style="display:none">Turn on alerts</button></div>'}
 function pushUi(hideOn){var box=document.getElementById('pb');if(!box)return;var st=box.querySelector('.pst'),bt=box.querySelector('button');
  var set=function(msg,label){st.textContent=msg||'';if(label){bt.textContent=label;bt.style.display=''}else bt.style.display='none'};
- if(!pushOk()){if(IOS&&!STANDALONE)set('On iPhone and iPad, add this game to your Home Screen to get alerts.');else set('This browser can’t receive alerts.');return}
+ if(!pushOk()){if(IOS&&!STANDALONE)set('On iPhone, tap the Share button at the bottom of Safari, then choose “Add to Home Screen.” You’ll only get case alerts once the game is on your Home Screen.');else set('This browser can’t receive alerts.');return}
  if(Notification.permission==='denied'){set('Notifications for this site are blocked in your browser settings. Allow them there, then try again.');return}
  pushSub().then(function(sub){if(sub&&Notification.permission==='granted'){if(hideOn){box.remove();return}set('Alerts are on.','Turn off alerts');bt.onclick=function(){bt.disabled=true;pushOff().then(function(){toast('Alerts turned off');sfx('click');pushUi(hideOn)},function(){toast('Couldn’t turn off alerts. Please try again in a moment.')}).then(function(){bt.disabled=false})}}
   else{set('','Turn on alerts');bt.onclick=function(){bt.disabled=true;pushOn().then(function(){toast('Alerts turned on');sfx('stamp');pushUi(false)},function(e){if(e&&e.message==='perm'&&Notification.permission==='denied')pushUi(hideOn);else toast('Couldn’t turn on alerts. Please try again in a moment.')}).then(function(){bt.disabled=false})}}})}
