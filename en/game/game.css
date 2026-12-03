@@ -876,6 +876,8 @@ body{background-color:#11161F;background-image:radial-gradient(900px 420px at 50
 @keyframes sgokin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.sgok{animation:none}}
 .sgok .w{display:block;margin-top:8px;font:600 13px/1.5 var(--sans);color:var(--red)}
+/* 2026-12-04: 정세 브리핑 카드의 도장이 원문 보기 링크와 겹치지 않게(모바일 영문) */
+.cable .src2+.dirst{bottom:40px}
 /* English edition overrides */
 .card.read::after{content:"READ"}
 .ins{letter-spacing:0;font-weight:700}
