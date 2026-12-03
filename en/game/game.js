@@ -770,7 +770,14 @@ function sgHook(){var h=location.hash||'',m=/^#\/c\/([^\/]+)/.exec(h);
  if(/^#\/cases/.test(h)){var f=app.querySelector('.foot2');if(f&&!app.querySelector('#sgbox'))f.insertAdjacentHTML('beforebegin',sgBox());
   [].forEach.call(app.querySelectorAll('.folder[data-go]'),function(b){var id=(/#\/c\/([^\/]+)/.exec(b.getAttribute('data-go'))||[])[1],it=id&&ST[id];if(it&&it.by){var mt=b.querySelector('.meta');if(mt&&!mt.querySelector('.sgby'))mt.insertAdjacentHTML('beforeend','<span class="sgby">'+esc(SGT.by(it.by))+'</span>')}})}
  else if(m&&ST[m[1]]&&ST[m[1]].by){var q=app.querySelector('.case-q');if(q&&!app.querySelector('.sgby'))q.insertAdjacentHTML('afterend','<div class="sgby sgbyc">'+esc(SGT.by(ST[m[1]].by))+'</div>')}}
-var _show0=show;show=function(h,c){_show0(h,c);try{sgHook()}catch(e){}};
+
+function evCh(){var s=(location.search.match(/[?&]src=([a-z]+)/)||[])[1];if(s==='app')return 'app';var r='';try{r=new URL(document.referrer).hostname}catch(e){}
+ if(/(^|\.)(t\.co|x\.com|twitter\.com)$/.test(r))return 'x';if(/threads\.(net|com)$/.test(r))return 'threads';if(/facebook\.com$|fb\.com$/.test(r))return 'facebook';if(/(^|\.)google\./.test(r))return 'google';if(/naver\.com$/.test(r))return 'naver';if(/clisa\.ai$/.test(r))return 'clisa';return r?'other':'direct'}
+function evt(k){var key='woi_ev_'+k;try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1')}catch(e){}
+ try{fetch(API+'/ev',{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({uid:UID,ev:k,lang:LANG,ch:evCh()})}).catch(function(){})}catch(e){}}
+function evHook(){var h=location.hash||'';if(/^#\/c\/[^\/]+/.test(h))evt('case');if(/^#\/c\/[^\/]+\/p$/.test(h))evt('pick')}
+(function(){var f=!store('clisa_game_seen')&&!store('clisa_game_ev1');evt('visit');if(f){evt('first');store('clisa_game_ev1','1')}})();
+var _show0=show;show=function(h,c){_show0(h,c);try{sgHook()}catch(e){}try{evHook()}catch(e){}};
 document.addEventListener('click',function(e){if(e.target&&e.target.id==='sgopen'){var f=document.getElementById('sgf');if(f){f.hidden=!f.hidden;if(!f.hidden)f.q.focus()}}});
 document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='sgf')return;e.preventDefault();
  var q=f.q.value.trim(),due=f.due.value,src=f.src.value.trim();if(q.length<10||!due||src.length<2){toast(SGT.need);return}
