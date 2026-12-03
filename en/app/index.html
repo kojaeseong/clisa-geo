@@ -310,7 +310,7 @@ function home(){
   h+='<button class="ap" data-open="fc"><span class="ic one" style="background:#0B2A86">%</span><span class="lb">Changed forecasts</span>'+badge(fcChanged().length)+'</button>';
   h+='<button class="ap" data-open="lens"><span class="ic" style="background:#3B7A3B">Lens</span><span class="lb">Lenses on the world</span></button>';
   h+='<button class="ap" data-open="dg"><span class="ic" style="background:#B07800">Week</span><span class="lb">Weekly summary</span>'+(dgNew()?'<span class="bd">New</span>':'')+'</button>';
-  h+='<button class="ap" data-open="ft"><span class="ic" style="background:#7A3E48">Read</span><span class="lb">Features</span>'+(ftNew()?'<span class="bd">New</span>':'')+'</button></div><a class="lk" style="display:block;text-align:center;margin:14px 0 4px" href="#msg">Send feedback ›</a>';  
+  h+='<button class="ap" data-open="ft"><span class="ic" style="background:#7A3E48">Read</span><span class="lb">Features</span>'+(ftNew()?'<span class="bd">New</span>':'')+'</button><a class="ap" href="/en/game/" style="text-decoration:none"><span class="ic" style="background:#C8102E">Play</span><span class="lb">Forecasting game</span></a></div><a class="lk" style="display:block;text-align:center;margin:14px 0 4px" href="#msg">Send feedback ›</a>';  
   if(draft()&&'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window)h+='<section class="card nt" id="nt"></section>';
   h+=foot([]);
   V.innerHTML=h;window.scrollTo(0,0);ntCard();
