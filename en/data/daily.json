@@ -1,6 +1,207 @@
 {
  "issues": [
   {
+   "date": "2026-12-03",
+   "items": [
+    {
+     "case": "ukraine",
+     "h": "Russian strikes on Kyiv, Kharkiv and other cities kill 24 across Ukraine",
+     "fact": "Ukrainian Interior Minister Ivan Vyhivskyi said Russian attacks on Kyiv, Kharkiv, Zaporizhzhia, and other areas on December 2 killed 24 people nationwide and injured more than 90. The State Emergency Service said 10 people were killed in Kyiv alone, and President Volodymyr Zelensky said strikes hit the city center near the National Opera of Ukraine and damaged the German embassy (Ukrinform, ZMINA, Al Jazeera).",
+     "fc": [],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "ukraine",
+       "R",
+       "러시아의 공습 지속"
+      ]
+     ],
+     "src": [
+      "https://www.ukrinform.net/rubric-ato/4191070-russian-attacks-kill-24-people-across-ukraine-more-than-90-injured.html",
+      "https://www.aljazeera.com/news/2026/12/2/russia-says-more-than-850-drones-shot-down-in-massive-ukrainian-attack",
+      "https://zmina.info/en/news-en/russian-attacks-kill-at-least-25-in-kyiv-kharkiv-zaporizhzhia-and-other-cities-on-2-december/"
+     ],
+     "loc": {
+      "lat": 50.45,
+      "lon": 30.52,
+      "place": "Kyiv (Ukraine)",
+      "isos": [
+       "RUS",
+       "UKR",
+       "DEU"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "LNG carrier hit by unknown projectile in the Strait of Hormuz; crew safe",
+     "fact": "Britain’s UK Maritime Trade Operations (UKMTO) said an LNG carrier was struck by an unknown projectile on December 2 as it left the Gulf and that its crew was safe; the attacker has not been identified. India’s ports and shipping minister, Sarbananda Sonowal, identified the vessel as the Liberia-flagged Glasgow and said the Liberia-flagged tanker Leader had been struck by a drone as it left the strait on December 1 (AFP via Arab News, Reuters via GSM).",
+     "fc": [
+      {
+       "id": "f03",
+       "e": "down"
+      },
+      {
+       "id": "f13",
+       "e": "down"
+      },
+      {
+       "id": "f04",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [
+      [
+       "iran",
+       "R",
+       "이란의 호르무즈 카드"
+      ]
+     ],
+     "src": [
+      "https://www.arabnews.com/middle-east/lng-tanker-struck-in-hormuz-strait-maritime-agency-3014942",
+      "https://gsmglobalnews.com/article/d20261202-hormuzglasgow1.html"
+     ],
+     "loc": {
+      "lat": 26.57,
+      "lon": 56.25,
+      "place": "Strait of Hormuz",
+      "isos": [
+       "IRN",
+       "OMN",
+       "IND"
+      ]
+     }
+    },
+    {
+     "case": "poland",
+     "h": "Poland urges NATO to consider neutralizing Russian missiles and drones before they strike; Rutte says there is “no consensus”",
+     "fact": "Polish Foreign Minister Radek Sikorski, whose country saw Russian missiles fall on its territory last month, urged a NATO foreign ministers’ meeting in Brussels on December 2 to plan ways to neutralize threats in advance rather than wait for them. NATO Secretary-General Mark Rutte said there was “no consensus” in the alliance on shooting down Russian drones or missiles over Ukraine, while U.S. Secretary of State Marco Rubio voiced concern that the war could spread (AP).",
+     "fc": [
+      {
+       "id": "f66",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "baltic-kaliningrad-suwalki",
+      "rus-ukr"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.ksat.com/news/world/2026/12/02/poland-urges-nato-to-consider-destroying-russian-missiles-and-drones-before-they-land-in-europe/",
+      "https://www.military.com/rubio-warns-against-widening-the-ukraine-war-as-poland-seeks-missile-shootdowns-at-nato"
+     ],
+     "loc": {
+      "lat": 50.88,
+      "lon": 4.43,
+      "place": "Brussels (Belgium)",
+      "isos": [
+       "POL",
+       "USA",
+       "RUS"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "Bennett rejects a government that depends on the Joint List, making it harder for Eisenkot to form one",
+     "fact": "Former Prime Minister Naftali Bennett told reporters on December 2 that he opposes a government that depends on the Arab party Joint List, saying it would soon collapse, though he did not rule out backing from Ra’am. Without the ultra-Orthodox UTJ party, Gadi Eisenkot’s bloc would need outside support from both the Joint List and Ra’am, and the deadline set by President Isaac Herzog is December 6 (AFP via Arab News).",
+     "fc": [
+      {
+       "id": "f59",
+       "e": "up"
+      }
+     ],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://www.arabnews.com/middle-east/key-eisenkot-ally-rejects-minority-government-reliant-on-biggest-arab-party-3014989"
+     ],
+     "loc": {
+      "isos": [
+       "ISR"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "Saudi-led coalition intercepts Houthi cruise missile headed for Riyadh; debris injures four",
+     "fact": "Saudi-led coalition spokesman Turki al-Maliki said the coalition intercepted a Houthi cruise missile headed for Riyadh early on December 3 and that debris fell on an office building, while Saudi Civil Defense said the 1:59 a.m. interception injured four people, two Saudis and two Egyptians. The coalition said it had also intercepted a cruise missile aimed at Saudi Arabia’s western region, a ballistic missile aimed at Jazan, and three drones on December 2; the Houthis did not immediately comment (AFP via Siasat, Thursday Times).",
+     "fc": [
+      {
+       "id": "f75",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "red-sea-bab-el-mandeb",
+      "iran-war"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.siasat.com/four-injured-as-houthi-missile-debris-hits-riyadh-office-tower-3592291/",
+      "https://thursdaytimes.com/2026/12/03/saudi/debris-intercepted-houthi-missile-injures-four-riyadh-tower/"
+     ],
+     "loc": {
+      "lat": 24.69,
+      "lon": 46.68,
+      "place": "Riyadh (Saudi Arabia)",
+      "isos": [
+       "YEM",
+       "SAU"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "North Korea’s KCNA said leader Kim Jong Un met Chinese President Xi Jinping again in Beijing on December 2 and that the two reached a “unanimous common understanding” on new important tasks, without giving details, before Kim toured Tianjin; reports conflict over whether he left for home on the night of December 2 or, as Xinhua reported, stayed in Tianjin through December 3 (Reuters via bdnews24, Yonhap via Korea Times).",
+     "src": [
+      "https://bdnews24.com/world/asia-pacific/8ij4tizzak",
+      "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261203/n-koreas-kim-stays-in-tianjin-through-thurs-report"
+     ],
+     "case": "korea",
+     "fp": [
+      "korea"
+     ],
+     "pull": []
+    },
+    {
+     "t": "The U.S. Treasury’s Financial Crimes Enforcement Network (FinCEN) on December 2 proposed a rule to cut the UAE branches of Pakistan’s United Bank Limited (UBL) off from U.S. dollar correspondent banking, accusing them of helping Iran evade sanctions (Reuters via Devdiscourse).",
+     "src": [
+      "https://www.devdiscourse.com/article/international/4015574-reuters-world-news-summary"
+     ],
+     "case": "iran",
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [
+      [
+       "iran",
+       "R",
+       "미국의 봉쇄·공습 압박"
+      ]
+     ]
+    },
+    {
+     "t": "Britain on December 2 announced sanctions targeting Russia’s satellite industry (AP via Military.com).",
+     "src": [
+      "https://www.military.com/rubio-warns-against-widening-the-ukraine-war-as-poland-seeks-missile-shootdowns-at-nato"
+     ],
+     "case": "ukraine",
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": []
+    }
+   ]
+  },
+  {
    "date": "2026-12-02",
    "items": [
     {
@@ -6089,167 +6290,6 @@
      ],
      "case": null,
      "fp": []
-    }
-   ]
-  },
-  {
-   "date": "2026-10-29",
-   "items": [
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "h": "Zelensky eyes Abu Dhabi talks with U.S., Russia November 6–10; Kremlin says Europe excluded",
-     "fact": "Ukrainian President Volodymyr Zelensky said at a press conference with Dutch Prime Minister Rob Jetten in The Hague on October 28 that he hopes three-way talks with the U.S. and Russia will take place in Abu Dhabi between November 6 and 10, and that Kyiv is waiting for Washington's answer. Kremlin foreign policy aide Yuri Ushakov told Interfax that European countries will not be included in the talks, Al Jazeera reported the same day.",
-     "fc": [
-      {
-       "id": "f02",
-       "e": "down"
-      },
-      {
-       "id": "f01",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.ukrinform.net/rubric-polytics/4179077-zelensky-ukraine-hopes-to-hold-trilateral-meeting-in-abu-dhabi-by-nov-10.html",
-      "https://www.koreatimes.co.kr/world/20261029/ukraine-russia-us-peace-negotiators-to-meet-between-nov-6-and-10-zelensky-says",
-      "https://www.aljazeera.com/news/2026/10/28/kremlin-says-european-countries-not-included-in-next-ukraine-talks"
-     ],
-     "loc": {
-      "lat": 52.08,
-      "lon": 4.3,
-      "place": "The Hague (Netherlands)",
-      "isos": [
-       "UKR",
-       "RUS",
-       "USA",
-       "NLD"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "Iran, mediators discuss speeding up war-ending seven-day plan; official calls Qatari draft \"unacceptable ideas\"",
-     "fact": "Iranian Foreign Minister Abbas Araghchi said on X on October 28 that Tehran is \"in close and ongoing contact with intermediaries\" on ways to carry out the seven-day plan \"in even less than a week.\" Reuters reported the same day that Qatari mediators handed Iran a new seven-day draft deal to end the war on October 25, and that a senior Iranian official involved in the talks called it \"unacceptable ideas and not an offer.\"",
-     "fc": [
-      {
-       "id": "f03",
-       "e": "none"
-      },
-      {
-       "id": "f38",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.arabnews.pk/middle-east/iran-says-discussing-plan-with-mediators-to-end-war-reopen-hormuz-3005467",
-      "https://www.yahoo.com/news/articles/qatari-mediators-present-iran-deal-090117875.html",
-      "https://www.internazionale.it/ultime-notizie-reuters/2026/10/28/qatari-mediators-present-iran-with-new-deal-to-end-the-war-official-says"
-     ],
-     "loc": {
-      "isos": [
-       "IRN",
-       "QAT",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": "korea",
-     "fp": [
-      "korea"
-     ],
-     "h": "North Korea fires about 10 short-range ballistic missiles into the East Sea from the Wonsan area",
-     "fact": "South Korea's Joint Chiefs of Staff said it detected about 10 short-range ballistic missiles North Korea fired from the Wonsan area into the East Sea at around 12:30 p.m. on October 29. The launch came six days after the Ministry of National Defense on October 23 proposed military talks on confirming the location of the Military Demarcation Line and restoring military communication lines, among other items; Pyongyang has not responded.",
-     "fc": [
-      {
-       "id": "f15",
-       "e": "up"
-      }
-     ],
-     "src": [
-      "https://www.voakorea.com/a/korean-peninsula-10-29-26/8216418.html",
-      "https://www.khan.co.kr/article/202610291311001/",
-      "https://www.yahoo.com/news/world/articles/north-korea-fires-projectile-toward-035947094.html"
-     ],
-     "loc": {
-      "lat": 39.15,
-      "lon": 127.44,
-      "place": "Wonsan area (North Korea)",
-      "isos": [
-       "PRK",
-       "KOR",
-       "JPN"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "fp": [],
-     "h": "Israel count at 90 percent: Netanyahu bloc 53 seats, Eisenkot's 48, neither with a majority",
-     "fact": "With 89.8 percent of votes counted just after 9 p.m. local time on October 28, Central Elections Committee results put Prime Minister Benjamin Netanyahu's bloc at 53 seats, former military chief Gadi Eisenkot's bloc at 48 and Arab-led parties at a record 19, The Times of Israel reported. Roughly 430,000 to 480,000 double-envelope ballots remain, and official results will be published November 4.",
-     "fc": [
-      {
-       "id": "f59",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.timesofisrael.com/with-85-of-votes-counted-netanyahu-bloc-has-53-seats-eisenkots-48-arab-parties-surge-to-19/",
-      "https://www.aljazeera.com/news/2026/10/29/no-clear-winner-in-israeli-election-with-nearly-90-percent-of-votes-counted"
-     ],
-     "loc": {
-      "isos": [
-       "ISR"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "fp": [],
-     "h": "Putin tells 48 African nations Russian business does not engage in \"neo-colonial exploitation\"",
-     "fact": "The third Russia-Africa summit was held in Moscow on October 28 with 48 African countries represented, 22 of them by their leaders, Al Jazeera reported. President Vladimir Putin said, \"Our business does not engage in the predatory, neo-colonial exploitation of natural and human resources,\" and Ethiopian Prime Minister Abiy Ahmed said on X the same day that his country had received 12 Russian Su-35 fighter jets.",
-     "fc": [],
-     "src": [
-      "https://www.aljazeera.com/news/2026/10/28/putin-tells-african-leaders-moscow-will-not-pursue-neo-colonialism",
-      "https://www.aljazeera.com/news/2026/10/28/ethiopia-receives-12-russian-su-35-jets-plans-s-400-acquisition"
-     ],
-     "loc": {
-      "lat": 55.75,
-      "lon": 37.62,
-      "place": "Moscow (Russia)",
-      "isos": [
-       "RUS",
-       "ETH"
-      ]
-     }
-    }
-   ],
-   "more": [
-    {
-     "t": "Britain said on October 28 it will raise support for Ukraine by £10 billion alongside its budget, including £500 million in military aid to plug gaps in Ukraine's air defenses this winter.",
-     "src": [
-      "https://www.gov.uk/government/news/prime-minister-and-chancellors-call-with-the-president-of-ukraine-28-october-2026"
-     ],
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ]
-    },
-    {
-     "t": "Iraqi Prime Minister Ali al-Zaidi visited Damascus on October 28, the first trip to Syria by an Iraqi prime minister since the fall of the Assad regime, and discussed Iraqi oil exports through the Baniyas pipeline, among other issues, with President Ahmed al-Sharaa.",
-     "src": [
-      "https://www.aljazeera.com/news/2026/10/28/iraqi-pm-ali-al-zaidi-meets-ahmed-al-sharaa-in-historic-syria-visit"
-     ],
-     "case": null,
-     "fp": [
-      "syria"
-     ]
     }
    ]
   }
