@@ -829,6 +829,23 @@ function sgOk(){if(!D||!D.cases)return;var h=location.hash||'';
  e.onclick=function(ev){store('woi_sgok_'+c.id,'1');e.remove();if(ev.target&&ev.target.classList.contains('x')){sfx('click');return}sfx('page');location.hash='#/c/'+c.id};sfx('stamp')}
 var _show2=show;show=function(h,c){_show2(h,c);try{sgOk()}catch(e){}};
 
+var SGRV={ban:'We’re reviewing a revised version of the question you suggested.',open:'See the revision',title:'A revised version of your question',orig:'Your question',rev:'Revision under review',why:'Why we changed it',due:'Comments due by',ok:'Looks good',say:'Send comments',close:'Close',ph:'Your comments (optional)',done:'Thanks, we’ve received your comments and will review them.',fail:'Please try again in a moment.',need:'Please enter at least 5 characters.',dd:function(d){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?['January','February','March','April','May','June','July','August','September','October','November','December'][+m[2]-1]+' '+(+m[3]):d||''}};
+function sgRev(){var r=SGS&&SGS.r;if(!r||!r.length||document.getElementById('sgrv'))return;
+ var x=r.filter(function(i){return !i.rp&&!store('woi_sgrv_'+i.id+'_'+(i.v||''))})[0];if(!x)return;
+ var e=document.createElement('div');e.className='sgok sgrv';e.id='sgrv';e.setAttribute('role','status');
+ e.innerHTML='<button type="button" class="x" aria-label="'+SGRV.close+'">✕</button><b>'+SGRV.ban+'</b><span class="q">'+esc(x.q)+'</span><span class="w">'+SGRV.open+' ›</span>';
+ var f=app.firstElementChild;if(f&&f.nextSibling)app.insertBefore(e,f.nextSibling);else app.insertBefore(e,app.firstChild);
+ e.onclick=function(ev){if(ev.target&&ev.target.classList.contains('x')){store('woi_sgrv_'+x.id+'_'+(x.v||''),'1');e.remove();sfx('click');return}sgRevSheet(x)};sfx('stamp')}
+function sgRevSheet(x){
+ infoSheet(SGRV.title,'<section class="fbx sgrvx"><dl><dt>'+SGRV.orig+'</dt><dd>'+esc(x.q)+'</dd><dt>'+SGRV.rev+'</dt><dd class="rq">'+esc(x.rq)+'</dd>'+(x.note?'<dt>'+SGRV.why+'</dt><dd>'+esc(x.note)+'</dd>':'')+(x.due?'<dt>'+SGRV.due+'</dt><dd>'+esc(SGRV.dd(x.due))+'</dd>':'')+'</dl>'+
+  '<form id="sgrvf" novalidate><button class="go" type="button" data-ok="1">'+SGRV.ok+'</button><label><b>'+SGRV.say+'</b><textarea name="b" rows="4" maxlength="600" placeholder="'+SGRV.ph+'"></textarea></label><button class="ghost" type="submit">'+SGRV.say+'</button></form><p class="fbdone" hidden>'+SGRV.done+'</p></section>');
+ var f=document.getElementById('sgrvf');if(!f)return;
+ function send(ok,txt){var bs=f.querySelectorAll('button');bs.forEach(function(b){b.disabled=true});
+  api('/sugg/reply',{uid:UID,id:x.id,ok:ok?1:0,text:txt,lang:LANG}).then(function(j){bs.forEach(function(b){b.disabled=false});if(j&&j.ok){x.rp=1;f.hidden=true;var d=f.parentNode.querySelector('.fbdone');if(d)d.hidden=false;var b=document.getElementById('sgrv');if(b)b.remove();sfx('stamp')}else toast((j&&j.msg)||SGRV.fail)},function(){bs.forEach(function(b){b.disabled=false});toast(SGRV.fail)})}
+ f.querySelector('[data-ok]').onclick=function(){send(true,f.b.value.trim())};
+ f.onsubmit=function(ev){ev.preventDefault();var t=f.b.value.trim();if(t.length<5){toast(SGRV.need);return}send(false,t)}}
+var _show4=show;show=function(h,c){_show4(h,c);try{sgRev()}catch(e){}};
+
 var FBT={btn:'Send feedback',lead:'Tell us about anything that’s broken or wrong in the game, anything you’d like changed, or features you’d like to see. If you’d like a reply, include your email address. You can also email us at ',mail:'clisageo@clisa.ai',body:'Your message',email:'Email address (optional)',send:'Send',done:'Thanks, we’ve received your feedback.',need:'Please enter at least 5 characters.',bad:'Please check your email address.',fail:'Please try again in a moment.',priv:'Anything you send through “Send feedback,” including your email address, is used only to review your feedback and reply to it.'};
 var FB_T0=0;
 function fbHook(){var f=app.querySelector('.foot2');if(!f||f.querySelector('#fbopen'))return;f.insertAdjacentHTML('beforeend','<i>·</i><button type="button" id="fbopen">'+FBT.btn+'</button>')}
