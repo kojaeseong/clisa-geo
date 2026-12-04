@@ -884,6 +884,23 @@ function sgaHtml(ids){var L=(ids||[]).map(function(id){return caseById(id)}).fil
 var _show6=show;show=function(h,c){try{if(typeof h==='string'&&h.indexOf(' sga"')<0){var hh=location.hash||'',ids=null,m=hh.match(/^#\/u\/([a-f0-9]{12})$/);
  if(hh==='#/id')ids=(SGS&&SGS.l||[]).filter(function(i){return i.st==='issued'&&i.qid}).map(function(i){return i.qid});else if(m&&UPC[m[1]])ids=UPC[m[1]].sga;
  var x=ids&&ids.length?sgaHtml(ids):'',k=h.indexOf('<div class="pfh">');if(x&&k>0)h=h.slice(0,k)+x+h.slice(k)}}catch(e){}_show6(h,c)};
+/* ── 글자 수 한도(2026-12-04 운영자 결재) ── 근거와 댓글을 영문판 400자, 국문판 200자까지 받는다(서버도 같은 한도). 댓글 칸을 여러 줄 입력칸으로 바꾸고 글자 수를 보여 준다 */
+var LIM=LANG==='en'?400:200;
+var CMX={ph:'댓글을 입력해 주십시오',up:'올리기',ld:'불러오는 중…',min:'2자 이상 입력해 주십시오.',fail:'댓글을 올리지 못했습니다. 다시 시도해 주십시오.'};
+function limNote(){var tx=document.getElementById('ntx'),tc=document.getElementById('ntc');if(!tx||tx._lim)return;tx._lim=1;tx.maxLength=LIM;if(tc)tc.textContent=tx.value.length+'/'+LIM}
+document.addEventListener('input',function(e){var t=e.target;if(t&&t.id==='ntx'){var tc=document.getElementById('ntc');if(tc)tc.textContent=t.value.length+'/'+LIM}
+ else if(t&&t.classList&&t.classList.contains('cinx')){var k=t.parentNode.querySelector('.cic');if(k)k.textContent=t.value.length+'/'+LIM;t.style.height='auto';t.style.height=Math.min(t.scrollHeight,160)+'px'}});
+new MutationObserver(function(){limNote();var tc=document.getElementById('ntc'),tx=document.getElementById('ntx');if(tc&&tx&&tc.textContent!==tx.value.length+'/'+LIM)tc.textContent=tx.value.length+'/'+LIM}).observe(document.body,{childList:true,subtree:true,characterData:true});
+loadCmts=function(c,el,a){var cl=el.querySelector('.cl');cl.innerHTML='<div class="pempty">'+CMX.ld+'</div>';
+ api('/cmts?qid='+c.id+'&a='+a).then(function(j){var L=(j.ok&&j.cmts)||[];
+  cl.innerHTML=L.map(cmtHtml).join('')+'<div class="cin"><div class="cinw"><textarea class="cinx" rows="1" maxlength="'+LIM+'" placeholder="'+CMX.ph+'"></textarea><span class="cic">0/'+LIM+'</span></div><button class="go" type="button">'+CMX.up+'</button></div><div class="msg"></div>';
+  el.querySelector('.cm b').textContent=L.length;
+  cl.querySelectorAll('[data-u]').forEach(function(e){e.onclick=function(){location.hash='#/u/'+e.dataset.u}});
+  cl.querySelectorAll('.crp').forEach(function(b){b.onclick=function(){flagIt({kind:'cmt',id:b.closest('.cmt').dataset.id})}});
+  cl.querySelectorAll('.cdel').forEach(function(b){b.onclick=function(){api('/cmt',{uid:UID,qid:c.id,a:a,del:b.closest('.cmt').dataset.id}).then(function(){loadCmts(c,el,a)})}});
+  var inp=cl.querySelector('.cinx'),go=cl.querySelector('.cin .go'),ms=cl.querySelector('.msg');
+  var send=function(){var v=inp.value.trim();if(v.length<2){ms.textContent=CMX.min;return}go.disabled=true;api('/cmt',{uid:UID,qid:c.id,a:a,txt:v,lang:LANG}).then(function(j){go.disabled=false;if(!j.ok){ms.textContent=j.msg||CMX.fail;return}sfx('tick');loadCmts(c,el,a)})};
+  go.onclick=send;inp.onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();send()}}})};
 /* ── 의견 보내기(2026-12-04 운영자 결재) ── 바닥글 단추 → 창에서 내용과 이메일(선택)을 받아 앱 의견 접수(/msg)로 보낸다. 받는 메일 주소도 함께 보여 준다 */
 var FBT={btn:'의견 보내기',lead:'게임에서 잘못된 곳, 고쳤으면 하는 점, 바라는 기능을 알려 주십시오. 답장을 원하시면 이메일 주소를 함께 적어 주십시오. 이메일로 보내셔도 됩니다: ',mail:'clisageo@clisa.ai',body:'내용',email:'이메일 주소(선택)',send:'보내기',done:'의견을 받았습니다. 고맙습니다.',need:'내용을 5자 이상 적어 주십시오.',bad:'이메일 주소를 확인해 주십시오.',fail:'잠시 뒤에 다시 시도해 주십시오.',priv:'의견 보내기로 보내신 내용과 이메일 주소는 의견을 검토하고 답하는 데에만 씁니다.'};
 var FB_T0=0;

@@ -906,3 +906,9 @@ body{background-color:#11161F;background-image:radial-gradient(900px 420px at 50
 .sgmine .st{justify-self:start;font:700 12px/1 var(--sans);padding:5px 8px;border-radius:6px;border:1.5px solid currentColor;opacity:.85}
 .sgmine .st.s-issued{color:#1d6b3a}.sgmine .st.s-revise{color:#b5530c}.sgmine .st.s-declined{color:#7a7468}
 .sgmine .why{font:500 13px/1.5 var(--sans);opacity:.8}
+
+/* 댓글 여러 줄 입력칸과 글자 수(2026-12-04) */
+.cin{align-items:flex-end}
+.cinw{flex:1;min-width:0;position:relative}
+.cinx{display:block;width:100%;box-sizing:border-box;resize:none;border:1.5px solid var(--kraft-line);border-radius:16px;background:#FBF6EA;color:var(--kraft-ink);font:500 14.5px/1.55 var(--sans);padding:8px 13px 20px;min-height:38px;max-height:160px;overflow-y:auto}
+.cic{position:absolute;right:12px;bottom:4px;font:500 11px var(--sans);color:var(--kraft-ink);opacity:.55;pointer-events:none}
