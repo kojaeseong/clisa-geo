@@ -895,6 +895,17 @@ body{background-color:#11161F;background-image:radial-gradient(900px 420px at 50
 .sgrvx dd.rq{font-weight:700}
 .sgrvx form{margin-top:16px}
 .sgrvx .ghost{margin:0}
+
+/* 제안자 안내(2026-12-04) */
+.sgask{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px;font:600 14px/1.5 var(--sans)}
+.sgask .go{margin:0;padding:8px 16px;width:auto}
+.sgmine .sgm{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid var(--kraft-line,rgba(0,0,0,.15))}
+.sgmine .sgm:last-child{border-bottom:0}
+.sgmine .sgm.go2,.sgmine .sgm[data-sgrv]{cursor:pointer}
+.sgmine .q{font:500 15px/1.5 var(--sans)}
+.sgmine .st{justify-self:start;font:700 12px/1 var(--sans);padding:5px 8px;border-radius:6px;border:1.5px solid currentColor;opacity:.85}
+.sgmine .st.s-issued{color:#1d6b3a}.sgmine .st.s-revise{color:#b5530c}.sgmine .st.s-declined{color:#7a7468}
+.sgmine .why{font:500 13px/1.5 var(--sans);opacity:.8}
 /* English edition overrides */
 .card.read::after{content:"READ"}
 .ins{letter-spacing:0;font-weight:700}

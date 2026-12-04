@@ -843,6 +843,40 @@ function sgRevSheet(x){
  f.querySelector('[data-ok]').onclick=function(){send(true,f.b.value.trim())};
  f.onsubmit=function(ev){ev.preventDefault();var t=f.b.value.trim();if(t.length<5){toast(SGRV.need);return}send(false,t)}}
 var _show4=show;show=function(h,c){_show4(h,c);try{sgRev()}catch(e){}};
+/* ── 상황 회의 음성과 글자 맞추기(2026-12-04) ── 글자를 정해진 속도가 아니라 실제 재생 위치에 맞춰 찍는다. 음성이 늦게 시작하면 기다리고(최대 1.5초), 재생이 막히면 음성 길이에 맞춘 속도로 찍는다. 발언이 바뀐 직후 0.7초 동안은 건너뛰기를 받지 않는다(다음 발언 단추를 두 번 누르는 실수 방지) */
+var VSYNC=null,SKIPT=0;
+var _voPlay1=voPlay;voPlay=function(cid,i){_voPlay1(cid,i);var v=voGet(cid,i);VSYNC=v&&VA?{a:VA,d:v.d,t:Date.now()}:null};
+var _typeIn1=typeIn;typeIn=function(el,text,cps,done){var S=VSYNC;VSYNC=null;
+ if(!S||!el||reduce||S.a!==VA||Date.now()-S.t>200)return _typeIn1(el,text,cps,done);
+ if(TYPING)TYPING.finish();SKIPT=Date.now();
+ var a=S.a,D=Math.max(1,S.d-0.3),stop=false,t0=Date.now(),shown=0,rate=Math.max(1,text.length/(D*20));el.textContent='';el.classList.add('cur');
+ var job={finish:function(){if(stop)return;stop=true;el.textContent=text;el.classList.remove('cur');TYPING=null;if(done)done()}};TYPING=job;
+ (function step(){if(stop)return;var tgt=shown;
+  if(VA===a&&a.currentTime>0)tgt=Math.floor(text.length*Math.min(1,a.currentTime/D));
+  else if(VA!==a||Date.now()-t0>1500)tgt=shown+rate;
+  if(tgt>shown){shown=Math.min(text.length,Math.ceil(tgt));el.textContent=text.slice(0,shown)}
+  if(shown>=text.length||a.ended){job.finish();return}
+  setTimeout(step,50)})()};
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('.mskip');if(b&&Date.now()-SKIPT<700){e.stopPropagation();e.preventDefault()}},true);
+/* ── 제안자 안내(2026-12-04 운영자 결재) ── 제안 직후 알림 켜기 권유, 불채택 알림 배너, 내 페이지의 '내 제안' 목록 */
+var SGX={ask:'검토 결과를 알림으로 받으시겠습니까?',on:'알림 켜기',dec:'제안하신 질문은 이번에는 사건으로 내지 않기로 했습니다.',mine:'내 제안',close:'닫기',st:{'new':'접수됨',review:'검토 중',revise:'수정안 의견 요청',issued:'하달됨',declined:'이번에는 채택하지 않음'},okT:'알림을 켰습니다',failT:'알림을 켜지 못했습니다. 잠시 뒤 다시 시도해 주십시오.'};
+function sgAsk(){var d=document.querySelector('#sgbox .sgdone');if(!d||d.querySelector('.sgask')||!pushOk()||Notification.permission==='denied')return;
+ pushSub().then(function(sub){if(sub&&Notification.permission==='granted')return;
+  d.insertAdjacentHTML('beforeend','<span class="sgask"><span>'+SGX.ask+'</span><button class="go" type="button">'+SGX.on+'</button></span>');
+  var b=d.querySelector('.sgask button');b.onclick=function(){b.disabled=true;pushOn().then(function(){toast(SGX.okT);sfx('stamp');var a=d.querySelector('.sgask');if(a)a.remove()},function(){b.disabled=false;toast(SGX.failT)})}})}
+new MutationObserver(function(){var d=document.querySelector('#sgbox .sgdone');if(d&&!d.hidden)try{sgAsk()}catch(e){}}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['hidden']});
+function sgDec(){var l=SGS&&SGS.l;if(!l||document.getElementById('sgdc')||document.getElementById('sgok')||document.getElementById('sgrv'))return;
+ var x=l.filter(function(i){return i.st==='declined'&&!store('woi_sgdc_'+i.id)})[0];if(!x)return;
+ var e=document.createElement('div');e.className='sgok';e.id='sgdc';e.setAttribute('role','status');
+ e.innerHTML='<button type="button" class="x" aria-label="'+SGX.close+'">✕</button><b>'+SGX.dec+'</b><span class="q">'+esc(x.q)+'</span>'+(x.why?'<span class="w">'+esc(x.why)+'</span>':'');
+ var f=app.firstElementChild;if(f&&f.nextSibling)app.insertBefore(e,f.nextSibling);else app.insertBefore(e,app.firstChild);
+ e.onclick=function(){store('woi_sgdc_'+x.id,'1');e.remove();sfx('click')};sfx('stamp')}
+function sgMineHtml(){var l=SGS&&SGS.l;if(!l||!l.length)return '';
+ return '<section class="pcard sgmine"><h3>'+SGX.mine+'</h3>'+l.map(function(i){var st=SGX.st[i.st]||SGX.st['new'];
+  return '<div class="sgm'+(i.st==='issued'&&i.qid?' go2':'')+'"'+(i.st==='issued'&&i.qid?' data-go="#/c/'+esc(i.qid)+'" role="button" tabindex="0"':'')+(i.st==='revise'?' data-sgrv="'+i.id+'" role="button" tabindex="0"':'')+'><span class="q">'+esc(i.q)+'</span><span class="st s-'+i.st+'">'+st+'</span>'+(i.st==='declined'&&i.why?'<span class="why">'+esc(i.why)+'</span>':'')+'</div>'}).join('')+'</section>'}
+var _show5=show;show=function(h,c){if(location.hash==='#/id'&&typeof h==='string'&&h.indexOf('sgmine')<0){var k=h.lastIndexOf('<section class="pcard"><h3>');if(k>0)h=h.slice(0,k)+sgMineHtml()+h.slice(k)}_show5(h,c);
+ try{sgDec()}catch(e){}
+ try{app.querySelectorAll('[data-sgrv]').forEach(function(el){el.onclick=function(){var r=(SGS&&SGS.r||[]).filter(function(x){return String(x.id)===el.dataset.sgrv})[0];if(r)sgRevSheet(r)}})}catch(e){}};
 /* ── 의견 보내기(2026-12-04 운영자 결재) ── 바닥글 단추 → 창에서 내용과 이메일(선택)을 받아 앱 의견 접수(/msg)로 보낸다. 받는 메일 주소도 함께 보여 준다 */
 var FBT={btn:'의견 보내기',lead:'게임에서 잘못된 곳, 고쳤으면 하는 점, 바라는 기능을 알려 주십시오. 답장을 원하시면 이메일 주소를 함께 적어 주십시오. 이메일로 보내셔도 됩니다: ',mail:'clisageo@clisa.ai',body:'내용',email:'이메일 주소(선택)',send:'보내기',done:'의견을 받았습니다. 고맙습니다.',need:'내용을 5자 이상 적어 주십시오.',bad:'이메일 주소를 확인해 주십시오.',fail:'잠시 뒤에 다시 시도해 주십시오.',priv:'의견 보내기로 보내신 내용과 이메일 주소는 의견을 검토하고 답하는 데에만 씁니다.'};
 var FB_T0=0;
