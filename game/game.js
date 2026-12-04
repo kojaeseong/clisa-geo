@@ -161,7 +161,7 @@ var EMB=0;function emblem(sz){var i=++EMB;return '<svg class="emb" width="'+sz+'
  '<g stroke="#3E5A8F" stroke-width="1.2" fill="none"><ellipse cx="120" cy="120" rx="66" ry="66"/><ellipse cx="120" cy="120" rx="40" ry="66"/><ellipse cx="120" cy="120" rx="14" ry="66"/><line x1="54" y1="120" x2="186" y2="120"/><ellipse cx="120" cy="120" rx="66" ry="30"/></g>'+
  '<g transform="translate(120 120)"><circle r="30" fill="#0F1E3A" stroke="#E8EEF7" stroke-width="2.5"/><circle r="21" fill="none" stroke="#E8EEF7" stroke-width="1.2" opacity=".7"/><circle r="12" fill="#16274A" stroke="#E8EEF7" stroke-width="1" opacity=".9"/><path d="M-15,-14 A20,20 0 0,1 4,-20" fill="none" stroke="#E8EEF7" stroke-width="3" stroke-linecap="round" opacity=".85"/><circle r="6" fill="#FF3B47" class="emb-dot"/></g></svg>'}
 function vTitle(){var m=me(),opn=D.cases.filter(function(c){var it=ST[c.id]||{};return(!it.state||it.state==='open')&&dday(c.due)>=0}).map(function(c){return c.due}).sort(),end=opn[0]||null;
- show('<div class="cover"><div class="ctop"><span>CLASSIFIED</span><span>EYES ONLY</span></div>'+emblem(150)+
+ show('<div class="cover"><div class="ctop"><span>CLASSIFIED</span><span>복사 및 반출 금지</span></div>'+emblem(150)+
  '<h1 class="ctl">World of<br>Intelligence</h1><div class="stampx">LIVE · REAL EVENTS</div>'+
  '<p class="hook" id="hook"></p>'+
  '<button class="go red" type="button" data-go="#/cases">'+(m.sealed?'사건 목록으로':'근무 시작')+'</button>'+
