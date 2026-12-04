@@ -47,12 +47,18 @@ function sfx(k){var c=ac();if(!c)return;var t=c.currentTime,out=c.destination;
 /* 배경음(2026-12-01 고침): 화면과 상관없이 한 목록을 차례로 이어 재생(역사 게임과 같은 방식). 끝나기 3초 전부터 다음 곡을 겹쳐 넣고,
    다음에 다시 들어오면 지난번 다음 곡부터. 곡: 1962 Deep Waters·Uneasy Motif·The Long Wait·Controlled Unease, 새 곡 The Final Count·The Final Tick·The Four-Note Motif(2026-12-01 추가) */
 var BGM=true,BV=.22,MUS=['/play/1962/audio/east.mp3','/play/1962/audio/uneasy.mp3','/play/1962/audio/un.mp3','/play/1962/audio/west.mp3','/game/audio/calculated.mp3','/game/audio/finalcount.mp3','/game/audio/finaltick.mp3','/game/audio/fourmotif.mp3'],CUR=null;
-function fadeTo(a,v,ms,done){var s=a.volume,t0=performance.now();(function st(){var k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,s+(v-s)*k));if(k<1)requestAnimationFrame(st);else if(done)done()})()}
-function playNext(){var i=((+(store('clisa_game_track')||-1))+1)%MUS.length;store('clisa_game_track',String(i));var a=new Audio(MUS[i]);a.preload='auto';a.volume=0;var old=CUR;CUR=a;
- a.addEventListener('timeupdate',function(){if(CUR===a&&!a._x&&a.duration&&a.duration-a.currentTime<3){a._x=1;playNext()}});a.addEventListener('ended',function(){if(CUR===a)playNext()});a.onerror=function(){if(CUR===a&&!a._e){a._e=1;setTimeout(function(){if(CUR===a)playNext()},500)}};
- var p=a.play();if(p&&p.catch)p.catch(function(){if(CUR===a)CUR=null});fadeTo(a,BV,2500);if(old)fadeTo(old,0,2500,function(){old.pause();old.src=''})}
+/* 2026-12-04: 다른 탭을 보는 동안에는 화면 그리기(requestAnimationFrame)가 멈춰 다음 곡이 소리 0에서 올라오지 못했음 → 탭이 가려져 있으면 바로 목표 소리로 */
+function fadeTo(a,v,ms,done){var s=a.volume,t0=performance.now();(function st(){var k=document.hidden?1:Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,s+(v-s)*k));if(k<1)requestAnimationFrame(st);else if(done)done()})()}
+/* 2026-12-04 운영자 결정: 곡이 바뀔 때 겹쳐 키우지 않고, 앞 곡이 끝나면 다음 곡을 바로 원래 소리로 튼다.
+   끊김이 없도록 끝나기 10초 전에 다음 곡을 미리 받아 둔다. 처음 소리를 켤 때만 2.5초에 걸쳐 키운다 */
+var PRE=null;
+function playNext(fade){var i=((+(store('clisa_game_track')||-1))+1)%MUS.length;store('clisa_game_track',String(i));
+ var a=PRE&&PRE._i===i?PRE:new Audio(MUS[i]);PRE=null;a.preload='auto';a.volume=fade?0:BV;var old=CUR;CUR=a;
+ a.addEventListener('timeupdate',function(){if(CUR===a&&!a._p&&a.duration&&a.duration-a.currentTime<10){a._p=1;var k=(i+1)%MUS.length;var n=new Audio(MUS[k]);n._i=k;n.preload='auto';try{n.load()}catch(e){}PRE=n}});
+ a.addEventListener('ended',function(){if(CUR===a)playNext(false)});a.onerror=function(){if(CUR===a&&!a._e){a._e=1;setTimeout(function(){if(CUR===a)playNext(false)},500)}};
+ var p=a.play();if(p&&p.catch)p.catch(function(){if(CUR===a)CUR=null});if(fade)fadeTo(a,BV,2500);if(old){old.pause();old.src=''}}
 function bgm(){if(!BGM)return;if(!SND.on){if(CUR){var o=CUR;CUR=null;fadeTo(o,0,600,function(){o.pause()})}return}
- if(CUR){if(CUR.paused){var p=CUR.play();if(p&&p.catch)p.catch(function(){})}return}playNext()}
+ if(CUR){if(CUR.paused){var p=CUR.play();if(p&&p.catch)p.catch(function(){})}return}playNext(true)}
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&!b.disabled&&!b.dataset.silent)sfx('click')},true);
 
 /* ── 글자 찍기 ── */
