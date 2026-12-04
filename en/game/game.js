@@ -880,6 +880,13 @@ var _show5=show;show=function(h,c){if(location.hash==='#/id'&&typeof h==='string
  try{sgDec()}catch(e){}
  try{app.querySelectorAll('[data-sgrv]').forEach(function(el){el.onclick=function(){var r=(SGS&&SGS.r||[]).filter(function(x){return String(x.id)===el.dataset.sgrv})[0];if(r)sgRevSheet(r)}})}catch(e){}};
 
+var SGAT={t:'Adopted suggestions'};
+function sgaHtml(ids){var L=(ids||[]).map(function(id){return caseById(id)}).filter(Boolean);if(!L.length)return '';
+ return '<section class="pcard sgmine sga"><h3>'+SGAT.t+'</h3>'+L.map(function(c){return '<div class="sgm go2" data-go="#/c/'+esc(c.id)+'" role="button" tabindex="0"><span class="q">'+esc(c.no+' · '+c.q)+'</span></div>'}).join('')+'</section>'}
+var _show6=show;show=function(h,c){try{if(typeof h==='string'&&h.indexOf(' sga"')<0){var hh=location.hash||'',ids=null,m=hh.match(/^#\/u\/([a-f0-9]{12})$/);
+ if(hh==='#/id')ids=(SGS&&SGS.l||[]).filter(function(i){return i.st==='issued'&&i.qid}).map(function(i){return i.qid});else if(m&&UPC[m[1]])ids=UPC[m[1]].sga;
+ var x=ids&&ids.length?sgaHtml(ids):'',k=h.indexOf('<div class="pfh">');if(x&&k>0)h=h.slice(0,k)+x+h.slice(k)}}catch(e){}_show6(h,c)};
+
 var FBT={btn:'Send feedback',lead:'Tell us about anything that’s broken or wrong in the game, anything you’d like changed, or features you’d like to see. If you’d like a reply, include your email address. You can also email us at ',mail:'clisageo@clisa.ai',body:'Your message',email:'Email address (optional)',send:'Send',done:'Thanks, we’ve received your feedback.',need:'Please enter at least 5 characters.',bad:'Please check your email address.',fail:'Please try again in a moment.',priv:'Anything you send through “Send feedback,” including your email address, is used only to review your feedback and reply to it.'};
 var FB_T0=0;
 function fbHook(){var f=app.querySelector('.foot2');if(!f||f.querySelector('#fbopen'))return;f.insertAdjacentHTML('beforeend','<i>·</i><button type="button" id="fbopen">'+FBT.btn+'</button>')}
