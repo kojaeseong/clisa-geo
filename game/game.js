@@ -826,6 +826,18 @@ function sgOk(){if(!D||!D.cases)return;var h=location.hash||'';
  var f=app.firstElementChild;if(f&&f.nextSibling)app.insertBefore(e,f.nextSibling);else app.insertBefore(e,app.firstChild);
  e.onclick=function(ev){store('woi_sgok_'+c.id,'1');e.remove();if(ev.target&&ev.target.classList.contains('x')){sfx('click');return}sfx('page');location.hash='#/c/'+c.id};sfx('stamp')}
 var _show2=show;show=function(h,c){_show2(h,c);try{sgOk()}catch(e){}};
+/* ── 의견 보내기(2026-12-04 운영자 결재) ── 바닥글 단추 → 창에서 내용과 이메일(선택)을 받아 앱 의견 접수(/msg)로 보낸다. 받는 메일 주소도 함께 보여 준다 */
+var FBT={btn:'의견 보내기',lead:'게임에서 잘못된 곳, 고쳤으면 하는 점, 바라는 기능을 알려 주십시오. 답장을 원하시면 이메일 주소를 함께 적어 주십시오. 이메일로 보내셔도 됩니다: ',mail:'clisageo@clisa.ai',body:'내용',email:'이메일 주소(선택)',send:'보내기',done:'의견을 받았습니다. 고맙습니다.',need:'내용을 5자 이상 적어 주십시오.',bad:'이메일 주소를 확인해 주십시오.',fail:'잠시 뒤에 다시 시도해 주십시오.',priv:'의견 보내기로 보내신 내용과 이메일 주소는 의견을 검토하고 답하는 데에만 씁니다.'};
+var FB_T0=0;
+function fbHook(){var f=app.querySelector('.foot2');if(!f||f.querySelector('#fbopen'))return;f.insertAdjacentHTML('beforeend','<i>·</i><button type="button" id="fbopen">'+FBT.btn+'</button>')}
+var _show3=show;show=function(h,c){_show3(h,c);try{fbHook()}catch(e){}};
+document.addEventListener('click',function(e){if(!e.target||e.target.id!=='fbopen')return;FB_T0=Date.now();
+ infoSheet(FBT.btn,'<section class="fbx"><p>'+FBT.lead+'<a href="mailto:'+FBT.mail+'">'+FBT.mail+'</a></p><form id="fbf" novalidate><label><b>'+FBT.body+'</b><textarea name="b" rows="5" maxlength="3000"></textarea></label><label><b>'+FBT.email+'</b><input name="e" type="email" maxlength="200" autocomplete="email"></label><input name="hp" class="sghp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="go" type="submit">'+FBT.send+'</button></form><p class="fbdone" hidden>'+FBT.done+'</p></section>')});
+document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='fbf')return;e.preventDefault();
+ var b=f.b.value.trim(),m=f.e.value.trim();if(b.length<5){toast(FBT.need);return}if(m&&!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(m)){toast(FBT.bad);return}
+ var k=f.querySelector('button[type=submit]');k.disabled=true;
+ fetch(API.replace(/\/game$/,'')+'/msg',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({body:b,email:m,ctx:'game '+(location.hash||'#/').slice(0,80),lang:LANG,hp:f.hp.value,t:Date.now()-FB_T0})}).then(function(r){return r.json()}).then(function(j){k.disabled=false;if(j&&j.ok){f.hidden=true;var d=f.parentNode.querySelector('.fbdone');if(d)d.hidden=false;sfx('stamp')}else toast(FBT.fail)},function(){k.disabled=false;toast(FBT.fail)})});
+var _infoSheet2=infoSheet;infoSheet=function(t,h){if(t===PHT.privT&&h.indexOf(FBT.priv)<0)h=h.replace(/<\/p><\/section>\s*$/,' '+FBT.priv+'</p></section>');return _infoSheet2(t,h)};
 /* ── 사이트 쪽 링크는 새 탭으로(2026-12-04 운영자 요청) ── 게임 밖(클리사 지오폴리틱스 쪽)으로 가는 링크는 게임 화면을 남겨 두고 새 탭이나 창에서 연다. 국문·영문 게임 사이 이동은 그대로 */
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||a.target||a.hasAttribute('download'))return;
  var u;try{u=new URL(a.getAttribute('href'),location.href)}catch(x){return}if(u.origin!==location.origin&&!/(^|\.)clisa\.ai$/.test(u.hostname))return;

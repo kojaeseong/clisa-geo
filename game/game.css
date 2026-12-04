@@ -878,3 +878,12 @@ body{background-color:#11161F;background-image:radial-gradient(900px 420px at 50
 .sgok .w{display:block;margin-top:8px;font:600 13px/1.5 var(--sans);color:var(--red)}
 /* 2026-12-04: 정세 브리핑 카드의 도장이 원문 보기 링크와 겹치지 않게(모바일 영문) */
 .cable .src2+.dirst{bottom:40px}
+
+/* 의견 보내기(2026-12-04) */
+.fbx form{margin-top:12px;display:grid;gap:12px}
+.fbx form[hidden],.fbx .fbdone[hidden]{display:none}
+.fbx label{display:grid;gap:4px;font:600 13px var(--sans)}
+.fbx textarea,.fbx input{width:100%;box-sizing:border-box;font:500 15px/1.5 var(--sans);padding:10px 12px;border:1.5px solid var(--kraft-line);border-radius:8px;background:#FBF7EE;color:#1a1a1a}
+.fbx .sghp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fbx .go{margin:0}
+.fbx .fbdone{margin-top:12px;font:600 15px/1.6 var(--sans)}

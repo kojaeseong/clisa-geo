@@ -829,6 +829,18 @@ function sgOk(){if(!D||!D.cases)return;var h=location.hash||'';
  e.onclick=function(ev){store('woi_sgok_'+c.id,'1');e.remove();if(ev.target&&ev.target.classList.contains('x')){sfx('click');return}sfx('page');location.hash='#/c/'+c.id};sfx('stamp')}
 var _show2=show;show=function(h,c){_show2(h,c);try{sgOk()}catch(e){}};
 
+var FBT={btn:'Send feedback',lead:'Tell us about anything that’s broken or wrong in the game, anything you’d like changed, or features you’d like to see. If you’d like a reply, include your email address. You can also email us at ',mail:'clisageo@clisa.ai',body:'Your message',email:'Email address (optional)',send:'Send',done:'Thanks, we’ve received your feedback.',need:'Please enter at least 5 characters.',bad:'Please check your email address.',fail:'Please try again in a moment.',priv:'Anything you send through “Send feedback,” including your email address, is used only to review your feedback and reply to it.'};
+var FB_T0=0;
+function fbHook(){var f=app.querySelector('.foot2');if(!f||f.querySelector('#fbopen'))return;f.insertAdjacentHTML('beforeend','<i>·</i><button type="button" id="fbopen">'+FBT.btn+'</button>')}
+var _show3=show;show=function(h,c){_show3(h,c);try{fbHook()}catch(e){}};
+document.addEventListener('click',function(e){if(!e.target||e.target.id!=='fbopen')return;FB_T0=Date.now();
+ infoSheet(FBT.btn,'<section class="fbx"><p>'+FBT.lead+'<a href="mailto:'+FBT.mail+'">'+FBT.mail+'</a></p><form id="fbf" novalidate><label><b>'+FBT.body+'</b><textarea name="b" rows="5" maxlength="3000"></textarea></label><label><b>'+FBT.email+'</b><input name="e" type="email" maxlength="200" autocomplete="email"></label><input name="hp" class="sghp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="go" type="submit">'+FBT.send+'</button></form><p class="fbdone" hidden>'+FBT.done+'</p></section>')});
+document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='fbf')return;e.preventDefault();
+ var b=f.b.value.trim(),m=f.e.value.trim();if(b.length<5){toast(FBT.need);return}if(m&&!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(m)){toast(FBT.bad);return}
+ var k=f.querySelector('button[type=submit]');k.disabled=true;
+ fetch(API.replace(/\/game$/,'')+'/msg',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({body:b,email:m,ctx:'game '+(location.hash||'#/').slice(0,80),lang:LANG,hp:f.hp.value,t:Date.now()-FB_T0})}).then(function(r){return r.json()}).then(function(j){k.disabled=false;if(j&&j.ok){f.hidden=true;var d=f.parentNode.querySelector('.fbdone');if(d)d.hidden=false;sfx('stamp')}else toast(FBT.fail)},function(){k.disabled=false;toast(FBT.fail)})});
+var _infoSheet2=infoSheet;infoSheet=function(t,h){if(t===PHT.privT&&h.indexOf(FBT.priv)<0)h=h.replace(/<\/p><\/section>\s*$/,' '+FBT.priv+'</p></section>');return _infoSheet2(t,h)};
+
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||a.target||a.hasAttribute('download'))return;
  var u;try{u=new URL(a.getAttribute('href'),location.href)}catch(x){return}if(u.origin!==location.origin&&!/(^|\.)clisa\.ai$/.test(u.hostname))return;
  if(/^\/(en\/)?game(\/|$)/.test(u.pathname))return;a.target='_blank';a.rel='noopener'},true);
