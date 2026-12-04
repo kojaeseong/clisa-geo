@@ -227,10 +227,10 @@ function vBrief(c){if(closedGuard(c))return;var fp=fpObj(c.tree.fp[0]),sev=fp?fp
   (pos.length?'<div class="posbox"><div class="h">Where the parties stand</div>'+pos.map(function(n){return '<p><b>'+esc(n.name)+'</b>'+esc(n.frame)+'</p>'}).join('')+'</div>':'')+'</div>',
   s3='<div class="bstep" data-s="4"><div class="stakes"><div class="h">Why it matters</div>'+c.meaning.stake.map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+'</div>'+
   (nev?'<div class="nextev"><div class="h">Coming up</div><p><b>'+evd(nev.d)+'</b>'+esc(nev.t)+'</p></div>':'')+
-  '<button class="go red" type="button" data-go="#/c/'+c.id+'/i">See how it affects people</button><button class="ghost" type="button" data-go="#/c/'+c.id+'/p">'+((ST[c.id]||{}).mine?'Revise assessment':'Skip to your assessment')+'</button></div>';
+  '<button class="go red" type="button" data-go="#/c/'+c.id+'/i">See how it affects people in each country</button><button class="ghost" type="button" data-go="#/c/'+c.id+'/p">'+((ST[c.id]||{}).mine?'Revise assessment':'Skip to your assessment')+'</button></div>';
  show(bar('#/cases')+steps(c,0)+'<div class="alert"><span>SITUATION REPORT</span><small>'+esc(c.no)+'</small></div>'+
- '<div class="fpname">'+esc(fp?fp.n:c.tree.caseName)+'</div><div class="sev">Risk '+[1,2,3,4,5].map(function(i){return '<i class="'+(i<=sev?'on':'')+'"></i>'}).join('')+' '+sev+'/5</div>'+
- s1+s2+s3+'<div class="bnext"><span class="bc"></span><button class="go red" type="button" id="bnx">Next</button></div>'+(back?'<button class="ghost bskip" type="button" data-go="#/c/'+c.id+'/p">'+((ST[c.id]||{}).mine?'Revise assessment':'Skip to your assessment')+'</button>':'')+'<div class="skip">Tap anywhere to show the full text</div>');
+ '<div class="fpname">'+esc(fp?fp.n:c.tree.caseName)+'</div><div class="sev">Risk level '+[1,2,3,4,5].map(function(i){return '<i class="'+(i<=sev?'on':'')+'"></i>'}).join('')+' '+sev+'/5</div>'+
+ s1+s2+s3+'<div class="bnext"><span class="bc"></span><button class="go red" type="button" id="bnx">Next</button></div>'+(back?'<button class="ghost bskip" type="button" data-go="#/c/'+c.id+'/p">'+((ST[c.id]||{}).mine?'Revise assessment':'Skip to your assessment')+'</button>':'')+'<div class="skip">Tap or click anywhere to show the full text</div>');
  sfx('alarm');
  var wire=function(){app.querySelectorAll('.flash .fl').forEach(function(e,i){setTimeout(function(){e.classList.add('show');sfx('wire')},reduce||all?0:i*500)})},
   stake=function(){app.querySelectorAll('.stakes p').forEach(function(e,i){setTimeout(function(){e.classList.add('show')},reduce||all?0:i*600)})},
@@ -832,10 +832,10 @@ var _show2=show;show=function(h,c){_show2(h,c);try{sgOk()}catch(e){}};
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a||a.target||a.hasAttribute('download'))return;
  var u;try{u=new URL(a.getAttribute('href'),location.href)}catch(x){return}if(u.origin!==location.origin&&!/(^|\.)clisa\.ai$/.test(u.hostname))return;
  if(/^\/(en\/)?game(\/|$)/.test(u.pathname))return;a.target='_blank';a.rel='noopener'},true);
-var MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+var SGMON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
 function sgDate(t){var m=/(\d{4})\s*\uB144\s*(\d{1,2})\s*\uC6D4\s*(\d{1,2})\s*\uC77C/.exec(t),y,mo,d;
- if(m){y=+m[1];mo=+m[2];d=+m[3]}else if((m=/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})\b/i.exec(t))){y=+m[3];mo=MON[m[1].toLowerCase()];d=+m[2]}
- else if((m=/\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?,?\s+(\d{4})\b/i.exec(t))){y=+m[3];mo=MON[m[2].toLowerCase()];d=+m[1]}
+ if(m){y=+m[1];mo=+m[2];d=+m[3]}else if((m=/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})\b/i.exec(t))){y=+m[3];mo=SGMON[m[1].toLowerCase()];d=+m[2]}
+ else if((m=/\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?,?\s+(\d{4})\b/i.exec(t))){y=+m[3];mo=SGMON[m[2].toLowerCase()];d=+m[1]}
  else return '';var s=y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0');return isNaN(Date.parse(s))?'':s}
 document.addEventListener('input',function(e){var f=e.target&&e.target.form;if(!f||f.id!=='sgf')return;
  if(e.target.name==='due'){f.dataset.dueSet='1';return}
