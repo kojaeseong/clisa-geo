@@ -188,10 +188,11 @@ function vFlash(c){var it=ST[c.id]||{};if(it.state&&it.state!=='open'){location.
  '<div class="cnt">'+(it.n?'현재 <b>'+it.n.toLocaleString()+'명</b>이 이 사건의 판단을 보고했습니다. ':'아직 판단을 보고한 분석관이 없습니다. 첫 번째로 보고해 보십시오. ')+'</div>');sfx('alarm')}
 
 /* ── 화면: 사건 목록 ── */
+var CSRT={done:'보고한 사건'};
 function vCases(){var h=bar('#/')+'<div class="sec-h">사건 파일</div><div class="sec-s">매주 월요일 정기 하달 · 큰 사건이 생기면 긴급 하달 · 수시로 속보 하달</div><div id="astrip"></div>',wk=null;
- var cs=D.cases.slice().sort(function(a,b){return (caseShut(a)?1:0)-(caseShut(b)?1:0)||byNo(a,b)});
+ var rk=function(c){return caseShut(c)?3:c.flash?0:(ST[c.id]||{}).mine?2:1},cs=D.cases.slice().sort(function(a,b){var d=rk(a)-rk(b);if(d)return d;if(rk(a)===3)return byNo(a,b);return (b.issued||'').localeCompare(a.issued||'')||(a.due||'').localeCompare(b.due||'')||byNo(a,b)});/* 2026-12-05 운영자 결재: 분석관마다 보고하지 않은 사건을 위에(새로 하달된 것부터, 같은 날이면 마감이 가까운 것부터), 보고한 사건은 아래에 따로 묶음 */
  cs.forEach(function(c){var it=ST[c.id]||{},st='',cls='',nc=newCount(c),open=!it.state||it.state==='open';
-  var g=caseShut(c)?'x':c.flash?'f':'c';if(g!==wk){wk=g;h+=g==='f'?'<div class="wk urg">속보</div>':g==='c'?'<div class="wk">사건 파일</div>':'<div class="wk">마감된 사건</div>'}
+  var g=caseShut(c)?'x':c.flash?'f':it.mine?'d':'c';if(g!==wk){wk=g;if(g==='d')h+='<div class="wk">'+CSRT.done+'</div>';else h+=g==='f'?'<div class="wk urg">속보</div>':g==='c'?'<div class="wk">사건 파일</div>':'<div class="wk">마감된 사건</div>'}
   if(it.outcome===0||it.outcome===1){if(it.mine&&it.mine.void){st='점수 제외';cls='ink'}else if(it.mine&&it.mine.pts!=null){st=(it.mine.pts>0?'+':it.mine.pts<0?'−':'')+Math.abs(it.mine.pts)+'점';cls=it.mine.pts>0?'green':''}else if(it.mine){st='종결';cls='ink'}else{st='종결';cls='ink'}}
   else if(it.mine&&it.mine.void){st='점수 제외';cls='ink'}else if(it.mine){st=cutOn(it)?'조기 마감':open?'보고':'마감';cls='blue'}else if(it.state&&it.state!=='open'){st=cutOn(it)?'조기 마감':'마감';cls='ink'}
   if(it.miss){st='미보고';cls=''}
