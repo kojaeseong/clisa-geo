@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="ko">
+<head><script>try{var t=localStorage.getItem("ep.theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>선거제도와 정당 | 클리사 아카데미</title>
+<meta name="description" content="선거제도가 정당 체계를 어떻게 바꾸는지를 뒤베르제의 법칙, 유효 정당 수, 다운스의 이론, 립셋과 로칸의 균열 이론으로 설명합니다.">
+<link rel="canonical" href="https://clisa.ai/academy/cp101/08/">
+<link rel="alternate" hreflang="ko" href="https://clisa.ai/academy/cp101/08/">
+<link rel="alternate" hreflang="en" href="https://clisa.ai/en/academy/cp101/08/">
+<link rel="alternate" hreflang="x-default" href="https://clisa.ai/academy/cp101/08/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3CradialGradient id='f_s' cx='34%25' cy='30%25' r='78%25'%3E%3Cstop offset='0' stop-color='%235B8BFF'/%3E%3Cstop offset='.55' stop-color='%231F4FD8'/%3E%3Cstop offset='1' stop-color='%230B2A86'/%3E%3C/radialGradient%3E%3CradialGradient id='f_h' cx='32%25' cy='26%25' r='38%25'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='f_d' cx='38%25' cy='34%25' r='72%25'%3E%3Cstop offset='.45' stop-color='%23061a5c' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23061a5c' stop-opacity='.38'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='f_c'%3E%3Ccircle cx='16' cy='16' r='13.24'/%3E%3C/clipPath%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_s)'/%3E%3Cg clip-path='url(%23f_c)'%3E%3Cpath d='M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z' fill='%23C8102E'/%3E%3Cpath d='M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z' fill='%23F59E0B'/%3E%3Cpath d='M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z' fill='%230EA5A4'/%3E%3Cpath d='M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z' fill='%23D3D8DE'/%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_d)'/%3E%3Cpath d='M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29' fill='none' stroke='%23fff' stroke-width='1.00' opacity='.9' stroke-linecap='round'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_h)' opacity='.45'/%3E%3Ccircle cx='16' cy='16' r='13.44' fill='none' stroke='%230B2A86' stroke-opacity='.35' stroke-width='0.25'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="클리사 지오폴리틱스">
+<meta property="og:title" content="선거제도와 정당">
+<meta property="og:description" content="선거제도가 정당 체계를 어떻게 바꾸는지를 뒤베르제의 법칙, 유효 정당 수, 다운스의 이론, 립셋과 로칸의 균열 이론으로 설명합니다.">
+<meta property="og:url" content="https://clisa.ai/academy/cp101/08/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://clisa.ai/academy/card.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://clisa.ai/academy/card.png?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>:root{--bg:#E9ECEF;--panel:#fff;--panel-2:#F2F4F6;--ink:#101418;--ink-2:#2F3842;--muted:#6B7580;--line:#D2D8DE;--accent:#1F4FD8;--accent-soft:rgba(31,79,216,.09);--coop:#0E8A6C;--conflict:#D63A1F;
+--sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent)}.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px 16px 0}.brand{display:flex;align-items:center;gap:10px 12px;text-decoration:none;color:var(--ink);margin-right:auto;min-height:36px}
+.brand svg{width:28px;height:28px;flex:none}.brand b{font:800 21px/1 "Archivo",var(--sans);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}.brand span{font:800 12.5px var(--sans);color:var(--ink);letter-spacing:.18em;margin-left:2px}
+@media(max-width:600px){.brand b{font-size:18px}.brand svg{width:24px;height:24px}.brand span{display:none}}
+@media(max-width:560px){.brand svg{order:1}.brand b{order:2;flex:1 1 calc(100% - 44px);min-width:0;font-size:min(18px,4.6vw)}}
+.top>nav:not(.gnav){display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;padding-bottom:10px}.top>nav:not(.gnav) a{text-decoration:none}
+main.wrap{background:var(--panel);margin:16px auto;border:1px solid var(--line);border-radius:6px;padding:20px 16px 8px}
+@media(min-width:600px){main.wrap{padding:28px 32px 12px}}
+.eyebrow{margin:0;font:500 13px var(--sans);color:var(--accent)}h1{font-size:25px;line-height:1.4;margin:4px 0 8px}h2{font-size:19px;line-height:1.45;margin:28px 0 8px}
+h3{font-size:16px;margin:20px 0 6px;color:var(--ink-2)}.meta,.note{color:var(--muted);font-size:14px}.lead{font-size:17px}
+.go{display:inline-block;margin:6px 0 14px;padding:8px 14px;border:1px solid var(--accent);border-radius:4px;text-decoration:none;font-size:15px;background:var(--accent-soft)}
+article.bi{border-top:1px solid var(--line);padding:6px 0 10px}article.bi:first-of-type{border-top:0}
+.bl{background:var(--panel-2);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 4px 4px 0}.bl b{display:block;font-size:13px;color:var(--accent)}
+dl.tw dt{font-weight:600;color:var(--ink-2);margin-top:14px}dl.tw dd{margin:2px 0 0}
+ul.fcs{list-style:none;padding:0;margin:6px 0}ul.fcs li{border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:8px 0}
+.fq{font-weight:500}.fp{font:500 15px var(--mono);color:var(--accent);white-space:nowrap}.fm{font-size:13px;color:var(--muted)}.fe-up{color:var(--conflict)}.fe-down{color:var(--coop)}
+.fb{font-size:15px;color:var(--ink-2);margin-top:4px}.chips a{display:inline-block;margin:2px 6px 2px 0;padding:2px 10px;border:1px solid var(--line);border-radius:14px;font-size:14px;text-decoration:none}
+details.src{font-size:14px;color:var(--muted);margin:6px 0}details.src ul{margin:4px 0;padding-left:20px}
+.gs3{display:grid;gap:10px}@media(min-width:600px){.gs3{grid-template-columns:1fr 1fr}.gs3 .wide{grid-column:1/-1}}.gs3 div{background:var(--panel-2);border-radius:4px;padding:8px 12px}.gs3 h4{margin:0;font-size:14px}.gs3 ul{margin:4px 0;padding-left:18px}
+ul.tl{list-style:none;padding:0}ul.tl li{display:grid;grid-template-columns:92px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--line)}ul.tl .d{font:13px var(--mono);color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:12px;font-size:15px}
+ul.idx{padding-left:0;list-style:none}ul.idx li{padding:8px 0;border-top:1px solid var(--line)}ul.idx .d{font:13px var(--mono);color:var(--muted);display:block}
+.bw{background:var(--panel-2);border-radius:4px;padding:8px 14px;margin:14px 0}.bw h2{margin-top:6px}.bw1{border-top:1px solid var(--line);padding-top:10px;margin-top:14px}.fch{color:var(--muted)}.fw{border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:8px 0}.fw summary{cursor:pointer}.fw ul{list-style:none;padding:0}.fw li{margin:8px 0}.fw .pp{font:600 13px var(--mono);color:var(--accent)}
+footer{max-width:760px;margin:0 auto 32px;padding:0 16px;font-size:13px;color:var(--muted)}footer p{margin:6px 0}
+.gnav{order:10; flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:flex-end; gap:0 2px; border-bottom:1px solid var(--line); margin-top:-6px}
+.gnav>a,.gmore>summary{display:block; padding:8px 10px 7px; font:500 14px/1.4 var(--sans); color:var(--ink-2); text-decoration:none; border-bottom:2px solid transparent; margin-bottom:-1px; white-space:nowrap; cursor:pointer; list-style:none}
+.gmore>summary::-webkit-details-marker{display:none} .gmore>summary::after{content:"\25BE"; font-size:10px; margin-left:4px; color:var(--muted)}
+.gnav>a:hover,.gmore>summary:hover{color:var(--accent)}
+.gnav>a[],.gmore.cur>summary{color:var(--ink); border-bottom-color:var(--accent); font-weight:600}
+.gmore{position:relative}
+.gmore-m{position:absolute; left:0; top:calc(100% + 2px); z-index:60; background:var(--panel); border:1px solid var(--line); border-radius:8px; box-shadow:0 8px 24px rgba(14,23,38,.12); padding:6px; min-width:168px; display:flex; flex-direction:column}
+.gmore-m a{padding:8px 10px; border-radius:6px; color:var(--ink-2); text-decoration:none; font-size:14px; white-space:nowrap}
+.gmore-m a:hover{background:var(--panel-2)} .gmore-m a[]{color:var(--accent); font-weight:600}
+.gnav .wide-btn{margin-left:auto; border:0; background:none; color:var(--muted); cursor:pointer; padding:8px 6px; font-size:15px; line-height:1}
+.gnav .wide-btn[aria-pressed="true"]{color:var(--accent); font-weight:600}
+@media (max-width:960px){ .gnav .wide-btn{display:none} .gnav>.gx{display:none} }
+@media (min-width:961px){ .gmore{display:none} }
+@media (max-width:600px){ .gnav{margin-top:-4px} .gnav>a,.gmore>summary{padding:8px 6px 7px; font-size:13px} .gmore-m{left:auto; right:0} .gmore{margin-left:auto} }
+/* v3.43e 좁은 화면(폭 375px 이하, 글자 크기를 키운 휴대전화): 메뉴가 한 줄을 넘으면 간격부터, 그다음 글자를 줄인다(gnavFit). 그래도 넘치면 '더 보기'는 오른쪽 끝에 두어 펼친 목록이 화면 안에 들어오게 한다 */
+.gnav.t1>a,.gnav.t1 .gmore>summary{padding-left:4px; padding-right:4px}
+.gnav.t2>a,.gnav.t2 .gmore>summary{padding-left:3px; padding-right:3px; font-size:12px; letter-spacing:-.2px}
+.gnav.t2 .gmore>summary::after{margin-left:2px}
+/* 머리글 윗줄(세계 시각·검색창·띠): 아래는 위쪽 규칙을 그대로 옮겨 둔 사본. 글 쪽도 같은 모양을 쓰도록(고칠 때는 양쪽을 함께) */
+.toggles{display:flex; gap:8px}
+.clocks{display:none; grid-template-columns:repeat(4, auto); grid-template-rows:repeat(2, auto); grid-auto-flow:column; gap:2px 10px; margin:0 6px 0 auto; align-self:center; flex:none}
+@supports (grid-template-columns: subgrid){ .clocks{grid-template-columns:repeat(4, auto auto auto); column-gap:6px} .clocks .clk{display:grid; grid-column:span 3; grid-template-columns:subgrid; align-items:baseline} .clocks .clk .d{min-width:6px} .top.snug .clocks{column-gap:5px} }  /* v3.43h 도시 이름·시각을 열에 맞춘다(한 칸 = 이름|시각|날짜차) */
+.toggles{flex:0 1 auto; min-width:0}
+.clk .t b{font-weight:inherit} .clk .t b.off{opacity:0} @media (prefers-reduced-motion: reduce){ .clk .t b.off{opacity:1} }
+@media (min-width: 1200px){ .clocks:not([hidden]){display:grid} } .clocks.tight{display:none !important}
+.top.snug .brand .ko{letter-spacing:.1em; font-size:12px} .top.snug .srch-open{flex-basis:240px; width:240px} .top.snug .clocks{gap:2px 8px} .top.snug .clk .t{font-size:13px} .top.snug .clk .c{font-size:10.5px}
+.clk{display:flex; align-items:baseline; gap:6px; white-space:nowrap} .clk .c{font:600 11px var(--sans); color:var(--muted)} .clk .t{font:500 14px var(--mono); color:var(--ink); font-variant-numeric:tabular-nums} .clk .d{font:500 10px var(--mono); color:var(--conflict)}
+@media (max-width: 960px){ #astrip{display:none !important} }
+.srch-open{display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--ink-2); font-size:13px; cursor:pointer}
+.srch-open:hover{border-color:var(--ink-2)}
+.srch-open svg{width:14px; height:14px}
+.srch-open kbd{font:11px var(--mono); color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:0 4px}
+@media (max-width: 560px){ .srch-open span, .srch-open kbd{display:none} .srch-open{padding:6px 9px} .srch{padding:calc(12px + env(safe-area-inset-top,0px)) 8px 8px} .srch-box{max-height:calc(100svh - 24px)} .srch-hint{display:none} }
+.srch-open{width:320px; min-width:240px; flex:0 1 320px; height:40px; font-size:14px; padding:0 10px 0 12px; border-radius:8px; justify-content:flex-start; color:var(--muted); box-shadow:inset 0 1px 2px rgba(0,0,0,.04)}
+.srch-open span{flex:1; text-align:left}
+.srch-open svg{width:15px; height:15px; color:var(--ink-2)}
+@media (max-width: 560px){
+  .toggles{width:100%}
+  .srch-open{flex:1; min-width:0; height:40px; padding:0 12px}
+  .srch-open span{display:inline!important}
+  .srch-open kbd{display:none}
+}
+@media (max-width: 560px){
+  .top{gap:8px 10px}
+  .brand{display:contents}
+  .brand .logo{order:1}
+  .brand h1{order:2; flex:1 1 calc(100% - 44px); min-width:0; font-size:min(18px, 4.6vw); white-space:nowrap}
+  .brand .edtag{order:3}
+  .brand .asof{order:4; flex:none; white-space:nowrap; font-size:11px}
+  .toggles{order:5; flex:1; width:auto; min-width:0}
+  .top:not(:has(.asof)) .toggles{flex:1 1 100%} /* v3.20d 공개판은 기준일이 없으므로 검색창이 한 줄을 다 쓴다 */
+}
+.bstrip{order:9; flex:1 1 100%; display:flex; align-items:center; gap:10px; min-width:0; text-align:left; cursor:pointer; background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:6px; padding:7px 12px; color:var(--ink); font:500 13px var(--sans)}
+.bstrip:hover{border-color:var(--accent)}
+.bstrip .bs-k{font-weight:700; color:var(--accent); white-space:nowrap}
+.bstrip .bs-d{font:500 12px var(--mono); color:var(--muted); white-space:nowrap}
+.bstrip .bs-t{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.bstrip .bs-go{color:var(--accent); font-weight:700}
+.bstrip .bs-t{transition:opacity .35s ease} .bstrip .bs-t.fade{opacity:0}
+.bstrip .bs-n{font:500 11.5px var(--mono); color:var(--muted); white-space:nowrap}
+@media (max-width: 560px){ .bstrip{order:9; font-size:12.5px; padding:6px 10px; gap:8px} .bstrip .bs-d{display:none} }
+.strips{order:9; flex:1 1 100%; display:flex; gap:12px; min-width:0} .strips .bstrip{order:0; flex:1 1 0; min-width:0} .astrip{border-left-color:var(--conflict)} .astrip .bs-k{color:var(--conflict)}
+@media (min-width: 961px){ .bstrip{font-size:14.5px} }
+a.bstrip,a.srch-open{text-decoration:none}
+
+.ac-sign{margin-top:28px;font-weight:600;text-align:right}.ac-h1 .ac-brand{margin:0}.ac-h1 .ac-brand b{font-size:26px}.ac-h1 .ac-brand svg{width:40px;height:40px}
+.ac-brand{display:flex;align-items:center;gap:10px;margin:0 0 14px;text-decoration:none;color:var(--ink)}
+.ac-brand svg{width:30px;height:30px}.ac-brand b{font:800 18px var(--sans);letter-spacing:.02em}.ac-brand span{font:600 12px var(--mono);color:var(--muted);letter-spacing:.08em}
+.note-art{font-size:17px;line-height:1.9}
+.note-art p,.note-art li{margin:0 0 1.05em}
+.note-art h1{font-size:26px;line-height:1.45;margin:6px 0 12px}
+.note-art h2{font-size:20.5px;line-height:1.5;margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line)}
+.note-art h2:first-of-type{border-top:0}
+.note-art h3{font-size:18px;line-height:1.5;margin:1.9em 0 .6em;color:#16307F}.note-art h4{font-size:16.5px;line-height:1.5;margin:1.6em 0 .5em;padding-top:.6em;border-top:1px dashed var(--line)}
+.note-art .byline{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 4px}
+.note-art blockquote{margin:1em 0;padding:4px 16px;border-left:3px solid var(--accent);background:var(--panel-2)}
+.note-art table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;margin:1em 0}
+.note-art th,.note-art td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+.note-art th{background:var(--panel-2);font-weight:600}
+.tbl-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ac-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 18px}
+.ac-btn{font:600 14px var(--sans);border:1px solid var(--accent);color:var(--accent);background:var(--accent-soft);border-radius:18px;padding:6px 14px;cursor:pointer}
+.ac-btn[aria-pressed=true]{background:var(--accent);color:#fff}
+details.ac-toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:0 0 18px;font-size:15px;line-height:1.7}
+details.ac-toc summary{cursor:pointer;font-weight:600}details.ac-toc ol{margin:6px 0 4px;padding-left:20px}
+figure.afig{margin:1.6em 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.afig-svg{width:100%;height:auto;display:block;font-family:var(--sans)}
+.afo{font:13.5px/1.5 var(--sans);color:#2F3842}.afo b{color:#101418}
+figure.afig figcaption{font-size:14px;line-height:1.65;color:var(--ink-2);margin-top:10px}figure.afig figcaption b{display:block;color:var(--ink);font-size:15px}figure.afig figcaption span{color:var(--muted)}
+.pays{display:grid;gap:14px}@media(min-width:620px){.pays{grid-template-columns:1fr 1fr}}
+.pay-t{font-weight:700;margin:0 0 6px!important}.pay table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0}
+.pay th,.pay td{border:1px solid var(--line);padding:8px;text-align:center}.pay td.eq{font-weight:800;background:rgba(31,79,216,.10);color:var(--accent)}
+table.jv{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5;margin:0}table.jv th,table.jv td{border:1px solid #fff;padding:12px 10px;vertical-align:middle}
+table.jv th{background:var(--panel-2);font-weight:600;font-size:13.5px}table.jv td{font-weight:600}.jn{display:block;font-size:18px;line-height:1.2}
+.ac-report{margin:28px 0 8px;padding:12px 14px;border-radius:6px;background:var(--panel-2);font-size:14.5px;line-height:1.7}
+details.ac-fold{margin:1.2em 0;border-top:1px solid var(--line);padding-top:8px}details.ac-fold>summary{cursor:pointer;font:700 19px/1.5 var(--sans);margin:.6em 0}
+details.ac-fold ul{font-size:15px;line-height:1.75}details.ac-sol{margin:1.2em 0;border:1px solid var(--line);border-radius:8px;padding:6px 14px;background:#FAFBFC}details.ac-sol>summary{cursor:pointer;font-weight:700;color:#16307F;padding:6px 0}details.ac-sol[open]>summary{margin-bottom:6px;border-bottom:1px dashed var(--line)}.ac-refs ul{font-size:15px;line-height:1.75}.ac-refs{margin-top:2.2em;border-top:1px solid var(--line)}.note-art .ac-refs h2{margin-top:.3em}
+.ac-pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:12px;font-size:15px}
+.ac-list{list-style:none;padding:0;margin:8px 0}.ac-list li{margin:0!important;display:grid;grid-template-columns:70px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:16px}
+.ac-list .n{font:500 13px var(--mono);color:var(--muted);padding-top:3px}.ac-list .soon{color:var(--muted)}.ac-list .soon em{font-style:normal;font-size:13px;margin-left:6px;border:1px solid var(--line);border-radius:10px;padding:0 8px}
+.ac-card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:14px 0}.ac-card h2{margin:0 0 4px;border:0;padding:0}
+.ac-dept{display:grid;gap:12px}@media(min-width:620px){.ac-dept{grid-template-columns:1fr 1fr}}.ac-dept div{background:var(--panel-2);border-radius:6px;padding:10px 14px}.ac-dept h3{margin:0 0 4px}
+.ac-dept ul{margin:4px 0;padding-left:18px;font-size:15px}
+.afl{display:flex;flex-direction:column;gap:6px;align-items:stretch}@media(min-width:720px){.afl{flex-direction:row;align-items:stretch}}.afl-b{flex:1;border:1px solid #9DB4F0;border-radius:8px;padding:10px 12px;background:#F4F7FE}.afl-b b{display:block;font-size:15.5px;color:#16307F}.afl-b p{margin:4px 0 0!important;font-size:13.5px;line-height:1.55;color:#2F3842}.afl-b i{color:#6B7580;font-style:normal}.afl-n{font-size:16px;color:#1F4FD8;margin-right:4px}.afl-a{align-self:center;color:#1F4FD8;font-size:20px;line-height:1}@media(max-width:719px){.afl-a{transform:rotate(90deg)}}.afl-back{margin:10px 0 0!important;font-size:13.5px;color:#2F3842;border-top:1px dashed #9DB4F0;padding-top:8px}.afig-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}table.atb{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;line-height:1.5;margin:0}table.atb th,table.atb td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}table.atb tr:first-child th{background:var(--panel-2);font-size:13px}table.atb tr th:first-child{white-space:nowrap;font-weight:700}table.atb-2x2 td{width:44%;line-height:1.6}table.atb-2x2 td i{color:#6B7580;font-style:normal;font-size:13px}@media(max-width:600px){table.atb{min-width:0}table.atb,table.atb tbody,table.atb tr,table.atb th,table.atb td{display:block}table.atb tr:first-child{display:none}table.atb tr{border-bottom:1px solid var(--line);padding:8px 0}table.atb th,table.atb td{border:0;padding:3px 0}table.atb td::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted)}}.afig-tl{min-width:640px}.afig-hint{display:none;margin:0 0 6px!important;font-size:12.5px;color:var(--muted);text-align:center}@media(max-width:699px){.afig-hint{display:block}}.amap-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#2F3842;margin-top:10px}.amap-leg i{display:inline-block;width:18px;height:11px;border-radius:2px;margin-right:6px;vertical-align:middle}.amap-l{columns:2;font-size:13.5px;margin:10px 0 0!important;padding-left:22px}.amap-l li{margin:0 0 2px!important}@media(min-width:620px){.amap-l{columns:4}}.afig-lvw{display:grid;gap:14px;align-items:center}@media(min-width:620px){.afig-lvw{grid-template-columns:260px 1fr}}.afig-lv{width:100%;max-width:260px;margin:0 auto;display:block;font-family:var(--sans)}
+.afig-lvl{margin:0!important;padding-left:0;list-style:none;font-size:15px;line-height:1.6}.afig-lvl li{margin:0 0 10px!important;padding-left:12px;border-left:3px solid #9DB4F0}.afig-lvl b{display:block}
+.ac-dept li{margin:2px 0!important;line-height:1.6}.ac-dept .core{grid-column:1/-1}
+.lang-sw{display:inline-flex;align-items:center;flex:none;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink-2);font-size:14px;text-decoration:none;white-space:nowrap}
+.toggles{display:flex;gap:8px;align-items:center}
+.ac-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+.ac-tbrand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.ac-tbrand svg{width:32px;height:32px}.ac-tbrand b{font:800 20px var(--sans)}.ac-tbrand span{font:600 11.5px var(--mono);color:var(--muted);letter-spacing:.08em}
+.ac-tnav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-right:auto}.ac-tnav a{color:var(--ink-2);text-decoration:none}.ac-tnav a:hover{color:var(--accent)}
+.ac-tside{display:flex;align-items:center;gap:10px}.ac-sw{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 14px 0 6px;border:1px solid #D2D8DE;border-radius:999px;background:#fff;color:#101418;text-decoration:none;white-space:nowrap;flex:none;transition:border-color .15s,box-shadow .15s}.ac-sw:hover{border-color:#1F4FD8;box-shadow:0 1px 6px rgba(31,79,216,.15)}.ac-sw-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#EAF0FD;color:#1F4FD8;flex:none}.ac-sw-tx{display:flex;flex-direction:column;line-height:1.15}.ac-sw b{font-size:13.5px;font-weight:700}.ac-sw small{font-size:11px;font-weight:500;color:#6B7580}@media(max-width:600px){.ac-sw small{display:none}.ac-sw{padding:0 12px 0 5px;gap:7px}}
+@media(max-width:600px){.ac-top{padding:12px 16px}.ac-tnav{order:3;flex:1 1 100%;font-size:14px}.ac-tside{margin-left:auto}.ac-tbrand b{font-size:18px}.ac-tbrand span{display:none}}
+.speaking{background:rgba(31,79,216,.10);box-shadow:0 0 0 5px rgba(31,79,216,.10);border-radius:4px;transition:background .3s,box-shadow .3s}
+.asw{display:inline-flex;align-items:center;height:40px;padding:4px;border-radius:999px;background:#E6E9EE;box-shadow:inset 0 1.5px 3px rgba(16,20,24,.14),inset 0 -1px 0 rgba(255,255,255,.7);flex:none;position:relative;white-space:nowrap}.asw a{position:relative;z-index:1;display:inline-flex;align-items:center;height:32px;padding:0 15px;border-radius:999px;font-size:13.5px;font-weight:700;color:#5B6572;text-decoration:none;letter-spacing:-.01em;transition:color .15s}.asw a:hover{color:#101418}.asw a.on{color:#fff}.asw .asw-k{position:absolute;top:4px;bottom:4px;border-radius:999px;background:linear-gradient(180deg,#3E6BF0 0%,#1F4FD8 100%);box-shadow:0 1px 2px rgba(11,42,134,.45),0 3px 8px rgba(31,79,216,.35),inset 0 1px 0 rgba(255,255,255,.28);z-index:0;transition:left .22s cubic-bezier(.4,0,.2,1),width .22s cubic-bezier(.4,0,.2,1)}@media(max-width:600px){.asw a{padding:0 10px;font-size:13px;flex:1;justify-content:center}.toggles{flex-wrap:wrap}.toggles .asw{order:3;width:100%;margin:0}}.srch-open span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media(max-width:600px){.ac-tside{display:contents}.ac-top .asw{order:5;width:100%}.ac-top .ac-tnav{order:6}}</style>
+<link rel="stylesheet" href="/theme_ac.css?v=09b917e9c0">
+</head>
+<body>
+<header class="ac-top"><a class="ac-tbrand" href="/academy/"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="ach_s" cx="34%" cy="30%" r="78%"><stop offset="0" stop-color="#5B8BFF"/><stop offset=".55" stop-color="#1F4FD8"/><stop offset="1" stop-color="#0B2A86"/></radialGradient><radialGradient id="ach_h" cx="32%" cy="26%" r="38%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="ach_d" cx="38%" cy="34%" r="72%"><stop offset=".45" stop-color="#061a5c" stop-opacity="0"/><stop offset="1" stop-color="#061a5c" stop-opacity=".38"/></radialGradient></defs><clipPath id="ach_c"><circle cx="16" cy="16" r="13.24"/></clipPath><circle cx="16" cy="16" r="13.44" fill="url(#ach_s)"/><g clip-path="url(#ach_c)"><path d="M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z" fill="#C8102E"/><path d="M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z" fill="#F59E0B"/><path d="M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z" fill="#0EA5A4"/><path d="M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z" fill="#D3D8DE"/><circle cx="16" cy="16" r="13.44" fill="url(#ach_d)"/><path d="M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29" fill="none" stroke="#fff" stroke-width="0.60" opacity=".9" stroke-linecap="round"/></g><circle cx="16" cy="16" r="13.44" fill="url(#ach_h)" opacity=".45"/><circle cx="16" cy="16" r="13.44" fill="none" stroke="#0B2A86" stroke-opacity=".35" stroke-width="0.25"/></svg><b>클리사 아카데미</b><span>CLISA ACADEMY</span></a><nav class="ac-tnav"><a href="/academy/">학과와 강좌</a><a href="/academy/ir101/">국제정치 입문</a><a href="/academy/pp101/">정치사상 입문</a><a href="/academy/cp101/">비교정치 입문</a></nav><div class="ac-tside"><nav class="asw" aria-label="클리사 영역"><a href="/">지오폴리틱스</a><a href="/academy/" class="on" aria-current="page">아카데미</a><a href="/play/">게임</a><span class="asw-k"></span></nav><button type="button" class="ac-th" aria-pressed="false" aria-label="밤 화면으로 보기" title="밤 화면으로 보기"><svg class="i-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg><svg class="i-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button><a class="lang-sw" id="langsw" href="/en/academy/cp101/08/" hreflang="en" lang="en" title="View in English">English</a></div></header>
+<main class="wrap">
+<article class="note-art"><a class="ac-brand" href="/academy/"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="acg_s" cx="34%" cy="30%" r="78%"><stop offset="0" stop-color="#5B8BFF"/><stop offset=".55" stop-color="#1F4FD8"/><stop offset="1" stop-color="#0B2A86"/></radialGradient><radialGradient id="acg_h" cx="32%" cy="26%" r="38%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="acg_d" cx="38%" cy="34%" r="72%"><stop offset=".45" stop-color="#061a5c" stop-opacity="0"/><stop offset="1" stop-color="#061a5c" stop-opacity=".38"/></radialGradient></defs><clipPath id="acg_c"><circle cx="16" cy="16" r="13.24"/></clipPath><circle cx="16" cy="16" r="13.44" fill="url(#acg_s)"/><g clip-path="url(#acg_c)"><path d="M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z" fill="#C8102E"/><path d="M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z" fill="#F59E0B"/><path d="M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z" fill="#0EA5A4"/><path d="M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z" fill="#D3D8DE"/><circle cx="16" cy="16" r="13.44" fill="url(#acg_d)"/><path d="M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29" fill="none" stroke="#fff" stroke-width="0.60" opacity=".9" stroke-linecap="round"/></g><circle cx="16" cy="16" r="13.44" fill="url(#acg_h)" opacity=".45"/><circle cx="16" cy="16" r="13.44" fill="none" stroke="#0B2A86" stroke-opacity=".35" stroke-width="0.25"/></svg><b>클리사 아카데미</b><span>CLISA ACADEMY</span></a><h1>비교정치 입문 8회차 — 선거제도와 정당</h1><p class="byline">지은이 클리사 아카데미(AI 작성·AI와 운영자 검토) · 발행 책임 고재성 · 2026년 11월 초안</p><p class="byline">본보기 강좌: 하버드대 GOV 20 「비교정치의 기초」(스티븐 레비츠키, 2025년 가을), MIT 17.50 「비교정치 입문」(채펠 로슨, 2022년 가을) 4주제 「현실 세계로: 지도자를 더 잘 뽑아 통치를 개선하기」의 8회차 「더 나은 대의 제도를 설계할 수 있는가」(세부 항목 「의회 선거 규칙」·「정당의 문제(안과 밖)」)와 9회차 토론(세부 항목 「여러 선거제도의 실제 장단점」)</p><div class="ac-tools"><button type="button" class="ac-btn" id="acListen" aria-pressed="false" data-l="▶ 듣기" data-s="■ 멈춤">▶ 듣기</button></div><details class="ac-toc" open><summary>이 회차의 차례</summary><ol><li><a href="#s1">이번 회차의 질문</a></li><li><a href="#s2">1. 표를 의석으로 바꾸는 규칙</a></li><li><a href="#s3">2. 뒤베르제의 법칙</a></li><li><a href="#s4">3. 정당의 수를 재는 법: 유효 정당 수</a></li><li><a href="#s5">4. 계산하는 정당과 유권자: 다운스와 콕스</a></li><li><a href="#s6">5. 정당은 어디에서 오는가: 립셋과 로칸의 균열</a></li><li><a href="#s7">6. 고전과 이론: 다수제 민주주의와 합의제 민주주의</a></li><li><a href="#s8">7. 2026년에 대입하기: 2026년 가을의 3개 선거는 규칙이 예상한 대로였는가</a></li><li><a href="#s9">확인 문제</a></li><li><a href="#s10">토론 질문</a></li><li><a href="#s11">심화</a></li><li><a href="#s12">읽을거리</a></li><li><a href="#s13">출처와 개정 기록</a></li></ol></details><h2 id="s1">이번 회차의 질문</h2>
+<p>2026년 가을, 3개 나라의 선거가 잇달아 있습니다. 10월 27일 이스라엘 총선에서는 11개 정당이 의석을 얻었고, 제1당 리쿠드의 의석은 120석 가운데 27석이었습니다. 11월 3일 미국 중간선거에서는 민주당이 하원 435석 가운데 250석 넘게 얻었습니다. 2년 전 선거에서 이 435석은 모두 공화당과 민주당 두 당의 것이었습니다. 11월 28일 지방선거를 앞둔 대만에서는 야당인 국민당과 민중당이 어떤 곳에서는 공동 후보를 내고 어떤 곳에서는 협력을 끝냈습니다.</p>
+<p>정당의 수와 경쟁하는 방식은 왜 이렇게 다릅니까? 미국 유권자의 생각은 2가지이고 이스라엘 유권자의 생각은 11가지이기 때문입니까, 아니면 표를 의석으로 바꾸는 규칙이 다르기 때문입니까?</p>
+<p>7회차는 선거 뒤에 행정부를 세우는 방식인 대통령제와 의원내각제를 다루었습니다. 이번 회차는 그 앞 단계인 선거제도와 정당을 봅니다. 뒤베르제의 법칙에서 출발해 정당 수를 재는 지수, 정당과 유권자의 계산, 사회의 균열, 레이프하트의 민주주의 유형론을 차례로 살피고, 2026년 가을의 3개 선거에 적용해 봅니다.</p>
+<h2 id="s2">1. 표를 의석으로 바꾸는 규칙</h2>
+<p>선거제도는 유권자의 표를 의석으로 바꾸는 규칙입니다. 비교정치학은 흔히 3가지를 봅니다. 한 선거구에서 몇 명을 뽑는가(선거구 크기, M), 당선자를 어떻게 정하는가, 의석을 받으려면 최소한 몇 %를 얻어야 하는가(봉쇄 조항)입니다.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>유형</th>
+<th>당선자를 정하는 방식</th>
+<th>사례</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>단순 다수 소선거구제</td>
+<td>선거구마다 1명을 뽑고, 한 표라도 많은 후보가 당선</td>
+<td>미국 하원(대부분의 주), 영국 하원</td>
+</tr>
+<tr>
+<td>결선투표제</td>
+<td>과반 득표자가 없으면 상위 후보끼리 다시 투표</td>
+<td>프랑스·브라질 대통령 선거</td>
+</tr>
+<tr>
+<td>비례대표제</td>
+<td>정당의 득표율에 따라 의석을 배분</td>
+<td>이스라엘(전국이 1개 선거구, 120석, 봉쇄 조항 3.25%)</td>
+</tr>
+<tr>
+<td>혼합제</td>
+<td>지역구 선거와 비례대표를 함께 씀</td>
+<td>한국(지역구 254석, 비례 46석), 대만(지역구 73석, 원주민 6석, 비례 34석)</td>
+</tr>
+</tbody>
+</table></div>
+<p>같은 표도 규칙에 따라 다른 의석이 됩니다. 2024년 7월 영국 총선에서 노동당은 33.7%를 얻어 650석 가운데 411석(63%)을 차지했고, 영국개혁당은 14.3%를 얻고도 5석에 그쳤습니다.</p>
+<h2 id="s3">2. 뒤베르제의 법칙</h2>
+<p>프랑스 정치학자 모리스 뒤베르제(Maurice Duverger)는 1951년 『정당론』(영어판 1954년)에서 선거제도와 정당 수의 관계를 명제로 정리했습니다. 가장 유명한 것이 "단순 다수 1회 투표제는 양당제에 유리하다"(영어판 217쪽)입니다. 그는 자신의 가설 가운데 이 명제가 '진정한 사회학적 법칙'에 가장 가깝다고 했고, 이것이 '뒤베르제의 법칙'으로 불리게 되었습니다. 결선투표제와 비례대표제는 다당제에 유리하다는 것이 나머지 명제입니다.</p>
+<p>법칙은 2가지 효과로 작동합니다.</p>
+<p><strong>기계적 효과.</strong> 1명만 뽑는 선거구에서는 2위 이하 후보의 표가 의석이 되지 못합니다. 지지자가 전국에 고르게 퍼진 제3당은 어느 선거구에서도 1위를 하기 어려워, 득표율보다 훨씬 작은 몫의 의석을 얻습니다. 앞의 영국개혁당이 그 예입니다.</p>
+<p><strong>심리적 효과.</strong> 뒤베르제의 말로는, 유권자는 제3당에 계속 표를 주면 "자신의 표가 버려진다는 것을 곧 깨닫고" 두 큰 당 가운데 덜 싫은 쪽으로 표를 옮깁니다(226쪽). 오늘날 전략 투표라고 부르는 행동입니다.</p>
+<p>한국의 2024년 4월 총선에서 두 효과를 함께 볼 수 있습니다. 지역구 254석 가운데 251석을 더불어민주당(161석)과 국민의힘(90석)이 차지했습니다. 같은 날 비례대표 정당 투표에서는 조국혁신당이 24.25%를 얻었습니다. 많은 유권자가 지역구에서는 당선될 만한 큰 당의 후보를, 정당 투표에서는 다른 당을 골랐다는 뜻입니다(이 강의의 해석).</p>
+<p><strong>반론과 단서.</strong> 캐나다와 인도는 단순 다수제를 쓰면서도 셋 이상의 정당이 경쟁해 온 반례로 꼽힙니다. 더글러스 레이(Douglas W. Rae)는 1971년, 강한 지역 정당이 있는 곳은 예외라고 법칙을 고쳤고, 윌리엄 라이커(William H. Riker)는 1982년 전국에서는 제3당이지만 지역에서는 늘 양대 정당의 하나인 당이 있는 나라 등을 예외로 두었습니다. 법칙은 선거구 하나하나에서 작동할 뿐이어서, 선거구마다 경쟁하는 두 당이 전국에서 같은 두 당이라는 보장은 없습니다. 4절에서 볼 게리 콕스(Gary W. Cox)는 여러 선거구의 후보가 하나의 정당 이름 아래 모이는 과정을 따로 설명해야 한다고 보았고, 대통령이나 총리 자리를 둘러싼 전국 단위의 경쟁이 그 과정을 돕는다고 했습니다. 영국의 자유민주당은 2024년에 영국개혁당보다 낮은 12.2%를 얻고도 72석을 차지했습니다. 지지자가 특정 선거구에 몰려 있었기 때문입니다.</p>
+<p>뒤베르제 자신도 1972년 글에서 선거제도의 역할이 결국 "가속 장치나 제동 장치"의 역할이라고 했고, 양당제가 거꾸로 단순 다수제의 채택을 돕는다는 점에서 둘의 관계가 한 방향이 아니라고 인정했습니다.</p>
+<h2 id="s4">3. 정당의 수를 재는 법: 유효 정당 수</h2>
+<p>2석짜리 정당과 200석짜리 정당을 똑같이 하나로 치면 정당 체계의 실제 모습이 가려집니다. 마르쿠 락소(Markku Laakso)와 레인 타게페라(Rein Taagepera)는 1979년 『컴패러티브 폴리티컬 스터디스』에서 크기를 감안해 정당 수를 재는 '유효 정당 수'를 제안했습니다.</p>
+<blockquote>
+<p>N = 1 ÷ (각 정당의 몫을 제곱해 모두 더한 값)</p>
+</blockquote>
+<p>몫은 득표율이나 의석률을 0과 1 사이의 수로 나타낸 것입니다. 두 당이 50%씩이면 1 ÷ (0.25 + 0.25) = 2, 3개 당이 3분의 1씩이면 3입니다. 70%와 30%라면 1.72로, 한 당이 우세한 만큼 2보다 작아집니다. 득표율로 계산하면 유효 선거 정당 수(Nv), 의석률로 계산하면 유효 의회 정당 수(Ns)이고, Nv에서 Ns로 줄어든 폭이 선거제도가 정당 수를 줄인 정도입니다.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>의회(선거)</th>
+<th>선거제도</th>
+<th>유효 의회 정당 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>미국 하원(2024년 11월)</td>
+<td>단순 다수 소선거구제</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td>한국 국회(2024년 4월)</td>
+<td>혼합제(지역구 중심)</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td>대만 입법원(2024년 1월)</td>
+<td>혼합제(지역구 중심)</td>
+<td>2.4</td>
+</tr>
+<tr>
+<td>이스라엘 크네세트(2026년 10월)</td>
+<td>비례대표제</td>
+<td>8.1</td>
+</tr>
+</tbody>
+</table></div>
+<p>표의 값은 이 강의가 의석 분포로 계산한 것입니다(과정은 심화의 문제 1. 한국은 비례대표용 위성정당을 모정당에 합쳐 175·108·12·3·1·1석이고, 따로 계산하면 2.6). 이 지수에도 한계가 있습니다. 같은 3.0이 크기가 같은 3개 당에서도, 큰 당 하나와 작은 당 여럿에서도 나올 수 있어, 과반을 쥔 당이 있는지는 알려 주지 않습니다.</p>
+<h2 id="s5">4. 계산하는 정당과 유권자: 다운스와 콕스</h2>
+<p><strong>다운스: 가운데로 모이는 두 당.</strong> 앤서니 다운스(Anthony Downs)는 1957년 『민주주의의 경제 이론』에서 정당을 표를 얻으려는 기업처럼 다루었습니다. 그는 자기 모형의 기본 가설을 "정당은 선거에서 이기려고 정책을 만들지, 정책을 펴려고 선거에서 이기는 것이 아니다"라고 썼습니다(28쪽). 유권자가 좌우 한 줄 위에 늘어서 있고 저마다 자기 위치에 가까운 당을 찍는다면, 두 당만 경쟁할 때 이기는 길은 한가운데에 있는 유권자, 곧 중위 투표자에게 다가가는 것입니다. 그래서 양당제의 두 당은 정책이 비슷해지고 공약이 모호해집니다. 다만 유권자가 가운데가 아니라 양쪽 끝 두 곳에 몰려 있으면 두 당은 가운데로 모이지 않고, 다당제의 정당들은 이념의 차이를 유지합니다.</p>
+<p>버나드 그로프먼(Bernard Grofman)은 2004년, 다운스의 책이 단순한 수렴론보다 정교하며 그 뒤의 연구는 양당제에서도 두 당이 수렴하지 않을 것으로 예상한다고 정리했습니다.</p>
+<p><strong>콕스: 선거는 조정의 문제다.</strong> 콕스는 1997년 『표를 의미 있게 만들기』에서 뒤베르제의 법칙을 더 일반적인 틀로 고쳐 썼습니다. 뜻이 비슷한 세력은 후보와 표를 한곳에 모아야 이깁니다. 후보를 줄이는 것은 정당과 정치인의 일(전략적 출마)이고, 당선될 만한 후보에게 표를 모으는 것은 유권자의 일(전략 투표)입니다. 이 조정이 이루어지면 의석이 M개인 선거구에서 당선을 다툴 만한 후보나 정당 명부는 많아야 M+1개로 줄어듭니다. 1명을 뽑으면 2명입니다. 뒤베르제의 법칙은 이 'M+1 규칙'에서 M이 1인 경우입니다.</p>
+<p>M+1은 상한일 뿐이고 조정은 실패하기도 합니다. 누가 뒤처진 후보인지 분명하지 않을 때가 그렇습니다. 2위와 3위가 비슷하면 어느 쪽 지지자도 자기 후보를 버릴 이유가 없습니다. 4회차에서 본 1987년 한국 대통령 선거에서 김영삼(28.0%)과 김대중(27.0%)의 차이는 1%포인트였고, 노태우가 36.6%로 당선되었습니다. 2024년 1월 대만 총통 선거도 같은 구도였습니다. 국민당과 민중당은 2023년 11월 여론조사로 단일 후보를 정하기로 합의했다가 조사 결과의 해석을 두고 다투다 결렬했고, 민진당 라이칭더가 40.05%로 당선되었습니다(국민당 허우유이 33.49%, 민중당 커원저 26.46%). 1회 투표로 1명을 뽑는 선거에서 조정에 실패한 쪽이 치르는 값입니다(이 강의의 해석).</p>
+<h2 id="s6">5. 정당은 어디에서 오는가: 립셋과 로칸의 균열</h2>
+<p>선거제도가 정당 수의 상한을 정한다면, 그 안에서 어떤 정당이 생기는지는 사회가 정합니다. 3회차의 립셋과 노르웨이 정치학자 스테인 로칸(Stein Rokkan)은 1967년 「균열 구조, 정당 체계, 유권자 정렬」에서 서유럽의 정당들이 2개 혁명이 남긴 4개 균열에서 나왔다고 설명했습니다.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>혁명</th>
+<th>균열</th>
+<th>이 균열을 대변한 정당의 예</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>국민 혁명(국민국가 건설)</td>
+<td>중심과 주변</td>
+<td>지역 정당, 소수 민족 정당</td>
+</tr>
+<tr>
+<td>국민 혁명</td>
+<td>국가와 교회</td>
+<td>기독교민주당</td>
+</tr>
+<tr>
+<td>산업 혁명</td>
+<td>농업과 공업</td>
+<td>농민당</td>
+</tr>
+<tr>
+<td>산업 혁명</td>
+<td>자본가와 노동자</td>
+<td>사회민주당, 노동당</td>
+</tr>
+</tbody>
+</table></div>
+<p>두 사람의 가장 유명한 주장은 '결빙 명제'입니다. "1960년대의 정당 체계는, 소수이지만 의미 있는 예외를 빼면, 1920년대의 균열 구조를 반영한다"(50쪽). 보통선거가 자리 잡던 시기에 유권자를 먼저 조직한 정당들이 지지 기반을 굳혀, 뒤에 온 정당이 들어설 자리가 좁았다는 것입니다.</p>
+<p>결빙이 풀리고 있다는 반론이 곧 나왔습니다. 모겐스 페데르센(Mogens N. Pedersen)은 1979년 유럽 13개 나라의 1948~1977년 선거 103회에서 한 선거와 다음 선거 사이에 정당들의 득표율이 얼마나 바뀌었는지(선거 변동성)를 쟀습니다. 평균은 1960년대 7.3%에서 1970년대 9.2%로 올랐고, 1970년대의 덴마크(18.7%)와 노르웨이(17.1%)에서 특히 컸습니다. 그는 립셋과 로칸이 말한 의미 있는 예외가 "이제 소수가 아니"라고 썼습니다.</p>
+<p>균열과 제도 가운데 어느 쪽이 정당 수를 정합니까? 콕스의 답은 둘이 함께 정한다는 것입니다. 다당제는 정치적으로 동원할 수 있는 균열이 여럿이고 선거제도가 작은 정당에 너그러울 때 나타납니다. 균열이 많아도 단순 다수제에서는 정당이 늘기 어렵고, 비례대표제여도 균열이 하나뿐이면 정당은 늘지 않습니다.</p>
+<h2 id="s7">6. 고전과 이론: 다수제 민주주의와 합의제 민주주의</h2>
+<p>아렌트 레이프하트(Arend Lijphart)는 『민주주의의 유형』(1999, 개정판 2012)에서 선거제도와 정당 체계를 민주주의 전체의 설계 문제로 넓혔습니다. 국민의 뜻이 서로 다를 때 누가 통치하고 정부는 누구의 이익에 응답해야 합니까? 한 가지 답은 "국민의 다수"이고, 다른 답은 "가능한 한 많은 사람"입니다(개정판 2쪽). 앞의 답이 다수제 모형, 뒤의 답이 합의 모형입니다.</p>
+<p>그는 36개 민주주의 국가(개정판은 한국 포함)를 10개 제도 변수로 비교해 2개 차원을 찾았습니다. 이번 회차와 관련된 것은 '행정부–정당 차원'입니다. 한쪽 끝에는 단순 다수제, 양당제, 한 정당이 꾸린 내각이 함께 나타나고(영국, 1996년까지의 뉴질랜드), 다른 쪽 끝에는 비례대표제, 다당제, 여러 정당의 연립 내각이 함께 나타납니다(스위스, 벨기에). 그의 결론은 합의제가 소수 집단을 대표하는 데 앞설 뿐 아니라 통치 성과에서도 뒤지지 않으며, 복지와 환경 같은 정책에서 "더 친절하고 온화한" 민주주의라는 것입니다(개정판 274쪽). 다만 그는 합의제 제도와 온화한 정책이 모두 합의를 중시하는 문화에서 나왔을 가능성이 더 그럴듯하다고 스스로 단서를 달았습니다(개정판 301쪽).</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>학자</th>
+<th>주장</th>
+<th>2026년 가을의 선거에 적용하면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>뒤베르제(1951)</td>
+<td>단순 다수제는 양당제에, 비례대표제는 다당제에 유리하다</td>
+<td>미국 하원의 두 당, 이스라엘의 11개 원내 정당</td>
+</tr>
+<tr>
+<td>다운스(1957)</td>
+<td>양당제의 두 당은 중위 투표자 쪽으로 모인다</td>
+<td>미국 부통령이 패인으로 꼽은 전쟁</td>
+</tr>
+<tr>
+<td>립셋·로칸(1967)</td>
+<td>정당은 사회의 균열에서 나와 오래 유지된다</td>
+<td>이스라엘의 아랍계 정당과 종교 정당</td>
+</tr>
+<tr>
+<td>콕스(1997)</td>
+<td>선거는 조정의 문제이고 상한은 M+1이다</td>
+<td>대만 국민당과 민중당의 공동 후보</td>
+</tr>
+<tr>
+<td>레이프하트(1999)</td>
+<td>다수제와 합의제는 서로 다른 민주주의다</td>
+<td>이스라엘의 연립 협상(7회차)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s8">7. 2026년에 대입하기: 2026년 가을의 3개 선거는 규칙이 예상한 대로였는가</h2>
+<p><strong>미국(11월 3일): 두 당의 의회.</strong> 미국 하원 435석은 모두 1명씩 뽑는 선거구에서 나오고, 2024년 선거에서는 공화당이 220석, 민주당이 215석을 얻었습니다. 2026년 11월 3일 중간선거에서 민주당은 하원에서 250석 넘게 얻었고, 상원에서도 공화당 의석 6곳을 가져와 다수당이 되었습니다(클리사 지오폴리틱스 정세 브리핑, 2026년 11월 4일; '전망과 검증' 탭의 f58 결과 기록). 클리사 지오폴리틱스는 10월 8일 민주당이 하원 218석 이상을 얻는다는 전망(f58)을 공개해 선거일까지 80%로 두었고, 이 전망은 실현되었습니다.</p>
+<p>뒤베르제의 법칙이 설명하는 것은 승부가 두 당 사이에서만 난다는 이 선거의 형식입니다. 왜 민주당이 이겼는지는 이 법칙이 답할 문제가 아닙니다. 1946년 이후 중간선거 20번 가운데 대통령의 당이 하원 의석을 늘린 것은 2번뿐이고(f58의 근거), 밴스 부통령은 패배의 원인으로 이란 전쟁을 꼽았습니다(같은 브리핑, 11월 5일). 다운스의 눈으로 보면 유권자 다수의 위치에서 멀어진 쪽이 졌다는 진단입니다(이 강의의 해석). f58의 근거는 2025~2026년 여러 주의 선거구 재획정으로 공화당에 유리한 선거구가 늘었다고도 짚었습니다. 선거구를 그리는 일도 표를 의석으로 바꾸는 규칙의 일부입니다.</p>
+<p><strong>이스라엘(10월 27일): 11개 정당, 3개 진영.</strong> 이스라엘은 전국을 1개 선거구로 삼아 120석을 비례대표로 뽑습니다. 10월 27일 총선에서 11개 명부가 의석을 얻었고 유효 의회 정당 수는 8.1입니다(2022년 11월 선거는 10개 명부, 6.5). 리쿠드 27석, 야샤르 21석이었고, 네타냐후 진영 53석, 아이젠코트 진영 48석, 아랍계 정당 19석으로 어느 쪽도 과반인 61석에 이르지 못했습니다(같은 브리핑, 10월 30일과 그 출처인 타임스오브이스라엘 보도).</p>
+<p>뒤베르제와 립셋·로칸의 틀이 함께 들어맞는 사례입니다. 문턱이 낮은 비례대표제에서는 종교, 민족, 안보 노선이라는 여러 균열이 저마다 정당으로 나타납니다(이 강의의 해석). 레이프하트의 구분으로는 선거가 정부를 정하지 않고 선거 뒤의 협상이 정부를 정하는 쪽입니다. 헤르초그 대통령은 11월 8일 아이젠코트에게 정부 구성을 맡겼고(같은 브리핑, 11월 9일), 그 절차는 7회차에서 다룹니다.</p>
+<p><strong>대만(11월 28일): 조정의 시험.</strong> 대만은 총통, 직할시장·현시장, 입법위원 지역구 73석을 모두 한 표라도 많은 후보가 당선되는 방식으로 뽑습니다. 입법원 의석은 2024년 1월 선거 결과 국민당 52, 민진당 51, 민중당 8, 무소속 2입니다(클리사 지오폴리틱스 대만해협 사안 자료). 민중당은 정당 투표에서 22.07%를 얻었지만 지역구 득표율은 2.98%였고, 113석 가운데 8석(7%)은 모두 비례대표입니다. 정당 투표에서 민중당을 고른 유권자의 대부분이 지역구에서는 민중당 후보를 찍지 않았거나 찍을 후보가 없었다는 뜻입니다. 전략 투표와 전략적 출마가 함께 작용한, M+1 규칙이 예상하는 모습입니다(이 강의의 해석).</p>
+<p>그래서 1명을 뽑는 선거마다 국민당과 민중당은 후보를 하나로 줄여야 하는 문제를 만납니다. 11월 28일 지방선거의 직할시장·현시장 22석 가운데 국민당은 선거 전에 13~14석을 갖고 있었습니다. 신베이 시장 선거에는 두 당의 공동 후보가 나섰지만 신주현에서는 9월 6일 두 당의 협력이 끝났고(f72의 근거), 국민당이 공천한 후보가 없는 곳도 3곳입니다. 공동 후보를 낸 신베이에서도 11월 1~7일 연합보 조사에서는 민진당 후보가 오차 범위 안에서 3%포인트 앞섰고, 11월 중순 타이베이·신베이 시장 선거 조사는 기관에 따라 결과가 달랐습니다('전망과 검증' 탭의 11월 11일·16일 변경 사유). 개표 결과 국민당은 신베이 공동 후보를 포함해 11석, 민진당은 10석, 무소속은 1석을 얻었습니다(포커스타이완 11월 29일 보도). 윈린현과 화롄현에서 재검표가 신청되어, 공식 결과는 중앙선거위원회의 발표로 확정됩니다.</p>
+<p><strong>이 틀이 답하지 못하는 것.</strong> 이번 회차의 이론은 경쟁자가 몇인지, 표가 의석으로 어떻게 바뀌는지를 설명합니다. 누가 이기는지는 설명하지 않습니다. 대만 지방선거의 승패는 후보 개인과 지역 사정에도 달려 있고, 신베이의 조사가 일러 주듯 조정에 성공해도 두 당의 지지자가 공동 후보에게 그대로 옮겨 간다는 보장은 없습니다.</p>
+<p><strong>검증표.</strong> 표의 확률은 이 강의를 쓸 때의 값이며, 현재 확률은 '전망과 검증' 탭에서 보실 수 있습니다. 아래 전망은 클리사 지오폴리틱스의 '전망과 검증' 탭에 실린 것입니다. 이번 회차의 틀이 가장 잘 들어맞는 대만의 선거 전망 2개를 골랐습니다. 1명을 뽑는 선거에서 야권의 조정이 결과로 이어지는지는 기한이 지나면 확인할 수 있습니다.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>전망</th>
+<th>기한</th>
+<th>확률</th>
+<th>이 틀에서 보는 의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026년 11월 28일 대만 지방선거의 직할시장·현시장 22석 가운데, 국민당 공천 후보 또는 국민당과 민중당이 공식 추천한 공동 후보가 12석 이상을 얻는다(무소속·민중당 단독 당선은 넣지 않음) (f72)</td>
+<td>2026년 12월 5일</td>
+<td>8%</td>
+<td>1명을 뽑는 선거에서는 야권의 조정이 승패의 한 조건입니다. 공동 후보를 낸 곳과 협력이 끝난 곳의 결과를 견주면 조정의 효과를 가늠할 수 있습니다. 다만 22곳뿐이고 지역 사정이 크게 작용하므로 이 틀만으로 확률을 설명할 수는 없습니다(이 강의의 해석)</td>
+</tr>
+<tr>
+<td>2028년 1월 대만 총통 선거에서 국민당 후보가 당선된다 (f25)</td>
+<td>2028년 1월 31일</td>
+<td>45%</td>
+<td>총통은 1회 투표로 1명을 뽑습니다. 2024년에 국민당과 민중당 후보의 득표율 합은 59.95%였지만 따로 출마해 40.05%의 민진당 후보가 당선되었습니다. 콕스의 틀에서 가장 큰 변수는 두 당이 후보를 하나로 줄이는지입니다. 득표율의 합이 그대로 단일 후보의 표가 되지는 않습니다(이 강의의 해석)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s9">확인 문제</h2>
+<ol>
+<li>뒤베르제가 말한 기계적 효과와 심리적 효과는 각각 무엇입니까? 2024년 한국 총선의 지역구 의석과 비례대표 정당 투표 결과로 설명해 보십시오.</li>
+<li>유효 정당 수는 어떻게 계산합니까? 두 당이 60%와 40%를 얻었을 때의 값을 구하고, 이 지수가 알려 주지 않는 것을 하나 드십시오.</li>
+<li>콕스의 M+1 규칙은 무엇이며, 조정은 어떤 경우에 실패합니까? 1987년 한국과 2024년 대만의 대통령·총통 선거를 예로 드십시오.</li>
+<li>립셋과 로칸이 든 2개 혁명과 4개 균열은 무엇입니까? 결빙 명제에 대한 페데르센의 반론은 무엇이었습니까?</li>
+</ol>
+<h2 id="s10">토론 질문</h2>
+<ol>
+<li>한국의 지역구 선거는 두 큰 당이 의석을 거의 다 차지합니다. 비례대표 의석을 크게 늘리면 정당 수는 늘겠습니까? 립셋·로칸과 콕스의 관점에서 각각 답해 보십시오.</li>
+<li>레이프하트는 합의제가 더 친절하고 온화한 민주주의라고 했습니다. 11개 정당이 의석을 나눈 이스라엘의 연립 협상은 그 주장을 뒷받침합니까, 반박합니까?</li>
+<li>선거제도를 정하는 것이 그 제도로 당선된 정당들이라면, 선거제도 개혁은 어떤 조건에서 가능합니까?</li>
+</ol>
+<h2 id="s11">심화</h2>
+<p>본문보다 한 걸음 더 들어가려는 독자를 위한 절입니다. 핵심 대목을 원문으로 읽고, 유효 정당 수를 실제 자료로 계산하고, 이번 회차의 이론에 대한 검증과 반론을 정리합니다.</p>
+<h3>원전 읽기</h3>
+<p>아래 번역은 이 강의가 영어판과 영어 원문을 한국어로 옮긴 것입니다.</p>
+<p><strong>대목 1. 버려지는 표(뒤베르제, 『정당론』 영어판, 1954, 226쪽)</strong></p>
+<blockquote>
+<p>단순 다수 1회 투표제에서 3개 정당이 경쟁하는 경우, 유권자는 제3당에 계속 표를 주면 자신의 표가 버려진다는 것을 곧 깨닫는다. 그리하여 더 큰 악이 이기는 것을 막으려고, 제3당의 두 경쟁자 가운데 덜 나쁜 쪽으로 표를 옮기려는 경향이 자연스럽게 생긴다.</p>
+</blockquote>
+<p><em>해설.</em> 전략 투표는 가장 좋아하는 후보가 이길 수 없을 때 가장 싫은 후보의 당선을 막는 선택입니다. 이 계산은 누가 3위인지 유권자가 알 때에만 작동합니다.</p>
+<p><strong>대목 2. 결빙(립셋·로칸, 「균열 구조, 정당 체계, 유권자 정렬」, 1967, 50쪽)</strong></p>
+<blockquote>
+<p>1960년대의 정당 체계는, 소수이지만 의미 있는 예외를 빼면, 1920년대의 균열 구조를 반영한다. … 정당이라는 선택지는, 그리고 놀랄 만큼 많은 경우에는 정당 조직도, 각 나라 유권자의 다수보다 나이가 많다.</p>
+</blockquote>
+<p><em>해설.</em> 유권자가 정당을 고르기 전에 정당이 먼저 있었다는 관찰입니다. 한국의 정당은 이름과 조직이 자주 바뀌지만, 1987년 이후 지역에 따라 지지 정당이 나뉘는 구도는 이어졌으므로 균열의 결빙은 한국에도 적용해 볼 수 있습니다(이 강의의 해석).</p>
+<p><strong>대목 3. 다수의 손과 여러 손(레이프하트, 『민주주의의 유형』 개정판, 2012, 2쪽)</strong></p>
+<blockquote>
+<p>다수제 모형은 정치권력을 가까스로 과반인 다수의 손에, 그리고 2장에서 보겠지만 흔히 과반도 아닌 최다 득표 세력의 손에 집중시킨다. 반면 합의 모형은 여러 가지 방식으로 권력을 나누고 흩어 놓고 제한하려 한다.</p>
+</blockquote>
+<p><em>해설.</em> 2024년 영국 노동당은 33.7%로 하원의 63%를 얻었고, 같은 해 대만 총통은 40.05%로 당선되었습니다.</p>
+<h3>직접 풀어 보기</h3>
+<p><strong>문제 1. 유효 정당 수(실제 자료).</strong> N = 1 ÷ (각 정당 몫의 제곱의 합)으로 다음을 계산하십시오. (1) 2024년 11월 미국 하원 선거의 의석: 공화당 220, 민주당 215. (2) 2024년 1월 대만 입법위원 선거의 정당 투표 득표율: 민진당 36.16%, 국민당 34.58%, 민중당 22.07%, 시대역량 2.57%, 그 밖의 정당 합계 4.61%(하나의 정당으로 가정). (3) 같은 선거의 의석: 국민당 52, 민진당 51, 민중당 8, 무소속 2(각각 1석짜리 정당으로 계산). (4) 2026년 10월 이스라엘 총선의 의석: 27, 21, 12, 11, 8, 8, 7, 7, 7, 6, 6. (5) (2)와 (3)의 차이는 무엇을 뜻합니까?</p>
+<p><strong>문제 2. 5개 선거구(이 강의가 만든 예시이며 실제 자료가 아닙니다).</strong> 유권자가 100명씩인 5개 선거구에서 A, B, C 3개 당이 아래와 같이 득표했습니다.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>선거구</th>
+<th>A당</th>
+<th>B당</th>
+<th>C당</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>44</td>
+<td>40</td>
+<td>16</td>
+</tr>
+<tr>
+<td>2</td>
+<td>42</td>
+<td>38</td>
+<td>20</td>
+</tr>
+<tr>
+<td>3</td>
+<td>35</td>
+<td>45</td>
+<td>20</td>
+</tr>
+<tr>
+<td>4</td>
+<td>41</td>
+<td>35</td>
+<td>24</td>
+</tr>
+<tr>
+<td>5</td>
+<td>38</td>
+<td>42</td>
+<td>20</td>
+</tr>
+</tbody>
+</table></div>
+<p>(1) 선거구마다 1명을 단순 다수제로 뽑으면 각 당의 의석은 몇 석이며, Nv와 Ns는 얼마입니까? (2) 5석을 전국 득표율에 비례해 나누면 어떻게 됩니까? (3) C당 지지자는 모두 A당보다 B당을 선호합니다. 다음 선거에서 C당 지지자의 절반이 B당으로 옮겨 가면 결과는 어떻게 되며, A당과 C당은 각각 어떻게 대응하겠습니까?</p>
+<details class="ac-sol"><summary>풀이 보기</summary>
+<p><strong>문제 1.</strong></p>
+<ol>
+<li>(220 ÷ 435)² + (215 ÷ 435)² = 0.2558 + 0.2443 = 0.5001이므로 N = 2.00입니다.</li>
+<li>0.3616² + 0.3458² + 0.2207² + 0.0257² + 0.0461² = 0.1308 + 0.1196 + 0.0487 + 0.0007 + 0.0021 = 0.3018이므로 Nv ≈ 3.3입니다. 그 밖의 정당을 여럿으로 나누어 계산하면 값은 조금 커집니다.</li>
+<li>(52² + 51² + 8² + 1² + 1²) ÷ 113² = 5,371 ÷ 12,769 = 0.4206이므로 Ns ≈ 2.4입니다.</li>
+<li>제곱의 합은 1,782이고 1,782 ÷ 120² = 0.1238이므로 Ns ≈ 8.1입니다.</li>
+<li>정당 투표에 나타난 선호는 크기가 같은 정당 3.3개에 해당하는데 의회에서는 2.4개로 줄었습니다. 113석 가운데 73석을 1명씩 뽑는 지역구에서 정하는 제도가 제3당의 몫을 줄인 결과이며, 뒤베르제가 말한 기계적 효과의 크기입니다.</li>
+</ol>
+<p><strong>문제 2.</strong></p>
+<ol>
+<li>A당이 1·2·4선거구, B당이 3·5선거구에서 이겨 A당 3석, B당 2석, C당 0석입니다. 전체 득표는 A당 200(40%), B당 200(40%), C당 100(20%)이므로 Nv = 1 ÷ (0.16 + 0.16 + 0.04) ≈ 2.78이고, Ns = 1 ÷ (0.36 + 0.16) ≈ 1.92입니다. 두 당이 같은 표를 얻고도 의석이 다르고, 20%를 얻은 C당은 의석이 없습니다.</li>
+<li>1석에 100표꼴이므로 A당 2석, B당 2석, C당 1석이고 Ns는 Nv와 같은 2.78입니다.</li>
+<li>1선거구는 A 44 대 B 48, 2선거구는 42 대 48, 4선거구는 41 대 47이 되어 B당이 5석을 모두 얻습니다. C당의 득표율은 10%로 줄어 Nv도 1 ÷ (0.16 + 0.25 + 0.01) ≈ 2.38로 내려갑니다. 심리적 효과는 의석뿐 아니라 득표에서도 제3당을 줄입니다. A당은 C당 지지자를 끌어올 정책을 찾을 이유가, C당은 B당과 후보를 조정하거나 비례대표제를 요구할 이유가 생깁니다.</li>
+</ol>
+</details><h3>실증 연구와 반론</h3>
+<p><strong>뒤베르제의 법칙은 자료로 확인되는가.</strong> 레이는 법칙을 '단순 다수제가 양당제를 낳는다'는 강한 명제로 바꾸어 20개 나라의 자료로 검증했고, 사례의 89.7%가 들어맞는다고 보고했습니다. 법칙이라는 이름에는 모자라지만 강한 연관이라는 평가였습니다. 매슈 싱어(Matthew M. Singer)는 2013년 53개 나라의 1인 선거구 6,745곳을 분석했습니다. 단순 다수제에서는 상위 두 당이 대체로 표의 90%를 넘게 얻었지만 3위 정당이 완전히 사라지지는 않았고, 종족 균열이 있는 곳에서는 표가 더 흩어졌습니다. 윌리엄 클라크(William Roberts Clark)와 맷 골더(Matt Golder)는 2006년, 뒤베르제의 본뜻은 정당을 늘리는 힘이 사회에서 나오고 선거제도는 그 힘이 정당으로 바뀌는 정도를 조절한다는 것이었다고 보고, 1946년 이후의 선거 자료가 이 해석을 뒷받침한다고 보고했습니다.</p>
+<p><strong>선거제도는 원인인가, 결과인가.</strong> 4회차에서 본 스웨덴 보수파는 보통선거를 받아들이는 대가로 비례대표제라는 보장을 요구했습니다. 보이스는 1999년 이 논리를 일반화했습니다. 선거제도는 집권 정당들이 자기 의석을 지키려고 고른 것이며, 새 유권자의 등장으로 강한 새 정당이 나타났는데 기존 정당 가운데 어느 하나가 우세하지 않을 때 비례대표제로 바꾸었다는 것입니다. 조제프 콜로메르(Josep M. Colomer)는 2005년 87개 나라의 선거 219회를 분석해, 다당제가 비례대표제 도입보다 먼저 있었다고 보고하고 '뒤베르제의 법칙을 거꾸로' 읽자고 했습니다. 한국의 경험도 여기에 해당합니다. 2019년 12월 국회는 작은 정당의 의석을 늘리려는 준연동형 비례대표제를 도입했지만, 두 큰 당은 비례대표용 정당을 따로 만들어 대응했습니다. 2024년 총선에서 국민의미래는 18석, 더불어민주연합은 14석을 얻었습니다. 규칙을 바꾸어도 정당이 새 규칙에 맞추어 움직이면 결과는 설계자의 뜻과 달라집니다(이 강의의 해석).</p>
+<p><strong>합의제는 더 나은 민주주의인가.</strong> 타게페라는 2003년 레이프하트의 행정부–정당 차원을 다시 살폈습니다. 이 차원의 지표들은 정당 수와 내각 수명처럼 논리적으로 이어진 결과 지표여서 서로 상관이 높은 것이 당연하고, 제도 설계로 바꾸기도 어렵다는 것입니다. 결빙 명제에 대해서는 요한 뤼베크(Johan A. Lybeck)가 1985년, 이 명제가 애초에 검증할 수 없는 형태로 짜여 있다고 비판했습니다.</p>
+<section class="ac-refs"><h2 id="s12">읽을거리</h2>
+<ul>
+<li>Maurice Duverger, <em>Political Parties: Their Organization and Activity in the Modern State</em> (Methuen, 1954; 프랑스어 원저 1951)</li>
+<li>Anthony Downs, <em>An Economic Theory of Democracy</em> (Harper, 1957)</li>
+<li>Seymour M. Lipset and Stein Rokkan, "Cleavage Structures, Party Systems, and Voter Alignments: An Introduction," in <em>Party Systems and Voter Alignments: Cross-National Perspectives</em> (Free Press, 1967), 1–64</li>
+<li>Markku Laakso and Rein Taagepera, "'Effective' Number of Parties: A Measure with Application to West Europe," <em>Comparative Political Studies</em> 12, no. 1 (1979): 3–27</li>
+<li>Gary W. Cox, <em>Making Votes Count: Strategic Coordination in the World's Electoral Systems</em> (Cambridge University Press, 1997)</li>
+<li>Arend Lijphart, <em>Patterns of Democracy: Government Forms and Performance in Thirty-Six Countries</em> (Yale University Press, 1999; 2nd ed., 2012)</li>
+<li>William H. Riker, "The Two-Party System and Duverger's Law: An Essay on the History of Political Science," <em>American Political Science Review</em> 76, no. 4 (1982): 753–766(심화)</li>
+<li>Mogens N. Pedersen, "The Dynamics of European Party Systems: Changing Patterns of Electoral Volatility," <em>European Journal of Political Research</em> 7, no. 1 (1979): 1–26(심화)</li>
+<li>William Roberts Clark and Matt Golder, "Rehabilitating Duverger's Theory: Testing the Mechanical and Strategic Modifying Effects of Electoral Laws," <em>Comparative Political Studies</em> 39, no. 6 (2006): 679–708(심화)</li>
+<li>Matthew M. Singer, "Was Duverger Correct? Single-Member District Election Outcomes in Fifty-three Countries," <em>British Journal of Political Science</em> 43, no. 1 (2013): 201–220(심화)</li>
+<li>Carles Boix, "Setting the Rules of the Game: The Choice of Electoral Systems in Advanced Democracies," <em>American Political Science Review</em> 93, no. 3 (1999): 609–624(심화)</li>
+<li>Josep M. Colomer, "It's Parties That Choose Electoral Systems (or, Duverger's Laws Upside Down)," <em>Political Studies</em> 53, no. 1 (2005): 1–21(심화)</li>
+<li>Rein Taagepera, "Arend Lijphart's Dimensions of Democracy: Logical Connections and Institutional Design," <em>Political Studies</em> 51, no. 1 (2003): 1–19(심화)</li>
+</ul>
+</section><section class="ac-refs"><h2 id="s13">출처와 개정 기록</h2>
+<ul>
+<li>뒤베르제: 1954년 영어판은 열람하지 못했습니다. 217쪽의 명제와 '진정한 사회학적 법칙'이라는 표현은 다시우바의 논문(『유러피언 저널 오브 폴리티컬 리서치』 45권, 2006)과 우원청의 논문(『둥우 정치학보』 12기, 2001)에, 226쪽 인용은 스티븐 화이트의 2006년 캐나다정치학회 발표문에 쪽수와 함께 실린 인용과 대조했습니다. '가속 장치나 제동 장치'와 관계가 한 방향이 아니라는 서술은 1972년 글 「양당제와 다당제의 요인」(『정당 정치와 압력 단체』 23~32쪽)의 공개 전재본과 대조했습니다. 레이(1971, 93~95쪽)와 라이커(1982, 761쪽)의 명제와 89.7%는 위 두 논문에 실린 인용으로 확인했습니다.</li>
+<li>다운스(1957): 원서를 열람하지 못했습니다. 28쪽 인용은 뮐러·스트룀 편 『정책, 관직, 아니면 표?』(1999) 1장의 쪽수 있는 인용과, 양 끝에 몰린 분포의 조건(118쪽)과 그로프먼(2004)의 평가는 그로프먼 논문 공개본과 대조했습니다. 다당제에 관한 서술은 위키백과로만 확인했습니다.</li>
+<li>립셋·로칸(1967): 원문을 열람하지 못했습니다. 결빙 대목은 뤼베크의 논문(『스칸디나비안 폴리티컬 스터디스』 8권 1~2호, 1985) 등 학술 문헌 3건이 50쪽으로 인용한 것과 대조했습니다(44쪽으로 쓴 편람도 1건 있음). 2개 혁명과 4개 균열은 『세이지 선거 행동 편람』(2017) 3장의 요약으로 확인했고, 표의 정당 예는 이 강의가 붙인 것입니다.</li>
+<li>락소·타게페라(1979): 원문을 열람하지 못했습니다. 서지, Nv와 Ns의 구별, 같은 값이 다른 구도에서 나올 수 있다는 한계는 마이클 갤러거의 선거제도 자료 누리집(트리니티 칼리지 더블린)으로 확인했습니다. 공식은 널리 쓰이는 정의를 따랐고 원문과 대조하지 못했습니다.</li>
+<li>콕스(1997): 원서를 열람하지 못해 인용부호 없이 뜻만 옮겼습니다. M+1 규칙, 조정 실패의 조건, 선거구와 전국의 구별, 균열과 제도의 상호작용은 출판사가 공개한 10장 소개문과 대학원 강의 요약 노트로만 확인했습니다.</li>
+<li>레이프하트: 개정판(2012) 1장(2쪽), 16장(274쪽), 17장(301쪽)의 공개본과 대조했습니다. 1999년 초판은 열람하지 못했습니다.</li>
+<li>페데르센(1979)은 강의 자료로 전재된 발췌본과 대조했습니다. 클라크·골더(2006), 싱어(2013), 보이스(1999), 콜로메르(2005), 타게페라(2003)는 공개 초록으로, 뤼베크(1985)는 학술지 공개본으로 확인했습니다.</li>
+<li>선거 결과: 영국 2024년, 대만 2024년 입법위원·총통 선거(단일화 협상 경과 포함), 이스라엘 2022년, 한국 제22대 총선은 선거 당국의 집계를 옮긴 위키백과 표로 확인했습니다. 미국 2024년 하원 의석은 밸럿피디아, 대만의 선거 방식은 대만 중앙선거위원회 누리집과 위키백과, 한국의 2019년 선거법 개정은 뉴시스 2019년 12월 27일 보도로 확인했습니다. 유효 정당 수와 백분율은 이 강의가 계산했습니다(2022년 이스라엘은 의석 32·24·14·12·11·7·6·5·5·4). 캐나다·인도의 정당 체계, 프랑스·브라질의 결선투표제는 널리 알려진 사실로 다시 대조하지 않았습니다.</li>
+<li>2026년 사실과 전망 f58·f72·f25: 클리사 지오폴리틱스 정세 브리핑 2026년 10월 30일, 11월 4일·5일·9일(출처 타임스오브이스라엘·AP·PBS·오일프라이스닷컴 등), 대만해협 사안 자료, '전망과 검증' 공개 자료(2026년 11월 20일 기준, 전망 확률은 12월 4일 기준). 전망 문장은 글자 그대로 옮겼습니다. 이스라엘의 정당별 의석은 10월 30일 브리핑이 출처로 든 타임스오브이스라엘 보도에서 직접 확인했습니다.</li>
+<li>본보기 강좌: MIT OCW 17.50(2022년 가을) 강의 일정표에서 확인했습니다. 하버드대 GOV 20은 주제별 일정이 공개되지 않아 회차를 밝히지 않았습니다.</li>
+<li>개정 기록: 2026년 11월 초안.</li>
+<li>2026년 11월 20일 독립 검토 7건 반영(다운스 인용문을 인용부호·쪽수 없이 뜻만 옮김, 립셋·로칸 쪽수의 근거 보완, 레이의 89.7%는 사례 기준, 한국 유효 정당 수에 위성정당 분리 계산값 추가, 2022년 이스라엘 의석 명시, 대만 11월 중순 조사의 도시 명시, 7회차 언급 수정. 계산 재확인, 분량 조정으로 2문장 삭제).</li>
+<li>2026년 11월 21일 인용·서지 재대조: 10건 확인, 2건 고침(다운스 28쪽 인용 복원, 싱어 수치 표현), 0건 인용부호를 빼고 뜻만 옮김.</li>
+</ul></section><p class="ac-report">잘못된 내용을 발견하시면 <a href="mailto:academy@clisa.ai">academy@clisa.ai</a>로 알려 주십시오. 수정한 내용은 개정 기록에 남깁니다.</p></article><nav class="ac-pn"><span><a href="/academy/cp101/07/">← 이전 회차</a></span><a href="/academy/cp101/">강좌 목록</a><span><a href="/academy/cp101/09/">다음 회차 →</a></span></nav><script>(function(){var b=document.getElementById('acListen');if(!b)return;var S=window.speechSynthesis;if(!S){b.hidden=true;return}
+var L=document.documentElement.lang==='en'?'en-US':'ko-KR',SEL='.note-art h1,.note-art h2,.note-art h3,.note-art h4,.note-art>p,.note-art>blockquote,.note-art>ul>li,.note-art>ol>li,.note-art figcaption,.ac-sol>p,.ac-sol>ol>li,.ac-sol>ul>li',
+SKIP='a,button,summary,input,select,textarea,label',RM=matchMedia('(prefers-reduced-motion: reduce)').matches,q=null,pos=0,on=false,used=false,cur=null,gen=0,hold=0;
+var EN_=/^\s*(?:[\uac00-\ud7a3]|\d{1,2}|[A-Za-z]|[ivxIVX]{1,4}|[①-⑳])\s*$/;function cl(x){x=x.replace(/\s+/g,' ');for(var k=0;k<3;k++)x=x.replace(/\(([^()]*)\)|（[^（）]*）|\[[^\[\]]*\]/g,function(m,y){return y!==undefined&&EN_.test(y)?y.trim()+',':''});x=x.replace(/\b((?:[A-Z]\.){2,})/g,function(m){return m.replace(/\./g,'')}).replace(/\b(e\.g|i\.e|etc|vs|Mr|Mrs|Ms|Dr|St|No|pp?|vol|eds?|Jr|Sr)\./g,'$1').replace(/\b([A-Z])\.\s(?=[A-Z])/g,'$1 ');return x.replace(/\s+([,.;:!?。、])/g,'$1').replace(/\s+/g,' ').trim()}
+var wl=null,wp=false;function wake(x){try{if(x){if(!wl&&!wp&&navigator.wakeLock){wp=true;navigator.wakeLock.request('screen').then(function(w){wp=false;if(!on){w.release();return}wl=w;w.addEventListener('release',function(){wl=null})}).catch(function(){wp=false})}}else if(wl){wl.release();wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&on)wake(true)});
+var SPL=null;try{SPL=new RegExp('(?<=[.!?。])\\s+')}catch(e){}
+function build(){q=[];document.querySelectorAll(SEL).forEach(function(el){if(el.closest('.ac-refs')||el.classList.contains('byline')||el.classList.contains('ac-report'))return;
+var t=cl(el.closest('.ac-sol')?el.textContent:el.innerText);if(!t)return;(SPL?t.split(SPL):(t.match(/[^.!?。]+[.!?。]?/g)||[t])).forEach(function(x){x=x.trim();if(x)q.push({t:x,el:el})})})}
+function mark(el,f){if(cur===el&&!f)return;if(cur&&cur!==el)cur.classList.remove('speaking');cur=el;if(!el)return;el.classList.add('speaking');
+if(Date.now()<hold||!el.offsetParent)return;var big=el.getBoundingClientRect().height>innerHeight*.6;el.scrollIntoView({block:big?'start':'center',behavior:RM?'auto':'smooth'})}
+function ui(x){b.setAttribute('aria-pressed',x?'true':'false');b.textContent=x?b.dataset.s:b.dataset.l}
+function stop(keep){gen++;on=false;wake(false);S.cancel();ui(false);if(!keep){mark(null);}}
+function play(i){if(!q)build();while(i<q.length&&q[i].el.closest('details:not([open])'))i++;if(i>=q.length){stop();pos=0;return}var g=++gen,f=!on;on=true;used=true;ui(true);wake(true);pos=i;mark(q[i].el,f);
+var u=new SpeechSynthesisUtterance(q[i].t);u.lang=L;u.rate=1;u.onend=u.onerror=function(){if(g===gen&&on)play(i+1)};S.cancel();S.speak(u)}
+b.addEventListener('click',function(){if(on){stop(true);return}play(pos)});
+document.addEventListener('click',function(e){if(!used||e.target.closest(SKIP)||String(getSelection?getSelection():'').length)return;
+var el=e.target.closest(SEL);if(!el)return;if(!q)build();for(var i=0;i<q.length;i++)if(q[i].el===el){hold=0;play(i);return}});
+var h=function(){if(on)hold=Date.now()+10000};addEventListener('wheel',h,{passive:true});addEventListener('touchmove',h,{passive:true});
+addEventListener('keydown',function(e){if(/^(PageUp|PageDown|ArrowUp|ArrowDown|Home|End| )$/.test(e.key))h()});
+addEventListener('pagehide',function(){stop()})})();</script>
+</main>
+<footer><p>클리사 아카데미의 강의 노트는 AI(Anthropic의 Claude)가 쓰고, 다른 AI와 운영자가 사실과 인용을 독립적으로 검토합니다. 다만 이 검토는 완벽한 검수가 아니어서 잘못된 내용이 남아 있을 수 있습니다.</p><p>강의 노트는 학습을 위한 자료이며 투자·법률·정책 자문이 아닙니다. 2026년 사안에 대입한 부분의 확률 전망은 클리사 지오폴리틱스가 판단 근거와 함께 제시한 추정치입니다.</p><p>© 2026 고재성 · <a href="/academy/about/">대표 인사말</a> · <a href="/">클리사 지오폴리틱스</a></p><p>클리사 아카데미의 화면·강의 노트와 도표는 저작권법의 보호를 받습니다. 링크 공유와 부분 인용은 가능하며, 인용할 때는 '클리사 아카데미'와 해당 페이지 주소를 출처로 밝혀 주십시오(본문을 40자 이상 복사하면 출처가 자동으로 붙습니다). 전부 또는 상당 부분을 복제·재배포하려면 <a href="mailto:academy@clisa.ai">academy@clisa.ai</a>로 먼저 허락을 받아 주십시오.</p><p><a href="mailto:academy@clisa.ai">academy@clisa.ai</a></p></footer>
+<script>(function(){try{var m=location.search.match(/[?&]nostat=([01])/);if(m){if(m[1]==='1')localStorage.setItem('clisa_nostat','1');else localStorage.removeItem('clisa_nostat');}if(localStorage.getItem('clisa_nostat'))return;}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "58e343ace23448bcb4d24c4bde3a2dd9"}');document.head.appendChild(s);})();</script>
+<script>document.addEventListener("copy",function(e){var s=window.getSelection&&getSelection();if(!s||s.isCollapsed||!e.clipboardData)return;
+var a=document.activeElement;if(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.isContentEditable))return;var t=s.toString();if(t.replace(/\s+/g,"").length<40)return;
+var u=location.origin+location.pathname+location.hash,b=document.createElement("div"),q=function(x){return x.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+for(var i=0;i<s.rangeCount;i++)b.appendChild(s.getRangeAt(i).cloneContents());
+e.clipboardData.setData("text/plain",t.replace(/\s+$/,"")+"\n\n출처: 클리사 아카데미("+u+")");e.clipboardData.setData("text/html",b.innerHTML+'<p>출처: <a href="'+q(u)+'">클리사 아카데미</a>('+q(u)+")</p>");e.preventDefault()});</script>
+<script>(function(){var n=document.querySelector(".asw");if(!n)return;var o=n.querySelector("a.on"),k=n.querySelector(".asw-k");function f(){k.style.left=o.offsetLeft+"px";k.style.width=o.offsetWidth+"px"}f();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventListener("resize",f);addEventListener("load",f);if(window.ResizeObserver)new ResizeObserver(f).observe(n)})();</script>
+<script defer src="/theme_ac.js?v=09b917e9c0"></script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="ko">
+<head><script>try{var t=localStorage.getItem("ep.theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인터넷과 AI는 누구의 편인가 | 클리사 아카데미</title>
+<meta name="description" content="인터넷과 AI가 민주주의와 독재 가운데 누구에게 유리한지를 검열, 감시, 온라인 시위, 반향실 연구로 설명하고 13회 강의를 돌아봅니다.">
+<link rel="canonical" href="https://clisa.ai/academy/cp101/13/">
+<link rel="alternate" hreflang="ko" href="https://clisa.ai/academy/cp101/13/">
+<link rel="alternate" hreflang="en" href="https://clisa.ai/en/academy/cp101/13/">
+<link rel="alternate" hreflang="x-default" href="https://clisa.ai/academy/cp101/13/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3CradialGradient id='f_s' cx='34%25' cy='30%25' r='78%25'%3E%3Cstop offset='0' stop-color='%235B8BFF'/%3E%3Cstop offset='.55' stop-color='%231F4FD8'/%3E%3Cstop offset='1' stop-color='%230B2A86'/%3E%3C/radialGradient%3E%3CradialGradient id='f_h' cx='32%25' cy='26%25' r='38%25'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='f_d' cx='38%25' cy='34%25' r='72%25'%3E%3Cstop offset='.45' stop-color='%23061a5c' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23061a5c' stop-opacity='.38'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='f_c'%3E%3Ccircle cx='16' cy='16' r='13.24'/%3E%3C/clipPath%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_s)'/%3E%3Cg clip-path='url(%23f_c)'%3E%3Cpath d='M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z' fill='%23C8102E'/%3E%3Cpath d='M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z' fill='%23F59E0B'/%3E%3Cpath d='M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z' fill='%230EA5A4'/%3E%3Cpath d='M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z' fill='%23D3D8DE'/%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_d)'/%3E%3Cpath d='M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29' fill='none' stroke='%23fff' stroke-width='1.00' opacity='.9' stroke-linecap='round'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_h)' opacity='.45'/%3E%3Ccircle cx='16' cy='16' r='13.44' fill='none' stroke='%230B2A86' stroke-opacity='.35' stroke-width='0.25'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="클리사 지오폴리틱스">
+<meta property="og:title" content="인터넷과 AI는 누구의 편인가">
+<meta property="og:description" content="인터넷과 AI가 민주주의와 독재 가운데 누구에게 유리한지를 검열, 감시, 온라인 시위, 반향실 연구로 설명하고 13회 강의를 돌아봅니다.">
+<meta property="og:url" content="https://clisa.ai/academy/cp101/13/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://clisa.ai/academy/card.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://clisa.ai/academy/card.png?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>:root{--bg:#E9ECEF;--panel:#fff;--panel-2:#F2F4F6;--ink:#101418;--ink-2:#2F3842;--muted:#6B7580;--line:#D2D8DE;--accent:#1F4FD8;--accent-soft:rgba(31,79,216,.09);--coop:#0E8A6C;--conflict:#D63A1F;
+--sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent)}.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px 16px 0}.brand{display:flex;align-items:center;gap:10px 12px;text-decoration:none;color:var(--ink);margin-right:auto;min-height:36px}
+.brand svg{width:28px;height:28px;flex:none}.brand b{font:800 21px/1 "Archivo",var(--sans);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}.brand span{font:800 12.5px var(--sans);color:var(--ink);letter-spacing:.18em;margin-left:2px}
+@media(max-width:600px){.brand b{font-size:18px}.brand svg{width:24px;height:24px}.brand span{display:none}}
+@media(max-width:560px){.brand svg{order:1}.brand b{order:2;flex:1 1 calc(100% - 44px);min-width:0;font-size:min(18px,4.6vw)}}
+.top>nav:not(.gnav){display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;padding-bottom:10px}.top>nav:not(.gnav) a{text-decoration:none}
+main.wrap{background:var(--panel);margin:16px auto;border:1px solid var(--line);border-radius:6px;padding:20px 16px 8px}
+@media(min-width:600px){main.wrap{padding:28px 32px 12px}}
+.eyebrow{margin:0;font:500 13px var(--sans);color:var(--accent)}h1{font-size:25px;line-height:1.4;margin:4px 0 8px}h2{font-size:19px;line-height:1.45;margin:28px 0 8px}
+h3{font-size:16px;margin:20px 0 6px;color:var(--ink-2)}.meta,.note{color:var(--muted);font-size:14px}.lead{font-size:17px}
+.go{display:inline-block;margin:6px 0 14px;padding:8px 14px;border:1px solid var(--accent);border-radius:4px;text-decoration:none;font-size:15px;background:var(--accent-soft)}
+article.bi{border-top:1px solid var(--line);padding:6px 0 10px}article.bi:first-of-type{border-top:0}
+.bl{background:var(--panel-2);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 4px 4px 0}.bl b{display:block;font-size:13px;color:var(--accent)}
+dl.tw dt{font-weight:600;color:var(--ink-2);margin-top:14px}dl.tw dd{margin:2px 0 0}
+ul.fcs{list-style:none;padding:0;margin:6px 0}ul.fcs li{border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:8px 0}
+.fq{font-weight:500}.fp{font:500 15px var(--mono);color:var(--accent);white-space:nowrap}.fm{font-size:13px;color:var(--muted)}.fe-up{color:var(--conflict)}.fe-down{color:var(--coop)}
+.fb{font-size:15px;color:var(--ink-2);margin-top:4px}.chips a{display:inline-block;margin:2px 6px 2px 0;padding:2px 10px;border:1px solid var(--line);border-radius:14px;font-size:14px;text-decoration:none}
+details.src{font-size:14px;color:var(--muted);margin:6px 0}details.src ul{margin:4px 0;padding-left:20px}
+.gs3{display:grid;gap:10px}@media(min-width:600px){.gs3{grid-template-columns:1fr 1fr}.gs3 .wide{grid-column:1/-1}}.gs3 div{background:var(--panel-2);border-radius:4px;padding:8px 12px}.gs3 h4{margin:0;font-size:14px}.gs3 ul{margin:4px 0;padding-left:18px}
+ul.tl{list-style:none;padding:0}ul.tl li{display:grid;grid-template-columns:92px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--line)}ul.tl .d{font:13px var(--mono);color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:12px;font-size:15px}
+ul.idx{padding-left:0;list-style:none}ul.idx li{padding:8px 0;border-top:1px solid var(--line)}ul.idx .d{font:13px var(--mono);color:var(--muted);display:block}
+.bw{background:var(--panel-2);border-radius:4px;padding:8px 14px;margin:14px 0}.bw h2{margin-top:6px}.bw1{border-top:1px solid var(--line);padding-top:10px;margin-top:14px}.fch{color:var(--muted)}.fw{border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:8px 0}.fw summary{cursor:pointer}.fw ul{list-style:none;padding:0}.fw li{margin:8px 0}.fw .pp{font:600 13px var(--mono);color:var(--accent)}
+footer{max-width:760px;margin:0 auto 32px;padding:0 16px;font-size:13px;color:var(--muted)}footer p{margin:6px 0}
+.gnav{order:10; flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:flex-end; gap:0 2px; border-bottom:1px solid var(--line); margin-top:-6px}
+.gnav>a,.gmore>summary{display:block; padding:8px 10px 7px; font:500 14px/1.4 var(--sans); color:var(--ink-2); text-decoration:none; border-bottom:2px solid transparent; margin-bottom:-1px; white-space:nowrap; cursor:pointer; list-style:none}
+.gmore>summary::-webkit-details-marker{display:none} .gmore>summary::after{content:"\25BE"; font-size:10px; margin-left:4px; color:var(--muted)}
+.gnav>a:hover,.gmore>summary:hover{color:var(--accent)}
+.gnav>a[],.gmore.cur>summary{color:var(--ink); border-bottom-color:var(--accent); font-weight:600}
+.gmore{position:relative}
+.gmore-m{position:absolute; left:0; top:calc(100% + 2px); z-index:60; background:var(--panel); border:1px solid var(--line); border-radius:8px; box-shadow:0 8px 24px rgba(14,23,38,.12); padding:6px; min-width:168px; display:flex; flex-direction:column}
+.gmore-m a{padding:8px 10px; border-radius:6px; color:var(--ink-2); text-decoration:none; font-size:14px; white-space:nowrap}
+.gmore-m a:hover{background:var(--panel-2)} .gmore-m a[]{color:var(--accent); font-weight:600}
+.gnav .wide-btn{margin-left:auto; border:0; background:none; color:var(--muted); cursor:pointer; padding:8px 6px; font-size:15px; line-height:1}
+.gnav .wide-btn[aria-pressed="true"]{color:var(--accent); font-weight:600}
+@media (max-width:960px){ .gnav .wide-btn{display:none} .gnav>.gx{display:none} }
+@media (min-width:961px){ .gmore{display:none} }
+@media (max-width:600px){ .gnav{margin-top:-4px} .gnav>a,.gmore>summary{padding:8px 6px 7px; font-size:13px} .gmore-m{left:auto; right:0} .gmore{margin-left:auto} }
+/* v3.43e 좁은 화면(폭 375px 이하, 글자 크기를 키운 휴대전화): 메뉴가 한 줄을 넘으면 간격부터, 그다음 글자를 줄인다(gnavFit). 그래도 넘치면 '더 보기'는 오른쪽 끝에 두어 펼친 목록이 화면 안에 들어오게 한다 */
+.gnav.t1>a,.gnav.t1 .gmore>summary{padding-left:4px; padding-right:4px}
+.gnav.t2>a,.gnav.t2 .gmore>summary{padding-left:3px; padding-right:3px; font-size:12px; letter-spacing:-.2px}
+.gnav.t2 .gmore>summary::after{margin-left:2px}
+/* 머리글 윗줄(세계 시각·검색창·띠): 아래는 위쪽 규칙을 그대로 옮겨 둔 사본. 글 쪽도 같은 모양을 쓰도록(고칠 때는 양쪽을 함께) */
+.toggles{display:flex; gap:8px}
+.clocks{display:none; grid-template-columns:repeat(4, auto); grid-template-rows:repeat(2, auto); grid-auto-flow:column; gap:2px 10px; margin:0 6px 0 auto; align-self:center; flex:none}
+@supports (grid-template-columns: subgrid){ .clocks{grid-template-columns:repeat(4, auto auto auto); column-gap:6px} .clocks .clk{display:grid; grid-column:span 3; grid-template-columns:subgrid; align-items:baseline} .clocks .clk .d{min-width:6px} .top.snug .clocks{column-gap:5px} }  /* v3.43h 도시 이름·시각을 열에 맞춘다(한 칸 = 이름|시각|날짜차) */
+.toggles{flex:0 1 auto; min-width:0}
+.clk .t b{font-weight:inherit} .clk .t b.off{opacity:0} @media (prefers-reduced-motion: reduce){ .clk .t b.off{opacity:1} }
+@media (min-width: 1200px){ .clocks:not([hidden]){display:grid} } .clocks.tight{display:none !important}
+.top.snug .brand .ko{letter-spacing:.1em; font-size:12px} .top.snug .srch-open{flex-basis:240px; width:240px} .top.snug .clocks{gap:2px 8px} .top.snug .clk .t{font-size:13px} .top.snug .clk .c{font-size:10.5px}
+.clk{display:flex; align-items:baseline; gap:6px; white-space:nowrap} .clk .c{font:600 11px var(--sans); color:var(--muted)} .clk .t{font:500 14px var(--mono); color:var(--ink); font-variant-numeric:tabular-nums} .clk .d{font:500 10px var(--mono); color:var(--conflict)}
+@media (max-width: 960px){ #astrip{display:none !important} }
+.srch-open{display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--ink-2); font-size:13px; cursor:pointer}
+.srch-open:hover{border-color:var(--ink-2)}
+.srch-open svg{width:14px; height:14px}
+.srch-open kbd{font:11px var(--mono); color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:0 4px}
+@media (max-width: 560px){ .srch-open span, .srch-open kbd{display:none} .srch-open{padding:6px 9px} .srch{padding:calc(12px + env(safe-area-inset-top,0px)) 8px 8px} .srch-box{max-height:calc(100svh - 24px)} .srch-hint{display:none} }
+.srch-open{width:320px; min-width:240px; flex:0 1 320px; height:40px; font-size:14px; padding:0 10px 0 12px; border-radius:8px; justify-content:flex-start; color:var(--muted); box-shadow:inset 0 1px 2px rgba(0,0,0,.04)}
+.srch-open span{flex:1; text-align:left}
+.srch-open svg{width:15px; height:15px; color:var(--ink-2)}
+@media (max-width: 560px){
+  .toggles{width:100%}
+  .srch-open{flex:1; min-width:0; height:40px; padding:0 12px}
+  .srch-open span{display:inline!important}
+  .srch-open kbd{display:none}
+}
+@media (max-width: 560px){
+  .top{gap:8px 10px}
+  .brand{display:contents}
+  .brand .logo{order:1}
+  .brand h1{order:2; flex:1 1 calc(100% - 44px); min-width:0; font-size:min(18px, 4.6vw); white-space:nowrap}
+  .brand .edtag{order:3}
+  .brand .asof{order:4; flex:none; white-space:nowrap; font-size:11px}
+  .toggles{order:5; flex:1; width:auto; min-width:0}
+  .top:not(:has(.asof)) .toggles{flex:1 1 100%} /* v3.20d 공개판은 기준일이 없으므로 검색창이 한 줄을 다 쓴다 */
+}
+.bstrip{order:9; flex:1 1 100%; display:flex; align-items:center; gap:10px; min-width:0; text-align:left; cursor:pointer; background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:6px; padding:7px 12px; color:var(--ink); font:500 13px var(--sans)}
+.bstrip:hover{border-color:var(--accent)}
+.bstrip .bs-k{font-weight:700; color:var(--accent); white-space:nowrap}
+.bstrip .bs-d{font:500 12px var(--mono); color:var(--muted); white-space:nowrap}
+.bstrip .bs-t{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.bstrip .bs-go{color:var(--accent); font-weight:700}
+.bstrip .bs-t{transition:opacity .35s ease} .bstrip .bs-t.fade{opacity:0}
+.bstrip .bs-n{font:500 11.5px var(--mono); color:var(--muted); white-space:nowrap}
+@media (max-width: 560px){ .bstrip{order:9; font-size:12.5px; padding:6px 10px; gap:8px} .bstrip .bs-d{display:none} }
+.strips{order:9; flex:1 1 100%; display:flex; gap:12px; min-width:0} .strips .bstrip{order:0; flex:1 1 0; min-width:0} .astrip{border-left-color:var(--conflict)} .astrip .bs-k{color:var(--conflict)}
+@media (min-width: 961px){ .bstrip{font-size:14.5px} }
+a.bstrip,a.srch-open{text-decoration:none}
+
+.ac-sign{margin-top:28px;font-weight:600;text-align:right}.ac-h1 .ac-brand{margin:0}.ac-h1 .ac-brand b{font-size:26px}.ac-h1 .ac-brand svg{width:40px;height:40px}
+.ac-brand{display:flex;align-items:center;gap:10px;margin:0 0 14px;text-decoration:none;color:var(--ink)}
+.ac-brand svg{width:30px;height:30px}.ac-brand b{font:800 18px var(--sans);letter-spacing:.02em}.ac-brand span{font:600 12px var(--mono);color:var(--muted);letter-spacing:.08em}
+.note-art{font-size:17px;line-height:1.9}
+.note-art p,.note-art li{margin:0 0 1.05em}
+.note-art h1{font-size:26px;line-height:1.45;margin:6px 0 12px}
+.note-art h2{font-size:20.5px;line-height:1.5;margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line)}
+.note-art h2:first-of-type{border-top:0}
+.note-art h3{font-size:18px;line-height:1.5;margin:1.9em 0 .6em;color:#16307F}.note-art h4{font-size:16.5px;line-height:1.5;margin:1.6em 0 .5em;padding-top:.6em;border-top:1px dashed var(--line)}
+.note-art .byline{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 4px}
+.note-art blockquote{margin:1em 0;padding:4px 16px;border-left:3px solid var(--accent);background:var(--panel-2)}
+.note-art table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;margin:1em 0}
+.note-art th,.note-art td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+.note-art th{background:var(--panel-2);font-weight:600}
+.tbl-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ac-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 18px}
+.ac-btn{font:600 14px var(--sans);border:1px solid var(--accent);color:var(--accent);background:var(--accent-soft);border-radius:18px;padding:6px 14px;cursor:pointer}
+.ac-btn[aria-pressed=true]{background:var(--accent);color:#fff}
+details.ac-toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:0 0 18px;font-size:15px;line-height:1.7}
+details.ac-toc summary{cursor:pointer;font-weight:600}details.ac-toc ol{margin:6px 0 4px;padding-left:20px}
+figure.afig{margin:1.6em 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.afig-svg{width:100%;height:auto;display:block;font-family:var(--sans)}
+.afo{font:13.5px/1.5 var(--sans);color:#2F3842}.afo b{color:#101418}
+figure.afig figcaption{font-size:14px;line-height:1.65;color:var(--ink-2);margin-top:10px}figure.afig figcaption b{display:block;color:var(--ink);font-size:15px}figure.afig figcaption span{color:var(--muted)}
+.pays{display:grid;gap:14px}@media(min-width:620px){.pays{grid-template-columns:1fr 1fr}}
+.pay-t{font-weight:700;margin:0 0 6px!important}.pay table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0}
+.pay th,.pay td{border:1px solid var(--line);padding:8px;text-align:center}.pay td.eq{font-weight:800;background:rgba(31,79,216,.10);color:var(--accent)}
+table.jv{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5;margin:0}table.jv th,table.jv td{border:1px solid #fff;padding:12px 10px;vertical-align:middle}
+table.jv th{background:var(--panel-2);font-weight:600;font-size:13.5px}table.jv td{font-weight:600}.jn{display:block;font-size:18px;line-height:1.2}
+.ac-report{margin:28px 0 8px;padding:12px 14px;border-radius:6px;background:var(--panel-2);font-size:14.5px;line-height:1.7}
+details.ac-fold{margin:1.2em 0;border-top:1px solid var(--line);padding-top:8px}details.ac-fold>summary{cursor:pointer;font:700 19px/1.5 var(--sans);margin:.6em 0}
+details.ac-fold ul{font-size:15px;line-height:1.75}details.ac-sol{margin:1.2em 0;border:1px solid var(--line);border-radius:8px;padding:6px 14px;background:#FAFBFC}details.ac-sol>summary{cursor:pointer;font-weight:700;color:#16307F;padding:6px 0}details.ac-sol[open]>summary{margin-bottom:6px;border-bottom:1px dashed var(--line)}.ac-refs ul{font-size:15px;line-height:1.75}.ac-refs{margin-top:2.2em;border-top:1px solid var(--line)}.note-art .ac-refs h2{margin-top:.3em}
+.ac-pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:12px;font-size:15px}
+.ac-list{list-style:none;padding:0;margin:8px 0}.ac-list li{margin:0!important;display:grid;grid-template-columns:70px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:16px}
+.ac-list .n{font:500 13px var(--mono);color:var(--muted);padding-top:3px}.ac-list .soon{color:var(--muted)}.ac-list .soon em{font-style:normal;font-size:13px;margin-left:6px;border:1px solid var(--line);border-radius:10px;padding:0 8px}
+.ac-card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:14px 0}.ac-card h2{margin:0 0 4px;border:0;padding:0}
+.ac-dept{display:grid;gap:12px}@media(min-width:620px){.ac-dept{grid-template-columns:1fr 1fr}}.ac-dept div{background:var(--panel-2);border-radius:6px;padding:10px 14px}.ac-dept h3{margin:0 0 4px}
+.ac-dept ul{margin:4px 0;padding-left:18px;font-size:15px}
+.afl{display:flex;flex-direction:column;gap:6px;align-items:stretch}@media(min-width:720px){.afl{flex-direction:row;align-items:stretch}}.afl-b{flex:1;border:1px solid #9DB4F0;border-radius:8px;padding:10px 12px;background:#F4F7FE}.afl-b b{display:block;font-size:15.5px;color:#16307F}.afl-b p{margin:4px 0 0!important;font-size:13.5px;line-height:1.55;color:#2F3842}.afl-b i{color:#6B7580;font-style:normal}.afl-n{font-size:16px;color:#1F4FD8;margin-right:4px}.afl-a{align-self:center;color:#1F4FD8;font-size:20px;line-height:1}@media(max-width:719px){.afl-a{transform:rotate(90deg)}}.afl-back{margin:10px 0 0!important;font-size:13.5px;color:#2F3842;border-top:1px dashed #9DB4F0;padding-top:8px}.afig-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}table.atb{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;line-height:1.5;margin:0}table.atb th,table.atb td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}table.atb tr:first-child th{background:var(--panel-2);font-size:13px}table.atb tr th:first-child{white-space:nowrap;font-weight:700}table.atb-2x2 td{width:44%;line-height:1.6}table.atb-2x2 td i{color:#6B7580;font-style:normal;font-size:13px}@media(max-width:600px){table.atb{min-width:0}table.atb,table.atb tbody,table.atb tr,table.atb th,table.atb td{display:block}table.atb tr:first-child{display:none}table.atb tr{border-bottom:1px solid var(--line);padding:8px 0}table.atb th,table.atb td{border:0;padding:3px 0}table.atb td::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted)}}.afig-tl{min-width:640px}.afig-hint{display:none;margin:0 0 6px!important;font-size:12.5px;color:var(--muted);text-align:center}@media(max-width:699px){.afig-hint{display:block}}.amap-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#2F3842;margin-top:10px}.amap-leg i{display:inline-block;width:18px;height:11px;border-radius:2px;margin-right:6px;vertical-align:middle}.amap-l{columns:2;font-size:13.5px;margin:10px 0 0!important;padding-left:22px}.amap-l li{margin:0 0 2px!important}@media(min-width:620px){.amap-l{columns:4}}.afig-lvw{display:grid;gap:14px;align-items:center}@media(min-width:620px){.afig-lvw{grid-template-columns:260px 1fr}}.afig-lv{width:100%;max-width:260px;margin:0 auto;display:block;font-family:var(--sans)}
+.afig-lvl{margin:0!important;padding-left:0;list-style:none;font-size:15px;line-height:1.6}.afig-lvl li{margin:0 0 10px!important;padding-left:12px;border-left:3px solid #9DB4F0}.afig-lvl b{display:block}
+.ac-dept li{margin:2px 0!important;line-height:1.6}.ac-dept .core{grid-column:1/-1}
+.lang-sw{display:inline-flex;align-items:center;flex:none;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink-2);font-size:14px;text-decoration:none;white-space:nowrap}
+.toggles{display:flex;gap:8px;align-items:center}
+.ac-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+.ac-tbrand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.ac-tbrand svg{width:32px;height:32px}.ac-tbrand b{font:800 20px var(--sans)}.ac-tbrand span{font:600 11.5px var(--mono);color:var(--muted);letter-spacing:.08em}
+.ac-tnav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-right:auto}.ac-tnav a{color:var(--ink-2);text-decoration:none}.ac-tnav a:hover{color:var(--accent)}
+.ac-tside{display:flex;align-items:center;gap:10px}.ac-sw{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 14px 0 6px;border:1px solid #D2D8DE;border-radius:999px;background:#fff;color:#101418;text-decoration:none;white-space:nowrap;flex:none;transition:border-color .15s,box-shadow .15s}.ac-sw:hover{border-color:#1F4FD8;box-shadow:0 1px 6px rgba(31,79,216,.15)}.ac-sw-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#EAF0FD;color:#1F4FD8;flex:none}.ac-sw-tx{display:flex;flex-direction:column;line-height:1.15}.ac-sw b{font-size:13.5px;font-weight:700}.ac-sw small{font-size:11px;font-weight:500;color:#6B7580}@media(max-width:600px){.ac-sw small{display:none}.ac-sw{padding:0 12px 0 5px;gap:7px}}
+@media(max-width:600px){.ac-top{padding:12px 16px}.ac-tnav{order:3;flex:1 1 100%;font-size:14px}.ac-tside{margin-left:auto}.ac-tbrand b{font-size:18px}.ac-tbrand span{display:none}}
+.speaking{background:rgba(31,79,216,.10);box-shadow:0 0 0 5px rgba(31,79,216,.10);border-radius:4px;transition:background .3s,box-shadow .3s}
+.asw{display:inline-flex;align-items:center;height:40px;padding:4px;border-radius:999px;background:#E6E9EE;box-shadow:inset 0 1.5px 3px rgba(16,20,24,.14),inset 0 -1px 0 rgba(255,255,255,.7);flex:none;position:relative;white-space:nowrap}.asw a{position:relative;z-index:1;display:inline-flex;align-items:center;height:32px;padding:0 15px;border-radius:999px;font-size:13.5px;font-weight:700;color:#5B6572;text-decoration:none;letter-spacing:-.01em;transition:color .15s}.asw a:hover{color:#101418}.asw a.on{color:#fff}.asw .asw-k{position:absolute;top:4px;bottom:4px;border-radius:999px;background:linear-gradient(180deg,#3E6BF0 0%,#1F4FD8 100%);box-shadow:0 1px 2px rgba(11,42,134,.45),0 3px 8px rgba(31,79,216,.35),inset 0 1px 0 rgba(255,255,255,.28);z-index:0;transition:left .22s cubic-bezier(.4,0,.2,1),width .22s cubic-bezier(.4,0,.2,1)}@media(max-width:600px){.asw a{padding:0 10px;font-size:13px;flex:1;justify-content:center}.toggles{flex-wrap:wrap}.toggles .asw{order:3;width:100%;margin:0}}.srch-open span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media(max-width:600px){.ac-tside{display:contents}.ac-top .asw{order:5;width:100%}.ac-top .ac-tnav{order:6}}</style>
+<link rel="stylesheet" href="/theme_ac.css?v=09b917e9c0">
+</head>
+<body>
+<header class="ac-top"><a class="ac-tbrand" href="/academy/"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="ach_s" cx="34%" cy="30%" r="78%"><stop offset="0" stop-color="#5B8BFF"/><stop offset=".55" stop-color="#1F4FD8"/><stop offset="1" stop-color="#0B2A86"/></radialGradient><radialGradient id="ach_h" cx="32%" cy="26%" r="38%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="ach_d" cx="38%" cy="34%" r="72%"><stop offset=".45" stop-color="#061a5c" stop-opacity="0"/><stop offset="1" stop-color="#061a5c" stop-opacity=".38"/></radialGradient></defs><clipPath id="ach_c"><circle cx="16" cy="16" r="13.24"/></clipPath><circle cx="16" cy="16" r="13.44" fill="url(#ach_s)"/><g clip-path="url(#ach_c)"><path d="M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z" fill="#C8102E"/><path d="M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z" fill="#F59E0B"/><path d="M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z" fill="#0EA5A4"/><path d="M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z" fill="#D3D8DE"/><circle cx="16" cy="16" r="13.44" fill="url(#ach_d)"/><path d="M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29" fill="none" stroke="#fff" stroke-width="0.60" opacity=".9" stroke-linecap="round"/></g><circle cx="16" cy="16" r="13.44" fill="url(#ach_h)" opacity=".45"/><circle cx="16" cy="16" r="13.44" fill="none" stroke="#0B2A86" stroke-opacity=".35" stroke-width="0.25"/></svg><b>클리사 아카데미</b><span>CLISA ACADEMY</span></a><nav class="ac-tnav"><a href="/academy/">학과와 강좌</a><a href="/academy/ir101/">국제정치 입문</a><a href="/academy/pp101/">정치사상 입문</a><a href="/academy/cp101/">비교정치 입문</a></nav><div class="ac-tside"><nav class="asw" aria-label="클리사 영역"><a href="/">지오폴리틱스</a><a href="/academy/" class="on" aria-current="page">아카데미</a><a href="/play/">게임</a><span class="asw-k"></span></nav><button type="button" class="ac-th" aria-pressed="false" aria-label="밤 화면으로 보기" title="밤 화면으로 보기"><svg class="i-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg><svg class="i-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button><a class="lang-sw" id="langsw" href="/en/academy/cp101/13/" hreflang="en" lang="en" title="View in English">English</a></div></header>
+<main class="wrap">
+<article class="note-art"><a class="ac-brand" href="/academy/"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="acg_s" cx="34%" cy="30%" r="78%"><stop offset="0" stop-color="#5B8BFF"/><stop offset=".55" stop-color="#1F4FD8"/><stop offset="1" stop-color="#0B2A86"/></radialGradient><radialGradient id="acg_h" cx="32%" cy="26%" r="38%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="acg_d" cx="38%" cy="34%" r="72%"><stop offset=".45" stop-color="#061a5c" stop-opacity="0"/><stop offset="1" stop-color="#061a5c" stop-opacity=".38"/></radialGradient></defs><clipPath id="acg_c"><circle cx="16" cy="16" r="13.24"/></clipPath><circle cx="16" cy="16" r="13.44" fill="url(#acg_s)"/><g clip-path="url(#acg_c)"><path d="M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z" fill="#C8102E"/><path d="M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z" fill="#F59E0B"/><path d="M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z" fill="#0EA5A4"/><path d="M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z" fill="#D3D8DE"/><circle cx="16" cy="16" r="13.44" fill="url(#acg_d)"/><path d="M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29" fill="none" stroke="#fff" stroke-width="0.60" opacity=".9" stroke-linecap="round"/></g><circle cx="16" cy="16" r="13.44" fill="url(#acg_h)" opacity=".45"/><circle cx="16" cy="16" r="13.44" fill="none" stroke="#0B2A86" stroke-opacity=".35" stroke-width="0.25"/></svg><b>클리사 아카데미</b><span>CLISA ACADEMY</span></a><h1>비교정치 입문 13회차 — 기술과 민주주의의 미래: 인터넷과 AI는 누구의 편인가</h1><p class="byline">지은이 클리사 아카데미(AI 작성·AI와 운영자 검토) · 발행 책임 고재성 · 2026년 11월 초안</p><p class="byline">본보기 강좌: 하버드대 GOV 20 「비교정치의 기초」(스티븐 레비츠키, 2025년 가을), MIT 17.50 「비교정치 입문」(채펠 로슨, 2022년 가을) 10주제 「새로운 기술은 책임성을 높이는가, 사회 통제를 높이는가」의 25회차 「기술이 정치에 주는 영향에 관한 이론들」, 11주제 「민주주의와 국가의 미래」의 28회차</p><div class="ac-tools"><button type="button" class="ac-btn" id="acListen" aria-pressed="false" data-l="▶ 듣기" data-s="■ 멈춤">▶ 듣기</button></div><details class="ac-toc" open><summary>이 회차의 차례</summary><ol><li><a href="#s1">이번 회차의 질문</a></li><li><a href="#s2">1. 해방의 기술: 낙관론</a></li><li><a href="#s3">2. 독재의 학습: 검열은 무엇을 지우는가</a></li><li><a href="#s4">3. 감시와 AI: 억압의 비용이 내려간다</a></li><li><a href="#s5">4. 쉽게 모이고 쉽게 멈추는 시위</a></li><li><a href="#s6">5. 민주주의 안의 기술: 반향실과 AI</a></li><li><a href="#s7">6. 고전과 이론: 기술을 보는 입장들, 그리고 13회를 돌아보며</a></li><li><a href="#s8">7. 2026년에 대입하기: AI는 중국의 통제를 굳히는가, 민주주의 국가는 그 기술의 공급을 조일 수 있는가</a></li><li><a href="#s9">확인 문제</a></li><li><a href="#s10">토론 질문</a></li><li><a href="#s11">심화</a></li><li><a href="#s12">읽을거리</a></li><li><a href="#s13">출처와 개정 기록</a></li></ol></details><h2 id="s1">이번 회차의 질문</h2>
+<p>2000년 3월 빌 클린턴 미국 대통령은 중국의 세계무역기구 가입을 지지하는 연설에서, 새 세기에는 자유가 휴대전화와 케이블 모뎀을 타고 퍼질 것이라고 했습니다. 중국이 인터넷을 단속하려는 것은 젤리를 벽에 못으로 박으려는 것과 같다고도 했습니다. 26년 뒤인 2026년 10월, 프리덤하우스는 세계의 인터넷 자유가 16년 연속 후퇴했다고 발표했고, 중국을 이란·미얀마와 함께 인터넷 자유가 가장 낮은 나라들로 꼽았습니다. 적어도 중국에서는 젤리가 벽에 박힌 셈입니다.</p>
+<p>이 강좌의 마지막 회차입니다. 권위주의 정권이 살아남는 일반적인 방식은 6회차가 다루었으므로 여기서는 기술의 측면만 봅니다. 인터넷이 독재를 무너뜨린다는 낙관론과 그 반론, 중국의 검열과 감시에 관한 실증 연구, 소셜미디어로 모인 시위의 강점과 약점, 민주주의 안의 반향실 논쟁을 차례로 살핍니다. 이어 2026년의 중국과 AI 반도체에 이 물음을 적용해 보고, 지난 12회를 돌아봅니다.</p>
+<h2 id="s2">1. 해방의 기술: 낙관론</h2>
+<p>래리 다이아몬드(Larry Diamond)는 2010년 『저널 오브 데모크라시』의 「해방의 기술」에서 낙관론의 근거를 정리했습니다. 그는 해방의 기술을 "정치적·사회적·경제적 자유를 넓힐 수 있는 모든 형태의 정보통신 기술"로 정의했습니다(70쪽). 근거는 3가지입니다. 첫째, 정보의 독점이 깨집니다. 정부와 여당이 신문과 방송을 장악한 말레이시아에서 온라인 신문 말레이시아키니가 대안 언론으로 자리 잡았습니다. 둘째, 권력의 남용이 드러납니다. 휴대전화로 찍은 경찰 폭력 영상이 유튜브에 올라 여론의 주목을 받습니다. 셋째, 동원이 쉬워집니다. 2001년 1월 필리핀에서는 문자 메시지로 모인 시위대가 나흘 만에 100만 명을 넘었고 에스트라다 대통령이 물러났습니다.</p>
+<p>다이아몬드는 단서도 달았습니다. "결국 기술은 도구일 뿐이며, 고귀한 목적에도 사악한 목적에도 쓰일 수 있다"(71쪽). 민주파와 독재자가 같은 기술을 놓고 경쟁하며, 승부를 정하는 것은 기술만이 아니라 정치 조직과 전략, 사회·경제적 힘이라는 것입니다.</p>
+<p>2011년 '아랍의 봄'은 낙관론의 절정이었습니다(혁명 자체는 12회차). 이집트의 무바라크 정권은 2011년 1월 타흐리르 광장에 인파가 모이자 인터넷과 휴대전화 통신을 끊었습니다. 제이넵 투펙치(Zeynep Tufekci)의 현지 조사에 따르면 이 조치는 역효과를 냈습니다. 통신이 끊기자 집에서 가족을 걱정하던 사람들이 광장으로 나왔으며, 세계의 관심은 오히려 커졌습니다.</p>
+<h2 id="s3">2. 독재의 학습: 검열은 무엇을 지우는가</h2>
+<p>예브게니 모로조프(Evgeny Morozov)는 2011년 『넷 딜루전』에서 낙관론의 오류를 2가지로 요약했습니다. 온라인 소통이 본래 해방적이라고 믿고 어두운 면을 보지 않는 '사이버 유토피아주의', 모든 정치 문제를 인터넷을 중심에 놓고 생각하는 '인터넷 중심주의'입니다. 독재 정권도 같은 인터넷으로 반대파를 추적하고 선전을 퍼뜨린다는 것입니다.</p>
+<p>이 논쟁에 자료로 답한 것이 게리 킹(Gary King), 제니퍼 판(Jennifer Pan), 마거릿 로버츠(Margaret E. Roberts)입니다. 세 사람은 2013년 『아메리칸 폴리티컬 사이언스 리뷰』 논문에서, 중국의 약 1,400개 소셜미디어 서비스에 올라온 글 수백만 건을 검열로 지워지기 전에 모아 85개 주제별로 지워진 글과 남은 글을 비교했습니다. 전체 글의 평균 약 13%가 지워졌습니다. 통념과 달리 국가와 지도자, 정책을 격렬하게 비판한 글이 지워질 확률은 더 높지 않았습니다. 지워진 것은 정부에 비판적이든 우호적이든 사람들을 모이게 할 가능성이 있는 글이었습니다. 세 사람의 표현으로 중국 인민은 "개인으로서는 자유롭지만 집단으로서는 사슬에 매여" 있습니다(339쪽).</p>
+<p>2017년의 후속 논문은 이른바 '우마오당(五毛黨)'의 글, 곧 정부가 일반인의 글처럼 꾸며 올리는 게시물을 다루었습니다. 세 사람은 이런 글이 한 해 약 4억 4,800만 건에 이른다고 추정했습니다. 내용은 비판자와의 논쟁이 아니었습니다. 대부분 중국과 공산당의 혁명사, 체제의 상징을 응원하는 글이었고, 목적은 논쟁에서 이기는 것이 아니라 화제를 바꾸는 것이었습니다.</p>
+<p>로버츠는 2018년 『검열(Censored)』에서 중국의 수단을 3가지로 정리했습니다. 처벌로 위협해 스스로 입을 닫게 하는 '공포', 정보에 접근하는 데 시간과 돈이 더 들게 하는 '마찰', 다른 정보를 쏟아부어 관심을 흩뜨리는 '범람'입니다. 공포는 언론인과 활동가처럼 눈에 띄는 소수에게 쓰이고, 다수에게는 마찰과 범람이 쓰입니다. 만리방화벽은 우회할 수 있지만 번거롭고, 대부분의 사람은 그 번거로움을 감수하지 않습니다. 검열은 정보에 매기는 세금처럼 작동합니다.</p>
+<p>천위위(Yuyu Chen)와 데이비드 양(David Y. Yang)의 현장 실험은 마찰이 왜 통하는지 보여 줍니다(2019년 『아메리칸 이코노믹 리뷰』). 두 사람은 중국에서 실험 참가자들에게 검열되지 않은 인터넷 접속을 제공하고 18개월 동안 추적했습니다. 무료 접속만으로는 참가자들이 정치적으로 민감한 정보를 찾아보지 않았습니다. 잠깐의 권유를 더하자 정보를 찾는 일이 지속적으로 늘었고 지식과 믿음, 태도가 폭넓게 달라졌습니다. 두 사람은 검열되지 않은 정보에 대한 수요가 낮고 주변으로 퍼지는 효과도 크지 않아, 많은 시민이 우회 수단을 얻어도 중국의 검열 체제가 버틸 수 있다고 결론지었습니다.</p>
+<p>다만 킹 등의 2013년 논문은 2011년에 모은 자료를 썼고, 로버츠는 2017년 미국 의회 자문기구 증언에서 시진핑 집권 뒤 발언에 대한 처벌이 늘었다고 밝혔습니다.</p>
+<h2 id="s4">3. 감시와 AI: 억압의 비용이 내려간다</h2>
+<p>검열이 말을 다룬다면 감시는 사람을 다룹니다. 스티븐 펠드스타인(Steven Feldstein)은 2019년 『저널 오브 데모크라시』의 「디지털 부자유로 가는 길」에서 AI가 독재자에게 주는 이점을 억압의 비용으로 설명했습니다. 전통적인 억압은 많은 인력이 필요해 비용이 크고, 억압을 맡은 군과 경찰이 정권 자체를 위협할 수 있습니다. AI 감시는 사람 손을 덜 쓰므로 비용이 낮고 이 위험도 줄이며, 감시받는다는 인식만으로 사람들이 스스로 행동을 바꾸게 합니다(42쪽).</p>
+<p>펠드스타인이 같은 해 카네기국제평화재단에서 낸 'AI 세계 감시 지수'에 따르면, 조사한 176개국 가운데 적어도 75개국이 AI 감시 기술을 쓰고 있었습니다. 중국 기업과 연결된 기술이 63개국에 공급되었고, 화웨이 한 곳이 적어도 50개국에 공급했습니다. 그러나 독재만의 기술은 아닙니다. 선진 민주주의 국가의 51%가 AI 감시 체계를 쓰고 있었고, 폐쇄적 독재 국가에서는 37%였습니다. 펠드스타인은 기술의 보유보다 통치의 질이 남용 여부를 정한다고 보았습니다.</p>
+<p>감시는 통치 방식도 바꿉니다. 쉬쉬(Xu Xu)는 2021년 『아메리칸 저널 오브 폴리티컬 사이언스』 논문에서 이렇게 논증했습니다. 독재자는 누가 진짜 반대자인지 모르기 때문에 널리 혜택을 나눠 주어 불만을 달래야 했는데, 디지털 감시가 이 정보 문제를 풀어 줍니다. 중국의 현(縣)마다 감시 체계가 들어선 시기가 다른 점을 이용한 분석에서, 감시 체계가 들어선 뒤 공안 지출과 정치 활동가 체포는 늘고 공공재 공급은 줄었습니다. 표적 억압이 포섭을 대체한 것입니다.</p>
+<p>마틴 베라하(Martin Beraja) 등 경제학자 4명은 2023년 『쿼털리 저널 오브 이코노믹스』의 「AI 독재(AI-tocracy)」에서 중국의 얼굴 인식 AI를 분석했습니다. 지역에서 소요가 발생하면 지방정부의 얼굴 인식 AI 조달이 늘었고, 조달이 늘어난 뒤에는 소요가 줄었습니다. 정부 계약을 따낸 AI 기업은 정부용과 민간용 혁신이 모두 늘었고 제품을 수출할 가능성도 커졌습니다. 독재는 AI로 통제를 굳히고, 통제를 위한 정부 수요는 AI 산업을 키운다는 것입니다. 3회차가 물은 중국의 예외에 이 연구들은 기술이라는 답 하나를 보탭니다(이 강의의 해석).</p>
+<h2 id="s5">4. 쉽게 모이고 쉽게 멈추는 시위</h2>
+<p>기술은 반대 세력도 바꾸었습니다. 투펙치는 『트위터와 최루탄』(2017)에서 2013년 이스탄불 게지 공원 시위를 예로 듭니다. 조사기관 콘다의 설문에서 공원 시위대의 69%는 시위 소식을 소셜미디어로 처음 들었다고 답했고, 정당이나 단체에 속한 사람은 약 21%였습니다. 조직도 준비도 없이 며칠 만에 수십만 명이 모였습니다.</p>
+<p>투펙치는 이 속도가 약점이기도 하다고 봅니다. 1963년 워싱턴 행진 같은 과거의 대규모 시위는 오랜 조직 작업의 결과였고, 그래서 규모가 곧 운동의 역량을 알리는 신호였습니다. 디지털 도구는 그 작업 없이도 군중을 모아 줍니다. 그는 인터넷을 에베레스트 등반객의 짐을 대신 져 주는 셰르파에 비유했습니다. 정상 가까이 데려다주지만 그 과정에서 길러졌어야 할 근육은 생기지 않습니다. 그 결과 3가지 약점이 생깁니다. 함께 결정하는 방법과 문화가 없어 처음의 전술에서 벗어나지 못하는 '전술적 동결', 지도부가 없어 상대와 협상하지 못하는 문제, 큰 규모가 더는 권력자에게 위협의 신호가 되지 못하는 문제입니다(71쪽).</p>
+<p>4회차에서 본 대로 협상에 의한 민주화는 반대 세력의 온건파가 약속하고 자기 진영을 제어할 수 있어야 성립합니다. 지도부 없는 시위는 정권을 흔들 수는 있어도 협상장에 앉을 사람을 내지 못합니다(이 강의의 해석).</p>
+<p>에리카 체노웨스(Erica Chenoweth)의 2020년 집계는 이 진단과 맞아떨어집니다(비폭력 저항 연구는 12회차). 2010~2019년에 정권 퇴진이나 독립을 내건 비폭력 운동은 96건이 새로 시작되어 어느 10년보다 많았지만, 1990년대에 65%까지 올랐던 성공률은 2010년 이후 34% 아래로 떨어졌습니다. 체노웨스는 정권의 대응이 능숙해졌을 가능성을 인정하면서도, 운동이 거리 시위와 디지털 조직에 기대면서 계획하고 협상하고 버티는 조직을 만들지 못하게 된 것을 가장 설득력 있는 설명으로 꼽았습니다.</p>
+<h2 id="s6">5. 민주주의 안의 기술: 반향실과 AI</h2>
+<p>민주주의 국가에서 가장 널리 퍼진 걱정은 '반향실'입니다. 캐스 선스타인(Cass R. Sunstein)은 『리퍼블릭닷컴』(2001)과 『#리퍼블릭』(2017)에서, 인터넷과 소셜미디어가 사람들을 생각이 같은 무리로 나누어 자기 견해만 되울리게 하고 그것이 정치의 파편화와 양극화를 부른다고 경고했습니다.</p>
+<p>실증 연구는 이 경고를 상당 부분 누그러뜨렸습니다. 레비 박셀(Levi Boxell), 매슈 겐츠코(Matthew Gentzkow), 제시 샤피로(Jesse M. Shapiro)는 2017년 『미국 국립과학원 회보』에서, 미국의 정치 양극화가 인터넷과 소셜미디어를 가장 덜 쓰는 집단에서 가장 크게 늘었다고 보고했습니다.</p>
+<p>2020년 미국 대선 때는 학자들이 메타와 함께 대규모 실험을 했습니다. 앤드루 게스(Andrew M. Guess) 등은 페이스북과 인스타그램 이용자의 화면을 알고리즘 추천 대신 시간순으로 바꾸었고(2023년 『사이언스』), 브렌던 나이한(Brendan Nyhan) 등은 페이스북 이용자 2만 3,377명에게 생각이 같은 출처의 게시물을 약 3분의 1 줄여 보여 주었습니다(2023년 『네이처』). 두 실험에서 이용자가 보는 내용은 크게 달라졌지만 양극화를 비롯한 태도는 유의하게 달라지지 않았습니다. 생각이 같은 출처의 글이 양극화의 주된 원인이라는 증거는 약합니다. 다만 이 연구들은 미국의 한 선거에서 몇 달 동안 관찰한 효과입니다(반대 증거는 심화).</p>
+<p>생성형 AI는 새 걱정을 더했습니다. 사야시 카푸르(Sayash Kapoor)와 아르빈드 나라야난(Arvind Narayanan)은 2024년 세계 각국의 선거에서 수집된 AI 활용 사례 78건을 분석해, 39건은 속일 의도가 없었고 속이려는 내용도 AI 없이 싸게 만들 수 있는 것이었다고 보고했습니다. 반면 2025년 12월에 나온 두 실험은 AI와의 대화가 유권자의 생각을 바꿀 수 있음을 보여 주었습니다. 『네이처』의 실험에서는 2024~2025년 미국·캐나다·폴란드의 선거 국면에서 특정 후보를 옹호하는 AI와 대화한 참가자의 후보 선호가 전통적인 영상 광고에서 흔히 관찰되는 것보다 크게 움직였습니다. 『사이언스』의 실험(참가자 7만 6,977명)에서는 설득력을 높이는 방법이 사실 정확도를 체계적으로 낮추었습니다. 두 연구는 실험 참가자를 대상으로 한 것이며, 실제 선거 결과가 바뀌었다는 증거는 아닙니다.</p>
+<h2 id="s7">6. 고전과 이론: 기술을 보는 입장들, 그리고 13회를 돌아보며</h2>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>학자</th>
+<th>주장</th>
+<th>기술은 누구에게 유리한가(이 강의의 요약)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>다이아몬드(2010)</td>
+<td>정보통신 기술은 정보 독점을 깨고 감시와 동원을 돕는다</td>
+<td>시민. 다만 도구일 뿐</td>
+</tr>
+<tr>
+<td>모로조프(2011)</td>
+<td>낙관론은 독재의 적응력을 보지 못한다</td>
+<td>독재도 똑같이 쓴다</td>
+</tr>
+<tr>
+<td>킹·판·로버츠(2013, 2017)</td>
+<td>검열은 비판이 아니라 집단행동을 겨냥하고, 선전은 화제를 바꾼다</td>
+<td>정교한 독재</td>
+</tr>
+<tr>
+<td>로버츠(2018)</td>
+<td>공포보다 마찰과 범람이 다수를 움직인다</td>
+<td>눈에 띄지 않는 검열</td>
+</tr>
+<tr>
+<td>투펙치(2017)</td>
+<td>디지털 도구는 동원을 쉽게 하되 조직 역량을 건너뛰게 한다</td>
+<td>처음에는 시민, 그 뒤에는 정권</td>
+</tr>
+<tr>
+<td>선스타인(2001, 2017)</td>
+<td>반향실이 양극화를 부른다</td>
+<td>민주주의에 불리. 주된 원인이라는 근거는 약함</td>
+</tr>
+<tr>
+<td>펠드스타인(2019), 베라하 등(2023)</td>
+<td>AI는 억압의 비용을 낮추고, 독재와 AI 산업은 서로를 키운다</td>
+<td>독재. 민주주의 국가도 쓴다</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>13회를 돌아보며.</strong> 이 강좌의 13개 회차는 3가지 물음으로 나누어 볼 수 있습니다. 첫째는 어떻게 아는가입니다. 1회차는 밀의 일치법과 차이법으로 사례를 견주어 원인을 찾는 방법을 다루고, 같은 호르무즈 충격에 한국과 인도가 다르게 대응한 까닭을 물었습니다. 둘째는 권력이 어떻게 세워지고 바뀌는가입니다. 2회차는 베버와 틸리의 국가론을 2026년의 전쟁과 재정에, 3회차는 립셋의 근대화 이론을 대만과 중국에, 4회차는 오도넬·슈미터의 이행론을 한국의 1987년과 베네수엘라에 적용했습니다. 5회차는 린츠와 버메오의 민주주의 붕괴론을 헝가리와 세르비아에, 6회차는 게디스와 스볼릭의 권위주의 생존론을 이란·러시아·북한에, 12회차는 스코치폴과 쿠란의 혁명론을 이란에 적용했습니다. 셋째는 제도와 사회가 무엇을 바꾸는가입니다. 7회차는 대통령제에 대한 린츠의 경고를 미국과 이스라엘에, 8회차는 뒤베르제의 법칙을 2026년 가을의 선거에, 9회차는 퍼트넘의 사회적 자본을 세르비아의 학생운동에, 10회차는 겔너·앤더슨의 민족론과 호로위츠의 종족 갈등론을 러시아와 우크라이나에, 11회차는 제도론과 발전국가론을 반도체 경쟁에 적용했습니다.</p>
+<p>기술이 민주주의와 독재 가운데 어느 쪽에 유리한가에 대해 학계의 답은 하나로 모이지 않았습니다. 쉬쉬와 베라하 등의 연구는 감시와 AI가 독재의 통제를 굳힌다는 쪽의 증거이고, 다이아몬드와 펠드스타인은 같은 기술의 결과가 정치 조직과 통치의 질에 달렸다고 보았습니다. 이 강의는 기술이 앞선 회차의 물음들을 없애지 못했다고 읽습니다. 검열은 2회차가 다룬 국가 역량의 한 형태이고, 시위가 협상으로 이어지려면 4회차에서 본 대로 약속하고 자기 진영을 제어할 상대가 있어야 하며, 감시가 남용되는지는 권력을 견제하는 제도에 달려 있습니다(이 강의의 해석). 다만 이 해석은 기술이 억압의 비용을 낮춘다는 증거를 반박하지 못하며, 이번 회차의 실증 연구는 대부분 2010년대 이후의 중국과 미국을 다룬 것입니다. 같은 기술이 나라마다 다른 결과를 낳는 까닭을 가려내는 일이 비교정치의 과제입니다.</p>
+<h2 id="s8">7. 2026년에 대입하기: AI는 중국의 통제를 굳히는가, 민주주의 국가는 그 기술의 공급을 조일 수 있는가</h2>
+<p><strong>사실.</strong> 프리덤하우스의 연례 보고서 「인터넷 자유 2026(Freedom on the Net 2026)」(10월 22일 발표)은 평가한 38개국 가운데 16개국에서 인터넷 자유가 후퇴하고 8개국에서 나아졌다고 밝혔습니다. 이란 당국은 2월 미국과 이스라엘의 공습이 시작되자 전국의 인터넷을 끊어 약 88일 동안 국민 대다수의 접속을 막았고, 이는 이 보고서가 16년 동안 기록한 가장 긴 전국 차단입니다.</p>
+<p>클리사 지오폴리틱스의 국가 자료는 중국의 목표 가운데 하나로 "반도체·AI의 기술 자립(15차 5개년 계획의 핵심)"을, 결코 양보하지 않을 것으로 "당의 정치 독점과 신장·티베트·홍콩 문제"를 듭니다. 미국은 2019년 10월 신장 위구르 자치구에서의 탄압과 첨단 기술 감시에 연루되었다는 이유로 하이크비전, 다화, 센스타임, 메그비 등 28개 기관과 기업을 수출통제 명단에 올렸습니다(미국 연방관보). 그러나 미국은 2025년 12월 H200급 AI 칩의 대중 수출 허용을 발표했고, 2026년 5월 약 10개 중국 기업에 고객당 7만 5천 개 한도로 라이선스를 내주었습니다. 중국은 반입을 막다가 8월부터 한도의 약 13%만 허용했습니다(H200에 관한 사실은 클리사 지오폴리틱스 전망 f40의 근거). 9월 미중 정상회담은 관세 휴전을 2027년 1월 10일까지 연장하고 AI 대화 채널을 만들었지만 반도체 수출통제는 의제에 없었습니다(클리사 지오폴리틱스 국가 자료·분쟁 지점 자료).</p>
+<p><strong>이 틀이 설명하는 것.</strong> 베라하 등의 연구에서 중국의 통제와 AI 산업은 서로를 키웁니다. 중국이 기술 자립을 핵심 목표로, 당의 정치 독점을 양보할 수 없는 것으로 나란히 두는 것은 이 관계와 어긋나지 않습니다. 중국이 허용받은 칩의 반입을 스스로 제한한 것도 통제에 쓰이는 기술의 기반을 미국 대통령의 재량에 맡기지 않으려는 선택으로 읽을 수 있습니다. 다만 산업 육성만으로도 설명되는 선택이어서 이 틀의 증거로 삼기는 어렵습니다(이 강의의 해석).</p>
+<p><strong>이 틀이 설명하지 못하는 것.</strong> AI에는 첨단 칩이 필요하고 그 설계와 장비는 미국과 동맹국에 있으므로, 민주주의 국가에는 공급을 조일 수단이 있습니다. 2019년의 명단 등재는 감시와 인권을 이유로 들었지만, 2025~2026년의 결정은 다른 논리를 따랐습니다. 클리사 지오폴리틱스의 정리로는 현 행정부의 수출통제는 무역 휴전이 흔들릴 때 강해지고 휴전 국면에서 풀렸습니다. 이번 회차의 연구들은 AI가 왜 독재에 유리할 수 있는지는 설명하지만, 민주주의 국가가 그 공급을 조일지는 설명하지 못합니다. 그 결정은 대통령의 거래와 의회의 입법 사이에서 내려집니다. 미국 의회에는 대중 반도체 통제를 법으로 정하려는 법안이 하원 외교위원회를 44대 0으로 통과해 있지만 백악관이 반대하고, 클리사 지오폴리틱스는 이 의회 임기 안에 그런 법이 성립할 확률을 20%로 봅니다(f53). 기술의 규칙을 정하는 힘이 입법부보다 행정부 쪽에 있다는 판단입니다(이 강의의 해석).</p>
+<p><strong>선거는 기술의 규칙에 대한 예상을 바꾼다.</strong> 11월 3일 미국 중간선거에서 민주당이 하원 과반을 얻었고(전망 f58 실현), 이틀 뒤 나스닥 종합지수가 5.52% 내렸습니다. AI와 데이터센터 규제가 강해질 것이라는 우려가 원인으로 꼽혔습니다(클리사 지오폴리틱스 정세 브리핑, 2026년 11월 6일). 규칙이 실제로 바뀔지는 아직 알 수 없으나 선거가 그 예상을 바꾼 것이며, 중국에는 이런 통로가 없습니다(이 강의의 해석).</p>
+<p><strong>이란: 끊어 버리는 독재.</strong> 로버츠의 구분으로 보면 전국 차단은 마찰이 아니라 누구나 알아차리는 검열이고, 2011년 이집트에서는 역효과를 냈습니다. 이란의 차단은 2월 28일 전쟁이 시작되면서 내려졌고(개전일은 클리사 지오폴리틱스 국가 자료), 88일 뒤에도 정권은 남아 있습니다. 눈에 띄는 차단이 역효과를 낸다는 예상은 전시의 이란에는 그대로 들어맞지 않습니다(이 강의의 해석). 다만 차단이 정권에 이익이었는지는 확인하지 못했습니다.</p>
+<p><strong>틀의 한계.</strong> 첫째, 베라하 등의 자료는 2010년대 중국의 얼굴 인식 조달입니다. H200 같은 첨단 칩이 중국의 국내 감시 능력을 얼마나 바꾸는지는 이 강의가 확인한 자료로는 알 수 없습니다. 둘째, 아래 전망은 반도체의 공급을 다루며 중국의 감시나 검열 수준을 직접 재지 않습니다.</p>
+<p><strong>검증표.</strong> 표의 확률은 이 강의를 쓸 때의 값이며, 현재 확률은 '전망과 검증' 탭에서 보실 수 있습니다. 아래 전망은 클리사 지오폴리틱스의 '전망과 검증' 탭에 실린 것입니다. 이 탭에는 중국의 감시 체계를 직접 다루는 전망이 없어, AI에 필요한 반도체의 공급을 다루는 전망 2개를 골랐습니다. 민주주의 국가가 권위주의 경쟁국으로 가는 AI 기술을 조이는지, 중국이 그 의존에서 벗어나는지는 기한이 지나면 확인할 수 있습니다.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>전망</th>
+<th>기한</th>
+<th>확률</th>
+<th>이 틀에서 보는 의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2027년 말까지 미국이 H200급 AI 칩의 대중 수출 허용을 공식 철회하거나 허용 물량을 규정·라이선스 조건·입법으로 낮춘다(중국 측 반입 제한이나 기업의 생산 중단에 따른 사실상의 중단은 해당하지 않는다) (f40)</td>
+<td>2027년 12월 31일</td>
+<td>27%</td>
+<td>대통령의 재량으로 푼 통제가 다시 조여지는지의 시험. 9월 27일 22%에서 11월 12일 27%로 올랐습니다. 이 전망의 근거는 철회로 이어질 가능성이 가장 큰 경로를 무역 휴전이 깨질 때의 보복으로 봅니다. 그렇게 실현되면 기술 통제가 인권보다 거래를 따른다는 해석에 힘이 실립니다(이 강의의 해석)</td>
+</tr>
+<tr>
+<td>2027년 3월 31일까지 CXMT의 HBM3 또는 HBM3E 양산 출하(샘플·위험 생산·인증 시험용 제외)가 CXMT 공식 발표나 로이터·블룸버그·트렌드포스·디지타임스 가운데 두 곳 이상의 보도로 확인된다 (f51)</td>
+<td>2027년 3월 31일</td>
+<td>40%</td>
+<td>민주주의 국가가 공급을 조여 권위주의 경쟁국의 AI 능력을 제한할 수 있는지의 시험. 중국이 AI용 고성능 메모리를 스스로 만들면 그 수단의 힘이 그만큼 줄어듭니다. CXMT를 산업 정책의 관점에서 보는 것은 11회차의 주제입니다.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s9">확인 문제</h2>
+<ol>
+<li>킹·판·로버츠의 2013년 연구에서 중국의 검열이 주로 지운 글은 어떤 글입니까? 정부를 격렬하게 비판한 글은 어떻게 되었습니까?</li>
+<li>로버츠가 나눈 검열의 3가지 수단을 설명하고, 천·양의 실험이 그 가운데 어느 것의 효과를 보여 주는지 말하십시오.</li>
+<li>투펙치가 말한 '전술적 동결'은 무엇이며, 디지털 도구로 쉽게 모인 시위에서 왜 생깁니까?</li>
+<li>박셀·겐츠코·샤피로의 연구는 어떤 비교를 근거로 인터넷이 양극화의 주된 원인이 아니라고 보았습니까?</li>
+</ol>
+<h2 id="s10">토론 질문</h2>
+<ol>
+<li>범죄 수사용 얼굴 인식 카메라는 민주주의 국가에서도 널리 쓰입니다. 같은 기술이 한 나라에서는 치안 수단이고 다른 나라에서는 억압 수단이 되는 차이는 어디서 생깁니까? 2회차의 국가 역량 개념을 써서 답해 보십시오.</li>
+<li>한국의 2016~2017년 촛불집회는 소셜미디어로 퍼졌지만 탄핵이라는 제도적 결과에 이르렀습니다. 투펙치가 본 게지 공원 시위와 무엇이 달랐습니까?</li>
+<li>선거를 앞두고 AI가 만든 정치 콘텐츠를 법으로 막아야 합니까? 프리덤하우스는 그런 법이 표현을 제한하는 데 악용된 사례도 있다고 지적했습니다.</li>
+</ol>
+<h2 id="s11">심화</h2>
+<p>본문보다 한 걸음 더 들어가려는 독자를 위한 절입니다.</p>
+<h3>원전 읽기</h3>
+<p>아래 번역은 이 강의가 영어 원문을 한국어로 옮긴 것입니다.</p>
+<p><strong>대목 1. 젤리를 벽에 박기(클린턴, 존스홉킨스대 고등국제대학원 연설, 2000년 3월 8일, 『미국 대통령 공문서집』 2000년 1권 407쪽)</strong></p>
+<blockquote>
+<p>새 세기에 자유는 휴대전화와 케이블 모뎀을 타고 퍼질 것입니다. … 중국이 인터넷을 단속하려 애써 온 것은 의심할 여지가 없습니다. 행운을 빕니다! 그것은 젤리를 벽에 못으로 박으려는 것과 비슷합니다.</p>
+</blockquote>
+<p><em>해설.</em> 클린턴은 이어서 지식 경제에서는 경제 혁신과 정치적 권한 확대가 좋든 싫든 함께 갈 수밖에 없다고 말했습니다. 3회차의 근대화 이론에 기술 낙관론을 더한 주장입니다.</p>
+<p><strong>대목 2. 검열의 목적(킹·판·로버츠, 2013, 326쪽)</strong></p>
+<blockquote>
+<p>이 연구의 핵심 이론적 발견은, 많은 연구와 논평과 달리 검열의 목적이 국가나 공산당에 대한 비판을 억누르는 데 있지 않다는 것이다. … 검열의 목적은 집단적 움직임이 드러나거나 예상될 때마다 사회적 유대를 끊어 집단행동의 가능성을 낮추는 데 있다.</p>
+</blockquote>
+<p><em>해설.</em> 정권이 두려워하는 것은 불만의 표현이 아니라 불만을 가진 사람들이 서로를 발견하는 일입니다. 비판을 남겨 두면 정권은 지방 관리의 잘못과 민심을 파악할 수도 있습니다.</p>
+<h3>직접 풀어 보기</h3>
+<p><strong>문제 1. 양극화는 누구에게서 늘었는가(실제 자료).</strong> 박셀·겐츠코·샤피로의 2017년 3월 미국경제연구소(NBER) 연구보고서판은 9개 지표를 합친 양극화 지수가 1996~2012년에 전체 0.18, 18~39세 0.05, 65세 이상 0.32, 75세 이상 0.38 늘었다고 보고했습니다. 2012년 대선 정보를 온라인에서 보았다는 응답은 18~39세 60%, 75세 이상 26%였습니다. (1) 75세 이상의 증가 폭은 18~39세의 몇 배입니까? (2) 인터넷이 양극화의 주된 원인이라면 어떤 결과가 나와야 합니까? (3) 이 자료로 인터넷의 영향이 없다고 결론지을 수 없는 까닭은 무엇입니까?</p>
+<p><strong>문제 2. 감시의 산술(이 강의가 지어낸 예).</strong> 인구 100만 명의 도시에 시위를 조직하는 사람이 100명 있습니다. 감시 체계는 조직자의 99%를 찾아내고, 조직자가 아닌 사람의 1%를 조직자로 잘못 지목합니다. (1) 지목되는 사람은 모두 몇 명입니까? (2) 그 가운데 진짜 조직자의 비율은 얼마입니까? (3) 잘못 지목하는 비율이 0.01%로 내려가면 (2)의 답은 어떻게 달라집니까? (4) 이 결과는 쉬쉬가 말한 '표적 억압'에 무엇을 뜻합니까?</p>
+<details class="ac-sol"><summary>풀이 보기</summary>
+<p><strong>문제 1.</strong></p>
+<ol>
+<li>0.38 ÷ 0.05 = 7.6배입니다.</li>
+<li>인터넷을 많이 쓰는 젊은 집단에서 양극화가 더 크게 늘어야 합니다. 실제 결과는 반대였습니다. 원인으로 의심하는 조건이 강한 곳에서 결과가 약한 것이므로, 1회차의 비교 논리로 보면 그 조건은 주된 원인이 되기 어렵습니다.</li>
+<li>인터넷을 쓰지 않는 사람도 온라인에서 시작된 논쟁을 방송이나 주변 사람을 거쳐 접할 수 있습니다. 또 집단 사이의 비교는 나이와 함께 달라지는 다른 조건을 통제하지 못합니다. 저자들도 인터넷이 주된 원인이라는 가설에 반대되는 증거라고만 말합니다.</li>
+</ol>
+<p><strong>문제 2.</strong></p>
+<ol>
+<li>진짜 조직자 99명과 잘못 지목된 9,999명(999,900명의 1%)을 더해 10,098명입니다.</li>
+<li>99 ÷ 10,098 ≈ 0.98%입니다. 지목된 100명 가운데 99명은 조직자가 아닙니다.</li>
+<li>잘못 지목되는 사람이 약 100명으로 줄어 99 ÷ 199 ≈ 49.7%가 됩니다.</li>
+<li>찾는 대상이 드물면 작은 오류율로도 억압이 표적을 벗어납니다. 표적 억압이 포섭을 대체한다는 논리는 감시의 정확도가 매우 높을 때만 성립합니다.</li>
+</ol>
+</details><h3>실증 연구와 반론</h3>
+<p><strong>소셜미디어를 끊으면 달라지는가.</strong> 헌트 올콧(Hunt Allcott) 등은 2018년 미국 중간선거 전 4주 동안 실험 참가자에게 페이스북을 끊게 했습니다(2020년 『아메리칸 이코노믹 리뷰』). 정치 양극화와 뉴스 지식이 함께 줄었고 주관적 행복감은 늘었습니다. 본문의 2020년 실험과 달리 소셜미디어가 양극화를 키운다는 쪽의 증거입니다. 화면의 구성을 바꾸는 것과 이용 자체를 멈추는 것은 다른 처치이기 때문일 수 있습니다(이 강의의 해석).</p>
+<p><strong>AI의 설득은 어느 쪽으로도 쓰인다.</strong> 토머스 코스텔로(Thomas H. Costello) 등의 실험(2024년 『사이언스』)에서는 음모론을 믿는 2,190명이 AI와 근거를 놓고 대화한 뒤 그 믿음이 약 20% 줄었고 효과는 2개월 뒤에도 남았습니다. 본문의 실험에서는 같은 능력이 후보 선호를 움직였습니다.</p>
+<section class="ac-refs"><h2 id="s12">읽을거리</h2>
+<ul>
+<li>Larry Diamond, "Liberation Technology," <em>Journal of Democracy</em> 21, no. 3 (2010): 69–83</li>
+<li>Evgeny Morozov, <em>The Net Delusion: The Dark Side of Internet Freedom</em> (PublicAffairs, 2011)</li>
+<li>Gary King, Jennifer Pan, and Margaret E. Roberts, "How Censorship in China Allows Government Criticism but Silences Collective Expression," <em>American Political Science Review</em> 107, no. 2 (2013): 326–343</li>
+<li>Gary King, Jennifer Pan, and Margaret E. Roberts, "How the Chinese Government Fabricates Social Media Posts for Strategic Distraction, Not Engaged Argument," <em>American Political Science Review</em> 111, no. 3 (2017): 484–501</li>
+<li>Margaret E. Roberts, <em>Censored: Distraction and Diversion Inside China's Great Firewall</em> (Princeton University Press, 2018)</li>
+<li>Zeynep Tufekci, <em>Twitter and Tear Gas: The Power and Fragility of Networked Protest</em> (Yale University Press, 2017)</li>
+<li>Steven Feldstein, "The Road to Digital Unfreedom: How Artificial Intelligence Is Reshaping Repression," <em>Journal of Democracy</em> 30, no. 1 (2019): 40–52</li>
+<li>Martin Beraja, Andrew Kao, David Y. Yang, and Noam Yuchtman, "AI-tocracy," <em>Quarterly Journal of Economics</em> 138, no. 3 (2023): 1349–1402</li>
+<li>Xu Xu, "To Repress or to Co-opt? Authoritarian Control in the Age of Digital Surveillance," <em>American Journal of Political Science</em> 65, no. 2 (2021): 309–325</li>
+<li>Yuyu Chen and David Y. Yang, "The Impact of Media Censorship: 1984 or Brave New World?" <em>American Economic Review</em> 109, no. 6 (2019): 2294–2332</li>
+<li>Erica Chenoweth, "The Future of Nonviolent Resistance," <em>Journal of Democracy</em> 31, no. 3 (2020): 69–84</li>
+<li>Cass R. Sunstein, <em>#Republic: Divided Democracy in the Age of Social Media</em> (Princeton University Press, 2017)</li>
+<li>Levi Boxell, Matthew Gentzkow, and Jesse M. Shapiro, "Greater Internet Use Is Not Associated with Faster Growth in Political Polarization among US Demographic Groups," <em>PNAS</em> 114, no. 40 (2017): 10612–10617</li>
+<li>Andrew M. Guess et al., "How Do Social Media Feed Algorithms Affect Attitudes and Behavior in an Election Campaign?" <em>Science</em> 381 (2023): 398–404; Brendan Nyhan et al., "Like-Minded Sources on Facebook Are Prevalent but Not Polarizing," <em>Nature</em> 620 (2023): 137–144</li>
+<li>Hunt Allcott et al., "The Welfare Effects of Social Media," <em>American Economic Review</em> 110, no. 3 (2020): 629–676(심화)</li>
+<li>Hause Lin et al., "Persuading Voters Using Human–Artificial Intelligence Dialogues," <em>Nature</em> 648 (2025): 394–401; Kobi Hackenburg et al., "The Levers of Political Persuasion with Conversational Artificial Intelligence," <em>Science</em> 390 (2025)(심화)</li>
+</ul>
+</section><section class="ac-refs"><h2 id="s13">출처와 개정 기록</h2>
+<ul>
+<li>클린턴 연설: 미국 정부출판국이 공개한 『미국 대통령 공문서집』 2000년 1권 404~408쪽과 대조했습니다(인용 대목은 407쪽).</li>
+<li>다이아몬드(2010): 학술지가 공개한 원문과 대조했습니다(정의 70쪽, 도구 71쪽, 말레이시아 71~73쪽, 필리핀 78쪽).</li>
+<li>킹·판·로버츠: 2013년 논문은 저자가 공개한 게재본(18쪽)과 대조했고, 326쪽과 339쪽은 그 1쪽과 14쪽을 학술지 쪽수로 바꾼 것입니다. 2017년 논문은 초록과만 대조했습니다.</li>
+<li>로버츠(2018): 책은 열람하지 못했습니다. 3가지 수단과 '세금' 비유, 시진핑 집권 뒤의 처벌 증가는 로버츠의 2017년 5월 4일 미중 경제안보검토위원회 증언문과 대조했습니다. 책 제목의 한국어는 이 강의가 옮긴 것입니다.</li>
+<li>모로조프(2011): 책은 열람하지 못했고, 두 용어와 그 뜻은 밀턴 뮬러의 2011년 서평에 실린 인용으로만 확인해 인용부호 없이 옮겼습니다. 선스타인: 2017년 책의 출판사 소개문으로만 확인했고 2001년 책은 열람하지 못했습니다.</li>
+<li>투펙치(2017): 저자가 공개한 전문과 대조했습니다(셰르파 비유 xii쪽, 워싱턴 행진 62쪽, 게지 공원과 전술적 동결 71쪽, 이집트 통신 차단 226~227쪽).</li>
+<li>펠드스타인: 2019년 논문은 공개된 게재본 42쪽과, AI 세계 감시 지수의 수치는 카네기국제평화재단 보고서(2019년 9월)와 대조했습니다.</li>
+<li>베라하 등(2023), 쉬(2021), 천·양(2019), 올콧 등(2020), 게스 등(2023), 나이한 등(2023), 린 등(2025), 해큰버그 등(2025), 코스텔로 등(2024)은 공개 초록과만 대조했습니다. 박셀 등의 본문 서술은 2017년 『미국 국립과학원 회보』 초록(8개 지표)과, 문제 1의 수치는 미국경제연구소 연구보고서 23258호(9개 지표, 1996~2012년)와 대조했습니다.</li>
+<li>체노웨스(2020): 학술지가 공개한 원문과 대조했습니다. 카푸르·나라야난: 컬럼비아대 나이트 수정헌법 제1조 연구소 게재 글(2024년 12월)과 대조했습니다.</li>
+<li>프리덤하우스 「인터넷 자유 2026」: 수치, 이란 차단의 시점, AI 관련 법의 악용 사례는 누리집의 보고서 개요와, 발표일(10월 22일)은 보도자료와 대조했습니다. 2019년 수출통제 명단: 미국 연방관보 84권 196호(2019년 10월 9일).</li>
+<li>2026년 사실과 전망 f40·f51·f53·f58: 클리사 지오폴리틱스 정세 브리핑 2026년 11월 6일(출처 서울경제), 국가 자료(중국·이란), 분쟁 지점 자료(미중 반도체 경쟁), '전망과 검증' 공개 자료(2026년 11월 20일 기준, 전망 확률은 12월 4일 기준). 검증표의 전망 문장은 글자 그대로 옮겼습니다. 한국의 2016~2017년 촛불집회와 탄핵은 널리 알려진 사실로 대조하지 않았습니다.</li>
+<li>본보기 강좌: MIT OCW 17.50(2022년 가을) 강의 일정표에서 확인했습니다. 하버드대 GOV 20은 주제별 일정이 공개되지 않아 회차를 밝히지 않았습니다.</li>
+<li>개정 기록: 2026년 11월 초안.</li>
+<li>2026년 11월 20일 독립 검토 9건 반영(강좌 회고를 회차별 주제·학자·2026년 적용에 맞춰 다시 씀, 맺음말에 양쪽 견해와 해석의 한계 명시, 체노웨스의 원인 진단, 4회차 인용, 이란 차단의 시점·범위, f51의 의미와 11회차와의 구분, 중간선거 대목의 단정 완화, '우마오당' 서술, 출처 대조 범위. 분량 조정으로 원전 대목 3과 10문장 삭제).</li>
+<li>2026년 11월 21일 인용·서지 재대조: 15건 확인, 0건 고침, 0건 인용부호를 빼고 뜻만 옮김(투펙치·킹 등·펠드스타인·클린턴의 인용과 수치, 논문·책의 서지, 프리덤하우스 발표일, 연방관보).</li>
+</ul></section><p class="ac-report">잘못된 내용을 발견하시면 <a href="mailto:academy@clisa.ai">academy@clisa.ai</a>로 알려 주십시오. 수정한 내용은 개정 기록에 남깁니다.</p></article><nav class="ac-pn"><span><a href="/academy/cp101/12/">← 이전 회차</a></span><a href="/academy/cp101/">강좌 목록</a><span></span></nav><script>(function(){var b=document.getElementById('acListen');if(!b)return;var S=window.speechSynthesis;if(!S){b.hidden=true;return}
+var L=document.documentElement.lang==='en'?'en-US':'ko-KR',SEL='.note-art h1,.note-art h2,.note-art h3,.note-art h4,.note-art>p,.note-art>blockquote,.note-art>ul>li,.note-art>ol>li,.note-art figcaption,.ac-sol>p,.ac-sol>ol>li,.ac-sol>ul>li',
+SKIP='a,button,summary,input,select,textarea,label',RM=matchMedia('(prefers-reduced-motion: reduce)').matches,q=null,pos=0,on=false,used=false,cur=null,gen=0,hold=0;
+var EN_=/^\s*(?:[\uac00-\ud7a3]|\d{1,2}|[A-Za-z]|[ivxIVX]{1,4}|[①-⑳])\s*$/;function cl(x){x=x.replace(/\s+/g,' ');for(var k=0;k<3;k++)x=x.replace(/\(([^()]*)\)|（[^（）]*）|\[[^\[\]]*\]/g,function(m,y){return y!==undefined&&EN_.test(y)?y.trim()+',':''});x=x.replace(/\b((?:[A-Z]\.){2,})/g,function(m){return m.replace(/\./g,'')}).replace(/\b(e\.g|i\.e|etc|vs|Mr|Mrs|Ms|Dr|St|No|pp?|vol|eds?|Jr|Sr)\./g,'$1').replace(/\b([A-Z])\.\s(?=[A-Z])/g,'$1 ');return x.replace(/\s+([,.;:!?。、])/g,'$1').replace(/\s+/g,' ').trim()}
+var wl=null,wp=false;function wake(x){try{if(x){if(!wl&&!wp&&navigator.wakeLock){wp=true;navigator.wakeLock.request('screen').then(function(w){wp=false;if(!on){w.release();return}wl=w;w.addEventListener('release',function(){wl=null})}).catch(function(){wp=false})}}else if(wl){wl.release();wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&on)wake(true)});
+var SPL=null;try{SPL=new RegExp('(?<=[.!?。])\\s+')}catch(e){}
+function build(){q=[];document.querySelectorAll(SEL).forEach(function(el){if(el.closest('.ac-refs')||el.classList.contains('byline')||el.classList.contains('ac-report'))return;
+var t=cl(el.closest('.ac-sol')?el.textContent:el.innerText);if(!t)return;(SPL?t.split(SPL):(t.match(/[^.!?。]+[.!?。]?/g)||[t])).forEach(function(x){x=x.trim();if(x)q.push({t:x,el:el})})})}
+function mark(el,f){if(cur===el&&!f)return;if(cur&&cur!==el)cur.classList.remove('speaking');cur=el;if(!el)return;el.classList.add('speaking');
+if(Date.now()<hold||!el.offsetParent)return;var big=el.getBoundingClientRect().height>innerHeight*.6;el.scrollIntoView({block:big?'start':'center',behavior:RM?'auto':'smooth'})}
+function ui(x){b.setAttribute('aria-pressed',x?'true':'false');b.textContent=x?b.dataset.s:b.dataset.l}
+function stop(keep){gen++;on=false;wake(false);S.cancel();ui(false);if(!keep){mark(null);}}
+function play(i){if(!q)build();while(i<q.length&&q[i].el.closest('details:not([open])'))i++;if(i>=q.length){stop();pos=0;return}var g=++gen,f=!on;on=true;used=true;ui(true);wake(true);pos=i;mark(q[i].el,f);
+var u=new SpeechSynthesisUtterance(q[i].t);u.lang=L;u.rate=1;u.onend=u.onerror=function(){if(g===gen&&on)play(i+1)};S.cancel();S.speak(u)}
+b.addEventListener('click',function(){if(on){stop(true);return}play(pos)});
+document.addEventListener('click',function(e){if(!used||e.target.closest(SKIP)||String(getSelection?getSelection():'').length)return;
+var el=e.target.closest(SEL);if(!el)return;if(!q)build();for(var i=0;i<q.length;i++)if(q[i].el===el){hold=0;play(i);return}});
+var h=function(){if(on)hold=Date.now()+10000};addEventListener('wheel',h,{passive:true});addEventListener('touchmove',h,{passive:true});
+addEventListener('keydown',function(e){if(/^(PageUp|PageDown|ArrowUp|ArrowDown|Home|End| )$/.test(e.key))h()});
+addEventListener('pagehide',function(){stop()})})();</script>
+</main>
+<footer><p>클리사 아카데미의 강의 노트는 AI(Anthropic의 Claude)가 쓰고, 다른 AI와 운영자가 사실과 인용을 독립적으로 검토합니다. 다만 이 검토는 완벽한 검수가 아니어서 잘못된 내용이 남아 있을 수 있습니다.</p><p>강의 노트는 학습을 위한 자료이며 투자·법률·정책 자문이 아닙니다. 2026년 사안에 대입한 부분의 확률 전망은 클리사 지오폴리틱스가 판단 근거와 함께 제시한 추정치입니다.</p><p>© 2026 고재성 · <a href="/academy/about/">대표 인사말</a> · <a href="/">클리사 지오폴리틱스</a></p><p>클리사 아카데미의 화면·강의 노트와 도표는 저작권법의 보호를 받습니다. 링크 공유와 부분 인용은 가능하며, 인용할 때는 '클리사 아카데미'와 해당 페이지 주소를 출처로 밝혀 주십시오(본문을 40자 이상 복사하면 출처가 자동으로 붙습니다). 전부 또는 상당 부분을 복제·재배포하려면 <a href="mailto:academy@clisa.ai">academy@clisa.ai</a>로 먼저 허락을 받아 주십시오.</p><p><a href="mailto:academy@clisa.ai">academy@clisa.ai</a></p></footer>
+<script>(function(){try{var m=location.search.match(/[?&]nostat=([01])/);if(m){if(m[1]==='1')localStorage.setItem('clisa_nostat','1');else localStorage.removeItem('clisa_nostat');}if(localStorage.getItem('clisa_nostat'))return;}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "58e343ace23448bcb4d24c4bde3a2dd9"}');document.head.appendChild(s);})();</script>
+<script>document.addEventListener("copy",function(e){var s=window.getSelection&&getSelection();if(!s||s.isCollapsed||!e.clipboardData)return;
+var a=document.activeElement;if(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.isContentEditable))return;var t=s.toString();if(t.replace(/\s+/g,"").length<40)return;
+var u=location.origin+location.pathname+location.hash,b=document.createElement("div"),q=function(x){return x.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+for(var i=0;i<s.rangeCount;i++)b.appendChild(s.getRangeAt(i).cloneContents());
+e.clipboardData.setData("text/plain",t.replace(/\s+$/,"")+"\n\n출처: 클리사 아카데미("+u+")");e.clipboardData.setData("text/html",b.innerHTML+'<p>출처: <a href="'+q(u)+'">클리사 아카데미</a>('+q(u)+")</p>");e.preventDefault()});</script>
+<script>(function(){var n=document.querySelector(".asw");if(!n)return;var o=n.querySelector("a.on"),k=n.querySelector(".asw-k");function f(){k.style.left=o.offsetLeft+"px";k.style.width=o.offsetWidth+"px"}f();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventListener("resize",f);addEventListener("load",f);if(window.ResizeObserver)new ResizeObserver(f).observe(n)})();</script>
+<script defer src="/theme_ac.js?v=09b917e9c0"></script>
+</body>
+</html>
