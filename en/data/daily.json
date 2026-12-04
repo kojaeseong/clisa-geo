@@ -1,6 +1,234 @@
 {
  "issues": [
   {
+   "date": "2026-12-04",
+   "items": [
+    {
+     "case": "ukraine",
+     "h": "Russia strikes Kyiv in daylight for a third straight day; four killed at a mall",
+     "fact": "Kyiv’s city military administration said a Russian strike on a shopping mall in the capital on December 3 killed four people and injured 12, and that another person was killed elsewhere in the city. Citing officials, the AP said three straight days of Russian attacks had killed at least 33 civilians. German Foreign Minister Johann Wadephul said his ministry had summoned Russia’s ambassador over a drone that crashed near the German embassy on December 2 (AP).",
+     "fc": [],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "ukraine",
+       "R",
+       "러시아의 공습 지속"
+      ]
+     ],
+     "src": [
+      "https://www.opb.org/article/2026/12/03/russia-strikes-a-mall-and-other-sites-across-ukraine-killing-5-civilians-officials-say/",
+      "https://www.news4jax.com/business/2026/12/03/a-third-straight-day-of-russian-daylight-strikes-kills-4-in-kyiv/"
+     ],
+     "loc": {
+      "lat": 50.45,
+      "lon": 30.52,
+      "place": "Kyiv (Ukraine)",
+      "isos": [
+       "RUS",
+       "UKR",
+       "DEU"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "Ukrainian drones strike Nizhnekamsk industrial zone in Tatarstan; Russia claims 918 downed",
+     "fact": "Russia’s Defense Ministry claimed it downed 918 Ukrainian drones overnight on December 2–3 over Tatarstan, the Moscow region, and other areas, and Nizhnekamsk’s mayor said the city’s industrial zone was damaged but no one was hurt (Kyiv Post). Ukraine’s Defense Ministry said it was the fifth strike on the Nizhnekamsk facility this year (AP).",
+     "fc": [],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "ukraine",
+       "L",
+       "우크라이나의 후방 타격"
+      ]
+     ],
+     "src": [
+      "https://www.opb.org/article/2026/12/03/russia-strikes-a-mall-and-other-sites-across-ukraine-killing-5-civilians-officials-say/",
+      "https://www.kyivpost.com/post/91932"
+     ],
+     "loc": {
+      "lat": 55.64,
+      "lon": 51.82,
+      "place": "Nizhnekamsk (Tatarstan, Russia)",
+      "isos": [
+       "UKR",
+       "RUS"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "Syria’s navy chief, three other officers killed at Saudi naval base; Houthi strike reported",
+     "fact": "Syria’s Defense Ministry said on December 3 that four officers, including navy commander Mohammed al-Saud, were killed on duty at a naval base in Saudi Arabia. Reuters and the AP, citing Syrian officials, reported a Houthi strike, but the Saudi and Syrian defense ministries called it an accident during a joint exercise and set up a joint investigative committee. The Houthis have not claimed responsibility (AP, Gulf News).",
+     "fc": [],
+     "fp": [
+      "red-sea-bab-el-mandeb",
+      "iran-war"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.ctvnews.ca/world/article/navy-commander-among-4-syrian-officers-killed-in-houthi-attack-in-saudi-arabia-officials-say/",
+      "https://gulfnews.com/world/gulf/saudi/syrias-navy-chief-killed-in-saudi-arabia-naval-exercise-accident-or-houthi-strike-1.500770554"
+     ],
+     "loc": {
+      "isos": [
+       "SAU",
+       "SYR",
+       "YEM"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "Six of Bennett’s allies break with him, will negotiate directly with Eisenkot",
+     "fact": "After former Prime Minister Naftali Bennett said on the night of December 2 that he would not join a minority government relying on Arab parties, all six lawmakers from his faction broke with him on the morning of December 3 and said they would negotiate directly with Gadi Eisenkot. Eisenkot’s four-party bloc holds 48 of the Knesset’s 120 seats, and the first deadline to form a government is December 6 (Reuters).",
+     "fc": [
+      {
+       "id": "f59",
+       "e": "down"
+      }
+     ],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://wtaq.com/2026/12/03/israels-eisenkot-back-on-track-in-bid-to-oust-netanyahu-after-brief-coalition-snag/"
+     ],
+     "loc": {
+      "isos": [
+       "ISR"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "Nvidia’s Huang all but concedes chip smuggling at Senate hearing",
+     "fact": "Nvidia CEO Jensen Huang told a Senate Banking Committee hearing on export controls on December 3 that he believes computers containing the company’s chips are being smuggled, while saying the complex supply chain makes the chips hard to track and that Nvidia has complied with all export control laws. The committee authorized Chairman Tim Scott to subpoena Commerce Secretary Howard Lutnick if he skips a hearing on December 17 (AP, Al Jazeera).",
+     "fc": [
+      {
+       "id": "f40",
+       "e": "none"
+      },
+      {
+       "id": "f53",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "chips-fabs"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.bnnbloomberg.ca/business/company-news/2026/12/03/jensen-huang-concedes-that-nvidia-chips-have-been-smuggled-as-part-of-complicated-supply-chain/",
+      "https://www.aljazeera.com/news/2026/12/3/nvidia-ceo-jensen-huang-testifies-before-us-senate-key-takeaways"
+     ],
+     "loc": {
+      "lat": 38.89,
+      "lon": -77.01,
+      "place": "Washington (U.S.)",
+      "isos": [
+       "USA",
+       "CHN"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "Brent falls 2.5 percent to $92.94 as U.S. output hits a record",
+     "fact": "Brent crude for February fell $2.39, or 2.5 percent, to settle at $92.94 a barrel on December 3, with U.S. crude output at a record 14.09 million barrels a day for a sixth straight week (The Nation). The same day, Iran’s Revolutionary Guards claimed that a tanker leaving the Strait of Hormuz by an unauthorized route hit a mine and exploded (Reuters via Just Security).",
+     "fc": [
+      {
+       "id": "f13",
+       "e": "up"
+      },
+      {
+       "id": "f03",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.nationthailand.com/news/world/40074244",
+      "https://www.justsecurity.org/166729/early-edition-december-3-2026/"
+     ],
+     "loc": {
+      "isos": [
+       "USA",
+       "IRN"
+      ]
+     }
+    },
+    {
+     "case": "taiwan",
+     "h": "Taiwan begins Hualien recount; Yunlin’s is set for December 7",
+     "fact": "Taiwan’s Hualien District Court began recounting the Hualien magistrate race, in which the Kuomintang candidate led an independent by 357 votes, at the county election commission at 8:30 a.m. local time on December 4. The recount in Yunlin, where the Democratic Progressive Party candidate won the magistrate race by 173 votes, is scheduled to start December 7, and recounts must be finished within 20 days (United Daily News, Focus Taiwan).",
+     "fc": [
+      {
+       "id": "f72",
+       "e": "none"
+      }
+     ],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://udn.com/news/story/125082/9919468",
+      "https://focustaiwan.tw/politics/202612010009"
+     ],
+     "loc": {
+      "lat": 23.99,
+      "lon": 121.6,
+      "place": "Hualien (Taiwan)",
+      "isos": [
+       "TWN"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "Interior and justice ministers from all 27 EU countries agreed in Brussels on December 3 to eight nonbinding steps to tighten visas for Russians, including cutting visas for nonessential travel such as tourism to a minimum (Kyiv Independent, EUalive).",
+     "src": [
+      "https://kyivindependent.com/eu-agrees-on-8-steps-to-choke-off-schengen-visas-for-russians/",
+      "https://eualive.net/eu-interior-ministers-agree-on-eight-measures-to-tighten-visa-policy-toward-russian-nationals/"
+     ],
+     "case": "ukraine",
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": []
+    },
+    {
+     "t": "Pakistan’s Foreign Ministry said on December 3 that Prime Minister Shehbaz Sharif would attend the Economic Cooperation Organization (ECO) summit in Tehran on December 4 and hold talks with Iranian President Masoud Pezeshkian, without saying whether mediation between Washington and Tehran would come up (Arab News).",
+     "src": [
+      "https://www.arabnews.com/middle-east/pakistan-pm-to-visit-tehran-on-friday-amid-us-iran-mediation-efforts-3015119"
+     ],
+     "case": "iran",
+     "fp": [],
+     "pull": []
+    },
+    {
+     "t": "North Korea’s KCNA said leader Kim Jong Un returned home by private train early on December 4 after a state visit to China (AFP via Malay Mail, NK News).",
+     "src": [
+      "https://www.malaymail.com/news/world/2026/12/04/kim-returns-to-north-korea-after-high-stakes-china-visit-to-deepen-ties/245854",
+      "https://www.nknews.org/2026/12/kim-jong-un-returns-to-north-korea-after-four-day-state-visit-to-china/"
+     ],
+     "case": "korea",
+     "fp": [
+      "korea"
+     ],
+     "pull": []
+    }
+   ]
+  },
+  {
    "date": "2026-12-03",
    "items": [
     {
@@ -6133,160 +6361,6 @@
      "t": "Brazil's Foreign Ministry summoned Argentina's chargé d'affaires on October 29 to ask how defeated presidential candidate Sen. Flávio Bolsonaro left for the U.S. via Argentina, Reuters reported, citing sources; Argentina's foreign minister denied receiving a formal request.",
      "src": [
       "https://www.aljazeera.com/news/2026/10/31/brazil-summons-argentinian-diplomat-over-bolsonaros-flight-to-us"
-     ],
-     "case": null,
-     "fp": []
-    }
-   ]
-  },
-  {
-   "date": "2026-10-30",
-   "items": [
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "Tankers hit in Strait of Hormuz; Revolutionary Guards claim three struck mines",
-     "fact": "Britain's UK Maritime Trade Operations (UKMTO) said a tanker leaving the strait was hit by an unknown projectile near Khasab, Oman, at around 8 p.m. local time on October 29. Iran's Revolutionary Guards navy claimed that over the previous 24 hours three tankers using an unauthorized southern route exploded and caught fire after hitting mines; the claim has not been independently verified.",
-     "fc": [],
-     "src": [
-      "https://gulfnews.com/world/mena/tankers-hit-by-unknown-projectiles-in-strait-of-hormuz-as-ship-attacks-escalate-1.500729052",
-      "https://tass.com/world/2210269",
-      "https://www.cbsnews.com/live-updates/iran-war-donald-trump-qatar-mediators-new-proposal-end-war/"
-     ],
-     "loc": {
-      "lat": 26.18,
-      "lon": 56.25,
-      "place": "Near Khasab (Oman)",
-      "isos": [
-       "OMN",
-       "IRN"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "h": "Russian drone hits Dnipro train platform, killing 14",
-     "fact": "A Russian drone struck a platform at Dnipro station, where a Zaporizhzhia-bound train was waiting, during the day on October 29 local time, killing 14 people and wounding 14, said Oleksandr Hanzha, head of the Dnipropetrovsk regional military administration. Five more people were killed the same day in Chernihiv and Kremenchuk.",
-     "fc": [],
-     "src": [
-      "https://euromaidanpress.com/2026/10/29/russian-jet-drone-hits-dnipro-railway-platform-killing-14-people-next-to-a-zaporizhzhia-bound-train/",
-      "https://www.abc.net.au/news/2026-10-30/russian-drone-strike-kills-at-least-14-at-rail-platform/107325816",
-      "https://www.aljazeera.com/news/2026/10/29/russia-says-more-than-600-drones-launched-towards-moscow-overnight"
-     ],
-     "loc": {
-      "lat": 48.47,
-      "lon": 35.01,
-      "place": "Dnipro (Ukraine)",
-      "isos": [
-       "UKR",
-       "RUS"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "Iran's Tasnim says Tehran received Vance letter but has not replied",
-     "fact": "Iran's Tasnim news agency reported on October 29 that Tehran had received a letter from U.S. Vice President JD Vance to Mohsen Rezaei, secretary of the Supreme National Security Council, but had not yet responded, and that its seven conditions still stand. President Trump said the letter was about medical supplies and that he had not ordered talks to resume.",
-     "fc": [
-      {
-       "id": "f04",
-       "e": "none"
-      },
-      {
-       "id": "f03",
-       "e": "none"
-      },
-      {
-       "id": "f38",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.jpost.com/middle-east/iran-news/article-913254",
-      "https://www.euronews.com/2026/10/29/jd-vance-contacts-senior-iranian-official-in-bid-to-revive-peace-talks"
-     ],
-     "loc": {
-      "isos": [
-       "IRN",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "fp": [],
-     "h": "Israel finishes count: Netanyahu bloc at 53 seats, Likud largest party with 27",
-     "fact": "Likud won 27 seats and Yashar 21 with all votes counted, according to Central Elections Committee results released early on October 30 local time, the Times of Israel reported. By bloc, Netanyahu's has 53 seats, Eisenkot's 48 and Arab parties 19. Official results are slated to go to President Isaac Herzog on November 4.",
-     "fc": [
-      {
-       "id": "f59",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.timesofisrael.com/with-all-votes-counted-netanyahus-bloc-at-53-seats-eisenkots-48-arab-parties-19/"
-     ],
-     "loc": {
-      "isos": [
-       "ISR"
-      ]
-     }
-    }
-   ],
-   "more": [
-    {
-     "t": "Yemen's Houthis claimed attacks on six targets in Saudi Arabia on October 29, including the Ras Tanura and Rabigh refineries, Aramco's Abqaiq facility, airports in Riyadh and Dammam, and a military headquarters in Najran. The Saudi-led coalition intercepted two ballistic missiles headed for Riyadh, and Saudi civil defense said debris injured one citizen.",
-     "src": [
-      "https://www.aljazeera.com/news/2026/10/30/houthi-forces-claim-six-attacks-on-saudi-airports-oil-facilities"
-     ],
-     "case": "iran",
-     "fp": [
-      "red-sea-bab-el-mandeb",
-      "iran-war"
-     ]
-    },
-    {
-     "t": "South Korean National Security Adviser Wi Sung-lac told lawmakers at a parliamentary audit on October 29 that Seoul is weighing options for a Strait of Hormuz deployment, including maritime patrol aircraft, in consultation with Washington, and that it will not send combat troops, Reuters reported.",
-     "src": [
-      "https://www.yahoo.com/news/articles/south-korea-says-considering-deployment-064737359.html"
-     ],
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ]
-    },
-    {
-     "t": "North Korea's KCNA reported on October 30 that Kim Jong Un, chairman of the State Affairs Commission, attended an unmanned aviation technology exhibition on October 29, watched firings by suicide drones, 600mm multiple rocket launchers and other weapons, and called for bringing artificial intelligence into unmanned systems.",
-     "src": [
-      "https://news.sbs.co.kr/english/article.do?news_id=N1008823075"
-     ],
-     "case": "korea",
-     "fp": [
-      "korea"
-     ]
-    },
-    {
-     "t": "Delcy Rodríguez, who has led Venezuela since Maduro's removal, said on October 29 that elections will be held but gave no date; the same day, at a news conference in Caracas, María Corina Machado called for a presidential election in 2027.",
-     "src": [
-      "https://www.aljazeera.com/news/2026/10/30/machado-lauds-trump-for-freedom-floodgate-urges-2027-elections"
-     ],
-     "case": null,
-     "fp": [
-      "us-venezuela-transition"
-     ]
-    },
-    {
-     "t": "An Italian CH-47 Chinook helicopter with the EU force in Bosnia (EUFOR) crashed during training in the Brcko area on October 29, killing four Italians and injuring 11.",
-     "src": [
-      "https://www.aljazeera.com/news/2026/10/30/eu-force-helicopter-crash-kills-four-in-bosnia"
      ],
      "case": null,
      "fp": []
