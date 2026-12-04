@@ -3175,6 +3175,10 @@ function fcChart(f, t){
   o.push("</svg>");
   return o.join("");
 }
+/* 2026-12-04 현실 게임 사건 연결(site1205post) */
+const FCGAME = {"f01": ["2026-12-russia-ukraine-ceasefire", "003", 1], "f03": ["2026-12-us-iran-ceasefire-hormuz", "004", 1], "f04": ["2026-12-us-strikes-on-iran", "005", 1], "f66": ["2027-03-nato-article-4", "006", 0], "f73": ["2026-12-eu-ukraine-loan", "008", 1], "f13": ["2026-12-brent-below-90", "009", 1], "f07": ["2026-12-china-taiwan-drill", "010", 1], "f39": ["2027-01-us-china-truce", "011", 1]};
+function fcGame(f){ const g = FCGAME[f.id]; if (!g) return ""; const t = g[2] ? "Make your own call: World of Intelligence, Case File " + g[1] + " →" : "Related case: World of Intelligence, Case File " + g[1] + " →";
+  return '<p class="fd-game" style="margin:12px 0 0;font-weight:700"><a href="' + FCT.href("/game/c/" + g[0] + "/") + '">' + esc(t) + "</a></p>"; }
 function fcDetailHtml(f){
   const t = fcToday(), H = fcHistOf(f), open = f.status === "open", n = fcDays(t, f.due), c = fcCaseOf(f), fz = fcFz(f), fzOn = fcFzK(f) > 0 && t > fz, pz = fcPAt(f, fz);
   const sib = D.forecasts.filter(x => x.fp && x.fp === f.fp && x.id !== f.id).sort((a, b) => a.due.localeCompare(b.due));
@@ -3186,7 +3190,7 @@ function fcDetailHtml(f){
     (() => { const pv = res ? fcPAt(f, fcEnd(f) < fz ? fcEnd(f) : fz) : f.p; return '<div class="fd-p"><b>' + pv + "%</b>" + ydWord(pv, "yw yd") + "<span>" + (open ? FCT.pNow : res ? FCT.fzH : FCT.pThen) + "</span></div></div>"; })() +
     '<div class="chips" style="margin-top:8px">' + (f.countries || []).map(chip).join("") + (c ? '<button type="button" class="chip" data-case="' + esc(c.id) + '">' + esc(FCT.caseGo(c.title.split(":")[0])) + "</button>" : "") + "</div>" +
     '<dl class="fd-meta"><dt>' + FCT.dueAt + "</dt><dd>" + FCT.ymd(f.due) + (open ? ' <span class="fd-dd">' + (n > 0 ? FCT.left(n) : n === 0 ? FCT.today : FCT.checking) + "</span>" : "") + "</dd>" +
-    "<dt>" + FCT.made + "</dt><dd>" + FCT.madeV(FCT.ymd(H[0][0]), H[0][1]) + "</dd>" + (fzOn ? "<dt>" + FCT.fzH + "</dt><dd>" + FCT.fzV(FCT.ymd(fz), pz, fcFzK(f)) + "</dd>" : "") + (f.rs ? "<dt>" + FCT.rs + "</dt><dd>" + esc(f.rs) + "</dd>" : "") + "</dl></div>" +
+    "<dt>" + FCT.made + "</dt><dd>" + FCT.madeV(FCT.ymd(H[0][0]), H[0][1]) + "</dd>" + (fzOn ? "<dt>" + FCT.fzH + "</dt><dd>" + FCT.fzV(FCT.ymd(fz), pz, fcFzK(f)) + "</dd>" : "") + (f.rs ? "<dt>" + FCT.rs + "</dt><dd>" + esc(f.rs) + "</dd>" : "") + "</dl>" + fcGame(f) + "</div>" +
     (res || f.status === "void" ? '<section class="sec fd-rc"><p class="eyebrow">' + FCT.resH + (f.resolved ? FCT.resD(FCT.ymd(f.resolved)) : "") + "</p>" +
       (f.status === "void" ? "<p><b>" + FCT.voidL + "</b></p><p>" + esc(f.void || "") + "</p>" :
         (() => { const y = f.status === "yes", ps = fcPAt(f, fcEnd(f) < fz ? fcEnd(f) : fz), hf = ydBand(ps) === 3, mi = !hf && (y !== (ps > 50)); return '<p><b class="fd-hm ' + (hf ? "h" : mi ? "m" : "w") + '">' + (hf ? FCT.half : mi ? FCT.miss : FCT.hit) + "</b></p><p><b>" + esc(hf ? (f.ro ? f.ro + " " : "") + FCT.resHalf : f.ro && FCT.resYes ? f.ro + " " + (mi ? FCT.resNo : FCT.resYes) : FCT.resMsg(f.rv || FCT.resVerb, ps, ps > 50, mi, y)) + '</b></p><p class="note">' + FCT.resExpl(fcBrierT(f, y ? 1 : 0).toFixed(2)) + "</p>"; })() + (f.outcome ? "<p>" + esc(f.outcome) + "</p>" : "") +

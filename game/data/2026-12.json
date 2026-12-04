@@ -510,6 +510,480 @@
     "ROU"
    ],
    "slug": "2027-03-nato-article-4"
+  },
+  {
+   "id": "k3",
+   "no": "사건 파일 007",
+   "due": "2026-12-15",
+   "dueTxt": "12월 15일",
+   "q": "시진핑, 마이애미 G20 정상회의에 직접 참석할까?",
+   "crit": "12월 15일까지 시진핑 주석이 마이애미(도럴) G20 정상회의에 직접 참석했다고 신화통신이나 중국 외교부가 발표하면 ‘예’. 리창 총리 등 다른 사람의 대리 참석이나 화상 참석은 해당하지 않습니다.",
+   "why": "미국 국무부가 방문을 공개적으로 언급했고, 시 주석이 오면 트럼프 대통령과의 회담은 거의 확실합니다. 사건 002(트럼프-시진핑 12월 안 회담)를 75%로 본 판단과 맞추면, 회담의 전제인 참석은 그보다 높아야 합니다. 다만 중국이 아직 참석을 확인하지 않았고, 2023년 뉴델리 G20에는 주석 대신 총리를 보낸 선례가 있어 더 올리지 않았습니다.",
+   "src": [
+    [
+     "시카고국제문제협의회 12월 2일",
+     "https://globalaffairs.org/commentary/analysis/g20-leaders-are-headed-miami-what-expect-2026-summit"
+    ],
+    [
+     "News247Plus 11월 13일",
+     "https://www.news247plus.com/news/Politics/us-announces-xi-jinping-visit-to-g20-summit-in-florida-64261"
+    ]
+   ],
+   "clues": [
+    {
+     "d": "2026-12-02",
+     "ds": "12월 2일",
+     "dir": "o",
+     "kind": "언론 보도",
+     "t": "시카고국제문제협의회: 시 주석은 참석할 것으로 예상되며, 트럼프-시진핑 회담 가능성이 매우 높다.",
+     "src": "https://globalaffairs.org/commentary/analysis/g20-leaders-are-headed-miami-what-expect-2026-summit"
+    },
+    {
+     "d": "2026-11-20",
+     "ds": "11월 20일",
+     "dir": "n",
+     "kind": "발언",
+     "t": "그리어 미 무역대표: 선전 회담에서 관세 휴전 연장을 요청하지 않았고, 연장은 희토류 확보가 조건이다.",
+     "src": "https://news.bloomberglaw.com/international-trade/us-china-truce-extension-not-sought-hinges-on-rare-earths-ustr"
+    },
+    {
+     "d": "2026-11-13",
+     "ds": "11월 13일",
+     "dir": "y",
+     "kind": "정부 발표",
+     "t": "미 국무부: 루비오 장관과 왕이 부장이 통화에서 시 주석의 ‘플로리다 G20 방문’을 논의했다.",
+     "src": "https://www.news247plus.com/news/Politics/us-announces-xi-jinping-visit-to-g20-summit-in-florida-64261"
+    },
+    {
+     "d": "2026-11-13",
+     "ds": "11월 13일",
+     "dir": "n",
+     "kind": "정부 발표",
+     "t": "중국 외교부는 시 주석의 방미를 확인하지 않았다.",
+     "src": "https://www.news247plus.com/news/Politics/us-announces-xi-jinping-visit-to-g20-summit-in-florida-64261"
+    },
+    {
+     "d": "2023-09-09",
+     "ds": "2023년 9월",
+     "dir": "n",
+     "kind": "기록",
+     "t": "시 주석은 뉴델리 G20에 참석하지 않고 리창 총리를 보냈다."
+    }
+   ],
+   "meaning": {
+    "stake": [
+     "시 주석이 미국 땅에서 열리는 다자 정상회의에 직접 오면, 관세 휴전 만료(1월 10일)를 앞둔 미중 정상의 담판 무대가 마련됩니다.",
+     "불참하고 총리를 보내면, 희토류와 관세를 둘러싼 미중의 이견이 정상 차원에서 풀리지 않고 있다는 신호가 됩니다."
+    ]
+   },
+   "tree": {
+    "case": "taiwan",
+    "caseName": "대만해협",
+    "fp": [
+     "chips-fabs",
+     "taiwan-strait"
+    ],
+    "fc": null,
+    "pathsFocus": [
+     "무역·기술"
+    ]
+   },
+   "order": "시진핑 주석이 12월 15일까지 마이애미 G20 정상회의에 직접 참석할지 판단하여 보고할 것.",
+   "req": {
+    "by": "G20 회원국 여러 나라의 의전과 외교 당국(공동 의뢰)",
+    "t": "정상회의 기간의 양자 회담 일정을 짜야 한다. 중국에서 누가 오는가."
+   },
+   "now": "G20 정상회의는 12월 14~15일 플로리다주 도럴에서 열립니다. 미국 국무부는 11월 루비오 장관과 왕이 외교부장의 통화에서 시 주석의 ‘플로리다 G20 방문’을 논의했다고 밝혔지만, 중국 외교부는 아직 참석을 확인하지 않았습니다.",
+   "issued": "2026-12-04",
+   "wkTxt": "12월 첫째 주",
+   "isos": [
+    "CHN",
+    "USA"
+   ],
+   "slug": "2026-12-xi-g20-miami"
+  },
+  {
+   "id": "f73",
+   "no": "사건 파일 008",
+   "due": "2026-12-31",
+   "dueTxt": "12월 31일",
+   "q": "EU 정상들, 우크라이나 2027년 재원을 위한 새 대출을 승인할까?",
+   "crit": "12월 31일까지 유럽이사회 결론문이 이미 승인된 900억 유로 대출과 별도로, 이름과 유로 금액을 밝힌 새 재원 수단(집행위원회가 제안한 450억 유로 추가 대출 등)을 우크라이나의 2027년 재정 수요를 위해 승인하면 ‘예’.",
+   "why": "기준이 높은 문턱입니다. 결론문에 금액과 수단을 밝혀야 하고, 2025년의 900억 유로 대출도 12월에야 합의됐습니다. 11월 특별 정상회의에서 24개국이 찬성했고 군사와 비군사 몫을 나누는 우회로가 나와 있는 점은 ‘예’ 쪽, 메르츠 총리가 27개국 모두의 참여를 요구하는 점은 ‘아니오’ 쪽입니다.",
+   "src": [
+    [
+     "Wisevoter 12월 1일",
+     "https://wisevoter.com/world/2026/12/01/eu-delays-45-billion-ukraine-financing-decision"
+    ],
+    [
+     "The Company Chronicle 11월 27일",
+     "https://thecompanychronicle.com/story/eu-summit-ukraine-45-billion-euro-loan-december-17-hungary-slovakia-czechia-merz-budget-november-27-2026"
+    ]
+   ],
+   "clues": [
+    {
+     "d": "2026-12-01",
+     "ds": "12월 1일",
+     "dir": "o",
+     "kind": "언론 보도",
+     "t": "결정은 12월 17~18일 정상회의로 미뤄졌다. 대출은 EU 예산 보증으로 시장에서 빌려 마련하고, 러시아가 배상할 때 원금을 갚는 구조다.",
+     "src": "https://wisevoter.com/world/2026/12/01/eu-delays-45-billion-ukraine-financing-decision"
+    },
+    {
+     "d": "2026-11-27",
+     "ds": "11월 27일",
+     "dir": "y",
+     "kind": "발언",
+     "t": "코스타 상임의장: 27개국 가운데 24개국이 찬성했다. 12월에 다시 다룬다.",
+     "src": "https://thecompanychronicle.com/story/eu-summit-ukraine-45-billion-euro-loan-december-17-hungary-slovakia-czechia-merz-budget-november-27-2026"
+    },
+    {
+     "d": "2026-11-27",
+     "ds": "11월 27일",
+     "dir": "n",
+     "kind": "기록",
+     "t": "헝가리, 슬로바키아, 체코는 참여하지 않았다. 피초 슬로바키아 총리는 현금 대신 경유와 장비를 내겠다고 했다.",
+     "src": "https://thecompanychronicle.com/story/eu-summit-ukraine-45-billion-euro-loan-december-17-hungary-slovakia-czechia-merz-budget-november-27-2026"
+    },
+    {
+     "d": "2026-11-26",
+     "ds": "11월 26일",
+     "dir": "n",
+     "kind": "발언",
+     "t": "메르츠 독일 총리: 작년 같은 타협을 되풀이할 수 없다. 27개국 모두가 참여해야 한다.",
+     "src": "https://thecompanychronicle.com/story/eu-summit-ukraine-45-billion-euro-loan-december-17-hungary-slovakia-czechia-merz-budget-november-27-2026"
+    },
+    {
+     "d": "2026-11-26",
+     "ds": "11월 26일",
+     "dir": "y",
+     "kind": "정부 발표",
+     "t": "군사와 비군사 몫을 나눠 일부 나라는 비군사 부분만 부담하게 하는 방안이 논의됐다. 라데프 불가리아 총리는 비군사 몫(200억 유로)에 참여하겠다고 했다.",
+     "src": "https://www.yahoo.com/news/politics/articles/eu-summit-decision-ukraine-postponed-184400192.html"
+    },
+    {
+     "d": "2026-11-18",
+     "ds": "11월 18일",
+     "dir": "o",
+     "kind": "정부 발표",
+     "t": "집행위원회가 2027년분 450억 유로 추가 대출을 제안했다.",
+     "src": "https://www.yahoo.com/news/politics/articles/eu-summit-decision-ukraine-postponed-184400192.html"
+    }
+   ],
+   "meaning": {
+    "stake": [
+     "우크라이나의 2027년 재정 부족은 약 700억 유로로 추산됩니다. 새 대출이 무산되면 미국의 지원이 줄어든 가운데 우크라이나의 전쟁 수행과 정부 운영이 함께 흔들립니다.",
+     "합의되면 유럽이 미국 없이도 우크라이나를 떠받칠 수 있다는 신호가 되어, 러시아와의 휴전 협상에서 우크라이나의 버틸 힘이 커집니다."
+    ]
+   },
+   "tree": {
+    "case": "ukraine",
+    "caseName": "러-우 전쟁",
+    "fp": [
+     "rus-ukr"
+    ],
+    "fc": "f73",
+    "pathsFocus": [
+     "군사 위협",
+     "에너지·식량"
+    ]
+   },
+   "order": "유럽이사회가 12월 31일까지 우크라이나의 2027년 재정을 위한 새 대출(금액을 밝힌 재원 수단)을 결론문으로 승인할지 판단하여 보고할 것.",
+   "req": {
+    "by": "우크라이나 재건 사업에 참여하는 여러 나라의 공적 금융기관(공동 의뢰)",
+    "t": "2027년 우크라이나 정부의 지급 능력에 따라 사업 일정이 바뀐다."
+   },
+   "now": "11월 26~27일 특별 정상회의는 450억 유로 추가 대출에 합의하지 못했습니다. 코스타 상임의장은 27개국 가운데 24개국이 찬성했다며 12월 17~18일 정상회의에서 다시 다루겠다고 했습니다. 헝가리, 슬로바키아, 체코가 참여하지 않았습니다.",
+   "issued": "2026-12-04",
+   "wkTxt": "12월 첫째 주",
+   "isos": [
+    "UKR",
+    "DEU",
+    "HUN",
+    "RUS"
+   ],
+   "slug": "2026-12-eu-ukraine-loan"
+  },
+  {
+   "id": "f13",
+   "no": "사건 파일 009",
+   "due": "2026-12-31",
+   "dueTxt": "12월 31일",
+   "q": "브렌트유, 연말 종가가 배럴당 90달러 아래로 내려갈까?",
+   "crit": "ICE 브렌트유 선물 2027년 3월물의 2026년 12월 31일 정산가가 배럴당 90달러 아래면 ‘예’.",
+   "why": "호르무즈 해협이 완전히 다시 열리지 않았고 걸프의 공격 위험이 남아 있어 90달러 아래로 굳기 어렵다고 봤습니다. 11월 휴전 기대로 유가가 크게 내려 필요한 하락 폭은 작아졌습니다.",
+   "src": [
+    [
+     "The Nation 12월 4일",
+     "https://www.nationthailand.com/news/world/40074244"
+    ]
+   ],
+   "clues": [
+    {
+     "d": "2026-12-03",
+     "ds": "12월 3일",
+     "dir": "y",
+     "kind": "언론 보도",
+     "t": "브렌트유 92.94달러 마감(2.5% 하락). 미국 원유 생산 하루 1,409만 배럴로 6주 연속 최고.",
+     "src": "https://www.nationthailand.com/news/world/40074244"
+    },
+    {
+     "d": "2026-12-03",
+     "ds": "12월 3일",
+     "dir": "n",
+     "kind": "군 주장",
+     "t": "혁명수비대: 허가받지 않은 항로로 호르무즈를 나가던 유조선이 기뢰에 맞아 불이 났다.",
+     "src": "https://www.nationthailand.com/news/world/40074244"
+    },
+    {
+     "d": "2026-12-03",
+     "ds": "12월 3일",
+     "dir": "n",
+     "kind": "발언",
+     "t": "이란 군 참모총장: 이란의 기반시설이 공격받으면 역내 에너지 시설을 타격하겠다.",
+     "src": "https://www.nationthailand.com/news/world/40074244"
+    },
+    {
+     "d": "2026-12-02",
+     "ds": "12월 2일",
+     "dir": "y",
+     "kind": "정부 발표",
+     "t": "미국 상업 원유 재고가 한 주 사이 330만 배럴 늘었다(미 에너지정보청).",
+     "src": "https://www.nationthailand.com/news/world/40074244"
+    },
+    {
+     "d": "2026-11-30",
+     "ds": "11월",
+     "dir": "y",
+     "kind": "언론 보도",
+     "t": "걸프 지역 원유 선적이 전쟁 전의 80% 넘게 회복됐다(예비 유조선 자료).",
+     "src": "https://www.nationthailand.com/news/world/40074244"
+    },
+    {
+     "d": "2026-12-03",
+     "ds": "12월 3일",
+     "dir": "o",
+     "kind": "언론 보도",
+     "t": "국제에너지기구: 4분기 세계 원유 공급이 수요를 넘을 것이다.",
+     "src": "https://www.nationthailand.com/news/world/40074244"
+    }
+   ],
+   "meaning": {
+    "stake": [
+     "유가는 전쟁의 비용이 세계 각국의 생활비로 옮겨 가는 가장 빠른 통로입니다. 90달러 아래로 내려가면 수입국의 기름값과 물가 부담이 줄어듭니다.",
+     "반대로 걸프에서 공격이 이어지면 해상 보험료와 운임이 함께 올라, 원유를 수입하는 유럽과 아시아의 물가가 다시 오릅니다."
+    ]
+   },
+   "tree": {
+    "case": "iran",
+    "caseName": "이란 전쟁과 호르무즈",
+    "fp": [
+     "iran-war",
+     "red-sea-bab-el-mandeb"
+    ],
+    "fc": "f13",
+    "pathsFocus": [
+     "에너지·식량"
+    ]
+   },
+   "order": "브렌트유 2027년 3월물의 12월 31일 정산가가 배럴당 90달러 아래일지 판단하여 보고할 것.",
+   "req": {
+    "by": "원유 수입국 여러 나라의 에너지 비축 당국(공동 의뢰)",
+    "t": "연말 유가에 따라 전략 비축유 방출과 재구매 계획을 정해야 한다."
+   },
+   "now": "브렌트유는 12월 3일 배럴당 92.94달러로 마감했습니다(하루 2.5% 하락). 미국 원유 생산이 6주 연속 주간 최고치를 기록하며 값을 눌렀고, 같은 날 혁명수비대는 호르무즈를 허가받지 않은 항로로 빠져나가던 유조선이 기뢰에 맞아 불이 났다고 밝혔습니다.",
+   "issued": "2026-12-04",
+   "wkTxt": "12월 첫째 주",
+   "isos": [
+    "IRN",
+    "USA",
+    "SAU"
+   ],
+   "slug": "2026-12-brent-below-90"
+  },
+  {
+   "id": "f07",
+   "no": "사건 파일 010",
+   "due": "2026-12-31",
+   "dueTxt": "12월 31일",
+   "q": "중국, 연말까지 대만 주변에서 이름 붙인 대규모 합동훈련을 할까?",
+   "crit": "12월 31일까지 중국 인민해방군 동부전구가 명칭을 붙인 대만 주변 대규모 합동훈련을 발표하면 ‘예’. 이름 없는 순찰이나 해경의 ‘법 집행 순찰’은 해당하지 않습니다.",
+   "why": "2025년 12월 이후 이름 붙인 대규모 훈련이 없고, 미중 정상외교(G20 회담 가능성)가 진행 중이어서 낮게 봤습니다. 다만 2025년에는 미국의 대규모 무기 판매 발표 뒤 12월 29일에 훈련을 시작한 선례가 있습니다.",
+   "src": [
+    [
+     "타이베이타임스 12월 2일",
+     "https://www.taipeitimes.com/News/taiwan/archives/2026/12/02/2003868736"
+    ],
+    [
+     "위키백과: 정의사명-2025",
+     "https://en.wikipedia.org/wiki/Justice_Mission_2025"
+    ]
+   ],
+   "clues": [
+    {
+     "d": "2026-12-01",
+     "ds": "12월 1일",
+     "dir": "n",
+     "kind": "정부 발표",
+     "t": "대만 국방부: 대규모 훈련의 이상 징후는 현재 없다.",
+     "src": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/02/2003868736"
+    },
+    {
+     "d": "2026-11-30",
+     "ds": "11월 30일",
+     "dir": "o",
+     "kind": "기록",
+     "t": "중국 해경, 대만 지방선거 뒤 첫 근무일에 대만 동쪽에서 ‘법 집행 순찰’.",
+     "src": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/02/2003868736"
+    },
+    {
+     "d": "2026-11-01",
+     "ds": "11월 1일부터",
+     "dir": "o",
+     "kind": "사진",
+     "t": "푸젠성 다청만의 상륙훈련이 위성사진에 포착돼 대만군이 평가 중.",
+     "src": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/02/2003868736"
+    },
+    {
+     "d": "2026-11-28",
+     "ds": "11월 28일",
+     "dir": "o",
+     "kind": "기록",
+     "t": "대만 지방선거에서 민진당이 지방 단체장 10곳을 얻었다.",
+     "src": "https://www.taipeitimes.com/News/taiwan/archives/2026/12/02/2003868736"
+    },
+    {
+     "d": "2025-12-29",
+     "ds": "2025년 12월",
+     "dir": "y",
+     "kind": "기록",
+     "t": "동부전구는 미국의 110억 달러 넘는 대만 무기 판매 발표 뒤 12월 29~30일 ‘정의사명-2025’ 훈련을 벌였다. 2022년 8월 이후 여덟 번째 대규모 훈련이었다.",
+     "src": "https://en.wikipedia.org/wiki/Justice_Mission_2025"
+    }
+   ],
+   "meaning": {
+    "stake": [
+     "이름 붙인 포위훈련은 대만 봉쇄의 예행연습으로 받아들여집니다. 2025년 훈련 때는 항공편 800여 편이 영향을 받았습니다.",
+     "대만해협은 세계 반도체 공급과 동아시아 해운의 길목이어서, 훈련이 길어지면 전자 부품 공급망과 운임에 바로 영향을 줍니다."
+    ]
+   },
+   "tree": {
+    "case": "taiwan",
+    "caseName": "대만해협",
+    "fp": [
+     "taiwan-strait"
+    ],
+    "fc": "f07",
+    "pathsFocus": [
+     "군사 위협",
+     "무역·기술"
+    ]
+   },
+   "order": "중국 인민해방군이 12월 31일까지 명칭을 붙인 대만 주변 대규모 합동훈련을 발표할지 판단하여 보고할 것.",
+   "req": {
+    "by": "대만해협을 지나는 선박과 항공기를 운항하는 여러 나라의 교통 당국(공동 의뢰)",
+    "t": "훈련 구역이 선포되면 항로를 바꿔야 한다. 연말 운항 계획을 세우려 한다."
+   },
+   "now": "대만 국방부는 12월 1일 대규모 훈련의 이상 징후는 없다고 밝혔습니다. 중국 해경은 대만 지방선거(11월 28일) 뒤 첫 근무일인 11월 30일 대만 동쪽에서 ‘법 집행 순찰’을 했고, 대만군은 11월 초부터 포착된 푸젠성 다청만 상륙훈련을 평가하고 있습니다.",
+   "issued": "2026-12-04",
+   "wkTxt": "12월 첫째 주",
+   "isos": [
+    "TWN",
+    "CHN",
+    "USA"
+   ],
+   "slug": "2026-12-china-taiwan-drill"
+  },
+  {
+   "id": "f39",
+   "no": "사건 파일 011",
+   "due": "2027-01-10",
+   "dueTxt": "2027년 1월 10일",
+   "q": "미국과 중국, 1월 10일까지 관세 휴전과 희토류 유예를 다시 연장할까?",
+   "crit": "2027년 1월 10일까지 백악관이나 미국 무역대표부, 그리고 중국 상무부가 관세 휴전과 중국의 희토류 수출통제 유예를 다시 연장하거나 더 긴 합의로 바꾼다고 발표하면 ‘예’.",
+   "why": "미중은 9월과 11월 두 차례 휴전을 두 달씩 연장했고, 양쪽 모두 만료에 따른 관세 재부과의 비용이 큽니다. 다만 11월 20일 그리어 무역대표가 연장은 희토류 확보가 조건이라고 말한 것은 낮추는 쪽의 새 신호입니다.",
+   "src": [
+    [
+     "블룸버그 법률판 11월 20일",
+     "https://news.bloomberglaw.com/international-trade/us-china-truce-extension-not-sought-hinges-on-rare-earths-ustr"
+    ],
+    [
+     "The National 11월 9일",
+     "https://www.thenationalnews.com/news/us/2026/11/09/china-extends-pause-on-rare-earth-export-curbs-for-two-months/"
+    ]
+   ],
+   "clues": [
+    {
+     "d": "2026-11-20",
+     "ds": "11월 20일",
+     "dir": "n",
+     "kind": "발언",
+     "t": "그리어 미 무역대표: 선전 정상회담에서 휴전 연장을 요청하지 않았다. 연장은 희토류 확보가 조건이다.",
+     "src": "https://news.bloomberglaw.com/international-trade/us-china-truce-extension-not-sought-hinges-on-rare-earths-ustr"
+    },
+    {
+     "d": "2026-11-20",
+     "ds": "11월 20일",
+     "dir": "y",
+     "kind": "발언",
+     "t": "그리어: 중국은 연장을 원하고, 미국도 관심이 있다.",
+     "src": "https://news.bloomberglaw.com/international-trade/us-china-truce-extension-not-sought-hinges-on-rare-earths-ustr"
+    },
+    {
+     "d": "2026-11-09",
+     "ds": "11월 9일",
+     "dir": "y",
+     "kind": "정부 발표",
+     "t": "중국 상무부: 희토류 등 수출통제 적용 정지와 24% 관세 정지를 1월 10일까지 두 달 연장. 10% 관세는 유지.",
+     "src": "https://www.thenationalnews.com/news/us/2026/11/09/china-extends-pause-on-rare-earth-export-curbs-for-two-months/"
+    },
+    {
+     "d": "2026-11-09",
+     "ds": "11월 9일",
+     "dir": "o",
+     "kind": "정부 발표",
+     "t": "미 무역대표부: 중국 해운과 물류 분야 301조 조치를 정지하고 관세 예외 178건을 연장하는 절차를 냈다.",
+     "src": "https://www.thenationalnews.com/news/us/2026/11/09/china-extends-pause-on-rare-earth-export-curbs-for-two-months/"
+    },
+    {
+     "d": "2026-12-02",
+     "ds": "12월 2일",
+     "dir": "o",
+     "kind": "언론 보도",
+     "t": "시카고국제문제협의회: 12월 14일 마이애미 G20에서 트럼프-시진핑 회담 가능성이 매우 높다.",
+     "src": "https://globalaffairs.org/commentary/analysis/g20-leaders-are-headed-miami-what-expect-2026-summit"
+    }
+   ],
+   "meaning": {
+    "stake": [
+     "휴전이 끊기면 미중이 서로 높은 관세를 다시 매기고, 중국이 희토류 수출을 막아 세계 전기차, 반도체, 방위 산업의 부품 공급이 흔들립니다.",
+     "연장되면 공급망 불안이 몇 달 미뤄지지만, 두 달 단위 연장이 되풀이되는 한 기업들의 투자 결정은 계속 미뤄집니다."
+    ]
+   },
+   "tree": {
+    "case": "taiwan",
+    "caseName": "대만해협",
+    "fp": [
+     "chips-fabs"
+    ],
+    "fc": "f39",
+    "pathsFocus": [
+     "무역·기술"
+    ]
+   },
+   "order": "미국과 중국이 2027년 1월 10일까지 관세 휴전과 희토류 수출통제 유예를 다시 연장하거나 더 긴 합의로 바꿀지 판단하여 보고할 것.",
+   "req": {
+    "by": "희토류를 수입하는 여러 나라의 산업과 통상 당국(공동 의뢰)",
+    "t": "1월 10일 뒤 희토류 수입이 막히면 비축분을 풀어야 한다."
+   },
+   "now": "중국 상무부는 11월 9일 희토류 등의 수출통제 적용 정지와 미국산 제품에 대한 24% 관세 정지를 2027년 1월 10일까지 두 달 연장했습니다(10% 관세는 유지). 그리어 미 무역대표는 11월 20일 미국은 연장을 요청하지 않았고, 연장은 희토류 확보가 조건이라고 말했습니다. 12월 14~15일 마이애미 G20에서 두 정상이 만날 가능성이 있습니다.",
+   "issued": "2026-12-04",
+   "wkTxt": "12월 첫째 주",
+   "isos": [
+    "USA",
+    "CHN"
+   ],
+   "slug": "2027-01-us-china-truce"
   }
  ],
  "links": "/data/links.json"
