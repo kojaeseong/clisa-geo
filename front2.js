@@ -219,7 +219,8 @@
     return x + '</div><a class="td-go" href="' + P + "/ripple/?g=" + g + '" data-f2v="rp">' + TT.go + "</a>"; }
   /* 2026-11-19 대통령님 결재: 정세 브리핑 칸 아래 최신 특집 한 줄 + 지난 특집 펼치기 */
   function tdFt(F){ if (!F || !F.length) return ""; var a = function(f, c){ return '<a class="td-ft' + (c ? " " + c : "") + '" href="' + P + "/feature/" + f.id + '/"><small>' + TT.ft + " · " + tdDate(f.date) + "</small><b>" + h(f.t) + "\u00a0→</b></a>"; };
-    return '<div class="td-fts">' + a(F[0]) + (F.length > 1 ? '<div class="td-fto" hidden>' + F.slice(1).map(function(f){ return a(f, "td-fx"); }).join("") + '</div><button type="button" class="td-ftm" data-tdft="' + (F.length - 1) + '" aria-expanded="false">' + h(TT.ftOld(F.length - 1)) + "</button>" : "") + "</div>"; }
+    var cut = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10), N = F.length > 1 && F[1].date >= cut ? 2 : 1;  /* ft2_1205: 최근 30일 안의 특집은 최대 2편 */
+    return '<div class="td-fts">' + F.slice(0, N).map(function(f){ return a(f); }).join("") + (F.length > N ? '<div class="td-fto" hidden>' + F.slice(N).map(function(f){ return a(f, "td-fx"); }).join("") + '</div><button type="button" class="td-ftm" data-tdft="' + (F.length - N) + '" aria-expanded="false">' + h(TT.ftOld(F.length - N)) + "</button>" : "") + "</div>"; }
   function tdRes(){ var C = window.CLISA, DD = C && C.data && C.data(), x = ((TDD && TDD.DL.issues) || [])[0]; if (!DD || !DD.forecasts || !C.fcRes || !x) return "";  /* fix1121: 최근 30일 안에 결과가 나온 전망 */
     var t = new Date(x.date + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() - 30); var cut = t.toISOString().slice(0, 10);
     var R = DD.forecasts.filter(function(f){ return (f.status === "yes" || f.status === "no") && f.resolved && f.resolved >= cut; }).sort(function(a, b){ return b.resolved.localeCompare(a.resolved); }).slice(0, 3); if (!R.length) return "";
