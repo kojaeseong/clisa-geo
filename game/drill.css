@@ -8,6 +8,10 @@ html[lang=en] body{--stamp:"Bebas Neue","Pretendard Variable",sans-serif}
 .dbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .dbar a{color:var(--ink);text-decoration:none;font:500 13px var(--mono);border:1px solid var(--line);padding:7px 10px;background:#0E1930}
 .dbar span{font:500 12px var(--mono);letter-spacing:.1em;color:var(--ink2)}
+.dbar .snd{margin-left:auto;font:500 12.5px var(--mono);color:var(--ink);background:transparent;border:1px solid var(--line);padding:7px 9px;cursor:pointer;white-space:nowrap}
+.dbar .snd[aria-pressed="false"]{color:var(--ink2)}
+.dbar .snd:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.dbar{flex-wrap:wrap}
 .dh{margin:18px 0 4px;font:400 34px/1.1 var(--stamp);letter-spacing:.03em;color:#fff}
 html[lang=en] .dh{font-size:44px;letter-spacing:.05em}
 .ds{margin:0 0 14px;font:500 13px var(--mono);color:var(--gold);letter-spacing:.04em}

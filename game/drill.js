@@ -1,8 +1,8 @@
 /* 오늘의 훈련(2026-12-06 시제품): 정세 브리핑의 사실로 참·거짓 5문제, 확신도까지 보고해 바로 점수를 받는다. 점수식은 현실 게임과 같다(18.75 × (1 − 4 × (p − 결과)²)). */
 (function(){
-  var EN = document.documentElement.lang === "en", PX = EN ? "/en" : "", API = "https://api.clisa.ai/game", T0 = Date.now(), app = document.getElementById("app");
+  var IN = /[?&]in=1/.test(location.search), EN = document.documentElement.lang === "en", PX = EN ? "/en" : "", API = "https://api.clisa.ai/game", T0 = Date.now(), app = document.getElementById("app");
   var T = EN ? {
-    home: "◂ Clisa Intelligence Bureau", tag: "DRILL · ", h: "Daily Drill", sub: function(d){ return "From the " + d + " briefing"; },
+    home: "◂ Clisa Intelligence Bureau", son: "Sound on", soff: "Sound off", tag: "DRILL · ", h: "Daily Drill", sub: function(d){ return "From the " + d + " briefing"; },
     p1: "Five questions, three minutes. Decide whether each statement is true, and say how sure you are.", p2: "Be certain and right, and you gain a lot. Be certain and wrong, and you lose even more.", p3: function(n){ return "You have " + n + " seconds per question. If time runs out, your answer counts as “Not sure.”"; }, late: "Time’s up. This counts as “Not sure.”",
     th: ["", "If right", "If wrong"], tr: [["Certainly", "+19", "−49"], ["Probably", "+14", "−23"], ["Not sure", "0", "0"]], start: "Start the drill",
     q: function(i, n){ return "Question " + i + " of " + n; }, opt: ["Certainly true", "Probably true", "Not sure", "Probably false", "Certainly false"],
@@ -13,7 +13,7 @@
     r: ["NUM of your certain calls were wrong. Overconfidence is the costliest mistake an analyst can make.", "You never committed to an answer. “Not sure” is safe, but it scores nothing.", "Five for five, and certain every time.", "Every time you were certain, you were right.", "Careful work. When you know something, don’t be afraid to commit."], r1: "One of your certain calls was wrong. Overconfidence is the costliest mistake an analyst can make.",
     sh: function(d, s, a, n, k, sq){ return "Clisa Daily Drill · " + d + "\n" + sq + "\n" + s + " · " + a + "/" + n + " right · streak: " + k + "\nclisa.ai/en/game/drill"; }
   } : {
-    home: "◂ 클리사 정보국", tag: "훈련 ", h: "오늘의 훈련", sub: function(d){ return d + " 정세 브리핑에서 출제"; },
+    home: "◂ 클리사 정보국", son: "소리 켬", soff: "소리 끔", tag: "훈련 ", h: "오늘의 훈련", sub: function(d){ return d + " 정세 브리핑에서 출제"; },
     p1: "3분, 5문제입니다. 세계에서 실제로 있었던 일인지 가려내고, 얼마나 확신하는지 함께 보고하십시오.", p2: "확신하여 맞히면 득점이 크고, 확신하여 틀리면 실점이 큽니다.", p3: function(n){ return "문제마다 " + n + "초 안에 답해야 합니다. 시간이 지나면 모르겠다로 처리합니다."; }, late: "시간이 지나 모르겠다로 처리했습니다.",
     th: ["", "맞히면", "틀리면"], tr: [["확실히", "+19", "−49"], ["아마", "+14", "−23"], ["모르겠다", "0", "0"]], start: "훈련 시작",
     q: function(i, n){ return "문제 " + i + " / " + n; }, opt: ["확실히 참", "아마 참", "모르겠다", "아마 거짓", "확실히 거짓"],
@@ -24,6 +24,17 @@
     r: ["확실하다고 보고한 판단 가운데 NUM건이 틀렸습니다. 과신은 정보 분석에서 가장 비싼 실수입니다.", "한 번도 판단을 걸지 않았습니다. 모르겠다는 보고는 안전하지만 점수가 없습니다.", "5문제를 모두 확신하고 맞혔습니다.", "확신한 판단은 하나도 틀리지 않았습니다.", "신중한 보고였습니다. 확신할 수 있는 판단에는 더 크게 걸어도 됩니다."],
     sh: function(d, s, a, n, k, sq){ return "클리사 정보국 오늘의 훈련 (" + d + ")\n" + sq + "\n" + s + ", " + n + "문제 중 " + a + "개 적중, 연속 " + k + "회\nclisa.ai/game/drill"; }
   };
+  /* 2026-12-06 운영자 지시: 배경음악과 소리 단추를 게임과 같게. 게임 안 창에서는 게임이 음악을 이어 틀고, 이 쪽을 따로 열었을 때는 이 쪽이 게임과 같은 곡 순서로 튼다(처음 누를 때부터) */
+  var SON = true; try { SON = localStorage.getItem("clisa_game_sound") !== "off"; } catch (e) {}
+  var MUS = ["/play/1962/audio/east.mp3", "/play/1962/audio/uneasy.mp3", "/play/1962/audio/un.mp3", "/play/1962/audio/west.mp3", "/game/audio/calculated.mp3", "/game/audio/finalcount.mp3", "/game/audio/finaltick.mp3", "/game/audio/fourmotif.mp3"], CUR = null;
+  function sndLabel(){ var b = document.getElementById("snd"); if (b) { b.textContent = SON ? T.son : T.soff; b.setAttribute("aria-pressed", String(SON)); } }
+  function playNext(){ var i = 0; try { i = ((+(localStorage.getItem("clisa_game_track") || -1)) + 1) % MUS.length; localStorage.setItem("clisa_game_track", String(i)); } catch (e) {}
+    var a = new Audio(MUS[i]); a.volume = .22; CUR = a; a.addEventListener("ended", function(){ if (CUR === a) playNext(); }); var p = a.play(); if (p && p.catch) p.catch(function(){ if (CUR === a) CUR = null; }); }
+  function music(){ if (IN) return; if (!SON) { if (CUR) { CUR.pause(); CUR = null; } return; } if (CUR) { if (CUR.paused) CUR.play().catch(function(){}); return; } playNext(); }
+  function sndToggle(){ if (IN) { try { parent.postMessage({t: "drl-snd"}, location.origin); } catch (e) {} return; }
+    SON = !SON; try { localStorage.setItem("clisa_game_sound", SON ? "on" : "off"); } catch (e) {} sndLabel(); music(); }
+  window.addEventListener("message", function(e){ if (e.origin === location.origin && e.data && e.data.t === "drl-snd-state") { SON = !!e.data.on; sndLabel(); } });
+  document.addEventListener("pointerdown", function f(){ music(); document.removeEventListener("pointerdown", f); });
   var P = [95, 75, 50, 25, 5], LIM = EN ? 13 : 11, TICK = null, D = null, S = null, SET = null, ST = load(), fcMsg = "", fcBusy = false;
   function h(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]; }); }
   function load(){ try { return JSON.parse(localStorage.getItem("clisa_drill") || "{}") || {}; } catch (e) { return {}; } }
@@ -35,15 +46,18 @@
     return EN ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString("en-US", {month: "long", day: "numeric", timeZone: "UTC"}) : (+m[2]) + "월 " + (+m[3]) + "일"; }
   function smd(s){ var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ""); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "UTC"}) : ""; }
   function pts(p, a){ return Math.round(18.75 * (1 - 4 * Math.pow(p / 100 - a, 2))); }
-  function me(){ ST.sets = ST.sets || {}; return ST.sets[SET] = ST.sets[SET] || {ans: []}; }
+  function me(){ ST.sets = ST.sets || {}; var K = SET + (S && S.rev ? "r" + S.rev : ""); return ST.sets[K] = ST.sets[K] || {ans: []}; }
   function log(ev, x){ try { if (localStorage.getItem("clisa_nostat")) return; } catch (e) {}
     try { fetch(API + "/drill", {method: "POST", keepalive: true, headers: {"Content-Type": "text/plain"}, body: JSON.stringify(Object.assign({uid: uid(), set: SET, lang: EN ? "en" : "ko", ev: ev}, x || {}))}).catch(function(){}); } catch (e) {} }
   function stat(){ var a = me().ans, q = S.q, tot = 0, hit = 0, bad = 0, sure = 0, cls = [];
     a.forEach(function(p, i){ var o = q[i].a, v = pts(p, o), ok = (p > 50 && o === 1) || (p < 50 && o === 0); tot += v; if (ok) hit++;
       var strong = p === 95 || p === 5; if (strong) sure++; if (strong && !ok) bad++; cls.push(p === 50 ? "z" : ok ? (strong ? "g2" : "g1") : (strong ? "r2" : "r1")); });
     return {tot: tot, hit: hit, bad: bad, sure: sure, cls: cls, none: a.every(function(p){ return p === 50; })}; }
-  function bar(){ return '<div class="dbar"><a href="' + PX + '/game/">' + T.home + '</a><span>' + T.tag + h(EN ? smd(SET).toUpperCase() : md(SET)) + "</span></div>"; }
-  function show(html){ if (TICK) { clearInterval(TICK); TICK = null; } app.innerHTML = '<div class="dw">' + bar() + html + '<p class="foot">' + T.foot + "</p></div>"; window.scrollTo(0, 0); }
+  function bar(){ return '<div class="dbar"><a href="' + PX + '/game/">' + T.home + '</a><button type="button" class="snd" id="snd" aria-pressed="' + SON + '">' + (SON ? T.son : T.soff) + '</button><span>' + T.tag + h(EN ? smd(SET).toUpperCase() : md(SET)) + "</span></div>"; }
+  function show(html){ if (TICK) { clearInterval(TICK); TICK = null; } app.innerHTML = '<div class="dw">' + bar() + html + '<p class="foot">' + T.foot + "</p></div>"; window.scrollTo(0, 0);
+    /* 2026-12-06: 현실 게임 안에서 창으로 열렸을 때(?in=1)는 '클리사 정보국'이 창을 닫고, 다른 연결은 게임 화면 자체에서 연다(배경음악이 이어지도록) */
+    var sb = document.getElementById("snd"); if (sb) sb.onclick = sndToggle;
+    if (IN) app.querySelectorAll("a").forEach(function(a, k){ if (k === 0 && a.closest(".dbar")) a.onclick = function(e){ e.preventDefault(); try { parent.postMessage({t: "drl-close"}, location.origin); } catch (x) {} }; else a.target = "_top"; }); }
   function intro(){ show('<h1 class="dh">' + T.h + '</h1><p class="ds">' + T.sub(md(S.brief)) + '</p><div class="card"><p>' + T.p1 + '</p><p class="sm">' + T.p2 + '</p><p class="sm">' + T.p3(LIM) + '</p><div class="tbl"><i></i><i>' + T.th[1] + "</i><i>" + T.th[2] + "</i>" +
       T.tr.map(function(r){ return "<b>" + r[0] + '</b><span class="pl">' + r[1] + '</span><span class="mn">' + r[2] + "</span>"; }).join("") + '</div><button type="button" class="go" id="go">' + T.start + "</button></div>");
     document.getElementById("go").onclick = function(){ log("start"); ques(0); }; }

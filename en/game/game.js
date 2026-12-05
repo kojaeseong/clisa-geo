@@ -979,11 +979,22 @@ document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='sgf
 var DRL={t:'Daily Drill',go:'Five questions, three minutes',done:function(p,k){return 'Done: '+p+' · streak: '+k},href:'/en/game/drill/',pt:function(v){return (v>0?'+':v<0?'−':'')+Math.abs(v)+(Math.abs(v)===1?' pt':' pts')}},DRS=null,DRB=false;
 function drlLoad(){if(DRS||DRB)return;DRB=true;fetch('/game/data/drill.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){DRS=j;drlPaint()}).catch(function(){})}
 function drlHtml(cls){var st=null;try{st=JSON.parse(localStorage.getItem('clisa_drill')||'null')}catch(e){}
- var cur=DRS&&DRS.cur,set=cur&&DRS.sets[cur],m=st&&st.sets&&cur&&st.sets[cur],sub=DRL.go,dn=false;
+ var cur=DRS&&DRS.cur,set=cur&&DRS.sets[cur],m=st&&st.sets&&set&&st.sets[cur+(set.rev?'r'+set.rev:'')],sub=DRL.go,dn=false;
  if(set&&m&&m.at&&m.ans){var tot=0;m.ans.forEach(function(p,i){var a=set.q[i]?set.q[i].a:0;tot+=Math.round(18.75*(1-4*Math.pow(p/100-a,2)))});sub=DRL.done(DRL.pt(tot),(st.streak&&st.streak.n)||1);dn=true}
- return '<a class="drl '+cls+(dn?' dn':'')+'" href="'+DRL.href+'"><b>'+DRL.t+'</b><span>'+sub+'</span><em aria-hidden="true">'+(dn?'✓':'▸')+'</em></a>'}
-function drlPaint(){var a=app.querySelector('.go.red[data-go="#/cases"]');if(a&&!app.querySelector('.drl.h')){a.insertAdjacentHTML('afterend',drlHtml('h'))}else{var o=app.querySelector('.drl.h');if(o)o.outerHTML=drlHtml('h')}
+ return '<a class="drl '+cls+(dn?' dn':'')+'" href="'+DRL.href+'" data-drl><b>'+DRL.t+'</b><span>'+sub+'</span><em aria-hidden="true">'+(dn?'✓':'▸')+'</em></a>'}
+function drlPaint(){var a=app.querySelector('.go.red[data-go="#/cases"]');if(a&&!app.querySelector('.drl.h')){a.insertAdjacentHTML('beforebegin',drlHtml('h'))}else{var o=app.querySelector('.drl.h');if(o)o.outerHTML=drlHtml('h')}
  var s=app.querySelector('.sec-s');if(s&&document.getElementById('astrip')){var c=app.querySelector('.drl.c');if(c)c.outerHTML=drlHtml('c');else s.insertAdjacentHTML('afterend',drlHtml('c'))}}
+
+function drlOpen(){if(document.querySelector('.drlov'))return;var o=document.createElement('div');o.className='drlov';o.innerHTML='<iframe src="'+DRL.href+'?in=1" title="'+DRL.t+'"></iframe>';document.body.appendChild(o);document.documentElement.style.overflow='hidden';
+ try{history.pushState({drl:1},'',location.href)}catch(e){}if(SND.on)bgm()}
+function drlClose(){var o=document.querySelector('.drlov');if(!o)return;o.remove();document.documentElement.style.overflow='';drlPaint()}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-drl]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();drlOpen()});
+window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||e.data.t!=='drl-snd')return;var b=app.querySelector('[data-snd]');if(b)b.click();else{SND.on=!SND.on;store('clisa_game_sound',SND.on?'on':'off');bgm()}
+ try{e.source.postMessage({t:'drl-snd-state',on:SND.on},location.origin)}catch(x){}});
+window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.data||e.data.t!=='drl-close')return;if(history.state&&history.state.drl)history.back();else drlClose()});
+window.addEventListener('popstate',function(){if(!(history.state&&history.state.drl))drlClose()});
+window.addEventListener('hashchange',function(){drlClose()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.querySelector('.drlov')){if(history.state&&history.state.drl)history.back();else drlClose()}});
 var _vTitleDrl=vTitle;vTitle=function(){_vTitleDrl.apply(this,arguments);drlPaint();drlLoad()};
 var _vCasesDrl=vCases;vCases=function(){_vCasesDrl.apply(this,arguments);drlPaint();drlLoad()};
 
