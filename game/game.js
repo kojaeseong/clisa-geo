@@ -993,6 +993,8 @@ window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.
 window.addEventListener('popstate',function(){if(!(history.state&&history.state.drl))drlClose()});
 window.addEventListener('hashchange',function(){drlClose()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.querySelector('.drlov')){if(history.state&&history.state.drl)history.back();else drlClose()}});
+/* 같은 날 운영자 지시: 게임 밖 쪽(첫 화면, 전망, 사안, 지정학 신경망 등)으로 가는 연결은 역사 게임처럼 새 탭으로 열어 배경음악이 끊기지 않게 한다. 영문판·국문판 전환과 메일은 그대로 */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target||a.hasAttribute('data-drl')||a.protocol==='mailto:'||a.origin!==location.origin)return;var p=a.pathname||'';if(/^\/(en\/)?game\//.test(p))return;a.target='_blank';a.rel='noopener'},true);
 var _vTitleDrl=vTitle;vTitle=function(){_vTitleDrl.apply(this,arguments);drlPaint();drlLoad()};
 var _vCasesDrl=vCases;vCases=function(){_vCasesDrl.apply(this,arguments);drlPaint();drlLoad()};
 

@@ -57,7 +57,11 @@
   function show(html){ if (TICK) { clearInterval(TICK); TICK = null; } app.innerHTML = '<div class="dw">' + bar() + html + '<p class="foot">' + T.foot + "</p></div>"; window.scrollTo(0, 0);
     /* 2026-12-06: 현실 게임 안에서 창으로 열렸을 때(?in=1)는 '클리사 정보국'이 창을 닫고, 다른 연결은 게임 화면 자체에서 연다(배경음악이 이어지도록) */
     var sb = document.getElementById("snd"); if (sb) sb.onclick = sndToggle;
-    if (IN) app.querySelectorAll("a").forEach(function(a, k){ if (k === 0 && a.closest(".dbar")) a.onclick = function(e){ e.preventDefault(); try { parent.postMessage({t: "drl-close"}, location.origin); } catch (x) {} }; else a.target = "_top"; }); }
+    /* 같은 날 운영자 지시: 게임 밖 쪽(정세 브리핑, 6가지 약속 등)은 역사 게임처럼 새 탭으로 열어 배경음악이 끊기지 않게 한다 */
+    app.querySelectorAll("a").forEach(function(a, k){ var path = a.pathname || "", inGame = path.indexOf(PX + "/game/") === 0;
+      if (!inGame) { a.target = "_blank"; a.rel = "noopener"; return; }
+      if (!IN) return;
+      if (k === 0 && a.closest(".dbar")) a.onclick = function(e){ e.preventDefault(); try { parent.postMessage({t: "drl-close"}, location.origin); } catch (x) {} }; else a.target = "_top"; }); }
   function intro(){ show('<h1 class="dh">' + T.h + '</h1><p class="ds">' + T.sub(md(S.brief)) + '</p><div class="card"><p>' + T.p1 + '</p><p class="sm">' + T.p2 + '</p><p class="sm">' + T.p3(LIM) + '</p><div class="tbl"><i></i><i>' + T.th[1] + "</i><i>" + T.th[2] + "</i>" +
       T.tr.map(function(r){ return "<b>" + r[0] + '</b><span class="pl">' + r[1] + '</span><span class="mn">' + r[2] + "</span>"; }).join("") + '</div><button type="button" class="go" id="go">' + T.start + "</button></div>");
     document.getElementById("go").onclick = function(){ log("start"); ques(0); }; }

@@ -995,6 +995,8 @@ window.addEventListener('message',function(e){if(e.origin!==location.origin||!e.
 window.addEventListener('popstate',function(){if(!(history.state&&history.state.drl))drlClose()});
 window.addEventListener('hashchange',function(){drlClose()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.querySelector('.drlov')){if(history.state&&history.state.drl)history.back();else drlClose()}});
+
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target||a.hasAttribute('data-drl')||a.protocol==='mailto:'||a.origin!==location.origin)return;var p=a.pathname||'';if(/^\/(en\/)?game\//.test(p))return;a.target='_blank';a.rel='noopener'},true);
 var _vTitleDrl=vTitle;vTitle=function(){_vTitleDrl.apply(this,arguments);drlPaint();drlLoad()};
 var _vCasesDrl=vCases;vCases=function(){_vCasesDrl.apply(this,arguments);drlPaint();drlLoad()};
 
