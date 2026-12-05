@@ -60,3 +60,59 @@ div.l2-who h2{color:var(--ink)!important}
 .f2-vt a:not(.on):hover,.l2-vt a:not(.on):hover,.lkm-vt a:not(.on):hover{background:rgba(255,255,255,.16)!important;transform:translateY(-1px)}
 .f2-vt a.on,.l2-vt a.on,.lkm-vt a.on{background:linear-gradient(180deg,#FFFFFF,#E9EEFB)!important;box-shadow:0 1px 0 #fff inset,0 2px 0 rgba(10,30,90,.35),0 4px 10px rgba(10,30,90,.35)!important}
 @media (prefers-reduced-motion:reduce){.f2-vt a,.l2-vt a,.lkm-vt a{transition:none}.f2-vt a:hover,.l2-vt a:hover,.lkm-vt a:hover{transform:none}}
+
+/* 내 삶을 지키는 6가지 약속(2026-12-06 대통령님 결재). promise1206post.py가 붙인다 */
+.p6{--p6r:#C8323C;word-break:keep-all}
+:root[data-theme="dark"] .p6{--p6r:#FF6B73}
+.p6-vt{display:flex;gap:6px;justify-content:flex-end;margin:0 0 12px}
+.p6-vt button{font:600 13.5px/1 var(--sans);padding:8px 14px;border-radius:9px;border:1px solid var(--line,#D2D8DE);background:var(--panel,#fff);color:var(--ink-2,#4A5560);cursor:pointer}
+.p6-vt button[aria-pressed="true"]{background:var(--accent,#1F4FD8);border-color:var(--accent,#1F4FD8);color:#fff}
+.p6-top{border:1px solid var(--line,#D2D8DE);border-radius:14px;padding:20px 24px;background:var(--panel,#fff)}
+.p6-top h2{margin:0;font-weight:800;font-size:28px;line-height:1.25;letter-spacing:-.01em;color:var(--ink,#101418)}
+.p6-top p{margin:8px 0 0;color:var(--ink-2,#4A5560);font-size:16px;line-height:1.6;max-width:780px}
+.p6-row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:14px;font-size:13.5px;color:var(--ink-2,#4A5560)}
+.p6-chip{border:1.5px solid var(--line,#D2D8DE);border-radius:999px;padding:4px 13px}
+.p6-chip.on{border-color:var(--accent,#1F4FD8);background:var(--accent,#1F4FD8);color:#fff;font-weight:700}
+.p6-lg{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-left:auto}
+.p6-lg em,.p6-c li em{font-style:normal;font-weight:700;font-size:12px;line-height:1;border:1.5px solid;border-radius:5px;padding:4px 6px;white-space:nowrap;margin-top:2px}
+.p6-lg .s,.p6-c .t-s em{color:var(--p6r);border-color:var(--p6r)}
+.p6-lg .k,.p6-c .t-k em{color:var(--accent,#1F4FD8);border-color:var(--accent,#1F4FD8)}
+.p6-c .t-p em{color:var(--ink-2,#4A5560);border-color:var(--line,#D2D8DE)}
+.p6-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.p6-c{border:1px solid var(--line,#D2D8DE);border-radius:14px;padding:16px 18px 12px;background:var(--panel,#fff);display:flex;flex-direction:column;min-width:0}
+.p6-no{display:flex;justify-content:space-between;gap:8px;font:500 12px var(--mono,monospace);color:var(--accent,#1F4FD8);letter-spacing:.06em}
+.p6-dp{font:600 12px var(--sans);letter-spacing:0;color:var(--ink-2,#4A5560);text-align:right}
+.p6-c h3{margin:2px 0 4px;font-weight:800;font-size:23px;line-height:1.25;color:var(--ink,#101418);letter-spacing:-.01em;text-transform:none}
+.p6-ds{margin:0;font-size:15px;line-height:1.5;color:var(--ink,#101418)}
+.p6-who{margin:10px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink-2,#4A5560);border:1px solid var(--line,#D2D8DE);border-radius:8px;padding:7px 10px}
+.p6-who b{display:block;font-size:11.5px;font-weight:700}
+.p6-c ul{list-style:none;margin:12px 0 0;padding:0;flex:1}
+.p6-c li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 9px;align-items:start;padding:10px 0;border-top:1px solid var(--line,#E6EAEE)}
+.p6-q{color:var(--ink,#101418);text-decoration:none;font-weight:600;font-size:14.5px;line-height:1.45}
+a.p6-q:hover{color:var(--accent,#1F4FD8)}
+.p6-pc{font-weight:800;font-size:17px;line-height:1.3;min-width:42px;text-align:right;color:var(--ink,#101418)}
+.p6-pc.out{font-size:13px}
+.p6-bar{grid-column:2/4;height:5px;background:var(--panel-2,#E6EAEE);border-radius:3px;overflow:hidden}
+.p6-bar i{display:block;height:100%;background:var(--ink-2,#4A5560)}
+.t-s .p6-bar i{background:var(--p6r)}.t-k .p6-bar i{background:var(--accent,#1F4FD8)}
+.p6-act,.p6-cmp,.p6-in{grid-column:2/4}
+.p6-act button,.p6-ok{font:700 13px/1 var(--sans);color:var(--accent,#1F4FD8);background:var(--panel,#fff);border:1.5px solid var(--accent,#1F4FD8);border-radius:8px;padding:8px 12px;cursor:pointer}
+.p6-ok{background:var(--accent,#1F4FD8);color:#fff}
+.p6-x{font:600 13px/1 var(--sans);color:var(--ink-2,#4A5560);background:none;border:1px solid var(--line,#D2D8DE);border-radius:8px;padding:8px 12px;cursor:pointer;margin-left:6px}
+.p6-in,.p6-cmp{border:1.5px solid var(--accent,#1F4FD8);border-radius:10px;padding:10px 12px;font-size:13px}
+.p6-in label{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;color:var(--ink-2,#4A5560)}
+.p6-in label span{grid-column:1/3;font-size:12px}
+.p6-in input[type=range]{width:100%;accent-color:var(--accent,#1F4FD8)}
+.p6-in label b{font-size:20px;font-weight:800;min-width:52px;text-align:right;color:var(--ink,#101418)}
+.p6-in div{margin-top:8px}
+.p6-err{margin:8px 0 0;color:var(--p6r);font-size:13px}
+.p6-cmp{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:end}
+.p6-cmp small{display:block;color:var(--ink-2,#4A5560);font-size:11.5px}
+.p6-cmp b{font-size:20px;font-weight:800;color:var(--ink,#101418)}
+.p6-cmp .w{flex:1 1 100%}.p6-cmp .w span{display:block;color:var(--ink-2,#4A5560);line-height:1.4}
+.p6-cmp a,.p6-cmp button{color:var(--accent,#1F4FD8);font:700 13px/1.3 var(--sans);text-align:left;text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
+.p6-ft{display:flex;flex-wrap:wrap;gap:4px 12px;border-top:1px solid var(--line,#E6EAEE);padding-top:10px;font-size:12.5px;color:var(--ink-2,#4A5560)}
+.p6-note{margin:14px 0 0;border:1px solid var(--line,#D2D8DE);border-radius:14px;padding:13px 18px;font-size:14px;line-height:1.6;color:var(--ink-2,#4A5560);background:var(--panel,#fff)}
+.p6-note a{color:var(--accent,#1F4FD8);font-weight:600;text-decoration:none}
+@media(max-width:1100px){.p6-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.p6-c li{grid-template-columns:minmax(0,1fr) auto}.p6-c li em{grid-column:1/3;justify-self:start}.p6-act,.p6-cmp,.p6-in,.p6-bar{grid-column:1/3}.p6-cmp .w{flex:1 1 100%}.p6-grid{grid-template-columns:1fr}.p6-top{padding:16px}.p6-top h2{font-size:24px}.p6-lg{margin-left:0;width:100%}.p6-vt{justify-content:flex-start}}
