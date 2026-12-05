@@ -266,7 +266,7 @@ html.mapp .totop,html.mapp .navback{bottom:calc(72px + env(safe-area-inset-botto
 }
 
 /* 2026-11-14 운영자 결재: 영문 이름을 대소문자 섞어 "Clisa Geopolitics"로 */
-header.hd .brand :is(h1,.bh1,b){text-transform:none!important;letter-spacing:-.005em!important}
+/* 2026-12-06 운영자 지시: 다시 대문자로 */
 /* 2026-11-14 바닥글 앱 안내 한 줄 */
 .site-foot .appln{margin:0}.site-foot .appln a{color:var(--accent,#1F4FD8);font-weight:600;text-decoration:none}.site-foot .appln a:hover{text-decoration:underline}
 
