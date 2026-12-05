@@ -975,6 +975,18 @@ document.addEventListener('input',function(e){var f=e.target&&e.target.form;if(!
 document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='sgf')return;var v=f.q.value.trim();
  if((v.match(/["“”]/g)||[]).length===1)f.q.value=v.replace(/^["“”]\s*|\s*["“”]$/g,'')},true);
 
+
+var DRL={t:'Daily Drill',go:'Five questions, three minutes',done:function(p,k){return 'Done: '+p+' · streak: '+k},href:'/en/game/drill/',pt:function(v){return (v>0?'+':v<0?'−':'')+Math.abs(v)+(Math.abs(v)===1?' pt':' pts')}},DRS=null,DRB=false;
+function drlLoad(){if(DRS||DRB)return;DRB=true;fetch('/game/data/drill.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){DRS=j;drlPaint()}).catch(function(){})}
+function drlHtml(cls){var st=null;try{st=JSON.parse(localStorage.getItem('clisa_drill')||'null')}catch(e){}
+ var cur=DRS&&DRS.cur,set=cur&&DRS.sets[cur],m=st&&st.sets&&cur&&st.sets[cur],sub=DRL.go,dn=false;
+ if(set&&m&&m.at&&m.ans){var tot=0;m.ans.forEach(function(p,i){var a=set.q[i]?set.q[i].a:0;tot+=Math.round(18.75*(1-4*Math.pow(p/100-a,2)))});sub=DRL.done(DRL.pt(tot),(st.streak&&st.streak.n)||1);dn=true}
+ return '<a class="drl '+cls+(dn?' dn':'')+'" href="'+DRL.href+'"><b>'+DRL.t+'</b><span>'+sub+'</span><em aria-hidden="true">'+(dn?'✓':'▸')+'</em></a>'}
+function drlPaint(){var a=app.querySelector('.go.red[data-go="#/cases"]');if(a&&!app.querySelector('.drl.h')){a.insertAdjacentHTML('afterend',drlHtml('h'))}else{var o=app.querySelector('.drl.h');if(o)o.outerHTML=drlHtml('h')}
+ var s=app.querySelector('.sec-s');if(s&&document.getElementById('astrip')){var c=app.querySelector('.drl.c');if(c)c.outerHTML=drlHtml('c');else s.insertAdjacentHTML('afterend',drlHtml('c'))}}
+var _vTitleDrl=vTitle;vTitle=function(){_vTitleDrl.apply(this,arguments);drlPaint();drlLoad()};
+var _vCasesDrl=vCases;vCases=function(){_vCasesDrl.apply(this,arguments);drlPaint();drlLoad()};
+
 if(!location.hash&&window.GAME_START){try{history.replaceState(null,'',location.pathname+location.search+window.GAME_START)}catch(e){location.hash=window.GAME_START}}
 app.innerHTML='<div style="padding:60px 0;text-align:center;font:500 13px var(--mono);letter-spacing:.1em">LOADING FILES…</div>';
 Promise.all([fetch(DATA,{cache:'no-cache'}).then(function(r){return r.json()}),loadState(),fetch('/en/data/links.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch(REFP,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})]).then(function(a){D=a[0];LK=a[2];REF=a[3];mergeFlash();

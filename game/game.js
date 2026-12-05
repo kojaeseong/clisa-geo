@@ -973,6 +973,18 @@ document.addEventListener('input',function(e){var f=e.target&&e.target.form;if(!
 document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='sgf')return;var v=f.q.value.trim();
  if((v.match(/["“”]/g)||[]).length===1)f.q.value=v.replace(/^["“”]\s*|\s*["“”]$/g,'')},true);
 
+/* ── 오늘의 훈련(2026-12-06 운영자 결재: 현실 게임에 포함) ── 첫 화면 '근무 시작' 아래와 사건 목록 머리에 훈련으로 가는 줄을 둔다. 오늘 세트를 마쳤으면 점수와 연속 횟수를 보인다. */
+var DRL={t:'오늘의 훈련',go:'3분, 5문제',done:function(p,k){return '완료 '+p+', 연속 '+k+'회'},href:'/game/drill/',pt:function(v){return (v>0?'+':v<0?'−':'')+Math.abs(v)+'점'}},DRS=null,DRB=false;
+function drlLoad(){if(DRS||DRB)return;DRB=true;fetch('/game/data/drill.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){DRS=j;drlPaint()}).catch(function(){})}
+function drlHtml(cls){var st=null;try{st=JSON.parse(localStorage.getItem('clisa_drill')||'null')}catch(e){}
+ var cur=DRS&&DRS.cur,set=cur&&DRS.sets[cur],m=st&&st.sets&&cur&&st.sets[cur],sub=DRL.go,dn=false;
+ if(set&&m&&m.at&&m.ans){var tot=0;m.ans.forEach(function(p,i){var a=set.q[i]?set.q[i].a:0;tot+=Math.round(18.75*(1-4*Math.pow(p/100-a,2)))});sub=DRL.done(DRL.pt(tot),(st.streak&&st.streak.n)||1);dn=true}
+ return '<a class="drl '+cls+(dn?' dn':'')+'" href="'+DRL.href+'"><b>'+DRL.t+'</b><span>'+sub+'</span><em aria-hidden="true">'+(dn?'✓':'▸')+'</em></a>'}
+function drlPaint(){var a=app.querySelector('.go.red[data-go="#/cases"]');if(a&&!app.querySelector('.drl.h')){a.insertAdjacentHTML('afterend',drlHtml('h'))}else{var o=app.querySelector('.drl.h');if(o)o.outerHTML=drlHtml('h')}
+ var s=app.querySelector('.sec-s');if(s&&document.getElementById('astrip')){var c=app.querySelector('.drl.c');if(c)c.outerHTML=drlHtml('c');else s.insertAdjacentHTML('afterend',drlHtml('c'))}}
+var _vTitleDrl=vTitle;vTitle=function(){_vTitleDrl.apply(this,arguments);drlPaint();drlLoad()};
+var _vCasesDrl=vCases;vCases=function(){_vCasesDrl.apply(this,arguments);drlPaint();drlLoad()};
+
 if(!location.hash&&window.GAME_START){try{history.replaceState(null,'',location.pathname+location.search+window.GAME_START)}catch(e){location.hash=window.GAME_START}}
 app.innerHTML='<div style="padding:60px 0;text-align:center;font:500 13px var(--mono);letter-spacing:.1em">자료를 불러오는 중…</div>';
 Promise.all([fetch(DATA,{cache:'no-cache'}).then(function(r){return r.json()}),loadState(),fetch('/data/links.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}),fetch(REFP,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})]).then(function(a){D=a[0];LK=a[2];REF=a[3];mergeFlash();

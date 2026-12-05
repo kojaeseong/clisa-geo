@@ -134,12 +134,23 @@
    자료는 /data/promise.json, 가능성은 전망 자료(/data/eurasia.json)에서 읽고, 판단은 현실 게임 서버(api.clisa.ai/game)에 같은 분석관 번호로 남긴다. */
 (function(){
   var EN = document.documentElement.lang === "en", PX = EN ? "/en" : "", API = "https://api.clisa.ai/game", T0 = Date.now();
-  var P6 = null, FC = null, ASOF = "", ST = {}, MODE = "p6", OPEN = null, ERR = "", busy = false, started = false;
+  var P6 = null, FC = null, ASOF = "", ST = {}, MODE = "p6", OPEN = null, ERR = "", busy = false, started = false, G = null;
   try { if (localStorage.getItem("ep.lifev") === "g") MODE = "g"; } catch (e) {}
+  /* 2026-12-06 대통령님 결재: 국민별로 보기와 같은 10개 집단. 고른 집단은 두 보기가 함께 기억한다(ep.lifeg). 처음 집단은 한국어판은 한국, 영문판은 방문자의 시간대로 */
+  function tzG(){ var z = ""; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    if (/^Asia\/Seoul/.test(z)) return "KOR"; if (/^Asia\/Tokyo/.test(z)) return "JPN"; if (/^Europe\/(London|Guernsey|Jersey|Isle_of_Man)/.test(z)) return "GBR";
+    if (/^Europe\/(Berlin|Busingen)/.test(z)) return "DEU"; if (/^Europe\/Paris/.test(z)) return "FRA"; if (/^Europe\/(Rome|Vatican|San_Marino)/.test(z)) return "ITA";
+    if (/^(Europe\/(Stockholm|Oslo|Copenhagen|Helsinki|Tallinn|Riga|Vilnius|Mariehamn)|Atlantic\/(Reykjavik|Faroe))/.test(z)) return "NEU";
+    if (/^(Europe\/(Madrid|Lisbon|Athens)|Atlantic\/(Canary|Madeira|Azores)|Africa\/Ceuta)/.test(z)) return "SEU";
+    if (/^Europe\/(Amsterdam|Brussels|Luxembourg|Vienna|Dublin|Warsaw|Prague|Bratislava|Budapest|Ljubljana|Zagreb|Bucharest|Sofia)/.test(z)) return "WCEU";
+    return EN ? "USA" : "KOR"; }
+  function okG(g){ return !!(P6 && P6.groups && P6.groups.some(function(x){ return x.g === g; })); }
+  function pickG(){ var q = null, v = null; try { q = new URLSearchParams(location.search).get("g"); } catch (e) {} try { v = localStorage.getItem("ep.lifeg"); } catch (e) {}
+    if (okG(q)) return q; if (okG(v)) return v; var t = EN ? tzG() : "KOR"; return okG(t) ? t : "KOR"; }
   var T = EN ? {
     vp: "By promise", vg: "By people", h: "The six promises your life depends on",
     sub: "Everyone counts on someone, usually their own government, to keep six promises: safety, the value of money, jobs, trustworthy information, citizenship and diplomacy. Here is how world events are affecting each one.",
-    me: "Korea", off: ["United States", "Japan", "Europe"], soon: "Coming soon", asof: function(d){ return "As of " + d; },
+    soon: "Coming soon", grp: "Choose where you live", asof: function(d){ return "As of " + d; },
     s: "Threat", k: "Safeguard", lg: "Percentages show Clisa’s probability for each event", no: "Promise ", dept: "", who: "Who looks after it now",
     paths: function(n){ return n === 1 ? "1 way this reaches Korea" : n + " ways this reaches Korea"; }, field: "Where it plays out: ", add: "Make your call", ok: "File", x: "Close", mine: "Your call", cl: "Clisa", avg: "Analyst average",
     cnt: function(n, m){ return "Shown once more than " + m + " analysts have filed (" + n + " so far)."; }, cs: "Open the case file", ch: "Revise your call",
@@ -148,7 +159,7 @@
   } : {
     vp: "약속으로 보기", vg: "국민별로 보기", h: "내 삶을 지키는 6가지 약속",
     sub: "누구나 안전, 돈의 가치, 일자리, 정보, 신분, 외교를 누군가에게 맡기고 삽니다. 세계에서 벌어지는 일이 그 가운데 무엇을 흔드는지 약속별로 정리했습니다.",
-    me: "한국에 사는 사람", off: ["미국", "일본", "유럽"], soon: "준비 중", asof: function(d){ return d + " 기준"; },
+    soon: "준비 중", grp: "사는 곳 고르기", asof: function(d){ return d + " 기준"; },
     s: "흔드는 사건", k: "지키는 사건", lg: "숫자는 그 사건이 실현될 가능성", no: "약속 ", dept: "담당 클리사 정보국 ", who: "현재 맡고 있는 곳",
     paths: function(n){ return "한국으로 이어진 경로 " + n + "개"; }, field: "현장: ", add: "내 판단 남기기", ok: "남기기", x: "닫기", mine: "내 판단", cl: "클리사", avg: "분석관 평균",
     cnt: function(n, m){ return n + "명 참여. " + m + "명이 넘으면 공개합니다"; }, cs: "사건 파일 열기", ch: "판단 바꾸기",
@@ -161,7 +172,7 @@
     return u; }
   function fmtD(s){ var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ""); if (!m) return "";
     return EN ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString("en-US", {month: "long", day: "numeric", year: "numeric", timeZone: "UTC"}) : (+m[1]) + "년 " + (+m[2]) + "월 " + (+m[3]) + "일"; }
-  function evHtml(it, e){ var L = EN ? "en" : "ko", f = FC[e.id]; if (!f) return "";
+  function evHtml(it, e){ var L = EN ? "en" : "ko", f = FC[e.id], tx = (P6.evt && P6.evt[e.id]) || e; if (!f || !tx[L]) return "";
     var open = f.status === "open", tag = '<em>' + (e.d === "s" ? T.s : T.k) + "</em>", s = ST[e.id], mine = s && s.mine, can = open && s && s.state === "open";
     var right = open ? '<b class="p6-pc">' + f.p + "%</b>" : '<b class="p6-pc out">' + T.out + (f.status === "yes" ? T.yes : f.status === "no" ? T.nope : "–") + "</b>";
     var bar = open ? '<span class="p6-bar"><i style="width:' + f.p + '%"></i></span>' : "", act = "";
@@ -169,24 +180,28 @@
       act = '<div class="p6-in"><label><span>' + T.sl + '</span><input type="range" min="1" max="99" step="1" value="' + v + '" data-p6r="' + e.id + '"><b data-p6v>' + v + '%</b></label><div><button type="button" class="p6-ok" data-p6ok="' + e.id + '">' + T.ok + '</button><button type="button" class="p6-x" data-p6x>' + T.x + "</button></div>" + (ERR ? '<p class="p6-err">' + h(ERR) + "</p>" : "") + "</div>"; }
     else if (mine) { var n = s.n || 0, d = s.dist || {}, avg = d.mean != null && n > P6.min ? '<b>' + Math.round(d.mean) + "%</b>" : '<span>' + T.cnt(n, P6.min) + "</span>";
       act = '<div class="p6-cmp"><div><small>' + T.mine + "</small><b>" + mine.p + '%</b></div><div><small>' + T.cl + "</small><b>" + (open ? f.p + "%" : "–") + '</b></div><div class="w"><small>' + T.avg + "</small>" + avg + "</div>" +
-        (it.game.indexOf(e.id) >= 0 ? '<a href="' + PX + "/game/#/c/" + e.id + '">' + T.cs + "</a>" : "") + (can ? '<button type="button" data-p6o="' + e.id + '">' + T.ch + "</button>" : "") + "</div>"; }
+        ((P6.game || it.game || []).indexOf(e.id) >= 0 ? '<a href="' + PX + "/game/#/c/" + e.id + '">' + T.cs + "</a>" : "") + (can ? '<button type="button" data-p6o="' + e.id + '">' + T.ch + "</button>" : "") + "</div>"; }
     else if (can) act = '<div class="p6-act"><button type="button" data-p6o="' + e.id + '">' + T.add + "</button></div>";
-    return '<li class="t-' + e.d + '">' + tag + '<a class="p6-q" href="' + PX + "/forecast/" + e.id + '/">' + h(e[L]) + "</a>" + right + bar + act + "</li>"; }
+    return '<li class="t-' + e.d + '">' + tag + '<a class="p6-q" href="' + PX + "/forecast/" + e.id + '/">' + h(tx[L]) + "</a>" + right + bar + act + "</li>"; }
   function vt(){ return '<nav class="p6-vt" aria-label="' + (EN ? "View" : "보기 방식") + '"><button type="button" data-p6m="p6" aria-pressed="' + (MODE === "p6") + '">' + T.vp + '</button><button type="button" data-p6m="g" aria-pressed="' + (MODE === "g") + '">' + T.vg + "</button></nav>"; }
   function html(){ if (MODE !== "p6" || !P6 || !FC) return vt();
-    var L = EN ? "en" : "ko", cards = P6.items.map(function(it, i){ var x = it[L];
-      var rows = it.ev.map(function(e){ return evHtml(it, e); }).join("") + (it.soon || []).map(function(q){ return '<li class="t-p"><em>' + T.soon + '</em><span class="p6-q">' + h(q[L]) + "</span></li>"; }).join("");
-      return '<article class="p6-c"><div class="p6-no"><span>' + T.no + (i + 1) + '</span><span class="p6-dp">' + T.dept + h(x.dept) + "</span></div><h3>" + h(x.nm) + '</h3><p class="p6-ds">' + h(x.ds) + '</p><p class="p6-who"><b>' + T.who + "</b>" + h(x.who) + "</p><ul>" + rows + '</ul><div class="p6-ft">' +
-        (it.paths ? "<span>" + T.paths(it.paths) + "</span>" : "") + "<span>" + T.field + h(x.field) + "</span></div></article>"; }).join("");
-    return vt() + '<section class="p6-top"><h2>' + T.h + '</h2><p>' + T.sub + '</p><div class="p6-row"><span class="p6-chip on">' + T.me + "</span>" + T.off.map(function(c){ return '<span class="p6-chip" title="' + T.soon + '">' + c + "</span>"; }).join("") +
-      "<span>" + T.asof(fmtD(ASOF)) + '</span><span class="p6-lg"><em class="s">' + T.s + '</em><em class="k">' + T.k + "</em><span>" + T.lg + '</span></span></div></section><div class="p6-grid">' + cards + '</div><p class="p6-note">' + T.note + '<a href="' + PX + '/game/">' + T.bureau + "</a>" + T.note2 + "</p>"; }
+    var L = EN ? "en" : "ko", cards = P6.items.map(function(it, i){ var b = G !== "KOR" && it.by && it.by[G], x = it[L], who = b ? b[L].who : x.who, fld = b ? b[L].field : x.field, evs = b ? b.ev : it.ev, soon = b ? b.soon : it.soon, paths = b ? 0 : it.paths;
+      var rows = evs.map(function(e){ return evHtml(it, e); }).join("") + (soon || []).map(function(q){ return '<li class="t-p"><em>' + T.soon + '</em><span class="p6-q">' + h(q[L]) + "</span></li>"; }).join("");
+      return '<article class="p6-c"><div class="p6-no"><span>' + T.no + (i + 1) + '</span><span class="p6-dp">' + T.dept + h(x.dept) + "</span></div><h3>" + h(x.nm) + '</h3><p class="p6-ds">' + h(x.ds) + '</p><p class="p6-who"><b>' + T.who + "</b>" + h(who) + "</p><ul>" + rows + '</ul><div class="p6-ft">' +
+        (paths ? "<span>" + T.paths(paths) + "</span>" : "") + (fld ? "<span>" + T.field + h(fld) + "</span>" : "") + "</div></article>"; }).join("");
+    var gs = P6.groups || [], cg = gs.filter(function(x){ return x.g === G; })[0], mem = cg && (EN ? cg.men : cg.mko);
+    return vt() + '<section class="p6-top"><h2>' + T.h + '</h2><p>' + T.sub + '</p><div class="p6-row p6-gs" role="group" aria-label="' + T.grp + '">' + gs.map(function(x){ return '<button type="button" class="p6-chip' + (x.g === G ? " on" : "") + '" data-p6g="' + x.g + '" aria-pressed="' + (x.g === G) + '">' + h(EN ? x.en : x.ko) + "</button>"; }).join("") +
+      "</div>" + (mem ? '<p class="p6-mem"><b>' + h(EN ? cg.en : cg.ko) + "</b> " + h(mem) + "</p>" : "") + '<div class="p6-row"><span>' + T.asof(fmtD(ASOF)) + '</span><span class="p6-lg"><em class="s">' + T.s + '</em><em class="k">' + T.k + "</em><span>" + T.lg + '</span></span></div></section><div class="p6-grid">' + cards + '</div><p class="p6-note">' + T.note + '<a href="' + PX + '/game/">' + T.bureau + "</a>" + T.note2 + "</p>"; }
   function seal(id, p){ if (busy) return; busy = true; ERR = "";
     var nick = ""; try { nick = localStorage.getItem("clisa_game_nick") || ""; } catch (e) {}
     fetch(API + "/seal", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({qid: id, uid: uid(), p: p, nick: nick, t: Date.now() - T0})})
       .then(function(r){ return r.json().catch(function(){ return {ok: false}; }); }).catch(function(){ return {ok: false}; })
       .then(function(j){ busy = false; if (j && j.ok && j.item) { ST[id] = j.item; OPEN = null; } else ERR = (!EN && j && j.msg) || T.fail; mount(true); }); }
   function wire(box){
-    box.querySelectorAll("[data-p6m]").forEach(function(b){ b.onclick = function(){ MODE = b.dataset.p6m; try { localStorage.setItem("ep.lifev", MODE); } catch (e) {} mount(true); if (MODE === "p6") start(); }; });
+    box.querySelectorAll("[data-p6m]").forEach(function(b){ b.onclick = function(){ MODE = b.dataset.p6m; try { localStorage.setItem("ep.lifev", MODE); } catch (e) {}
+      if (MODE === "p6") { var v = null; try { v = localStorage.getItem("ep.lifeg"); } catch (e) {} if (okG(v)) G = v; }
+      mount(true); if (MODE === "p6") start(); else if (G) { var l2b = document.querySelector('#pane-brief .sec.l2 [data-l2g="' + G + '"]'); if (l2b) l2b.click(); } }; });
+    box.querySelectorAll("[data-p6g]").forEach(function(b){ b.onclick = function(){ G = b.dataset.p6g; OPEN = null; ERR = ""; try { localStorage.setItem("ep.lifeg", G); } catch (e) {} mount(true); }; });
     box.querySelectorAll("[data-p6o]").forEach(function(b){ b.onclick = function(){ OPEN = b.dataset.p6o; ERR = ""; mount(true); }; });
     box.querySelectorAll("[data-p6x]").forEach(function(b){ b.onclick = function(){ OPEN = null; ERR = ""; mount(true); }; });
     box.querySelectorAll("[data-p6r]").forEach(function(r){ var o = r.parentNode.querySelector("[data-p6v]"); r.oninput = function(){ o.textContent = r.value + "%"; }; });
@@ -199,7 +214,7 @@
     if (fresh || force) { box.innerHTML = html(); wire(box); } }
   function start(){ if (started) return; started = true;
     Promise.all([fetch("/data/promise.json").then(function(r){ return r.json(); }), fetch(PX + "/data/eurasia.json").then(function(r){ return r.json(); })]).then(function(a){
-      P6 = a[0]; FC = {}; (a[1].forecasts || []).forEach(function(f){ FC[f.id] = f; }); ASOF = (a[1].meta && a[1].meta.asof) || P6.asof; mount(true);
+      P6 = a[0]; G = pickG(); FC = {}; (a[1].forecasts || []).forEach(function(f){ FC[f.id] = f; }); ASOF = (a[1].meta && a[1].meta.asof) || P6.asof; mount(true);
       return fetch(API + "/state?uid=" + uid() + (EN ? "&lang=en" : "")).then(function(r){ return r.json(); }).then(function(j){ if (j && j.ok) { (j.items || []).forEach(function(x){ ST[x.id] = x; }); mount(true); } });
     }).catch(function(){ started = false; }); }
   function tick(){ var el = document.getElementById("pane-brief"); if (!el || !el.querySelector(".sec.l2")) return; if (!el.querySelector(".p6")) { mount(true); if (MODE === "p6") start(); } }
