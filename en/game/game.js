@@ -196,9 +196,9 @@ function vFlash(c){var it=ST[c.id]||{};if(it.state&&it.state!=='open'){location.
 
 var CSRT={done:'Already filed'};
 function vCases(){var h=bar('#/')+'<div class="sec-h">Case files</div><div class="sec-s">New cases every Monday · urgent cases when big news breaks · flash cases as events unfold</div><div id="astrip"></div>',wk=null;
- var rk=function(c){return caseShut(c)?3:c.flash?0:(ST[c.id]||{}).mine?2:1},cs=D.cases.slice().sort(function(a,b){var d=rk(a)-rk(b);if(d)return d;if(rk(a)===3)return byNo(a,b);return (b.issued||'').localeCompare(a.issued||'')||(a.due||'').localeCompare(b.due||'')||byNo(a,b)});
+ var rk=function(c){return caseShut(c)?3:(ST[c.id]||{}).mine?2:1},cs=D.cases.slice().sort(function(a,b){var d=rk(a)-rk(b);if(d)return d;if(rk(a)===3)return byNo(a,b);return (b.issued||'').localeCompare(a.issued||'')||(a.due||'').localeCompare(b.due||'')||byNo(a,b)});
  cs.forEach(function(c){var it=ST[c.id]||{},st='',cls='',nc=newCount(c),open=!it.state||it.state==='open';
-  var g=caseShut(c)?'x':c.flash?'f':it.mine?'d':'c';if(g!==wk){wk=g;if(g==='d')h+='<div class="wk">'+CSRT.done+'</div>';else h+=g==='f'?'<div class="wk urg">Flash</div>':g==='c'?'<div class="wk">Case files</div>':'<div class="wk">Closed</div>'}
+  var g=caseShut(c)?'x':it.mine?'d':'c';if(g!==wk){wk=g;if(g==='d')h+='<div class="wk">'+CSRT.done+'</div>';else h+=g==='f'?'<div class="wk urg">Flash</div>':g==='c'?'<div class="wk">Case files</div>':'<div class="wk">Closed</div>'}
   if(it.outcome===0||it.outcome===1){if(it.mine&&it.mine.void){st='Not scored';cls='ink'}else if(it.mine&&it.mine.pts!=null){st=(it.mine.pts>0?'+':it.mine.pts<0?'−':'')+Math.abs(it.mine.pts)+' pts';cls=it.mine.pts>0?'green':''}else if(it.mine){st='Closed';cls='ink'}else{st='Closed';cls='ink'}}
   else if(it.mine&&it.mine.void){st='Not scored';cls='ink'}else if(it.mine){st=cutOn(it)?'Closed early':open?'Filed':'Closed';cls='blue'}else if(it.state&&it.state!=='open'){st=cutOn(it)?'Closed early':'Closed';cls='ink'}
   if(it.miss){st='Missed';cls=''}
