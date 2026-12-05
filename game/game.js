@@ -902,6 +902,50 @@ loadCmts=function(c,el,a){var cl=el.querySelector('.cl');cl.innerHTML='<div clas
   var inp=cl.querySelector('.cinx'),go=cl.querySelector('.cin .go'),ms=cl.querySelector('.msg');
   var send=function(){var v=inp.value.trim();if(v.length<2){ms.textContent=CMX.min;return}go.disabled=true;api('/cmt',{uid:UID,qid:c.id,a:a,txt:v,lang:LANG}).then(function(j){go.disabled=false;if(!j.ok){ms.textContent=j.msg||CMX.fail;return}sfx('tick');loadCmts(c,el,a)})};
   go.onclick=send;inp.onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();send()}}})};
+/* ── 작전 상황판(2026-12-05 시안) ── 사건 목록 위에 세계 지도를 두고 사건 위치마다 핀을 꽂는다. 보고하지 않은 사건은 깜박이고, 속보는 붉게. 핀(또는 겹친 핀 묶음)을 누르면 아래 목록을 그 사건들로 거른다 */
+var OPS={t:'작전 상황판',live:'진행 중 사건',wait:'보고 대기',done:'보고 완료',flash:'속보',all:'전체 사건 보기',here:'이 지점의',cnt:function(n){return '사건 '+n+'건'},dd:'결과까지 D-',more:'외 ',hint:'지점을 누르면 그 지점의 사건만 보입니다',next:'다음 결과까지',dh:function(d){return d?d+'일 ':''},swipe:'지도를 옆으로 밀어 보십시오'};
+var OPSLOC={s001:[35.2,31.8,'예루살렘','l'],k2:[116.4,39.9,'베이징'],f01:[36.5,48.2,'우크라이나 전선'],f03:[56.4,26.6,'호르무즈 해협'],f04:[51.4,35.7,'테헤란','t'],u01:[21.0,52.2,'바르샤바','t'],k3:[-80.2,25.8,'마이애미'],f73:[4.4,50.8,'브뤼셀','l'],f13:[1.7,61.0,'북해 브렌트','l'],f07:[120.2,24.0,'대만해협','b'],f39:[-77.0,38.9,'워싱턴'],u02:[24.5,59.8,'핀란드만','t'],u03:[30.5,50.4,'키이우','t'],u04:[103.4,14.3,'태국 캄보디아 국경']};
+var OPSISO={UKR:[31,49],RUS:[37.6,55.8],ISR:[35,31.6],IRN:[52,32.6],CHN:[116.4,39.9],TWN:[121,23.7],USA:[-77,38.9],POL:[21,52.2],KOR:[127,37.5],PRK:[125.8,39],JPN:[139.7,35.7],THA:[100.5,13.8],KHM:[104.9,11.6],DEU:[13.4,52.5],FRA:[2.3,48.9],GBR:[-0.1,51.5]};
+var OPSN={USA:'840',CHN:'156',RUS:'643',UKR:'804',ISR:'376',IRN:'364',TWN:'158',POL:'616',THA:'764',KHM:'116',FIN:'246',LBY:'434',BLR:'112',EST:'233',ROU:'642',DEU:'276',HUN:'348',FRA:'250',GBR:'826',KOR:'410',PRK:'408',JPN:'392',SAU:'682',ARE:'784'};
+var OPSM=null,OPSF=null,OPSG=[];
+function opsLoc(c){if(c.loc)return c.loc;if(OPSLOC[c.id])return OPSLOC[c.id];var i=(c.isos||[]).filter(function(x){return OPSISO[x]})[0];return i?OPSISO[i]:null}
+function opsState(c){var it=ST[c.id]||{};if(c.flash&&!it.mine)return 'f';return it.mine?'d':'w'}
+function opsXY(l){return [(l[0]-OPSM.lon0)/(OPSM.lon1-OPSM.lon0)*OPSM.W,(OPSM.lat1-l[1])/(OPSM.lat1-OPSM.lat0)*OPSM.H]}
+function opsMount(){var host=document.getElementById('astrip');if(!host||document.getElementById('ops'))return;
+ if(!OPSM){fetch('/game/data/opsmap.json').then(function(r){return r.json()}).then(function(j){OPSM=j;OPSM.lat0=4;OPSM.H=OPSM.W*(OPSM.lat1-OPSM.lat0)/(OPSM.lon1-OPSM.lon0);opsMount()}).catch(function(){});return}
+ var cs=D.cases.filter(function(c){return !caseShut(c)&&opsLoc(c)}),nW=cs.filter(function(c){return opsState(c)!=='d'}).length,nF=cs.filter(function(c){return c.flash}).length;
+ var box=document.createElement('section');box.id='ops';box.className='ops';
+ box.innerHTML='<div class="ops-h"><b>'+OPS.t+'</b><span class="ops-clk" id="opsclk"></span></div>'+
+  '<div class="ops-s"><span>'+OPS.live+' <i>'+cs.length+'</i></span><span class="w">'+OPS.wait+' <i>'+nW+'</i></span>'+(nF?'<span class="f">'+OPS.flash+' <i>'+nF+'</i></span>':'')+'</div>'+
+  '<div class="ops-map" id="opsmap"><div class="ops-in" id="opsin"><svg viewBox="0 0 '+OPSM.W+' '+OPSM.H.toFixed(1)+'" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="opsg" width="25" height="25" patternUnits="userSpaceOnUse"><path class="gr" d="M25 0H0V25"/></pattern></defs><rect width="100%" height="100%" fill="url(#opsg)"/><g class="land">'+
+  OPSM.c.map(function(x){return '<path data-iso="'+x[0]+'" d="'+x[1]+'"/>'}).join('')+'</g></svg><div class="ops-sweep"></div><div class="ops-pins" id="opspins"></div></div></div>'+
+  '<div class="ops-lg"><span class="w">'+OPS.wait+'</span><span class="d">'+OPS.done+'</span><span class="f">'+OPS.flash+'</span><em id="opshint">'+OPS.hint+'</em></div>'+
+  '<div class="ops-pop" id="opspop" hidden></div>';
+ host.parentNode.insertBefore(box,host.nextSibling);
+ var dues=cs.map(function(c){return Date.parse(c.due+'T23:59:59+09:00')}).filter(function(x){return x>Date.now()}).sort(),z2=function(n){return ('0'+n).slice(-2)};
+ var tick=function(){var e=document.getElementById('opsclk');if(!e){clearInterval(window._opsT);return}var now=new Date();
+  while(dues.length&&dues[0]<=now)dues.shift();if(dues.length){var r=Math.floor((dues[0]-now)/1000);e.innerHTML=OPS.next+' <b>'+OPS.dh(Math.floor(r/86400))+z2(Math.floor(r%86400/3600))+':'+z2(Math.floor(r%3600/60))+':'+z2(r%60)+'</b>'}else e.textContent=''};tick();clearInterval(window._opsT);window._opsT=setInterval(tick,1000);
+ var map=document.getElementById('opsmap'),inn=document.getElementById('opsin');
+ if(map.clientWidth<560){document.getElementById('opshint').textContent=OPS.swipe;map.scrollLeft=inn.clientWidth*(28-OPSM.lon0)/(OPSM.lon1-OPSM.lon0)-map.clientWidth/2}
+ opsPins(cs);if(window._opsR)window.removeEventListener('resize',window._opsR);window._opsR=function(){if(document.getElementById('ops'))opsPins(cs)};window.addEventListener('resize',window._opsR)}
+function opsPins(cs){var inn=document.getElementById('opsin'),pins=document.getElementById('opspins');if(!inn||!pins)return;
+ var w=inn.clientWidth,k=w/OPSM.W,R=20,P=cs.map(function(c){var l=opsLoc(c),q=opsXY(l);return {c:c,l:l,x:q[0]*k,y:q[1]*k,s:opsState(c)}}),G=[];
+ P.forEach(function(p){var g=G.filter(function(g){return Math.hypot(g.x-p.x,g.y-p.y)<R})[0];if(g)g.m.push(p);else G.push({x:p.x,y:p.y,m:[p]})});
+ OPSG=G;pins.innerHTML=G.map(function(g,i){var st=g.m.some(function(p){return p.s==='f'})?'f':g.m.some(function(p){return p.s==='w'})?'w':'d',l=g.m[0].l,nm=l[2]||'',sd=l[3]||'r';
+  return '<button type="button" class="ops-pin s-'+st+' lb-'+sd+'" data-g="'+i+'" style="left:'+g.x.toFixed(1)+'px;top:'+g.y.toFixed(1)+'px" aria-label="'+esc((nm?nm+': ':'')+g.m.map(function(p){return p.c.q}).join(' / '))+'"><i></i>'+(g.m.length>1?'<b>'+g.m.length+'</b>':'')+(nm?'<span>'+esc(nm)+(g.m.length>1?' '+OPS.more+(g.m.length-1):'')+'</span>':'')+'</button>'}).join('');
+ pins.querySelectorAll('.ops-pin').forEach(function(b){var g=G[+b.dataset.g];
+  b.onmouseenter=function(){opsHi(g,true)};b.onmouseleave=function(){if(!b.classList.contains('on'))opsHi(g,false)};
+  b.onclick=function(ev){ev.stopPropagation();var on=b.classList.contains('on');pins.querySelectorAll('.ops-pin.on').forEach(function(x){x.classList.remove('on')});if(on){opsHi(g,false);return opsFilter(null)}b.classList.add('on');opsHi(g,true);opsPop(g);opsFilter(g.m.map(function(p){return p.c.id}))}})}
+function opsHi(g,on){var set={};g.m.forEach(function(p){(p.c.isos||[]).forEach(function(x){if(OPSN[x])set[OPSN[x]]=1})});
+ document.querySelectorAll('#opsmap .land path').forEach(function(p){p.classList.toggle('hi',!!(on&&set[p.dataset.iso]))})}
+function opsPop(g){var pop=document.getElementById('opspop'),l=g.m[0].l;
+ pop.innerHTML='<div class="h"><span>'+(l[2]?esc(l[2])+' '+OPS.cnt(g.m.length):OPS.here+' '+OPS.cnt(g.m.length))+'</span><button type="button" class="x" id="opsx">'+OPS.all+'</button></div>'+g.m.map(function(p){var it=ST[p.c.id]||{};return '<a href="#/c/'+p.c.id+(it.mine?'/r':'')+'" class="s-'+p.s+'"><small>'+esc(p.c.no)+'<em></em>'+OPS.dd+dday(p.c.due)+(p.s==='d'?'<em></em>'+OPS.done:'')+'</small>'+esc(p.c.q)+'</a>'}).join('');
+ pop.hidden=false;document.getElementById('opsx').onclick=function(){document.querySelectorAll('.ops-pin.on').forEach(function(x){x.classList.remove('on')});opsHi(g,false);opsFilter(null)}}
+function opsFilter(ids){OPSF=ids;
+ document.querySelectorAll('.folder[data-go]').forEach(function(f){var m=/#\/c\/([a-z0-9]+)/.exec(f.dataset.go||'');f.style.display=!ids||(m&&ids.indexOf(m[1])>=0)?'':'none'});
+ document.querySelectorAll('.scr .wk').forEach(function(w){var n=w.nextElementSibling,vis=false;while(n&&!n.classList.contains('wk')){if(n.classList.contains('folder')&&n.style.display!=='none')vis=true;n=n.nextElementSibling}w.style.display=vis?'':'none'});
+ if(!ids)document.getElementById('opspop').hidden=true}
+var _vCasesOps=vCases;vCases=function(){_vCasesOps.apply(this,arguments);OPSF=null;opsMount()};
 /* ── 의견 보내기(2026-12-04 운영자 결재) ── 바닥글 단추 → 창에서 내용과 이메일(선택)을 받아 앱 의견 접수(/msg)로 보낸다. 받는 메일 주소도 함께 보여 준다 */
 var FBT={btn:'의견 보내기',lead:'게임에서 잘못된 곳, 고쳤으면 하는 점, 바라는 기능을 알려 주십시오. 답장을 원하시면 이메일 주소를 함께 적어 주십시오. 이메일로 보내셔도 됩니다: ',mail:'clisageo@clisa.ai',body:'내용',email:'이메일 주소(선택)',send:'보내기',done:'의견을 받았습니다. 고맙습니다.',need:'내용을 5자 이상 적어 주십시오.',bad:'이메일 주소를 확인해 주십시오.',fail:'잠시 뒤에 다시 시도해 주십시오.',priv:'의견 보내기로 보내신 내용과 이메일 주소는 의견을 검토하고 답하는 데에만 씁니다.'};
 var FB_T0=0;

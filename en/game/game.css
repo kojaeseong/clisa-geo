@@ -912,6 +912,56 @@ body{background-color:#11161F;background-image:radial-gradient(900px 420px at 50
 .cinw{flex:1;min-width:0;position:relative}
 .cinx{display:block;width:100%;box-sizing:border-box;resize:none;border:1.5px solid var(--kraft-line);border-radius:16px;background:#FBF6EA;color:var(--kraft-ink);font:500 14.5px/1.55 var(--sans);padding:8px 13px 20px;min-height:38px;max-height:160px;overflow-y:auto}
 .cic{position:absolute;right:12px;bottom:4px;font:500 11px var(--sans);color:var(--kraft-ink);opacity:.55;pointer-events:none}
+
+/* 작전 상황판(2026-12-05 시안) */
+.ops{margin:16px 0 6px;background:radial-gradient(120% 90% at 50% 0%,#14233F 0%,#0B1324 70%);border:1.5px solid #2B3D60;border-radius:10px;padding:12px 12px 10px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.ops-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ops-h b{font:400 20px/1 var(--stamp);letter-spacing:.06em;color:#F3E6C4}
+.ops-clk{font:500 12px var(--mono);letter-spacing:.12em;color:#7FA6E8}
+.ops-clk b{color:#F3E6C4;font-weight:600;margin-left:4px}.ops-clk::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#FF4B55;margin-right:7px;vertical-align:1px;animation:opsBl 1s steps(2) infinite}
+@keyframes opsBl{50%{opacity:.15}}
+.ops-s{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font:600 12.5px var(--mono);letter-spacing:.06em;color:#9DB0CF}
+.ops-s span{white-space:nowrap}.ops-s i{font-style:normal;color:#fff;font-size:15px}.ops-s .w i,.ops-s .f i{color:#FF5A63}
+.ops-map{position:relative;margin-top:8px;border-radius:6px;overflow:hidden;background:#0A1222;border:1px solid #1E2D4A}
+.ops-in{position:relative;width:100%}
+.ops-map svg{display:block;width:100%;height:auto}
+.ops-map .gr{fill:none;stroke:rgba(120,160,220,.07);stroke-width:1}
+.ops-map .land path{fill:#1A2740;stroke:#2E4266;stroke-width:.6;transition:fill .25s}
+.ops-map .land path.hi{fill:#33507F;stroke:#86AEF0}
+.ops-in::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.ops-sweep{position:absolute;top:0;bottom:0;width:14%;left:-14%;background:linear-gradient(90deg,transparent,rgba(110,160,255,.06) 70%,rgba(150,200,255,.18) 92%,rgba(150,200,255,0));animation:opsSw 7s linear infinite;pointer-events:none}
+@keyframes opsSw{to{left:100%}}
+.ops-pins{position:absolute;inset:0}
+.ops-pin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border:0;background:none;padding:0;cursor:pointer;z-index:1}
+.ops-pin:hover,.ops-pin.on{z-index:2}
+.ops-pin i{position:absolute;left:9px;top:9px;width:12px;height:12px;border-radius:50%;background:#6E95FF;box-shadow:0 0 0 2px #0A1222,0 0 10px rgba(110,149,255,.9);transition:transform .15s}
+.ops-pin.s-w i{background:#FF4B55;box-shadow:0 0 0 2px #0A1222,0 0 12px rgba(255,75,85,.95)}
+.ops-pin.s-f i{left:7px;top:7px;width:16px;height:16px;background:#FF2A36;box-shadow:0 0 0 2px #0A1222,0 0 18px rgba(255,42,54,1)}
+.ops-pin.s-w::before,.ops-pin.s-f::before{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,75,85,.85);animation:opsPl 2s ease-out infinite;pointer-events:none}
+.ops-pin.s-f::before{border-color:#FF2A36;animation-duration:1s}
+@keyframes opsPl{from{transform:scale(.5);opacity:1}to{transform:scale(2.2);opacity:0}}
+.ops-pin b{position:absolute;left:18px;top:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#F3E6C4;color:#1A1408;font:800 11px/17px var(--mono);text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.6)}
+.ops-pin span{position:absolute;top:7px;left:28px;white-space:nowrap;font:600 11.5px/16px var(--sans);color:#C9D6EC;text-shadow:0 0 3px #0A1222,0 0 3px #0A1222,0 0 6px #0A1222;pointer-events:none;letter-spacing:.01em}
+.ops-pin.lb-l span{left:auto;right:28px}
+.ops-pin.lb-t span{top:-12px;left:50%;transform:translateX(-50%)}.ops-pin.lb-b span{top:27px;left:50%;transform:translateX(-50%)}
+.ops-pin.s-f span{color:#FF8A92;font-weight:800}
+.ops-pin:hover i,.ops-pin.on i{transform:scale(1.35)}
+.ops-pin:hover span,.ops-pin.on span{color:#fff}
+.ops-pin.on i{box-shadow:0 0 0 2px #0A1222,0 0 0 4px #F3E6C4,0 0 18px rgba(255,75,85,1)}
+.ops-pop{margin-top:10px;background:rgba(8,14,28,.9);border:1.5px solid #4A6496;border-radius:8px;padding:8px 12px;animation:opsIn .2s ease-out}
+.ops-pop[hidden]{display:none}
+@keyframes opsIn{from{opacity:0;transform:translateY(-4px)}}
+.ops-pop .h{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 11.5px var(--mono);letter-spacing:.08em;color:#7FA6E8;margin-bottom:2px}
+.ops-pop .x{background:#F3E6C4;color:#1A1408;border:0;border-radius:999px;font:700 12px var(--sans);padding:5px 12px;cursor:pointer;flex:none}
+.ops-pop a{display:block;padding:8px 0;border-top:1px solid #22324F;color:#E8EEF7!important;text-decoration:none;font:700 14.5px/1.4 var(--sans)}
+.ops-pop a:hover{color:#fff!important}
+.ops-pop .h+a{border-top:0}.ops-pop a small{display:block;font:500 11px var(--mono);color:#FF8A92;letter-spacing:.04em;margin-bottom:2px}.ops-pop a.s-d small{color:#8FA8D8}.ops-pop small em{display:inline-block;width:14px}
+.ops-lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font:500 11.5px var(--mono);color:#9DB0CF;align-items:center}
+.ops-lg span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#6E95FF}
+.ops-lg .w::before{background:#FF4B55}.ops-lg .f::before{width:10px;height:10px;background:#FF2A36;box-shadow:0 0 0 3px rgba(255,42,54,.35),0 0 8px #FF2A36;animation:opsBl 1s steps(2) infinite}
+.ops-lg em{margin-left:auto;font-style:normal;color:#6F84A8}
+@media (max-width:600px){.ops{padding:10px 10px 8px}.ops-h{flex-wrap:wrap;gap:4px 10px}.ops-map{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}.ops-map::-webkit-scrollbar{display:none}.ops-in{width:230%}.ops-lg em{margin-left:0;width:100%}}
+@media (prefers-reduced-motion:reduce){.ops-sweep,.ops-pin::before{display:none}.ops-clk b{color:#F3E6C4;font-weight:600;margin-left:4px}.ops-clk::before{animation:none}}
 /* English edition overrides */
 .card.read::after{content:"READ"}
 .ins{letter-spacing:0;font-weight:700}
