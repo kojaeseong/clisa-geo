@@ -992,6 +992,241 @@
     "CHN"
    ],
    "slug": "2027-01-us-china-truce"
+  },
+  {
+   "id": "u02",
+   "no": "사건 파일 012",
+   "due": "2026-12-31",
+   "dueTxt": "12월 31일",
+   "q": "흑해 밖에서 러시아 선박이 연말까지 드론 공격을 받을까?",
+   "crit": "12월 7일부터 12월 31일까지 흑해와 아조프해 밖의 바다나 항구에서 러시아 군함, 러시아 국적 선박, 또는 제재 명단에 오른 러시아 그림자 선단 선박이 드론(무인 수상정이나 무인기)에 맞으면 ‘예’. 로이터, AP, AFP 가운데 2곳이 보도하고, 우크라이나 정부가 공격을 확인하거나 피격 선박의 기국 또는 사건 해역 연안국의 정부가 드론 공격이라고 발표해야 합니다.",
+   "why": "11월에는 열흘 남짓한 사이에 흑해 밖에서 러시아 선박 공격이 3건 이어졌고(핀란드만 2건, 리비아 벵가지 1건), 우크라이나는 모선에서 무인 수상정을 띄우는 방식까지 보였습니다. 다만 3월 이후 11월 전까지는 흑해 밖 공격 보도가 드물었고, 러시아의 보복 경고와 리비아의 국제 조사 요구에 이탈리아 정부의 공개 반발까지 더해져 우크라이나가 속도를 조절할 수 있어 반반으로 봤습니다.",
+   "src": [
+    [
+     "알자지라 11월 23일",
+     "https://www.aljazeera.com/news/2026/11/23/russian-ships-hit-by-drones-off-libya-coast-what-do-we-know"
+    ],
+    [
+     "TWZ 11월 22일",
+     "https://www.twz.com/sea/ukraines-campaign-against-russian-naval-assets-far-beyond-the-black-sea-enters-a-new-phase"
+    ]
+   ],
+   "clues": [
+    {
+     "d": "2026-11-26",
+     "ds": "11월 26일",
+     "dir": "n",
+     "kind": "발언",
+     "t": "멜로니 이탈리아 총리: 전쟁이 지중해로 번져서는 안 된다. 타야니 외무장관은 벵가지 공격이 리비아 주권을 침해한 잘못이라고 말했다.",
+     "src": "https://www.eurointegration.com.ua/eng/news/2026/11/26/7250876/"
+    },
+    {
+     "d": "2026-11-23",
+     "ds": "11월 23일",
+     "dir": "n",
+     "kind": "정부 발표",
+     "t": "리비아 동부 행정부는 벵가지 공격을 규탄하고 유엔을 통한 국제 조사를 요구했다. 유엔 리비아 지원단도 독립 조사를 촉구했다.",
+     "src": "https://www.aljazeera.com/news/2026/11/23/russian-ships-hit-by-drones-off-libya-coast-what-do-we-know"
+    },
+    {
+     "d": "2026-11-23",
+     "ds": "11월 23일",
+     "dir": "y",
+     "kind": "정부 발표",
+     "t": "우크라이나 보안국: 이른바 ‘모선’에서 우크라이나산 무인 수상정 7대를 띄웠다.",
+     "src": "https://www.twz.com/sea/ukraines-campaign-against-russian-naval-assets-far-beyond-the-black-sea-enters-a-new-phase"
+    },
+    {
+     "d": "2026-11-23",
+     "ds": "11월 23일",
+     "dir": "n",
+     "kind": "발언",
+     "t": "페스코프 크렘린 대변인: ‘매우 위험한 흐름’이며 ‘고통스러운’ 결과가 따를 것이다.",
+     "src": "https://www.aljazeera.com/news/2026/11/23/russian-ships-hit-by-drones-off-libya-coast-what-do-we-know"
+    },
+    {
+     "d": "2026-11-22",
+     "ds": "11월 22일",
+     "dir": "y",
+     "kind": "기록",
+     "t": "리비아 벵가지 해군기지에서 러시아 초계함 메르쿠리가 격침되고 화물선 앙가라도 맞았다(젤렌스키 대통령 발표).",
+     "src": "https://www.aljazeera.com/news/2026/11/23/russian-ships-hit-by-drones-off-libya-coast-what-do-we-know"
+    },
+    {
+     "d": "2026-11-21",
+     "ds": "11월 21일",
+     "dir": "y",
+     "kind": "기록",
+     "t": "핀란드만 공해에서 러시아 화물선 스파르타 II가 드론 2대에 맞아 불이 났고, 핀란드 영해로 표류해 선원 16명이 대피했다. 우크라이나는 공식 확인하지 않았다.",
+     "src": "https://www.aljazeera.com/news/2026/11/23/russian-ships-hit-by-drones-off-libya-coast-what-do-we-know"
+    },
+    {
+     "d": "2026-11-11",
+     "ds": "11월 중순",
+     "dir": "y",
+     "kind": "기록",
+     "t": "핀란드 당국이 핀란드만에서 러시아 초계함이 공격받았다고 확인했다. 우크라이나 보안국은 우스트루가 유류 기지 공격 작전에서 초계함 나로포민스크를 노렸다고 밝혔다.",
+     "src": "https://www.twz.com/sea/ukraines-campaign-against-russian-naval-assets-far-beyond-the-black-sea-enters-a-new-phase"
+    },
+    {
+     "d": "2026-03-03",
+     "ds": "2026년 3월",
+     "dir": "o",
+     "kind": "기록",
+     "t": "몰타 남동쪽 지중해 공해에서 러시아 국적 LNG선 아르크틱 메타가스가 드론에 맞았다. 러시아는 리비아에서 출발한 우크라이나 무인정의 공격이라고 주장했다.",
+     "src": "https://en.wikipedia.org/wiki/Ukrainian_attacks_on_the_Russian_shadow_fleet"
+    }
+   ],
+   "meaning": {
+    "stake": [
+     "흑해 밖 공격이 이어지면 전쟁이 발트해와 지중해, NATO 회원국 해역 가까이로 번진다는 뜻입니다. 러시아가 호위함을 붙이거나 보복에 나서면 NATO와 러시아가 바다에서 직접 맞설 위험이 커지고, 해운 보험료와 운임이 오릅니다.",
+     "공격이 멈추면 리비아의 조사 요구, 연안국의 압력, 러시아의 경계 강화가 우크라이나의 원거리 해상 작전을 막고 있다는 신호가 됩니다."
+    ]
+   },
+   "tree": {
+    "case": "ukraine",
+    "caseName": "러-우 전쟁",
+    "fp": [
+     "baltic-kaliningrad-suwalki",
+     "libya-division"
+    ],
+    "fc": null,
+    "pathsFocus": [
+     "군사 위협",
+     "에너지·식량"
+    ]
+   },
+   "order": "12월 31일까지 흑해 밖에서 러시아 선박이 드론 공격을 받을지 판단하여 보고할 것.",
+   "req": {
+    "by": "발트해와 지중해 연안 여러 나라의 해양 당국과 해운 보험 감독 기관(공동 의뢰)",
+    "t": "전쟁이 자국 해역 가까이로 번지는지에 따라 항로 경보와 보험 기준을 바꿔야 한다."
+   },
+   "now": "11월 21일 핀란드만에서 러시아 화물선 스파르타 II가 드론에 맞았고(핀란드군은 우크라이나 소행 가능성을 지목), 22일에는 리비아 벵가지 해군기지에서 러시아 초계함 메르쿠리가 격침됐습니다. 우크라이나 보안국은 벵가지 공격에 모선에서 띄운 무인 수상정 7대를 썼다고 밝혔고, 크렘린은 ‘고통스러운’ 결과를 경고했습니다.",
+   "issued": "2026-12-07",
+   "wkTxt": "12월 둘째 주",
+   "isos": [
+    "RUS",
+    "UKR",
+    "FIN",
+    "LBY"
+   ],
+   "slug": "2026-12-russian-ships-drones"
+  },
+  {
+   "id": "u03",
+   "no": "사건 파일 013",
+   "due": "2026-12-31",
+   "dueTxt": "12월 31일",
+   "q": "러시아, 연말까지 우크라이나에 오레시니크 미사일을 쏠까?",
+   "crit": "12월 7일부터 12월 31일까지 러시아 국방부가 우크라이나 영토에 오레시니크를 썼다고 발표하거나, 우크라이나 공군이 오레시니크로 확인한 공격을 로이터, AP, AFP 가운데 2곳이 보도하면 ‘예’. 우크라이나 정부의 경보나 사용 가능성 경고만으로는 해당하지 않습니다.",
+   "why": "러시아는 25개월 동안 오레시니크를 세 번 썼고, 세 번 모두 ‘보복’을 내세웠습니다. 11월 22일 벵가지에서 초계함 메르쿠리가 격침된 뒤 크렘린이 ‘고통스러운’ 결과를 경고해 명분이 하나 더 생겼지만, 마지막 사용이 반년 전이고 남은 기간이 한 달이 안 돼 가능성을 낮게 봤습니다.",
+   "src": [
+    [
+     "알자지라 11월 23일",
+     "https://www.aljazeera.com/news/2026/11/23/russian-ships-hit-by-drones-off-libya-coast-what-do-we-know"
+    ],
+    [
+     "유로마이단프레스 9월 11일",
+     "https://euromaidanpress.com/2026/09/11/russia-has-fired-its-oreshnik-with-six-warheads-at-ukraine-three-times-state-duma-defense-committee-member-says-hour-is-not-far-before-fourth-one/"
+    ]
+   ],
+   "clues": [
+    {
+     "d": "2026-12-01",
+     "ds": "12월 1일",
+     "dir": "n",
+     "kind": "기록",
+     "t": "러시아는 미사일 40발과 드론 100여 대로 우크라이나를 공격했다. 키이우에서 5명이 숨졌다.",
+     "src": "https://clisa.ai/brief/2026-12-02/"
+    },
+    {
+     "d": "2026-11-27",
+     "ds": "11월 27일",
+     "dir": "n",
+     "kind": "발언",
+     "t": "트럼프 대통령: 푸틴 대통령에게 유럽 영토에 대한 군사 공격을 모두 거두기를 바란다고 말했다.",
+     "src": "https://clisa.ai/brief/2026-11-27/"
+    },
+    {
+     "d": "2026-11-23",
+     "ds": "11월 23일",
+     "dir": "y",
+     "kind": "발언",
+     "t": "페스코프 크렘린 대변인: 벵가지 공격은 ‘매우 위험한 흐름’이며 ‘고통스러운’ 결과가 따를 것이다.",
+     "src": "https://www.aljazeera.com/news/2026/11/23/russian-ships-hit-by-drones-off-libya-coast-what-do-we-know"
+    },
+    {
+     "d": "2026-11-22",
+     "ds": "11월 22일",
+     "dir": "y",
+     "kind": "기록",
+     "t": "우크라이나 무인 수상정이 리비아 벵가지 해군기지의 러시아 초계함 메르쿠리를 격침했다(젤렌스키 대통령 발표).",
+     "src": "https://www.aljazeera.com/news/2026/11/23/russian-ships-hit-by-drones-off-libya-coast-what-do-we-know"
+    },
+    {
+     "d": "2026-09-11",
+     "ds": "9월 11일",
+     "dir": "y",
+     "kind": "발언",
+     "t": "러시아 하원 국방위원회 위원: 네 번째 오레시니크 사용의 ‘때가 멀지 않았다’.",
+     "src": "https://euromaidanpress.com/2026/09/11/russia-has-fired-its-oreshnik-with-six-warheads-at-ukraine-three-times-state-duma-defense-committee-member-says-hour-is-not-far-before-fourth-one/"
+    },
+    {
+     "d": "2026-05-24",
+     "ds": "5월 24일",
+     "dir": "o",
+     "kind": "기록",
+     "t": "러시아가 드론 약 600대, 미사일 약 90발과 함께 오레시니크를 쏴 키이우주 빌라체르크바를 타격했다. 러시아 국방부는 스타로빌스크 기숙사 드론 공격에 대한 보복이라고 밝혔다. 세 번째 실전 사용이다.",
+     "src": "https://www.grosswald.org/signal-no-67-third-oreshnik-on-kyiv-prague-warns-baltic-ruttes-0-25-blocked/"
+    },
+    {
+     "d": "2026-01-09",
+     "ds": "2026년 1월",
+     "dir": "o",
+     "kind": "기록",
+     "t": "러시아가 리비우의 항공기 수리 공장에 오레시니크를 썼다. 노브고로드 관저 드론 공격 주장에 대한 보복이라고 했으나, 우크라이나와 트럼프 대통령은 그 공격 자체를 부인했다.",
+     "src": "https://www.aljazeera.com/news/2026/1/10/russia-hits-ukraine-with-oreshnik-hypersonic-missile-why-it-matters"
+    },
+    {
+     "d": "2024-11-21",
+     "ds": "2024년 11월",
+     "dir": "o",
+     "kind": "기록",
+     "t": "오레시니크의 첫 실전 사용(드니프로). 러시아는 미국에 약 30분 전에 알렸다.",
+     "src": "https://en.wikipedia.org/wiki/Oreshnik_(missile)"
+    }
+   ],
+   "meaning": {
+    "stake": [
+     "오레시니크는 핵탄두를 실을 수 있는 중거리 탄도미사일입니다. 러시아가 다시 쓰면 벵가지 격침에 대한 보복 수위를 핵 위협 쪽으로 끌어올린다는 신호로 받아들여지고, 유럽 각국은 방공과 민방위 태세를 다시 점검하게 됩니다.",
+     "쓰지 않고 해를 넘기면, 러시아가 미국과의 협상을 의식해 보복을 재래식 공습 안에서 그치고 있다는 뜻으로 볼 수 있습니다."
+    ]
+   },
+   "tree": {
+    "case": "ukraine",
+    "caseName": "러-우 전쟁",
+    "fp": [
+     "rus-ukr"
+    ],
+    "fc": null,
+    "pathsFocus": [
+     "군사 위협"
+    ]
+   },
+   "order": "러시아가 12월 31일까지 우크라이나 영토에 오레시니크 미사일을 쓸지 판단하여 보고할 것.",
+   "req": {
+    "by": "유럽 여러 나라의 민방위와 방공 당국(공동 의뢰)",
+    "t": "오레시니크가 다시 날아오면 대피 지침과 방공 태세를 바꿔야 한다. 연말까지의 가능성을 알려 달라."
+   },
+   "now": "러시아는 2026년 5월 24일 빌라체르크바 공격 이후 오레시니크를 썼다는 보도가 확인되지 않습니다. 11월 22일 우크라이나가 리비아 벵가지에서 러시아 초계함 메르쿠리를 격침하자 크렘린은 ‘고통스러운’ 결과를 경고했고, 러시아는 12월 1~3일 미사일과 드론으로 키이우 등을 잇달아 공격했습니다.",
+   "issued": "2026-12-07",
+   "wkTxt": "12월 둘째 주",
+   "isos": [
+    "RUS",
+    "UKR",
+    "BLR"
+   ],
+   "slug": "2026-12-oreshnik-strike"
   }
  ],
  "links": "/data/links.json"
