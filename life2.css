@@ -123,3 +123,4 @@ a.p6-q:hover{color:var(--accent,#1F4FD8)}
 .p6-mem b{color:var(--ink,#111);margin-right:4px}
 .p6-gs .p6-chip{background:transparent;color:inherit}
 .p6-gs .p6-chip.on{background:var(--accent,#1F4FD8);border-color:var(--accent,#1F4FD8);color:#fff}
+.p6-more{margin:10px 0 0;font-size:13.5px;font-weight:700}.p6-more a{color:var(--accent,#1F4FD8);text-decoration:none}.p6-more a:hover{text-decoration:underline}
