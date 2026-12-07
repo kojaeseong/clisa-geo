@@ -1,6 +1,418 @@
 {
  "issues": [
   {
+   "date": "2026-12-07",
+   "items": [
+    {
+     "case": null,
+     "h": "Eisenkot tells President Herzog he has formed a government; Knesset confidence vote still ahead",
+     "fact": "Yashar leader Gadi Eisenkot notified President Isaac Herzog late on December 6, just before his deadline, that he had formed a government. His coalition holds 47 seats (AP), short of the 61-seat majority, so it will need Arab parties to vote for it or abstain; the Knesset must hold a confidence vote within seven days of the notification, by December 13.",
+     "fc": [
+      {
+       "id": "f59",
+       "e": "down"
+      }
+     ],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://www.koreatimes.co.kr/world/20261207/israels-eisenkot-says-he-has-formed-new-government-for-parliament-approval",
+      "https://www.aljazeera.com/news/2026/12/7/israeli-opposition-leader-eisenkot-forms-a-government-whats-next",
+      "https://www.timesofisrael.com/eisenkot-set-to-declare-sunday-he-can-form-government-despite-missing-pieces/"
+     ],
+     "loc": {
+      "lat": 31.78,
+      "lon": 35.22,
+      "place": "Jerusalem (Israel)",
+      "isos": [
+       "ISR"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "Preliminary CENTCOM assessment blames F-16 pilot's ejection on 'incorrect targeting by another U.S. aircraft'",
+     "fact": "U.S. Central Command said on December 6 that a preliminary assessment found a U.S. Air Force F-16 pilot ejected over the Strait of Hormuz on December 4 because of incorrect targeting by another U.S. aircraft, and that a full investigation is under way. The pilot was picked up by an unmanned surface vessel; Iran had earlier blamed friendly fire from another U.S. aircraft.",
+     "fc": [
+      {
+       "id": "f04",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.cbsnews.com/news/us-f-16-fighter-friendly-fire-confirmed-strait-of-hormuz/",
+      "https://www.aljazeera.com/news/2026/12/6/us-says-f-16-likely-downed-by-incorrect-targeting-near-iran",
+      "https://www.stripes.com/branches/air_force/2026-12-05/f-16-strait-of-hormuz-23667595.html"
+     ],
+     "loc": {
+      "lat": 26.4,
+      "lon": 56.5,
+      "place": "Strait of Hormuz",
+      "isos": [
+       "USA",
+       "IRN",
+       "OMN"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "Indian tanker hit by unidentified projectile at Fujairah anchorage; U.S. disables blockade-running tanker",
+     "fact": "UK Maritime Trade Operations (UKMTO) reported an engine-room fire, cause unconfirmed, aboard a tanker nine nautical miles east of Fujairah, UAE, on December 4. India's shipping minister said the Indian-flagged tanker Desh Viraat was hit by an unidentified projectile at the Fujairah anchorage on December 5. CENTCOM said on December 6 that U.S. aircraft had disabled the Angola-flagged tanker Fogas as it tried to run the blockade.",
+     "fc": [
+      {
+       "id": "f03",
+       "e": "down"
+      },
+      {
+       "id": "f13",
+       "e": "down"
+      },
+      {
+       "id": "f70",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [
+      [
+       "iran",
+       "R",
+       "미국의 봉쇄·공습 압박"
+      ]
+     ],
+     "src": [
+      "https://shafaq.com/en/World/Tanker-fire-off-UAE-coast-injures-crew",
+      "https://www.arabnews.com/energy/oil-rises-over-1-a-barrel-on-supply-concerns-tanker-attacks-3015509",
+      "https://www.stripes.com/theaters/middle_east/2026-12-06/us-military-disables-commercial-tanker-23681995.html"
+     ],
+     "loc": {
+      "lat": 25.12,
+      "lon": 56.45,
+      "place": "Off Fujairah (UAE)",
+      "isos": [
+       "ARE",
+       "IND",
+       "USA"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "Local ceasefire takes effect for Zaporizhzhia power line repairs; IAEA says work has begun",
+     "fact": "IAEA Director General Rafael Grossi said on December 5 that a ninth local ceasefire to repair the Zaporizhzhia nuclear plant's off-site power line had taken effect and that repair work had begun on the northern bank of the Dnipro River. The plant has been without off-site power since November 25 and has relied on diesel generators.",
+     "fc": [],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.kyivpost.com/post/92145",
+      "https://en.lb.ua/news/2026/12/05/52986_iaea_says_ninth_ceasefire_takes.html"
+     ],
+     "loc": {
+      "lat": 47.51,
+      "lon": 34.59,
+      "place": "Enerhodar (Ukraine)",
+      "isos": [
+       "UKR",
+       "RUS"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "Europe and Ukraine urge Russia to 'agree on a date' for talks; Kremlin says multilateral format may be pointless",
+     "fact": "After meeting U.S. envoy Steve Witkoff and Jared Kushner on December 4, national security advisers from Britain, France, Germany, Italy, and Poland, EU and NATO representatives, and Ukrainian negotiators issued a statement calling on Russia to agree on a date for negotiations. The U.S. was not among the statement's issuers. Kremlin spokesman Dmitry Peskov said on December 5 that continuing negotiations in such a multilateral format may be completely pointless (TASS).",
+     "fc": [
+      {
+       "id": "f01",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.gov.uk/government/news/e5natoeuukraine-statement-on-todays-ukraine-peace-and-security-consultation",
+      "https://tass.com/politics/2230097"
+     ],
+     "loc": {
+      "isos": [
+       "GBR",
+       "FRA",
+       "DEU",
+       "ITA",
+       "POL",
+       "UKR",
+       "RUS"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "Russia launches 25 cruise missiles and 123 drones; Ukraine reports damage to Kaniv hydroelectric plant",
+     "fact": "Ukraine's Air Force said Russia attacked overnight on December 4–5 with 25 Kh-101 cruise missiles, ballistic missiles, and 123 drones; it shot down all 25 cruise missiles and 92 Shahed-type drones, among others, but 36 locations were hit. Ukrainian officials said the Kaniv hydroelectric plant in Cherkasy Oblast was struck and traffic over the dam was halted.",
+     "fc": [],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "ukraine",
+       "R",
+       "러시아의 공습 지속"
+      ]
+     ],
+     "src": [
+      "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-5-2026",
+      "https://censor.net/en/news/4037191/enemy-attacked-using-ballistic-missiles-kh-101-missiles-and-123-drones-air-defense-forces-shot-down"
+     ],
+     "loc": {
+      "lat": 49.77,
+      "lon": 31.47,
+      "place": "Kaniv (Ukraine)",
+      "isos": [
+       "RUS",
+       "UKR"
+      ]
+     }
+    },
+    {
+     "case": "taiwan",
+     "h": "Taiwan begins Yunlin county magistrate recount; original count margin was 173 votes",
+     "fact": "The Yunlin District Court began a recount of the Yunlin county magistrate race on December 7, covering 638 ballot boxes and 356,541 ballots. The original count put the DPP's Liu Chien-kuo 173 votes ahead of the KMT's Chang Chia-chun, and the Hualien County magistrate recount that began on December 4 is continuing.",
+     "fc": [
+      {
+       "id": "f72",
+       "e": "none"
+      }
+     ],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://www.ettoday.net/news/20261207/3284508.htm",
+      "https://www.setn.com/news/1950436"
+     ],
+     "loc": {
+      "lat": 23.71,
+      "lon": 120.54,
+      "place": "Douliu (Yunlin County, Taiwan)",
+      "isos": [
+       "TWN"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "Rebel coalition in eastern Congo advances toward Uvira; Western powers demand it halt immediately",
+     "fact": "After the rebel coalition known as the Front for the Refoundation of the Nation (FRN) captured Luvungi and Lemera in the eastern Democratic Republic of the Congo on November 30 and pushed toward Uvira, a city on the Burundi border, the International Contact Group for the Great Lakes, chaired by France and including Britain, the EU, and the U.S., called on December 5 in Paris for the advance to stop immediately (AFP).",
+     "fc": [],
+     "fp": [
+      "eastern-drc-m23"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.arabnews.com/world/western-powers-urge-halt-to-anti-govt-advance-in-east-drc-3015367",
+      "https://www.news4jax.com/news/world/2026/12/04/congos-rebel-violence-rages-on-a-year-after-trump-said-he-ended-it/"
+     ],
+     "loc": {
+      "lat": -3.4,
+      "lon": 29.14,
+      "place": "Uvira (DR Congo)",
+      "isos": [
+       "COD"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "Chinese coast guard fires water cannon at Philippine patrol ship; Manila protests, saying it happened in its EEZ",
+     "fact": "The Philippine government said a Chinese coast guard ship fired water cannon on December 5 at the Philippine coast guard vessel BRP Teresa Magbanua, which was monitoring a Chinese research ship more than 100 nautical miles off Burgos, Ilocos Norte, in what Manila calls its exclusive economic zone. Manila lodged a diplomatic protest on the night of December 6. China's coast guard said it took necessary measures.",
+     "fc": [],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://abcnews.com/International/wireStory/us-philippines-condemn-chinas-water-cannon-manila-coast-138711861"
+     ],
+     "loc": {
+      "lat": 18.5,
+      "lon": 118.7,
+      "place": "Northwest of Luzon (Philippine EEZ)",
+      "isos": [
+       "CHN",
+       "PHL"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "Gunmen kill 72 in simultaneous attacks in Nigeria's Plateau State",
+     "fact": "Amnesty International Nigeria said simultaneous attacks by gunmen in central Nigeria's Plateau State on December 3–5 killed 72 people and destroyed more than 1,000 homes. The attackers have not been identified (AP).",
+     "fc": [],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://abcnews.com/International/wireStory/72-people-killed-gunmen-simultaneous-attacks-north-central-138700687"
+     ],
+     "loc": {
+      "lat": 9.22,
+      "lon": 9.52,
+      "place": "Plateau State (Nigeria)",
+      "isos": [
+       "NGA"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "The Gambia's Independent Electoral Commission declared on December 6 that President Adama Barrow had won the presidential election, giving him a third term (AP, Al Jazeera).",
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/6/the-gambias-incumbent-barrow-re-elected-for-third-presidential-term"
+     ],
+     "case": null,
+     "fp": [],
+     "pull": []
+    },
+    {
+     "t": "Ukraine's General Staff said on December 5 that Ukrainian forces had struck the Sverdlov explosives plant in Dzerzhinsk and the 53rd arsenal near Yuganets, both in Russia's Nizhny Novgorod region, on December 4 (Kyiv Independent).",
+     "src": [
+      "https://kyivindependent.com/ukraine-war-latest-ukraine-strikes-key-russian-explosives-factory-military-arsenal-in-nizhny-novgorod/"
+     ],
+     "case": "ukraine",
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "ukraine",
+       "L",
+       "우크라이나의 후방 타격"
+      ]
+     ]
+    },
+    {
+     "t": "Kyodo reported that Chinese coast guard ships stayed in territorial waters around the Senkaku Islands for about 16 hours from December 5 into December 6. The Japan Coast Guard said two Chinese coast guard ships tried to approach a Japanese boat that was fishing and were told to leave, while China's coast guard claimed it had driven off the boat after it entered China's territorial waters (IBTimes, citing Xinhua and Kyodo).",
+     "src": [
+      "https://www.ibtimes.co.uk/china-japan-fishing-boat-incident-senkaku-islands-1837037"
+     ],
+     "case": null,
+     "fp": [
+      "senkaku"
+     ],
+     "pull": []
+    },
+    {
+     "t": "Pakistani Prime Minister Shehbaz Sharif met Iranian President Masoud Pezeshkian in Tehran on December 4 and renewed his offer to mediate between the U.S. and Iran; Pezeshkian expressed appreciation for Pakistan's diplomatic efforts (Anadolu).",
+     "src": [
+      "https://www.aa.com.tr/en/asia-pacific/pakistani-premier-renews-commitment-to-mediation-between-us-iran/4148104"
+     ],
+     "case": "iran",
+     "fp": [
+      "iran-war"
+     ],
+     "pull": []
+    },
+    {
+     "t": "Japan's Joint Staff said on December 3 that a Chinese bomber and two intelligence-gathering aircraft flew on December 2 from south of the Danjo Islands to northwest of Okinawa's main island, prompting the Air Self-Defense Force to scramble fighters. China's Eastern Theater Command announced a combat readiness air patrol the same day in response to what it called Japan's infringement of China's rights and provocations (Jiji).",
+     "src": [
+      "https://www.nippon.com/en/articles/-/58363"
+     ],
+     "case": null,
+     "fp": [
+      "ecs"
+     ],
+     "pull": []
+    },
+    {
+     "t": "Pakistani Interior Minister Mohsin Naqvi told a news conference on December 6 that an attack on the Reko Diq mining camp in Balochistan's Chagai district overnight on December 4–5 killed nine people, including three foreigners, and that all seven attackers were shot dead. He blamed India for the attack (Dawn).",
+     "src": [
+      "https://www.dawn.com/news/2049428"
+     ],
+     "case": null,
+     "fp": [
+      "india_pakistan"
+     ],
+     "pull": []
+    },
+    {
+     "t": "Sudan's Emergency Lawyers said a drone strike on a vehicle in West Kordofan state on the evening of December 4 killed 23 people, including five children (AFP), and Human Rights Watch released a report on December 7 saying the UAE trained and directed Colombian mercenaries and Rapid Support Forces (RSF) fighters.",
+     "src": [
+      "https://www.newarab.com/news/drone-strike-kills-23-sudans-west-kordofan-rights-group",
+      "https://hrw.org/news/2026/12/07/sudan-uae-trained-instructed-colombian-and-rsf-fighters"
+     ],
+     "case": null,
+     "fp": [
+      "sudan-civil-war"
+     ],
+     "pull": []
+    },
+    {
+     "t": "Clashes in Baidoa, Somalia, on December 6 between South West state and federal forces and fighters loyal to former South West state president Abdiaziz Laftagareen killed one civilian and wounded 28, according to the head of the emergency department at Bay Regional Hospital (Al Jazeera).",
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/6/one-killed-28-wounded-in-somalia-clashes"
+     ],
+     "case": null,
+     "fp": [
+      "somalia-somaliland"
+     ],
+     "pull": []
+    },
+    {
+     "t": "Israel's military said it killed six armed suspects near the buffer zone in the Yarmouk Basin in Syria's southern Daraa province on December 4 (Defense Minister Israel Katz had earlier said at least four), and Katz said Israel would not withdraw from its security zones in southern Syria (Al Jazeera).",
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/4/israeli-army-kills-at-least-four-people-near-southern-syria-buffer-zone"
+     ],
+     "case": null,
+     "fp": [
+      "syria"
+     ],
+     "pull": []
+    },
+    {
+     "t": "Salvadoran President Nayib Bukele said on December 3 that Salvadoran troops, working with Haiti's national police and coast guard, had seized a power plant and a coast guard base in gang-held Carrefour (Al Jazeera).",
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/4/salvadoran-troops-in-haiti-seize-critical-infrastructure-from-gangs"
+     ],
+     "case": null,
+     "fp": [
+      "haiti-gang-crisis"
+     ],
+     "pull": []
+    },
+    {
+     "t": "Venezuelan opposition leader María Corina Machado's caravan was pelted with stones in Guanare, Portuguesa state, on December 5, and government supporters disrupted a Mass she attended; no injuries were reported (AFP).",
+     "src": [
+      "https://www.swissinfo.ch/spa/atacan-la-caravana-de-la-l%C3%ADder-opositora-mar%C3%ADa-corina-machado-rumbo-a-una-peregrinaci%C3%B3n-en-venezuela/92493513"
+     ],
+     "case": null,
+     "fp": [
+      "us-venezuela-transition"
+     ],
+     "pull": []
+    },
+    {
+     "t": "Romania's Defense Ministry said it detected a possible air target about 30 kilometers from the Black Sea town of Sulina on the morning of December 6; two F-16s tracked it before the signal disappeared (LB.ua).",
+     "src": [
+      "https://en.lb.ua/news/2026/12/06/53126_romania_scrambles_fighter_jets.html"
+     ],
+     "case": "poland",
+     "fp": [
+      "eastern-flank-airspace-romania-black-sea"
+     ],
+     "pull": []
+    }
+   ]
+  },
+  {
    "date": "2026-12-04",
    "items": [
     {
@@ -6173,197 +6585,6 @@
       "black-sea",
       "rus-ukr"
      ]
-    }
-   ]
-  },
-  {
-   "date": "2026-10-31",
-   "items": [
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "Oman rescues 25 from burning tanker; Revolutionary Guards claim three tankers halted",
-     "fact": "Oman's Maritime Security Centre said on October 30 that its navy rescued 25 crew members from the RITI, a Panama-flagged tanker that caught fire after being attacked in the Strait of Hormuz. Iran's Revolutionary Guards claimed the same day that three tankers using unauthorized routes were halted after incidents including mine strikes; the U.S. military has denied the mine claims, and it is unclear whether the RITI is one of the three.",
-     "fc": [],
-     "src": [
-      "https://www.aljazeera.com/news/2026/10/30/oman-rescues-25-from-burning-oil-tanker-in-strait-of-hormuz",
-      "https://www.brecorder.com/news/40446767/oman-rescues-25-from-burning-ship-iran-halts-tankers"
-     ],
-     "loc": {
-      "lat": 26.57,
-      "lon": 56.25,
-      "place": "Strait of Hormuz",
-      "isos": [
-       "OMN",
-       "IRN"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "h": "Kremlin opposes truce that gives Ukraine a respite; talks date in works with U.S.",
-     "fact": "Kremlin spokesman Dmitry Peskov said on October 30 that Russia opposes a ceasefire that would give Ukraine a respite and has no plans to halt fighting before the three-way talks in Abu Dhabi, TASS reported. Presidential aide Yuri Ushakov said the same day that the talks will be held in November and that coordination on a date with Washington has begun, though no specific date has been set.",
-     "fc": [
-      {
-       "id": "f02",
-       "e": "down"
-      },
-      {
-       "id": "f01",
-       "e": "down"
-      }
-     ],
-     "src": [
-      "https://tass.com/politics/2211035",
-      "https://tass.com/politics/2211091"
-     ],
-     "loc": {
-      "lat": 55.75,
-      "lon": 37.62,
-      "place": "Moscow (Russia)",
-      "isos": [
-       "RUS",
-       "UKR",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "Qatari mediators return to Tehran; Trump says Iran war will be \"wrapped up soon\"",
-     "fact": "Qatari mediators returned to Tehran on October 30 to push for a U.S.-Iran deal in coordination with Washington, an official briefed on the talks told Reuters, while a senior Iranian official called the proposals unacceptable. President Trump told Kansas City radio station KCMO the same day that the war is \"going to get wrapped up soon,\" adding, \"We need a guarantee there'll never be a nuclear weapon.\"",
-     "fc": [
-      {
-       "id": "f03",
-       "e": "none"
-      },
-      {
-       "id": "f38",
-       "e": "none"
-      },
-      {
-       "id": "f04",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.arabnews.pk/middle-east/qatari-mediators-return-to-tehran-to-push-for-us-iran-deal-official-says-3005638",
-      "https://theprint.in/world/trump-on-iran-war-its-going-to-get-wrapped-up-soon/3086248/"
-     ],
-     "loc": {
-      "lat": 35.69,
-      "lon": 51.39,
-      "place": "Tehran (Iran)",
-      "isos": [
-       "IRN",
-       "QAT",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "fp": [],
-     "h": "Standoff in Poland over bid to suspend top court chief; president turns his plane around",
-     "fact": "On October 30, Judge Anna Korwin-Piotrowska, one of the judges President Karol Nawrocki has refused to swear in, ordered the suspension of Constitutional Tribunal head Bogdan Święczkowski and his deputy, Bartłomiej Sochański. The tribunal's leadership rejected the order and called it a \"coup d'état.\" Prime Minister Donald Tusk wrote, \"Restoring the rule of law is our duty.\" Nawrocki, en route to Senegal for a state visit, turned his plane around to return to Poland.",
-     "fc": [],
-     "src": [
-      "https://notesfrompoland.com/2026/10/30/chaos-at-polands-constitutional-court-as-government-backed-judges-seek-to-oust-chief-justice/",
-      "https://www.euronews.com/2026/10/30/polish-president-turns-back-mid-flight-amid-coup-detat-allegations"
-     ],
-     "loc": {
-      "lat": 52.23,
-      "lon": 21.01,
-      "place": "Warsaw (Poland)",
-      "isos": [
-       "POL"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "fp": [],
-     "h": "Canada, EU launch Alliance for the Future; Canada aims to be first EU associate member",
-     "fact": "Canadian Prime Minister Mark Carney, European Council President António Costa and European Commission President Ursula von der Leyen launched the Alliance for the Future at a summit in Montreal on October 30, with Canada working toward becoming the EU's first associate member, the prime minister's office said. The substance and scope of that status will be worked out over the coming months; the two sides also concluded negotiations on digital trade and competition agreements.",
-     "fc": [],
-     "src": [
-      "https://www.pm.gc.ca/en/news/news-releases/2026/10/30/canada-and-european-union-announce-new-alliance-future-create-greater",
-      "https://www.pm.gc.ca/en/news/statements/2026/10/30/joint-statement-canada-and-european-union-building-together-alliance"
-     ],
-     "loc": {
-      "lat": 45.5,
-      "lon": -73.57,
-      "place": "Montreal (Canada)",
-      "isos": [
-       "CAN"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "fp": [],
-     "h": "G20 foreign ministers' meeting opens in Atlanta with Lavrov; group photo scrapped",
-     "fact": "A two-day G20 foreign ministers' meeting hosted by Secretary of State Marco Rubio opened in Atlanta on October 30, with Russian Foreign Minister Sergei Lavrov attending and Chinese Foreign Minister Wang Yi sending a representative, AFP reported. A planned group photo was canceled after some European officials balked at appearing alongside Lavrov.",
-     "fc": [],
-     "src": [
-      "https://www.arabnews.com/world/rubio-hosts-g20-ministers-as-iran-ukraine-wars-divide-members-3009047"
-     ],
-     "loc": {
-      "lat": 33.75,
-      "lon": -84.39,
-      "place": "Atlanta (United States)",
-      "isos": [
-       "USA",
-       "RUS",
-       "CHN"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "h": "State Department approves $2.1 billion sale of 500 Patriot missiles to Ukraine",
-     "fact": "The State Department said on October 30 it approved the possible sale to Ukraine of 500 Patriot PAC-3 missiles, plus parts and support, for an estimated $2.1 billion. Two people briefed on the decision said the missiles have not yet been built and are not expected to be delivered until the early 2030s, Al Jazeera and Reuters reported.",
-     "fc": [],
-     "src": [
-      "https://www.aljazeera.com/news/2026/10/31/us-greenlights-2-1bn-patriot-missile-sale-to-ukraine"
-     ],
-     "loc": {
-      "isos": [
-       "USA",
-       "UKR"
-      ]
-     }
-    }
-   ],
-   "more": [
-    {
-     "t": "Russian and Ukrainian human rights ombudsmen carried out a humanitarian mission on October 30 in Oleshky, in Kherson region, under a local ceasefire, delivering aid and evacuating residents; the Russian side said the truce was observed.",
-     "src": [
-      "https://iz.ru/en/node/2193893"
-     ],
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ]
-    },
-    {
-     "t": "Brazil's Foreign Ministry summoned Argentina's chargé d'affaires on October 29 to ask how defeated presidential candidate Sen. Flávio Bolsonaro left for the U.S. via Argentina, Reuters reported, citing sources; Argentina's foreign minister denied receiving a formal request.",
-     "src": [
-      "https://www.aljazeera.com/news/2026/10/31/brazil-summons-argentinian-diplomat-over-bolsonaros-flight-to-us"
-     ],
-     "case": null,
-     "fp": []
     }
    ]
   }
