@@ -1,6 +1,181 @@
 {
  "issues": [
   {
+   "date": "2026-12-08",
+   "items": [
+    {
+     "case": "ukraine",
+     "h": "트럼프, 셧다운되면 해외 미군 이동과 우크라이나 원조 중단 경고",
+     "fact": "도널드 트럼프 미국 대통령은 7일 트루스소셜에 민주당이 셧다운을 강요하면 아시아, 유럽(우크라이나와 NATO 포함), 아프리카 등에서 미군을 옮길 수밖에 없고 우크라이나를 포함한 해외 원조도 할 수 없게 된다고 썼습니다. 월스트리트저널과 로이터는 셧다운 때 유럽사령부 등 국방부 전 부서의 우크라이나 지원 활동을 멈추고 미군 재배치를 시작하게 하는 서명 전 국방부 메모 초안을 보도했습니다. 현 정부 예산은 11일(금) 자정에 끝납니다.",
+     "fc": [
+      {
+       "id": "f60",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "poland",
+       "R",
+       "미국의 유럽 태세 축소"
+      ]
+     ],
+     "src": [
+      "https://www.euronews.com/2026/12/07/trump-threatens-troop-and-ukraine-cuts-if-us-government-shuts-down",
+      "https://www.yahoo.com/news/politics/articles/hegseth-weighs-halting-ukraine-aid-234900401.html",
+      "https://www.jpost.com/international/article-917457"
+     ],
+     "loc": {
+      "lat": 38.9,
+      "lon": -77.04,
+      "place": "워싱턴(미국)",
+      "isos": [
+       "USA",
+       "UKR"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "호르무즈서 유조선과 LNG 운반선 미상 발사체에 피격…LNG선에 화재",
+     "fact": "영국 해사무역기구(UKMTO)는 7일 호르무즈 해협에서 유조선 1척과, 오만 하사브 북동쪽 9해리 해상에서 해협을 빠져나가던 LNG 운반선 1척이 미상의 발사체에 피격됐다고 밝혔습니다. LNG 운반선에 화재가 발생했으나 두 배의 선원은 모두 무사하며, 혁명수비대는 같은 날 유조선 3척이 기뢰에 부딪혀 화재가 발생했다고 주장했습니다. 브렌트유는 8일 오전(그리니치 표준시) 배럴당 89.63달러로 0.3% 내렸습니다(로이터).",
+     "fc": [
+      {
+       "id": "f03",
+       "e": "down"
+      },
+      {
+       "id": "f13",
+       "e": "up"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [
+      [
+       "iran",
+       "R",
+       "이란의 호르무즈 카드"
+      ]
+     ],
+     "src": [
+      "https://www.timesofisrael.com/liveblog_entry/lng-tanker-hit-by-projectile-catches-fire-near-oman-in-hormuz-strait-says-monitor/",
+      "https://www.tribuneindia.com/news/world/two-tankers-struck-in-strait-of-hormuz-one-catches-fire-ukmto/",
+      "https://wncy.com/2026/12/07/oil-extends-decline-as-surplus-concern-outweighs-hormuz-shipping-risk/"
+     ],
+     "loc": {
+      "lat": 26.3,
+      "lon": 56.35,
+      "place": "하사브 앞바다(오만)",
+      "isos": [
+       "OMN",
+       "IRN"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "이스라엘 크네세트, 아이젠코트 정부 출범 회의 늦어도 14일 소집",
+     "fact": "이스라엘 크네세트 대변인은 7일 가디 아이젠코트 야샤르 대표가 구성한 정부의 출범 회의를 늦어도 14일(월)까지 소집한다고 밝혔습니다. 회의는 연정 합의문을 의원들에게 낸 지 24시간 뒤에야 열 수 있으며, 이스라엘 채널12는 아이젠코트 진영이 초정통파 정당 토라유대교연합(UTJ)과의 협상 때문에 표결을 미루고 있다고 보도했습니다(타임스오브이스라엘).",
+     "fc": [
+      {
+       "id": "f59",
+       "e": "none"
+      }
+     ],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://www.timesofisrael.com/liveblog_entry/knesset-speaker-says-vote-on-eisenkot-government-to-take-place-within-week/"
+     ],
+     "loc": {
+      "lat": 31.78,
+      "lon": 35.2,
+      "place": "예루살렘(이스라엘)",
+      "isos": [
+       "ISR"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "중국, 11월 수출 30.2% 증가…1~11월 무역흑자 1조 1,600억 달러",
+     "fact": "중국 세관 당국은 8일 11월 수출이 1년 전보다 30.2%, 수입이 41.8% 늘어 그달 무역흑자가 1,175억 달러였다고 발표했습니다. 1~11월 흑자는 약 1조 1,600억 달러로, 지난해 기록(약 1조 2,000억 달러)에 다가섰습니다(AP).",
+     "fc": [],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://abcnews.com/Business/wireStory/chinas-trade-surplus-edges-closer-years-record-november-138743614"
+     ],
+     "loc": {
+      "lat": 39.9,
+      "lon": 116.4,
+      "place": "베이징(중국)",
+      "isos": [
+       "CHN"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "133개국, 요르단서 전쟁 규칙 준수 선언…이스라엘과 미얀마는 서명 안 해",
+     "fact": "133개국 대표는 7일 요르단에서 열린 회의에서 국제인도법을 지키겠다는 선언을 채택했습니다. 서명국 인구는 세계 인구의 80%를 넘으며, 이스라엘과 미얀마는 서명하지 않았습니다(알자지라).",
+     "fc": [],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/7/more-than-100-states-pledge-to-uphold-rules-of-war-at-jordan-conference"
+     ],
+     "loc": {
+      "isos": [
+       "JOR"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "볼로디미르 젤렌스키 우크라이나 대통령은 7일 보도된 영국 텔레그래프 인터뷰에서 미국이 러시아보다 우크라이나를 더 압박하고 있다며 트럼프 대통령을 친구로 여길 수 있을지 확신하지 못한다고 말했습니다(UNN 인용).",
+     "src": [
+      "https://unn.ua/en/news/zelenskyy-stated-that-trump-witkoff-and-kushner-strongly-support-russia-and-putin",
+      "https://www.yahoo.com/news/politics/articles/zelensky-trump-not-friend-170057981.html"
+     ],
+     "case": "ukraine",
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": []
+    },
+    {
+     "t": "모하마드 에슬라미 이란 원자력청장은 7일 모즈타바 하메네이 최고지도자가 아직 핵 협상을 허락하지 않았다고 말했습니다(걸프뉴스).",
+     "src": [
+      "https://gulfnews.com/uae/middle-east-conflict-iran-supreme-leader-yet-to-approve-nuclear-talks-as-two-tankers-report-incidents-in-strait-of-hormuz-1.500773622"
+     ],
+     "case": "iran",
+     "fp": [
+      "iran-war"
+     ],
+     "pull": []
+    },
+    {
+     "t": "후티 반군 매체는 7일 사우디아라비아의 공습으로 사나 등에서 9명이 숨졌다고 주장했고, 사우디 주도 연합군의 투르키 알말리키 대변인은 같은 날 사우디 서부로 향하던 후티 드론을 요격했다고 밝혔습니다(걸프뉴스).",
+     "src": [
+      "https://gulfnews.com/uae/middle-east-conflict-iran-supreme-leader-yet-to-approve-nuclear-talks-as-two-tankers-report-incidents-in-strait-of-hormuz-1.500773622"
+     ],
+     "case": "iran",
+     "fp": [
+      "red-sea-bab-el-mandeb",
+      "iran-war"
+     ],
+     "pull": []
+    }
+   ]
+  },
+  {
    "date": "2026-12-07",
    "items": [
     {
@@ -6332,258 +6507,6 @@
      "case": "iran",
      "fp": [
       "iran-war"
-     ]
-    }
-   ]
-  },
-  {
-   "date": "2026-11-02",
-   "items": [
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "미국, 걸프 동맹국에 이르면 4일 대이란 공습 대비 통보 보도…백악관은 논평 거부",
-     "fact": "미국 MS나우 방송은 걸프 아랍국 고위 관리 3명을 인용해 미국이 걸프 동맹국들에 이르면 중간선거 다음 날인 11월 4일 짧지만 강도 높은 대이란 공습이 있을 수 있다고 알렸다고 보도했고, 백악관은 군사 계획에 논평하지 않는다고 했습니다. 트럼프 대통령은 31일 플로리다 마러라고에서 기자들에게 이란의 남은 핵 관련 시설 \"한두 곳\"은 10분이면 처리할 수 있다고 말했습니다.",
-     "fc": [
-      {
-       "id": "f04",
-       "e": "up"
-      }
-     ],
-     "src": [
-      "https://www.timesofisrael.com/liveblog_entry/report-us-warns-gulf-allies-of-possible-iran-strikes-as-early-as-november-4/",
-      "https://www.foxnews.com/live-news/us-iran-war-trump-israel-strait-hormuz-10-31-26",
-      "https://www.cbsnews.com/live-updates/iran-war-us-trump-diplomacy-threat-resume-attacks/"
-     ],
-     "loc": {
-      "isos": [
-       "USA",
-       "IRN"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "이란 아락치 \"호르무즈 재개방 이행 기간 이틀로 줄인 제안 마련\"…도하 협상 사흘째",
-     "fact": "아바스 아락치 이란 외무장관은 31일 알자지라 인터뷰에서 카타르 중재단과 호르무즈 해협 재개방의 이행 기간을 이틀로 줄인 제안을 마련했다고 말했습니다. 이란 협상단은 1일까지 사흘째 도하에서 협의했고, 아락치 장관은 아직 최종 결론이 나지 않았다고 밝혔습니다.",
-     "fc": [
-      {
-       "id": "f03",
-       "e": "none"
-      },
-      {
-       "id": "f38",
-       "e": "none"
-      },
-      {
-       "id": "f70",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://tass.com/world/2211373",
-      "https://www.al-monitor.com/originals/2026/11/iran-qatari-mediators-hold-third-day-talks-end-us-iran-war"
-     ],
-     "loc": {
-      "lat": 25.29,
-      "lon": 51.53,
-      "place": "도하(카타르)",
-      "isos": [
-       "IRN",
-       "QAT",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "모즈타바 하메네이, 어떤 위협에도 지리적 제한 없이 즉각 대응하라고 군에 지시",
-     "fact": "이란 최고지도자 모즈타바 하메네이는 31일 성명에서 어떤 위협에도 즉각적이고 효과적이며 지리적 제한이 없는 대응을 하라고 군에 지시했다고 AFP가 보도했습니다. 모하마드 아크라미니아 이란군 대변인은 1일 국영 TV에서 새 전쟁은 이전 전쟁보다 길어질 수 있다고 경고했습니다.",
-     "fc": [
-      {
-       "id": "f04",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.cbsnews.com/live-updates/iran-war-us-trump-diplomacy-threat-resume-attacks/",
-      "https://timesofisrael.com/liveblog-november-1-2026"
-     ],
-     "loc": {
-      "isos": [
-       "IRN"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "사우디 라스알카프지 앞바다서 유조선 피격…혁명수비대는 해협서 2척 기뢰 폭발 주장",
-     "fact": "영국 해사무역기구(UKMTO)는 2일 새벽(현지 시각) 사우디아라비아 라스알카프지 동쪽 72해리 해상에서 유조선이 정체불명의 발사체 2발에 맞았으나 선원은 모두 소재가 확인됐다고 밝혔습니다. 이란 혁명수비대는 1일 유조선 2척이 승인되지 않은 항로로 호르무즈 해협을 지나다 기뢰에 맞아 폭발했다고 주장했으나, 이 주장은 확인되지 않았습니다.",
-     "fc": [],
-     "src": [
-      "https://www.iranintl.com/en/liveblog/202610312594",
-      "https://www.jpost.com/middle-east/iran-news/article-913514"
-     ],
-     "loc": {
-      "lat": 28.42,
-      "lon": 49.85,
-      "place": "페르시아만 라스알카프지 동쪽 해상(사우디아라비아)",
-      "isos": [
-       "SAU",
-       "IRN"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "h": "러시아, 드론 433대로 우크라이나 에너지 시설 공격…수십만 가구 정전",
-     "fact": "우크라이나 공군은 러시아가 10월 31일 오후 6시(현지 시각)부터 드론 433대를 날렸으며 11월 1일 오전 7시 30분 기준 371대를 격추·무력화했다고 밝혔고, 젤렌스키 대통령은 수십만 가구가 전기를 쓰지 못한다고 말했습니다. 러시아 국방부는 1일 오전 8시부터 오후 8시(모스크바 시각)까지 우크라이나 드론 47대를 격추했다고 밝혔습니다.",
-     "fc": [],
-     "src": [
-      "https://www.ukrinform.net/rubric-ato/4180165-air-defense-neutralizes-371-of-433-russian-drones-launched-against-ukraine-overnight.html",
-      "https://kyivindependent.com/russian-attacks-kill-1-injure-47-over-past-day-leaving-hundreds-of-thousands-without-electricity/",
-      "https://tass.com/defense/2211577"
-     ],
-     "loc": {
-      "isos": [
-       "UKR",
-       "RUS"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "h": "루비오 \"우크라이나에서 협상을 통한 평화가 가능한지 모르겠다\"",
-     "fact": "마코 루비오 미 국무장관은 31일 애틀랜타 G20 외교장관회의 기자회견에서 우크라이나에서 협상을 통한 평화가 가능한지 모르겠고 그것을 알아보는 중이라고 말했습니다. 아부다비에서 열릴 미·러·우 3자 회담은 11월 초로 예상되지만 날짜는 아직 정해지지 않았다고 키이우인디펜던트가 보도했습니다.",
-     "fc": [
-      {
-       "id": "f01",
-       "e": "down"
-      },
-      {
-       "id": "f28",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://kyivindependent.com/i-dont-know-if-negotiated-peace-is-achievable-rubio-says-as-uncertainty-hangs-over-russia-ukraine-talks/"
-     ],
-     "loc": {
-      "lat": 33.75,
-      "lon": -84.39,
-      "place": "애틀랜타(미국)",
-      "isos": [
-       "USA",
-       "UKR",
-       "RUS"
-      ]
-     }
-    },
-    {
-     "case": "poland",
-     "fp": [
-      "baltic-kaliningrad-suwalki"
-     ],
-     "h": "라트비아군, 러시아·벨라루스 접경 영공에 미확인 비행체…주민에 실내 대피 권고",
-     "fact": "라트비아군은 1일 남동부 크라슬라바·루자 일대 영공에 정체불명의 비행체가 들어와 위협이 있다며 주민에게 실내에 머물라고 알렸고, 한 시간이 안 돼 상황이 끝났다고 밝혔습니다. 군은 요격 드론을 띄웠다가 러시아·벨라루스 영공 침범을 피하려고 자폭시켰다고 밝혔으며 비행체의 출처는 아직 밝혀지지 않았습니다.",
-     "fc": [],
-     "src": [
-      "https://kyivindependent.com/suspicious-object-enters-latvian-airspace-near-belarus-russia-border/"
-     ],
-     "loc": {
-      "lat": 55.9,
-      "lon": 27.17,
-      "place": "크라슬라바(라트비아)",
-      "isos": [
-       "LVA",
-       "RUS",
-       "BLR"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "fp": [],
-     "h": "프랑스, 생활비·교육 항의 시위 3주째…당국 집계 32만 명 참가, 290명 체포",
-     "fact": "프랑스 전역에서 31일 생활비와 학교 여건에 항의하는 시위가 3주 연속 주말에 열려 당국 집계로 32만 명(파리 7만 명)이 참가했고, 내무부는 적어도 290명을 체포했다고 밝혔다고 알자지라가 보도했습니다. 주최 측은 50만 명 가까이 참가했다고 주장했고, 경찰은 파리와 리옹에서 최루가스를 쐈습니다.",
-     "fc": [],
-     "src": [
-      "https://www.aljazeera.com/news/2026/10/31/tension-and-clashes-as-hundreds-of-thousands-protest-again-in-france"
-     ],
-     "loc": {
-      "lat": 48.86,
-      "lon": 2.35,
-      "place": "파리(프랑스)",
-      "isos": [
-       "FRA"
-      ]
-     }
-    }
-   ],
-   "more": [
-    {
-     "t": "이란 외무부는 1일 최고국가안보회의 결정에 따라 영국 해군과 공군을 테러 조직으로, 해외정보국(MI6)을 적대 단체로 지정했으며, 영국이 7월 국가위협법에 따라 혁명수비대를 지정한 데 대한 상응 조치라고 밝혔습니다.",
-     "src": [
-      "https://www.tehrantimes.com/news/531732/Iran-designates-MI6-Royal-Navy-and-RAF-under-reciprocal-measures",
-      "https://5pillarsuk.com/2026/11/01/iran-designates-british-military-as-terrorist-organisations-in-response-to-irgc-proscription/"
-     ],
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ]
-    },
-    {
-     "t": "미 연방수사국(FBI)은 31일 바이낸스에서 사상 최대 규모인 63억 달러어치의 가상자산을 훔친 해킹을 북한 해커 조직 '트레이더트레이터'의 소행으로 지목했다고 알자지라가 보도했습니다.",
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/1/fbi-blames-north-korea-for-record-6-3bn-crypto-heist"
-     ],
-     "case": "korea",
-     "fp": []
-    },
-    {
-     "t": "조선중앙통신은 1일 북한이 31일 전술탄도미사일에 탑재할 집속탄 탄두의 시험을 했다고 보도했으며, 보도에는 김정은 국무위원장의 참관이 언급되지 않았습니다.",
-     "src": [
-      "https://www.dawn.com/news/2041366"
-     ],
-     "case": "korea",
-     "fp": [
-      "korea"
-     ]
-    },
-    {
-     "t": "유럽연합 집행위원회 대변인은 1일 새 헌법재판관 8명의 임명은 폴란드 하원의 헌법상 권한에 속한다며 폴란드 정부 쪽에 힘을 실었고, 바르샤바 헌법재판소 앞에는 31일 경찰이 저지선을 쳤습니다.",
-     "src": [
-      "https://kyivindependent.com/eu-commission-backs-poland-government-over-constitutional-court-crisis/"
-     ],
-     "case": "poland",
-     "fp": []
-    },
-    {
-     "t": "레제프 타이이프 에르도안 튀르키예 대통령은 31일 이스탄불에서 젤렌스키 대통령과 회담하고 누가 어떤 명분으로 하든 흑해의 민간 선박에 대한 공격은 어떤 경우에도 받아들일 수 없다고 말했습니다.",
-     "src": [
-      "https://kyivindependent.com/zelensky-arrives-in-istanbul-for-important-talks-with-turkeys-erdogan/"
-     ],
-     "case": "ukraine",
-     "fp": [
-      "black-sea",
-      "rus-ukr"
      ]
     }
    ]
