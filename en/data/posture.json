@@ -311,19 +311,19 @@
   ]
  },
  "fleet": {
-  "asof": "2026-11-30",
+  "asof": "2026-12-07",
   "src": "USNI News Fleet Tracker (approximate positions based on Navy and public information)",
-  "url": "https://news.usni.org/2026/11/30/usni-news-fleet-and-marine-tracker-nov-30-2026",
+  "url": "https://news.usni.org/2026/12/07/usni-news-fleet-and-marine-tracker-dec-7-2026",
   "items": [
    {
     "name": "USS George Washington",
-    "g": "South China Sea",
+    "g": "Philippine Sea",
     "type": "cv",
     "home": "Yokosuka (Japan)",
     "fwd": true,
-    "lat": 12.0,
-    "lon": 113.0,
-    "where": "South China Sea · transited the Singapore Strait eastbound on November 29"
+    "lat": 20.0,
+    "lon": 130.0,
+    "where": "Philippine Sea · operating"
    },
    {
     "name": "USS George H.W. Bush",
@@ -344,23 +344,23 @@
     "where": "Arabian Sea · operating"
    },
    {
-    "name": "USS Boxer amphibious ready group",
+    "name": "USS Makin Island amphibious ready group",
     "g": "Arabian Sea",
     "type": "ar",
     "home": "San Diego",
     "lat": 16.5,
     "lon": 63.5,
-    "where": "Arabian Sea · operating"
+    "where": "Arabian Sea · operating",
+    "note": "USS Anchorage, part of the group, departed Yokosuka on December 7"
    },
    {
-    "name": "USS Makin Island amphibious ready group",
+    "name": "USS Boxer amphibious ready group",
     "g": "Indian Ocean",
     "type": "ar",
     "home": "San Diego",
     "lat": -10.0,
     "lon": 75.0,
-    "where": "Indian Ocean · departed Singapore on November 24 (per ship spotters)",
-    "note": "USS Anchorage, part of the group, is in Yokosuka"
+    "where": "Indian Ocean · operating"
    },
    {
     "name": "USS Tripoli amphibious ready group",
