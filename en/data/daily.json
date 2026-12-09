@@ -1,6 +1,189 @@
 {
  "issues": [
   {
+   "date": "2026-12-09",
+   "items": [
+    {
+     "case": null,
+     "h": "Far-right AfD's Siegmund elected premier of Saxony-Anhalt",
+     "fact": "Saxony-Anhalt's state parliament on December 8 elected Ulrich Siegmund of the far-right Alternative for Germany (AfD) state premier in a second-round vote in Magdeburg, with 44 of the 83 lawmakers backing him. The AfD holds 39 seats, which suggests some members of other parties voted for him in the secret ballot; Chancellor Friedrich Merz called the result a profound turning point for the country (Al Jazeera).",
+     "fc": [],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/8/far-right-afds-ulrich-siegmund-elected-premier-in-germanys-saxony-anhalt",
+      "https://www.hamelner-allgemeine.de/2026/12/08/magdeburg-landtag-waehlt-ulrich-siegmund-afd-zum-ministerpraesidenten/"
+     ],
+     "loc": {
+      "lat": 52.13,
+      "lon": 11.63,
+      "place": "Magdeburg (Germany)",
+      "isos": [
+       "DEU"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "Saudi officials say Houthi attack on Riyadh's Kingdom Tower injured 13",
+     "fact": "Saudi Civil Defense said a projectile that came down in Riyadh at 1:27 a.m. local time on December 9 injured seven Saudis and six foreign nationals, and Kingdom Holding chairman Prince Alwaleed bin Talal said the Houthi attack had caused major damage to Kingdom Tower. A spokesman for the Saudi-led coalition said two ballistic and two cruise missiles were intercepted; the day before, the Houthis had declared the building a legitimate target and warned people to evacuate (The National).",
+     "fc": [
+      {
+       "id": "f75",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "red-sea-bab-el-mandeb",
+      "iran-war"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.thenationalnews.com/news/gulf/2026/12/09/at-least-13-injured-as-houthi-attack-damages-landmark-saudi-tower/",
+      "https://www.timesofisrael.com/saudi-arabia-reports-13-wounded-in-houthi-missile-strike-on-iconic-riyadh-tower"
+     ],
+     "loc": {
+      "lat": 24.71,
+      "lon": 46.67,
+      "place": "Riyadh (Saudi Arabia)",
+      "isos": [
+       "YEM",
+       "SAU"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "Russia strikes Ukraine's power facilities, blacking out the city of Chernihiv",
+     "fact": "Ukraine's prime minister said Russian drones hit power facilities in the Kherson, Zaporizhzhia, Chernihiv, Sumy, Kharkiv, and Dnipropetrovsk regions between the night of December 7 and the morning of December 8, local time; the entire city of Chernihiv, home to about 240,000 people, lost power, and four people were killed, one in the Kherson region and three at a civilian infrastructure site outside Vinnytsia. Russia's Defense Ministry said it struck transport and energy infrastructure used by the Ukrainian military, among other targets (Reuters).",
+     "fc": [],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "ukraine",
+       "R",
+       "러시아의 공습 지속"
+      ]
+     ],
+     "src": [
+      "https://kfgo.com/2026/12/08/four-more-killed-in-ukraine-as-russia-steps-up-energy-strikes/"
+     ],
+     "loc": {
+      "lat": 51.49,
+      "lon": 31.29,
+      "place": "Chernihiv (Ukraine)",
+      "isos": [
+       "RUS",
+       "UKR"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "House Republicans unveil a stopgap through March 19; Iran war funding limits are the sticking point in the Senate",
+     "fact": "House Republican leaders on December 8 unveiled a continuing resolution that would keep the government funded largely at current levels through March 19 and attach full-year spending bills for some agencies; current funding runs out at midnight Eastern time on Friday, December 11. The Senate is negotiating a broader package that includes supplemental defense money, and an amendment from Senate Democrats that would bar Pentagon funding for the Iran war except for defensive purposes has become a central sticking point (CBS).",
+     "fc": [
+      {
+       "id": "f04",
+       "e": "none"
+      }
+     ],
+     "fp": [],
+     "pull": [
+      [
+       "iran",
+       "L",
+       "미국의 정치 시계"
+      ]
+     ],
+     "src": [
+      "https://www.cbsnews.com/news/government-shutdown-house-bill-senate-deal/",
+      "https://political.org/2026/12/08/senators-unveil-stopgap-agreements-as-friday-shutdown-deadline-nears-but-house-conservatives-push-back/"
+     ],
+     "loc": {
+      "lat": 38.89,
+      "lon": -77.01,
+      "place": "Washington (U.S.)",
+      "isos": [
+       "USA"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "Eisenkot government set to win a Knesset confidence vote and take office on December 10, reports say",
+     "fact": "Rabbi Dov Lando, the leading spiritual authority of the ultra-Orthodox United Torah Judaism (UTJ) party, on December 8 gave the party's chairman the go-ahead to finalize coalition talks with Gadi Eisenkot's Yashar (The Jerusalem Post). Israeli media reported that the new government is set to be sworn in on the afternoon of Thursday, December 10, though as of December 8 the deal with UTJ had not been signed.",
+     "fc": [
+      {
+       "id": "f59",
+       "e": "down"
+      }
+     ],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://www.jpost.com/israel-news/politics-and-diplomacy/article-917476",
+      "https://www.israel.com/news/eisenkot-led-government-set-to-be-sworn-in-thursday-afternoon-reports-say"
+     ],
+     "loc": {
+      "lat": 31.78,
+      "lon": 35.2,
+      "place": "Jerusalem (Israel)",
+      "isos": [
+       "ISR"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "Zelensky says the Trump administration does not want Ukraine to win",
+     "fact": "Asked in a Politico interview in Helsinki on December 8 whether the Trump administration wants Ukraine to win, Ukrainian President Volodymyr Zelensky said it does not, adding that the U.S. has the power to stop Putin but he does not see the will (via reports citing Politico). A Trump administration official said the president is focused on ending the killing and securing Ukraine's future.",
+     "fc": [],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [],
+     "src": [
+      "https://barlekhatoday.com/en/news/bn-20261209-19832",
+      "https://piqmarkets.com/story/zelenskyy-says-trump-administration-does-not-want-ukraine-to-win"
+     ],
+     "loc": {
+      "lat": 60.17,
+      "lon": 24.94,
+      "place": "Helsinki (Finland)",
+      "isos": [
+       "UKR",
+       "FIN"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "Iranian Foreign Minister Abbas Araghchi arrived in Baghdad on December 9 for talks with senior Iraqi officials on bilateral ties and regional developments, and is also due to meet officials in the Kurdistan Region (Anadolu).",
+     "src": [
+      "https://www.24newshd.tv/09-Dec-2026/iran-s-foreign-minister-arrives-baghdad-talks-bilateral-ties-regional-developments"
+     ],
+     "case": "iran",
+     "fp": [],
+     "pull": []
+    },
+    {
+     "t": "Lebanese President Joseph Aoun on December 8 signed a decree confirming the cabinet's December 1 referral of a Hezbollah-linked explosives smuggling case to the Judicial Council; more than 100 members of the security forces were injured in the days after pro-Hezbollah protests began (Al Jazeera).",
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/8/hezbollah-standoff-with-lebanese-government-escalates-as-protests-spread"
+     ],
+     "case": null,
+     "fp": [
+      "levant"
+     ],
+     "pull": []
+    }
+   ]
+  },
+  {
    "date": "2026-12-08",
    "items": [
     {
@@ -6385,124 +6568,6 @@
      "t": "Qatari Foreign Ministry spokesman Majed al-Ansari said, \"We remain hopeful that there is still a chance for a deal\" between the U.S. and Iran, adding that Qatar was working toward an interim agreement.",
      "src": [
       "https://www.manilatimes.net/2026/11/04/world/americas-emea/trump-confirms-strikes-on-iran-as-tehran-warns-against-return-to-war/2461312"
-     ],
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ]
-    }
-   ]
-  },
-  {
-   "date": "2026-11-03",
-   "items": [
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "h": "Russian bombs hit aid-distribution school in Zaporizhzhia region; Ukraine says 26 killed",
-     "fact": "Ukrainian President Volodymyr Zelensky said on November 2 that a school distributing humanitarian aid in Komyshuvakha, in the Zaporizhzhia region, and a shelter inside it were hit one after another by Russian aerial bombs, killing 26 people, and that nine more bombs fell after the first strike. Regional governor Mykhailo Semikin said 27 people were missing.",
-     "fc": [],
-     "src": [
-      "https://www.rferl.org/a/zelenskyy-patriot-missile-russia-refinery-trump/33888449.html",
-      "https://www.kyivpost.com/post/88932"
-     ],
-     "loc": {
-      "lat": 47.72,
-      "lon": 35.52,
-      "place": "Komyshuvakha (Ukraine)",
-      "isos": [
-       "RUS",
-       "UKR"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "h": "U.S. plans three-way talks with Russia, Ukraine in Abu Dhabi November 10–11, senior official says",
-     "fact": "A senior U.S. official told Reuters on November 2 that the U.S. will hold three-way talks with Ukrainian and Russian delegations in Abu Dhabi on November 10–11 on postwar security arrangements, de-escalation, humanitarian measures and ending the war. Special envoy Steve Witkoff and Jared Kushner are expected to represent the U.S., the official said.",
-     "fc": [
-      {
-       "id": "f01",
-       "e": "none"
-      },
-      {
-       "id": "f28",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.yahoo.com/news/politics/articles/us-hold-trilateral-talks-ukraine-230250014.html"
-     ],
-     "loc": {
-      "lat": 24.45,
-      "lon": 54.38,
-      "place": "Abu Dhabi (UAE)",
-      "isos": [
-       "USA",
-       "UKR",
-       "RUS",
-       "ARE"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "Iranian negotiators leave Doha as draft deal circulates; Iran ties final deal to blockade's end",
-     "fact": "Iranian negotiators left Doha, where they had been meeting Qatari mediators, on November 1, but not because the talks had stalled, an official briefed on the negotiations told Reuters on November 2. A draft deal with the U.S. is circulating and a follow-up meeting is possible, the official said. Foreign Ministry spokesman Esmaeil Baghaei said there will be no final deal and no reopening of the strait until the U.S. naval blockade ends and Iran's demands are met.",
-     "fc": [
-      {
-       "id": "f03",
-       "e": "none"
-      },
-      {
-       "id": "f38",
-       "e": "none"
-      },
-      {
-       "id": "f70",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://cyprus-mail.com/2026/11/02/iranians-have-left-doha-talks-draft-proposal-for-us-deal-being-circulated-official-says"
-     ],
-     "loc": {
-      "lat": 25.29,
-      "lon": 51.53,
-      "place": "Doha (Qatar)",
-      "isos": [
-       "IRN",
-       "QAT",
-       "USA"
-      ]
-     }
-    }
-   ],
-   "more": [
-    {
-     "t": "A local ceasefire around Oleshky in the Kherson region ended on the night of November 1 after Russia refused to extend it, and Russian forces resumed attacks on the region on November 2, Ukrainian authorities said, according to RFE/RL.",
-     "src": [
-      "https://www.rferl.org/a/zelenskyy-patriot-missile-russia-refinery-trump/33888449.html",
-      "https://www.kyivpost.com/post/88932"
-     ],
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ]
-    },
-    {
-     "t": "U.S. Central Command pushed back on Iranian Foreign Minister Abbas Araghchi's claim that Iran has not attacked civilians in neighboring countries, saying Iranian attacks have killed more than 20 civilian mariners in recent months.",
-     "src": [
-      "https://www.iranintl.com/en/liveblog/202610312594",
-      "https://www.rferl.org/a/iran-live-blog-trump-middle-east/33803414.html"
      ],
      "case": "iran",
      "fp": [
