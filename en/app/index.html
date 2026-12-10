@@ -539,7 +539,7 @@ function row(ans,title,sub,extra,href){var inner='<span class="t"><b>'+e(title)+
 function cntTag(n,L){return '<span class="cnt">'+(n?n+(n===1?' story':' stories')+' · past 7 days':(L[0]?'Latest: '+md(L[0].d):'No recent news'))+'</span>'}
 function pickList(browse){var w7=wk7(),cnt=function(L){return L.filter(function(x){return x.d>=w7}).length};
   var A=DATA.apps.map(function(a){return [a,cnt(issueItems(a[0]))]}).sort(function(x,y){return y[1]-x[1]}),R=DATA.regions.map(function(r){return [r,cnt(regItems(r[0]))]}).sort(function(x,y){return y[1]-x[1]});
-  var h='<h3>By promise</h3>'+row('','The six promises your life depends on','Safety, money, jobs, information, citizenship, diplomacy','','/en/life/')+'<div class="or"><span>or</span></div><h3>By issue</h3>'+A.map(function(x){var a=x[0],u=unread('i.'+a[0],issueItems(a[0])).length;return row('i:'+a[0],a[1],issueLine(a[0]),u?'<span class="nb">'+u+' new</span>':cntTag(x[1],issueItems(a[0])),browse?'#ask/i/'+a[0]:'')}).join('');
+  var h='<h3>By issue</h3>'+A.map(function(x){var a=x[0],u=unread('i.'+a[0],issueItems(a[0])).length;return row('i:'+a[0],a[1],issueLine(a[0]),u?'<span class="nb">'+u+' new</span>':cntTag(x[1],issueItems(a[0])),browse?'#ask/i/'+a[0]:'')}).join('');
   h+='<div class="or"><span>or</span></div><h3>By region</h3>'+R.map(function(x){var r=x[0],L=regItems(r[0]);return row('r:'+r[0],r[1],L[0]?L[0].h:'No recent news',cntTag(x[1],L),browse?'#ask/r/'+r[0]:'')}).join('');
   return h}
 function startView(step,arg,browse){
