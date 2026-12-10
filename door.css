@@ -1,0 +1,53 @@
+/* 2026-12-10 시안: PC 첫 화면 정문 */
+#door{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:36px;padding:6px 0 26px}
+@media (max-width:899px){#door,.dr-more{display:none!important}}
+.door-on>.td-hd h2{display:none}
+.door-on{position:relative}
+.door-on>.td-hd{position:absolute;right:30px;top:0;margin:0;z-index:2}
+.door-on>.td-hd button,.door-on>.td-hd a{font-size:12.5px!important}
+.door-on>.td-p6{display:none!important}
+.dr-q{font:800 30px/1.25 var(--sans)!important;letter-spacing:-.02em;margin:8px 0 8px!important;color:var(--ink,#101418)}
+.dr-sub{font:400 15.5px/1.6 var(--sans);color:var(--muted,#5B6672);margin:0 0 22px!important}
+.dr-br{display:block;border:1px solid var(--line,#D2D8DE);border-radius:16px;padding:18px 22px;text-decoration:none;color:inherit;background:var(--panel,#fff)}
+.dr-br:hover{border-color:#2F5DD8}
+.dr-bh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.dr-bh b{font:700 15px/1.3 var(--sans);color:#2F5DD8}
+.dr-bh span{font:500 13px/1 var(--sans);color:var(--muted,#5B6672)}
+.dr-br ol{margin:0;padding:0 0 0 22px}
+.dr-br li{font:600 17px/1.5 var(--sans);color:var(--ink,#101418);padding:5px 0}
+.dr-lk{display:inline-block;margin-top:10px;font:600 14px/1.3 var(--sans);color:#2F5DD8;text-decoration:none}
+.dr-h3{font:700 14px/1 var(--sans);color:var(--muted,#5B6672);margin:28px 0 10px 2px}
+.dr-list{border:1px solid var(--line,#D2D8DE);border-radius:16px;overflow:hidden;background:var(--panel,#fff)}
+.dr-row{display:flex;align-items:center;gap:14px;padding:14px 20px;text-decoration:none;color:inherit;border-top:1px solid var(--line,#D2D8DE)}
+.dr-row:first-child{border-top:0}
+.dr-row:hover{background:var(--panel-2,#F2F4F6)}
+.dr-row i{width:8px;height:34px;border-radius:4px;flex:none}
+.dr-row .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.dr-row b{font:700 16.5px/1.3 var(--sans);color:var(--ink,#101418)}
+.dr-row small{font:400 14px/1.45 var(--sans);color:var(--muted,#5B6672);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dr-row .c{font:600 13px/1 var(--sans);color:var(--muted,#5B6672);white-space:nowrap}
+.dr-row .c.on{color:#C62828}
+.dr-row .ar{font-size:20px;color:var(--muted,#8A949E)}
+.dr-r{padding-top:58px}
+.dr-sc{border:1px solid var(--line,#D2D8DE);border-radius:16px;padding:20px 22px;background:var(--panel,#fff);position:sticky;top:12px}
+.dr-st{font:800 18px/1.3 var(--sans);color:var(--ink,#101418)}
+.dr-sc>p{font:400 14px/1.6 var(--sans);color:var(--muted,#5B6672);margin:6px 0 0}
+.dr-big{display:flex;align-items:baseline;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid var(--line,#D2D8DE)}
+.dr-big span{font:600 14px/1 var(--sans);color:var(--ink,#101418)}
+.dr-big strong{font:800 34px/1 var(--sans);color:#2F5DD8;font-variant-numeric:tabular-nums}
+.dr-sc .dr-scale{font-size:13px;margin-top:6px}
+.dr-sc ul{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line,#D2D8DE)}
+.dr-sc li{padding:11px 0;border-bottom:1px solid var(--line,#D2D8DE);display:flex;flex-direction:column;gap:4px}
+.dr-sc li .q{font:500 14px/1.45 var(--sans);color:var(--ink,#101418);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dr-sc li .v{font:700 14px/1.2 var(--sans);color:var(--ink,#101418);font-variant-numeric:tabular-nums}
+.dr-sc li em{font-style:normal;font-size:12.5px;margin-left:6px;padding:2px 7px;border-radius:6px}
+.dr-sc li em.hit{background:#E3F2E7;color:#1E6B34}
+.dr-sc li em.miss{background:#FBE5E5;color:#B3261E}
+.dr-sc li em.half{background:#FFF3D6;color:#8A5A00}
+.dr-more{font:700 14px/1 var(--sans);color:var(--muted,#5B6672);border-top:1px solid var(--line,#D2D8DE);padding:18px 0 4px;margin-bottom:6px}
+html[data-theme=dark] .dr-sc li em.hit{background:#17351F;color:#8FD3A1}
+html[data-theme=dark] .dr-sc li em.miss{background:#3A1A1A;color:#F2A3A3}
+html[data-theme=dark] .dr-sc li em.half{background:#3A2E12;color:#E9C46A}
+
+.door-on .td-br>h3,.door-on .td-br>ol,.door-on .td-br>a.td-more{display:none!important}
+.door-on .td-br .td-fts{margin-top:0!important;padding-top:0!important;border-top:0!important}

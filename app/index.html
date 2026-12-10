@@ -597,7 +597,7 @@ function startView(step,arg,browse){
     h+=I.length?'<div class="card" style="padding:4px 14px">'+I.map(function(it,i){return '<div class="irow"><span>'+(i+1)+'</span><a href="'+intLink(it)+'"><b>'+e(intLabel(it))+'</b></a><button data-rm="'+i+'" aria-label="빼기">✕</button></div>'}).join('')+'</div>':'<p class="empty">고른 관심사가 없습니다.</p>';
     h+='<div class="ft"><button class="btn" data-go="start/1">관심사 하나 더하기</button><button class="btn s" data-go="home">첫 화면으로</button></div>'+nextQ([],'');
   }else{try{localStorage.removeItem('clisa.fromreg')}catch(x){}
-    h+=''+(I.length?'<div class="q" style="margin-top:6px">관심사 더하기</div>':'<div style="height:6px"></div>')+'<h1>어느 쪽 정세를 먼저 보고드릴까요?</h1><p class="sub">사안 하나 <b>또는</b> 지역 하나를 골라 주십시오. 고르신 쪽의 이번 주 상황을 보고드리고, 무엇을 더 보실지 여쭙겠습니다.</p>';
+    h+=''+(I.length?'<div class="q" style="margin-top:6px">관심사 더하기</div>':'<div style="height:6px"></div>')+'<h1>오늘은 무엇부터 보고드릴까요?</h1><p class="sub">사안 하나 <b>또는</b> 지역 하나를 골라 주십시오. 고르신 쪽의 이번 주 상황을 보고드리고, 무엇을 더 보실지 여쭙겠습니다.</p>';
     h+=briefRow()+pickList(false);
     h+='<div class="ft"><button class="btn s" data-ans="ax:all">고르지 않고 전부 훑어보기</button>'+(I.length?'':'<button class="skip" data-skip>나중에 고르기</button>')+'</div>';
   }
