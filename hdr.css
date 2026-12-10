@@ -320,3 +320,6 @@ header.hd .strips{gap:6px!important}
 
 /* 2026-11-08 대통령님: 시간 막대 삭제. 전신타자 효과가 흐려졌다 나타나기(0.35초)와 겹쳐 앞 글자가 보이지 않던 것 — 찍는 동안은 흐림 없이 바로 보이게 */
 .bstrip .bs-t.tw-on{opacity:1!important;transition:none!important}
+
+/* 2026-12-10 대통령님 결재: 국민의 삶을 메뉴에서 뺌(주소와 다른 화면의 연결은 그대로). 그 쪽을 보고 있을 때만 메뉴에 보인다 */
+#tab-brief:not([aria-current]):not(.on){display:none!important}
