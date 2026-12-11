@@ -1,6 +1,148 @@
 {
  "issues": [
   {
+   "date": "2026-12-11",
+   "items": [
+    {
+     "case": null,
+     "h": "Israel’s Knesset backs Eisenkot government 58–50, ending Netanyahu’s tenure",
+     "fact": "Israel’s Knesset approved a minority government led by Gadi Eisenkot by a vote of 58 to 50 on December 10, ending Prime Minister Benjamin Netanyahu’s tenure and making Eisenkot Israel’s 15th prime minister. Eight lawmakers from the Arab party Ra’am voted in favor, while the Joint List’s 11 lawmakers were absent for the first vote and then abstained (JNS).",
+     "fc": [
+      {
+       "id": "f59",
+       "e": "down"
+      }
+     ],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://www.jns.org/news/israel-news/edit-hold-hold-knesset-approves-eisenkot-government-ousting-netanyahu"
+     ],
+     "loc": {
+      "lat": 31.78,
+      "lon": 35.2,
+      "place": "Jerusalem (Israel)",
+      "isos": [
+       "ISR"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "Trump says he will extend the U.S.-China trade truce that expires January 10",
+     "fact": "Speaking to reporters at the White House on December 10 about the trade truce with China that expires January 10, President Donald Trump said, “We'll extend it, yeah, we'll do better,” adding that China would buy “a lot more soybeans and other things.” He did not say how long the extension would last. Trump and Chinese President Xi Jinping are scheduled to meet at the G20 summit in Miami on Monday, December 14 (Al Jazeera).",
+     "fc": [
+      {
+       "id": "f39",
+       "e": "up"
+      },
+      {
+       "id": "f11",
+       "e": "up"
+      },
+      {
+       "id": "f50",
+       "e": "up"
+      }
+     ],
+     "fp": [],
+     "pull": [
+      [
+       "taiwan",
+       "L",
+       "미중 정상외교"
+      ]
+     ],
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/10/trump-says-us-will-extend-trade-truce-with-china"
+     ],
+     "loc": {
+      "lat": 38.9,
+      "lon": -77.04,
+      "place": "Washington (United States)",
+      "isos": [
+       "USA",
+       "CHN"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "Russia fires ballistic missiles at Kyiv and Dnipro and says it hit a Kyiv bridge",
+     "fact": "President Volodymyr Zelensky said Russia fired 16 ballistic missiles at Kyiv and Dnipro in less than an hour on the evening of December 10, and attacks between the night of December 10 and early December 11 (local time) killed two people in the Bucha district of the Kyiv region, two in Dnipro, and one in Pavlohrad. Russia’s Defense Ministry claimed it struck targets including Kyiv’s Pivdennyi (Southern) Bridge and shot down 482 Ukrainian drones overnight (tafs.uz).",
+     "fc": [],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "ukraine",
+       "R",
+       "러시아의 공습 지속"
+      ]
+     ],
+     "src": [
+      "https://tafs.uz/en/2026/12/11/overnight-strikes-by-russia-and-ukraine-at-least-five-killed-sides-blame-each-other",
+      "https://tafs.uz/en/2026/12/11/strikes-on-ukraine-at-least-four-killed-in-the-kyiv-region-and-dnipro"
+     ],
+     "loc": {
+      "lat": 50.45,
+      "lon": 30.52,
+      "place": "Kyiv (Ukraine)",
+      "isos": [
+       "RUS",
+       "UKR"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "Putin calls taking all of Donetsk inevitable and signals a Kaliningrad buildup",
+     "fact": "At his year-end news conference in Moscow on December 10, President Vladimir Putin said the full “liberation” of the Donetsk region was inevitable, gave no firm timeline for ending the war, and said Russia was ready to sign security guarantees as part of a settlement. He also said Russia would strengthen its military posture to defend Kaliningrad and deploy “assets” there, without specifying what they would be (Al Jazeera, ABC).",
+     "fc": [
+      {
+       "id": "f01",
+       "e": "down"
+      }
+     ],
+     "fp": [
+      "rus-ukr",
+      "baltic-kaliningrad-suwalki"
+     ],
+     "pull": [
+      [
+       "poland",
+       "R",
+       "칼리닌그라드를 건 핵 위협"
+      ]
+     ],
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/10/russia-to-deploy-upgraded-military-assets-in-kaliningrad-putin",
+      "https://abcnews.com/International/putin-hold-annual-press-conference-ukraine-war-topics/story?id=138782845"
+     ],
+     "loc": {
+      "lat": 55.76,
+      "lon": 37.62,
+      "place": "Moscow (Russia)",
+      "isos": [
+       "RUS"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "Senate Majority Leader John Thune said on December 10 that he had dropped plans for a broader package bundling the defense policy bill, a farm bill, and emergency Iran war funding. Instead, the Senate will vote on Friday, December 11, on the House-passed stopgap that funds the government through March 19, and Senate Democrats signaled support (The New York Times, via GV Wire).",
+     "src": [
+      "https://gvwire.com/2026/12/10/shutdown-threat-dims-as-senate-plans-vote-on-stopgap-spending-bill/"
+     ],
+     "case": null,
+     "fp": [],
+     "pull": []
+    }
+   ]
+  },
+  {
    "date": "2026-12-10",
    "items": [
     {
@@ -6391,172 +6533,6 @@
      "t": "The U.K. Maritime Trade Operations agency (UKMTO) said on November 5 that a tanker was struck by two projectiles about 50 nautical miles north of Madinat ash-Shamal, Qatar, at 11:20 p.m. GMT on November 4 (2:20 a.m. November 5 local time).",
      "src": [
       "https://www.aljazeera.com/news/2026/11/5/iran-says-tankers-struck-in-hormuz-amid-fears-of-new-us-attack"
-     ]
-    }
-   ]
-  },
-  {
-   "date": "2026-11-05",
-   "items": [
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "Oil plunges more than 8 percent after U.S. midterms; Brent at $94",
-     "fact": "Brent fell 8.6 percent to $94.66 a barrel as of 1:06 p.m. ET on November 4, with WTI at $88.08, according to OilPrice.com. With Democrats now controlling both chambers of Congress, markets are trying to gauge where the U.S.-Iran war is headed, The National reported.",
-     "fc": [
-      {
-       "id": "f13",
-       "e": "up"
-      }
-     ],
-     "src": [
-      "https://oilprice.com/Latest-Energy-News/World-News/Oil-Crashes-9-as-Trump-and-Vance-Blame-Iran-War-for-Midterm-Rout.html",
-      "https://www.thenationalnews.com/business/energy/2026/11/04/brent-oil-slides-to-94-on-iran-uncertainty-after-us-midterms/"
-     ],
-     "loc": {
-      "isos": [
-       "USA",
-       "IRN"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "Vance blames Iran war for GOP midterm losses",
-     "fact": "Vice President JD Vance wrote on X that the Iran war cost Republicans in the midterms and that \"any honest conversation about where we go from here must start there,\" OilPrice.com reported on November 4.",
-     "fc": [
-      {
-       "id": "f04",
-       "e": "down"
-      }
-     ],
-     "src": [
-      "https://oilprice.com/Latest-Energy-News/World-News/Oil-Crashes-9-as-Trump-and-Vance-Blame-Iran-War-for-Midterm-Rout.html"
-     ],
-     "loc": {
-      "isos": [
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "h": "Zelensky tells Witkoff, Kushner postwar guarantees must be ironclad",
-     "fact": "Ukrainian President Volodymyr Zelensky said he spoke for about 90 minutes on November 4 with U.S. envoys Steve Witkoff and Jared Kushner about Patriot interceptors and postwar security guarantees. In Brussels the same day, the U.S., Ukraine, NATO, Germany, France and the U.K. coordinated positions ahead of trilateral talks in Abu Dhabi on November 10–11.",
-     "fc": [
-      {
-       "id": "f01",
-       "e": "none"
-      },
-      {
-       "id": "f28",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://kyivindependent.com/security-guarantees-must-be-ironclad-zelensky-speaks-to-trumps-envoys-ahead-of-trilateral-peace-talks/",
-      "https://kyivindependent.com/ukraine-partners-coordinate-peace-efforts-ahead-of-abu-dhabi-talks-with-russia-2/"
-     ],
-     "loc": {
-      "isos": [
-       "UKR",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "fp": [],
-     "h": "Indonesia's military mobilizes thousands in capital after presidential wiretap case",
-     "fact": "Indonesia's military said it was mobilizing thousands of troops to tighten security in the capital after President Prabowo Subianto on November 4 fired his chief of staff, Listyo Sigit Prabowo, who had been arrested on suspicion of illegally wiretapping the president and others, Reuters reported. A presidential spokesman said the conduct could border on treason.",
-     "fc": [],
-     "src": [
-      "https://www.thestar.com.my/news/world/2026/11/04/indonesia-president-sacks-his-chief-of-staff-for-alleged-wiretapping",
-      "https://www.brecorder.com/news/40447486/troops-deployed-in-indonesia-as-president-sacks-aide-accused-of-wiretapping"
-     ],
-     "loc": {
-      "lat": -6.21,
-      "lon": 106.85,
-      "place": "Jakarta (Indonesia)",
-      "isos": [
-       "IDN"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "red-sea-bab-el-mandeb",
-      "iran-war"
-     ],
-     "h": "South Korea's Defense Ministry seeks to widen Cheonghae Unit zone south of Oman",
-     "fact": "A revised Defense Ministry motion extending the Cheonghae Unit's deployment cleared a vice-ministerial meeting on November 5, SBS reported. It widens the unit's zone from the Gulf of Aden to south of Oman's port of Duqm and adds a P-8 maritime patrol aircraft, an explosive ordnance disposal team and unmanned mine-countermeasure systems. A ministry official said direct detection of the Strait of Hormuz or Iranian territory would be limited, Financial News reported.",
-     "fc": [
-      {
-       "id": "f31",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://news.sbs.co.kr/news/endPage.do?news_id=N1008832070",
-      "https://www.fnnews.com/news/202611051004049719",
-      "https://www.newspim.com/news/view/20261105000562"
-     ],
-     "loc": {
-      "isos": [
-       "KOR",
-       "OMN"
-      ]
-     }
-    }
-   ],
-   "more": [
-    {
-     "t": "Iran's supreme leader, Mojtaba Khamenei, was quoted as saying that anyone expecting a shift in U.S. policy after the midterms is badly mistaken, The National reported on November 4.",
-     "src": [
-      "https://www.thenationalnews.com/business/energy/2026/11/04/brent-oil-slides-to-94-on-iran-uncertainty-after-us-midterms/"
-     ],
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ]
-    },
-    {
-     "t": "The death toll from the November 2 bombing of a school used as an aid-distribution point in Komyshuvakha, Zaporizhzhia region, rose to 40, local officials said on November 4. Zelensky said more than 30 people may be trapped under the rubble.",
-     "src": [
-      "https://kyivindependent.com/ukraine-war-latest-kyiv-suffers-worst-water-outage-of-full-scale-war-after-mass-russian-assault/"
-     ],
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ]
-    },
-    {
-     "t": "Kyiv's water utility said Russia's November 3 strikes on energy infrastructure effectively cut off the city's water supply. Experts and sources called it the worst outage since the full-scale war began.",
-     "src": [
-      "https://kyivindependent.com/russian-strikes-cause-kyivs-worst-water-outage-of-full-scale-war/"
-     ],
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ]
-    },
-    {
-     "t": "KCNA reported on November 5 that North Korea had tested a surface-to-air missile with a new guidance system and a cruise missile that drops cluster munitions on runways the previous day, NK News said.",
-     "src": [
-      "https://www.nknews.org/2026/11/north-korea-tests-anti-aircraft-missiles-conducts-attack-drill-on-airport-kcna/"
-     ],
-     "case": "korea",
-     "fp": [
-      "korea"
      ]
     }
    ]
