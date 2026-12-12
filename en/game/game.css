@@ -985,3 +985,6 @@ html[lang=en] .drl.h b{font-size:26px}
 /* English edition overrides */
 .card.read::after{content:"READ"}
 .ins{letter-spacing:0;font-weight:700}
+
+/* 2026-12-12 대통령님 결재: 오늘의 훈련을 공개된 모든 곳에서 내리고 보관. 게임 첫 화면과 사건 목록의 훈련 줄을 숨긴다 */
+.drl{display:none!important}
