@@ -7,7 +7,7 @@
     sub: 'Pick an issue and we’ll show you what happened this week and what we expect next.',
     br: 'Today’s briefing', items: function(n){return n + (n === 1 ? ' story' : ' stories')}, all: 'Read the full briefing →',
     iss: 'By issue', wk: function(n){return n ? n + (n === 1 ? ' story' : ' stories') + ' in 7 days' : 'No new stories in 7 days'},
-    sc: 'Our track record', scs: function(n){var w = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'][n] || n; return w + (n === 1 ? ' forecast has' : ' forecasts have') + ' been settled. Each shows the first and last probability we published, and whether our last call was right.'},
+    sc: 'Our track record', scs: function(n){var w = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'][n] || n; return w + (n === 1 ? ' forecast has' : ' forecasts have') + ' been settled. Each shows the first probability we published, the last one before the outcome was known, and whether that last call was right.'},
     hit: 'Right', miss: 'Wrong', half: 'Partly right',
     err: 'Error score', scale: 'Lower is better: 0 is perfect, and saying 50% every time scores 0.25.',
     allf: 'All forecasts and how they’re scored →', more: 'More from today', md: function(d){var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return m[+d.slice(5,7)-1]+' '+(+d.slice(8,10))}
@@ -16,7 +16,7 @@
     sub: '사안 하나를 고르시면 이번 주에 무슨 일이 있었고 앞으로 어떻게 될지 보고드립니다.',
     br: '오늘의 정세 브리핑', items: function(n){return n + '건'}, all: '브리핑 전체 보기 →',
     iss: '사안으로 보기', wk: function(n){return n ? '7일간 ' + n + '건' : '7일간 소식 없음'},
-    sc: '클리사 전망 성적', scs: function(n){return '결과가 나온 전망 ' + n + '건입니다. 처음 밝힌 확률과 마지막으로 밝힌 확률을 함께 보여 드리고, 맞았는지는 마지막 판단으로 봅니다.'},
+    sc: '클리사 전망 성적', scs: function(n){return '결과가 나온 전망 ' + n + '건입니다. 처음 밝힌 확률과 결과가 정해지기 전 마지막 확률을 함께 보여 드리고, 맞았는지는 그 마지막 판단으로 봅니다.'},
     hit: '맞음', miss: '빗나감', half: '절반',
     err: '오차 점수', scale: '낮을수록 좋습니다. 0이면 완벽하고, 늘 50%라고 말하면 0.25입니다.',
     allf: '전망과 검증 전체 보기 →', more: '오늘의 정세 더 자세히 보기', md: function(d){return (+d.slice(5,7)) + '월 ' + (+d.slice(8,10)) + '일'}
@@ -59,11 +59,11 @@
       var href = CASEURL[a[0]] ? P + '/case/' + a[0] + '/' : P + '/app/#ask/i/' + a[0];
       return '<a class="dr-row" href="' + href + '"><i style="background:' + e(a[3]) + '"></i><span class="t"><b>' + e(a[1]) + '</b><small>' + e(line) + '</small></span><span class="c' + (cnt[a[0]] ? ' on' : '') + '">' + e(T.wk(cnt[a[0]] || 0)) + '</span><span class="ar">›</span></a>'}).join('') + '</div></div>';
     var S = D.forecasts.filter(function(f){return f.status === 'yes' || f.status === 'no'}).map(function(f){var r = CLISA.fcRes(f), H = (D.fc_hist || {})[f.id] || f.hist || [];
-      var pv = function(x){return x.p != null ? x.p : x[1]}, p0 = H.length ? pv(H[0]) : f.p, p1 = H.length ? pv(H[H.length - 1]) : f.p; return {f: f, r: r, p0: p0, p1: p1}}).sort(function(a, b){return String(b.f.resolved || b.f.due).localeCompare(String(a.f.resolved || a.f.due))});
+      var pv = function(x){return x.p != null ? x.p : x[1]}, dv = function(x){return String(x.d || x.date || x[0] || '')}, R0 = f.resolved || f.due, HB = H.filter(function(x){return !R0 || dv(x) < R0}); if (!HB.length) HB = H.slice(0, 1); var p0 = H.length ? pv(H[0]) : f.p, p1 = HB.length ? pv(HB[HB.length - 1]) : f.p; /* 2026-12-13 결재: 결과가 정해지기 전 마지막 확률 */ return {f: f, r: r, p0: p0, p1: p1}}).sort(function(a, b){return String(b.f.resolved || b.f.due).localeCompare(String(a.f.resolved || a.f.due))});
     var B = S.filter(function(x){return x.r.b != null}), avg = B.length ? B.reduce(function(s, x){return s + x.r.b}, 0) / B.length : null;
     h += '<div class="dr-r"><div class="dr-sc"><b class="dr-st">' + e(T.sc) + '</b><p>' + e(T.scs(S.length)) + '</p>' +
       (avg != null ? '<div class="dr-big"><span>' + e(T.err) + '</span><strong>' + avg.toFixed(3) + '</strong></div><p class="dr-scale">' + e(T.scale) + '</p>' : '') +
-      '<ul>' + S.map(function(x){return '<li><span class="q">' + e(x.f.q) + '</span><span class="v">' + x.p0 + '% → ' + x.p1 + '% <em class="' + x.r.r + '">' + e(T[x.r.r] || '') + '</em></span></li>'}).join('') + '</ul>' +
+      '<ul>' + S.map(function(x){return '<li><a href="' + P + '/forecast/' + encodeURIComponent(x.f.id) + '/"><span class="q">' + e(x.f.q) + '</span><span class="v">' + x.p0 + '% → ' + x.p1 + '% <em class="' + x.r.r + '">' + e(T[x.r.r] || '') + '</em></span></a></li>'}).join('') + '</ul>' +
       '<a class="dr-lk" href="' + P + '/forecast/">' + e(T.allf) + '</a></div></div></div><div class="dr-more">' + e(T.more) + '</div>';
     var hd = box.querySelector('.td-hd'); if (hd) hd.insertAdjacentHTML('afterend', h); else box.insertAdjacentHTML('afterbegin', h);
     box.classList.add('door-on');
