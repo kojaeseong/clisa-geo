@@ -3151,7 +3151,7 @@ function fcChart(f, t){
   return o.join("");
 }
 /* 2026-12-04 현실 게임 사건 연결(site1205post) */
-const FCGAME = {"f01": ["2026-12-russia-ukraine-ceasefire", "003", 1], "f03": ["2026-12-us-iran-ceasefire-hormuz", "004", 1], "f04": ["2026-12-us-strikes-on-iran", "005", 1], "f66": ["2027-03-nato-article-4", "006", 0], "f73": ["2026-12-eu-ukraine-loan", "008", 1], "f13": ["2026-12-brent-below-90", "009", 1], "f07": ["2026-12-china-taiwan-drill", "010", 1], "f39": ["2027-01-us-china-truce", "011", 1]};
+const FCGAME = {}; /* 2026-12-14 현실 게임 내림 */
 function fcGame(f){ const g = FCGAME[f.id]; if (!g) return ""; const t = g[2] ? "현실 게임 사건 파일 " + g[1] + "에서 직접 판단해 보기 →" : "관련 사건: 현실 게임 사건 파일 " + g[1] + " →";
   return '<p class="fd-game" style="margin:12px 0 0;font-weight:700"><a href="' + FCT.href("/game/c/" + g[0] + "/") + '">' + esc(t) + "</a></p>"; }
 function fcDetailHtml(f){
