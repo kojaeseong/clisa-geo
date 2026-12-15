@@ -1,6 +1,87 @@
 {
  "issues": [
   {
+   "date": "2026-12-15",
+   "items": [
+    {
+     "case": "ukraine",
+     "h": "푸틴, G20 화상 연설서 \"침공에 관한 문제가 아니다\"…우크라이나 헌법재판소 정당성 확인 요구",
+     "fact": "블라디미르 푸틴 러시아 대통령은 14일(미국 현지 시각) 마이애미 G20 정상회의에 화상으로 참여해(AP 기사를 실은 CTV) 우크라이나 전쟁은 \"침공에 관한 문제가 아니다\"라고 말하고, 우크라이나의 평화 논의 준비를 환영한다면서도 우크라이나 헌법재판소의 정당성이 먼저 확인돼야 한다고 주장했습니다(모스크바타임스, 키이우인디펜던트). 앤디 버넘 영국 총리는 \"현재 살상을 끝낼 수 있는 사람은 단 한 명\"이라고 말했고(모스크바타임스), 유럽 정상들은 푸틴이 이 전쟁의 유일한 책임자라고 비판했습니다(AP 기사를 실은 CTV).",
+     "fc": [
+      {
+       "id": "f01",
+       "e": "down"
+      }
+     ],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.themoscowtimes.com/2026/12/14/putin-defends-ukraine-invasion-as-self-determination-in-g20-speech-a812516",
+      "https://kyivindependent.com/putin-sets-new-peace-deal-condition-as-he-questions-ukraines-leadership-legitimacy/",
+      "https://www.ctvnews.ca/world/article/putin-tells-the-g20-that-russia-is-open-to-peace-with-ukraine-but-european-leaders-hit-back-hard/"
+     ],
+     "loc": {
+      "lat": 57.98,
+      "lon": 33.24,
+      "place": "발다이(러시아)",
+      "isos": [
+       "RUS",
+       "UKR",
+       "USA"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "쿠웨이트 \"공격 지속은 위험한 확전\"…이란 혁명수비대는 헹감섬 공격 보복이라고 주장",
+     "fact": "쿠웨이트 외무부는 14일 이란 혁명수비대의 알리알살렘 공군기지 공격을 거듭된 범죄적 공격이라고 규탄하며 \"이런 공격의 지속은 지역 안보와 안정을 위협하는 위험한 확전\"이라고 밝혔습니다. 혁명수비대는 미국과 이스라엘이 이란 헹감섬의 통신탑을 공격하려 한 데 대한 보복이라고 주장했고, 미국은 논평하지 않았습니다(알자지라).",
+     "fc": [
+      {
+       "id": "f04",
+       "e": "up"
+      },
+      {
+       "id": "f03",
+       "e": "down"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/14/why-has-iran-struck-kuwaits-airbase-again"
+     ],
+     "loc": {
+      "lat": 29.37,
+      "lon": 47.98,
+      "place": "쿠웨이트시티(쿠웨이트)",
+      "isos": [
+       "KWT",
+       "IRN",
+       "USA"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "EU 외무장관들은 14일 22차 대러 제재안에 정치적으로 합의했으며, 기존 경제 제재를 6개월이 아니라 36개월 단위로 연장하고 러시아 참전 군인의 EU 입국과 비자 발급을 금지하는 내용 등이 담긴 이 조치는 17일 EU 관보에 실릴 예정입니다(신화통신, 아장스유롭).",
+     "src": [
+      "https://english.news.cn/20261215/a693af17b2bb4e8c8dc1b8c88f6e12b9/c.html",
+      "https://agenceurope.eu/en/bulletin/article/14003/6/european-foreign-ministers-approve-22nd-sanctions-package"
+     ],
+     "case": "ukraine",
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": []
+    }
+   ]
+  },
+  {
    "date": "2026-12-14",
    "items": [
     {
@@ -6332,316 +6413,6 @@
      "t": "제31차 유엔기후변화협약 당사국총회(COP31)가 9일 튀르키예 안탈리아에서 20일까지의 일정으로 개막했으며, AP는 미국이 이번에도 참석하지 않았다고 전했습니다.",
      "src": [
       "https://www.pbs.org/newshour/science/cop31-climate-summit-begins-after-disastrous-year-of-extreme-weather"
-     ]
-    }
-   ]
-  },
-  {
-   "date": "2026-11-09",
-   "items": [
-    {
-     "case": null,
-     "fp": [],
-     "h": "헤르초그 대통령, 아이젠코트에 정부 구성 위임…네타냐후 추천은 46명",
-     "fact": "이츠하크 헤르초그 이스라엘 대통령은 8일 예루살렘 대통령 관저에서 가디 아이젠코트에게 새 정부 구성을 공식 위임했습니다. 의원 67명이 아이젠코트를, 46명이 베냐민 네타냐후 총리를 추천했으며 구성 시한은 28일이고 14일 연장할 수 있습니다.",
-     "fc": [
-      {
-       "id": "f59",
-       "e": "down"
-      }
-     ],
-     "src": [
-      "https://www.jpost.com/israel-election-2026/article-914236",
-      "https://www.pbs.org/newshour/world/israels-president-formally-gives-eisenkot-the-first-chance-to-form-the-next-government",
-      "https://www.aljazeera.com/news/2026/11/7/israels-president-picks-eisenkot-over-netanyahu-to-form-next-government"
-     ],
-     "loc": {
-      "lat": 31.77,
-      "lon": 35.21,
-      "place": "예루살렘(이스라엘)",
-      "isos": [
-       "ISR"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "루비오 \"이란 요구는 터무니없다\"…아락치 \"이제 백악관이 선택할 차례\"",
-     "fact": "아바스 아락치 이란 외무장관은 8일 첫날 미국이 합의된 조치를 이행하고 이튿날 호르무즈 해협을 다시 여는 이란의 이틀짜리 안을 거론하며 미국 유권자는 선택했고 이제 백악관이 선택할 차례라고 말했습니다. 마코 루비오 미 국무장관은 같은 날 돌파구 직전이라고 말하지는 않겠다며 이란의 요구가 터무니없고 비현실적이라고 말했습니다.",
-     "fc": [
-      {
-       "id": "f38",
-       "e": "down"
-      },
-      {
-       "id": "f03",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://wanaen.com/araghchi-white-house-must-choose-between-deal-and-war/",
-      "https://www.cbsnews.com/live-updates/iran-war-trump-us-strait-hormuz-persian-gulf/"
-     ],
-     "loc": {
-      "isos": [
-       "IRN",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "미 중부사령부, 이란 육로·카스피해 교역 막는 '아이언 게이트' 기동부대 출범",
-     "fact": "미 중부사령부는 7일 이란의 육상 국경과 카스피해를 오가는 첨단 무기·이중용도 기술·제재 물자와 불법 수입을 막을 '아이언 게이트' 기동부대를 출범했다고 밝혔습니다. 같은 날 미군 항공기가 경고를 무시한 화물선 후다호를 오만만에서 공격해 멈춰 세웠다고 밝혔습니다.",
-     "fc": [
-      {
-       "id": "f70",
-       "e": "down"
-      }
-     ],
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/8/us-launches-task-force-to-disrupt-irans-land-based-supply-routes",
-      "https://www.cbsnews.com/live-updates/iran-war-trump-us-strait-hormuz-persian-gulf/"
-     ],
-     "loc": {
-      "isos": [
-       "USA",
-       "IRN"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "h": "트럼프 \"우크라이나, 조금 다른 모양으로 끝날 것\"…아부다비 3자 회담 앞둬",
-     "fact": "트럼프 대통령은 8일 방송된 CBS '60분' 인터뷰에서 전쟁 뒤 우크라이나가 '조금 다른 모양'이 될 것 같다며 합의에 매우 가까워졌다고 말했습니다. 크렘린은 앞서 미국·러시아·우크라이나 3자 회담이 10~11일 아랍에미리트 아부다비에서 열린다고 밝혔습니다.",
-     "fc": [
-      {
-       "id": "f01",
-       "e": "none"
-      },
-      {
-       "id": "f28",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://kyivindependent.com/ukraine-will-likely-end-up-with-a-little-bit-different-shape-after-war-trump-tells-60-minutes/",
-      "https://wghn.com/2026/11/08/60-minutes-transcript-trump-the-2026-post-midterms-interview/",
-      "https://tass.com/world/2214549"
-     ],
-     "loc": {
-      "isos": [
-       "USA",
-       "UKR",
-       "RUS"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr",
-      "black-sea"
-     ],
-     "h": "러시아, 우크라이나 전력망·흑해 항구 공격…드니프로페트로우스크주 60만여 명 정전",
-     "fact": "우크라이나 공군은 러시아가 7일 오후 6시부터 8일 오전 8시(현지 시각)까지 드론 164대와 미사일 3발을 쏘았고 드론 137대를 격추·무력화했다고 밝혔습니다. DTEK는 드니프로페트로우스크주 주민 60만 명 넘게 전기가 끊겼다고 밝혔고, 러시아 국방부는 오데사 일대 화물선 3척을 타격했다고 주장했습니다(미확인).",
-     "fc": [],
-     "src": [
-      "https://www.ukrinform.net/amp/rubric-ato/4182552-adf-neutralises-137-of-164-russian-drones-overnight.html",
-      "https://www.rte.ie/news/2026/1108/1598404-ukraine-russia/",
-      "https://gcaptain.com/russia-says-it-hit-three-cargo-ships-in-black-sea/"
-     ],
-     "loc": {
-      "isos": [
-       "RUS",
-       "UKR"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "fp": [],
-     "h": "일본, APEC서 다카이치 동등 대우 요청…정식 중일 회담은 어려울 듯(블룸버그)",
-     "fact": "블룸버그는 9일 일본 정부가 18~19일 중국 선전에서 열리는 아시아태평양경제협력체(APEC) 정상회의에서 다카이치 사나에 총리가 다른 정상과 같은 대우를 받도록 확인해 달라고 중국에 요청했으며, 정식 중일 정상회담은 어렵고 악수 정도가 예상된다고 소식통을 인용해 보도했습니다.",
-     "fc": [
-      {
-       "id": "f12",
-       "e": "down"
-      }
-     ],
-     "src": [
-      "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/11/09/japan-works-to-shield-takaichi-from-any-xi-snub-at-china039s-apec-summit"
-     ],
-     "loc": {
-      "isos": [
-       "JPN",
-       "CHN"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "fp": [],
-     "h": "중국 10월 생산자물가 5.7% 상승…소비자물가는 0.7%",
-     "fact": "중국 국가통계국은 9일 10월 생산자물가지수가 1년 전보다 5.7%, 소비자물가지수가 0.7% 올랐다고 발표했습니다. 인베스팅닷컴은 생산자물가 상승률이 2022년 6월 이후 가장 높다고 전했습니다.",
-     "fc": [],
-     "src": [
-      "https://english.news.cn/20261109/afda6ffee5f34853820eb2f9e4f8caaa/c.html",
-      "https://english.news.cn/20261109/8cba51c016304f11a089bb1d290bf020/c.html",
-      "https://www.investing.com/news/economic-indicators/china-cpi-inflation-misses-forecasts-in-oct-factorygate-prices-accelerate-5010405"
-     ],
-     "loc": {
-      "isos": [
-       "CHN"
-      ]
-     }
-    }
-   ],
-   "more": [
-    {
-     "case": "iran",
-     "fp": [
-      "red-sea-bab-el-mandeb",
-      "iran-war"
-     ],
-     "t": "후티 반군은 8일 오전 사우디아라비아 리야드를 미사일로 공격했고 킹압둘라 금융지구의 아람코 건물이 파손됐으며, 사우디 에너지부는 떨어진 파편으로 경미한 피해가 났고 사상자는 없다고 밝혔습니다.",
-     "src": [
-      "https://www.turkiyetoday.com/region/aramco-tower-in-riyadh-financial-district-damaged-as-houthi-missiles-fly-3231959",
-      "https://www.timesofisrael.com/liveblog-november-08-2026/"
-     ]
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "t": "혁명수비대 대변인 호세인 모헤비는 7일 이란이 스스로 정해 둔 미사일 사거리 2,000km 제한을 풀었다고 말했습니다.",
-     "src": [
-      "https://www.arabnews.com/middle-east/iran-says-it-has-lifted-its-self-imposed-limit-on-missile-ranges-3010423",
-      "https://www.cbsnews.com/live-updates/iran-war-trump-us-strait-hormuz-persian-gulf/"
-     ]
-    },
-    {
-     "case": null,
-     "fp": [],
-     "t": "이라크 쿠르드 지역의 코르모르 가스전이 8일 밤 11시(현지 시각) 드론 공격을 받아 발전소로 가는 가스 공급이 끊겼고, 쿠르드 지역정부 전력 대변인은 발전 용량 2,500~2,800MW가 줄었다고 밝혔으며 공격을 자처한 세력은 없습니다.",
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/9/drone-attack-suspends-production-at-iraqs-khor-mor-gasfield",
-      "https://www.arabnews.com/middle-east/drone-attack-targets-iraqs-khor-mor-gas-field-sources-say-3010589"
-     ]
-    },
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "t": "우크라이나 드론이 8일 밤부터 9일 아침 사이 러시아 레닌그라드주의 키리시 정유소를 공격했다는 보도가 나왔고, 알렉산드르 드로즈덴코 주지사는 드론 113대를 격추했으며 키리시 산업지대가 공격받았다고 밝혔습니다.",
-     "src": [
-      "https://kyivindependent.com/ukrainian-forces-reportedly-strike-russias-second-largest-oil-refinery-in-overnight-drone-attack/",
-      "https://tass.com/politics/2214565"
-     ]
-    },
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "t": "러시아가 임명한 자포리자 원자력발전소 측은 8일 외부 전력선이 끊겨 디젤 발전기로 가동한다고 밝혔으며, 우크라이나 원전 공사 에네르고아톰에 따르면 올해 16번째 외부 전원 상실입니다.",
-     "src": [
-      "https://www.rte.ie/news/2026/1108/1598404-ukraine-russia/",
-      "https://newsukraine.rbc.ua/news/zaporizhzhia-nuclear-plant-suffers-16th-blackout-1794128692.html"
-     ]
-    },
-    {
-     "case": null,
-     "fp": [
-      "us-cuba-blockade"
-     ],
-     "t": "미 국무부는 5일 쿠바 정권의 해외 군사 지원과 불법 수입망을 겨냥해 개인 2명, 중국 기업 2곳을 포함한 기관 8곳, 선박 5척을 제재했고, 중국 상무부는 7일 이에 반대했습니다.",
-     "src": [
-      "https://www.state.gov/releases/office-of-the-spokesman/2026/11/further-sanctions-on-the-cuban-regimes-foreign-military-support-and-illicit-revenue-networks-fact-sheet/",
-      "https://news.rthk.hk/rthk/en/component/k2/1876928-20261107.htm"
-     ]
-    },
-    {
-     "case": null,
-     "fp": [
-      "us-mexico-cartels"
-     ],
-     "t": "멕시코 해군은 8일 할리스코주 사포판에서 할리스코 신세대 카르텔(CJNG) 조직 '로스 에레스'의 우두머리로 지목된 라파엘 알바레스를 체포했으며, 미 마약단속국(DEA)의 정보를 활용했다고 밝혔습니다.",
-     "src": [
-      "https://aljazeera.com/news/2026/11/9/mexico-arrests-major-leader-of-jalisco-cartel"
-     ]
-    },
-    {
-     "case": null,
-     "fp": [
-      "sudan-civil-war"
-     ],
-     "t": "군 소식통들은 아나돌루 통신에 수단군과 합동군이 7일 서코르도판주의 아얄 바히트를 장악했다고 말했습니다.",
-     "src": [
-      "https://www.middleeastmonitor.com/20261108-sudanese-army-takes-control-of-key-area-in-west-kordofan/"
-     ]
-    },
-    {
-     "case": null,
-     "fp": [
-      "eastern-drc-m23"
-     ],
-     "t": "유엔 인도주의업무조정국(OCHA)은 현지 소식통을 인용해 5일 밤부터 6일 사이 콩고민주공화국 베니 지역의 공격으로 민간인 최소 30명이 숨졌다고 밝혔고, 현지 당국은 민주군사동맹(ADF)을 지목했습니다.",
-     "src": [
-      "https://news.un.org/en/story/2026/11/1168757"
-     ]
-    },
-    {
-     "case": null,
-     "fp": [
-      "haiti-gang-crisis"
-     ],
-     "t": "아이티 경찰은 시테솔레이의 갱단 '보스턴' 두목 마티아스 생틸이 총탄을 맞고 제거됐다고 밝혔고, 아이티 인권단체는 5일 밤 드론 공격을 받은 그가 6일 숨졌다고 밝혔습니다.",
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/7/one-less-gang-leader-haitis-prime-minister-celebrates-police-operation",
-      "https://www.yahoo.com/news/world/articles/haiti-gang-leader-killed-drone-223037822.html"
-     ]
-    },
-    {
-     "case": null,
-     "fp": [
-      "s-caucasus"
-     ],
-     "t": "니콜 파시냔 아르메니아 총리는 6일 아르메니아의 집단안보조약기구(CSTO)에 대한 관심은 끝났다고 말했습니다.",
-     "src": [
-      "https://oc-media.org/friday-6-november-2026/"
-     ]
-    },
-    {
-     "case": null,
-     "fp": [
-      "somalia-somaliland"
-     ],
-     "t": "소말리아에서는 7일 대통령궁에서 이브라힘 이들레 술레이만이 새 대법원 수장으로 취임 선서를 했고, 야당 연합 소말리아미래위원회는 8일 이를 '쿠데타'라고 비판했습니다.",
-     "src": [
-      "https://somaliatoday.com/politics/somali-opposition-calls-chief-justices-dismissal-a-coup-2026-11-08/"
-     ]
-    },
-    {
-     "case": null,
-     "fp": [
-      "levant",
-      "syria"
-     ],
-     "t": "이스라엘 카츠 국방장관은 8일 가자지구·레바논·시리아의 안보 구역에서 철수하지 않겠다고 말했습니다(AFP).",
-     "src": [
-      "https://www.freemalaysiatoday.com/category/world/2026/11/08/israeli-defence-minister-says-mission-not-complete-on-iran"
      ]
     }
    ]

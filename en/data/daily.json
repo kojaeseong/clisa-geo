@@ -1,6 +1,87 @@
 {
  "issues": [
   {
+   "date": "2026-12-15",
+   "items": [
+    {
+     "case": "ukraine",
+     "h": "Putin tells G20 by video “this is not about an invasion,” demands that the legitimacy of Ukraine’s Constitutional Court be confirmed",
+     "fact": "Joining the G20 summit in Miami by video on December 14, local time (CTV, carrying AP), Russian President Vladimir Putin said of the war in Ukraine, “This is not about an invasion,” and welcomed Kyiv’s readiness to discuss peace, but insisted that the legitimacy of Ukraine’s Constitutional Court must first be confirmed (The Moscow Times; Kyiv Independent). British Prime Minister Andy Burnham said, “There is one person who could end the killing now” (The Moscow Times), and European leaders charged that Putin alone is responsible for the war (CTV, carrying AP).",
+     "fc": [
+      {
+       "id": "f01",
+       "e": "down"
+      }
+     ],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.themoscowtimes.com/2026/12/14/putin-defends-ukraine-invasion-as-self-determination-in-g20-speech-a812516",
+      "https://kyivindependent.com/putin-sets-new-peace-deal-condition-as-he-questions-ukraines-leadership-legitimacy/",
+      "https://www.ctvnews.ca/world/article/putin-tells-the-g20-that-russia-is-open-to-peace-with-ukraine-but-european-leaders-hit-back-hard/"
+     ],
+     "loc": {
+      "lat": 57.98,
+      "lon": 33.24,
+      "place": "Valdai (Russia)",
+      "isos": [
+       "RUS",
+       "UKR",
+       "USA"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "Kuwait calls continued Iranian attacks a “dangerous escalation”; Iran’s Revolutionary Guards say they retaliated for an attempted strike on Hengam Island",
+     "fact": "Kuwait’s Foreign Ministry on December 14 condemned the attack by Iran’s Revolutionary Guards on Ali Al Salem Air Base as the latest in a series of criminal attacks, saying, “The continuation of these attacks constitutes a dangerous escalation that threatens regional security and stability.” The Revolutionary Guards claimed the strike was retaliation for an attempted U.S.-Israeli attack on a telecommunications tower on Iran’s Hengam Island; the United States did not comment (Al Jazeera).",
+     "fc": [
+      {
+       "id": "f04",
+       "e": "up"
+      },
+      {
+       "id": "f03",
+       "e": "down"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/14/why-has-iran-struck-kuwaits-airbase-again"
+     ],
+     "loc": {
+      "lat": 29.37,
+      "lon": 47.98,
+      "place": "Kuwait City (Kuwait)",
+      "isos": [
+       "KWT",
+       "IRN",
+       "USA"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "EU foreign ministers reached political agreement on December 14 on a 22nd package of Russia sanctions that, among other measures, extends existing economic sanctions in 36-month rather than six-month increments and bars Russian soldiers who fought in the war from entering the EU or receiving visas; the measures are due to be published in the EU’s Official Journal on December 17 (Xinhua; Agence Europe).",
+     "src": [
+      "https://english.news.cn/20261215/a693af17b2bb4e8c8dc1b8c88f6e12b9/c.html",
+      "https://agenceurope.eu/en/bulletin/article/14003/6/european-foreign-ministers-approve-22nd-sanctions-package"
+     ],
+     "case": "ukraine",
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": []
+    }
+   ]
+  },
+  {
    "date": "2026-12-14",
    "items": [
     {
@@ -6332,316 +6413,6 @@
      "t": "The UN climate conference, COP31, opened in Antalya, Turkey, on November 9 and runs through November 20; the AP reported that the U.S. was again absent.",
      "src": [
       "https://www.pbs.org/newshour/science/cop31-climate-summit-begins-after-disastrous-year-of-extreme-weather"
-     ]
-    }
-   ]
-  },
-  {
-   "date": "2026-11-09",
-   "items": [
-    {
-     "case": null,
-     "fp": [],
-     "h": "Herzog taps Eisenkot to form Israel's next government; 46 lawmakers backed Netanyahu",
-     "fact": "Israeli President Isaac Herzog formally tasked Gadi Eisenkot with forming a new government on November 8 at the President's Residence in Jerusalem. Sixty-seven lawmakers recommended Eisenkot and 46 recommended Prime Minister Benjamin Netanyahu. Eisenkot has 28 days, which can be extended by 14.",
-     "fc": [
-      {
-       "id": "f59",
-       "e": "down"
-      }
-     ],
-     "src": [
-      "https://www.jpost.com/israel-election-2026/article-914236",
-      "https://www.pbs.org/newshour/world/israels-president-formally-gives-eisenkot-the-first-chance-to-form-the-next-government",
-      "https://www.aljazeera.com/news/2026/11/7/israels-president-picks-eisenkot-over-netanyahu-to-form-next-government"
-     ],
-     "loc": {
-      "lat": 31.77,
-      "lon": 35.21,
-      "place": "Jerusalem (Israel)",
-      "isos": [
-       "ISR"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "Rubio calls Iran's demands \"outrageous\"; Araghchi says \"it is the White House's turn to choose\"",
-     "fact": "Iranian Foreign Minister Abbas Araghchi on November 8 pointed to Iran's two-day plan, under which the U.S. would carry out agreed measures on the first day and Iran would reopen the Strait of Hormuz on the second. \"American voters have made their choice. Now it is the White House's turn to choose,\" he said. Secretary of State Marco Rubio said the same day that he would not say the two sides were on the verge of a breakthrough, calling Iran's demands outrageous and unrealistic.",
-     "fc": [
-      {
-       "id": "f38",
-       "e": "down"
-      },
-      {
-       "id": "f03",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://wanaen.com/araghchi-white-house-must-choose-between-deal-and-war/",
-      "https://www.cbsnews.com/live-updates/iran-war-trump-us-strait-hormuz-persian-gulf/"
-     ],
-     "loc": {
-      "isos": [
-       "IRN",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "CENTCOM launches \"Iron Gate\" task force to block Iran's land and Caspian trade",
-     "fact": "U.S. Central Command said on November 7 it had launched Task Force Iron Gate to cut off advanced weapons, dual-use technology, sanctioned materials and illicit revenue moving across Iran's land borders and the Caspian Sea. CENTCOM also said U.S. aircraft struck and stopped the cargo ship Huda in the Gulf of Oman the same day after it ignored warnings.",
-     "fc": [
-      {
-       "id": "f70",
-       "e": "down"
-      }
-     ],
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/8/us-launches-task-force-to-disrupt-irans-land-based-supply-routes",
-      "https://www.cbsnews.com/live-updates/iran-war-trump-us-strait-hormuz-persian-gulf/"
-     ],
-     "loc": {
-      "isos": [
-       "USA",
-       "IRN"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "h": "Trump says Ukraine will likely \"end up with a little bit different shape\" ahead of Abu Dhabi talks",
-     "fact": "In a CBS \"60 Minutes\" interview that aired on November 8, President Donald Trump said Ukraine would likely \"end up with a little bit different shape\" after the war and that a deal was very close. The Kremlin had earlier said three-way talks among the U.S., Russia and Ukraine would be held in Abu Dhabi on November 10–11.",
-     "fc": [
-      {
-       "id": "f01",
-       "e": "none"
-      },
-      {
-       "id": "f28",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://kyivindependent.com/ukraine-will-likely-end-up-with-a-little-bit-different-shape-after-war-trump-tells-60-minutes/",
-      "https://wghn.com/2026/11/08/60-minutes-transcript-trump-the-2026-post-midterms-interview/",
-      "https://tass.com/world/2214549"
-     ],
-     "loc": {
-      "isos": [
-       "USA",
-       "UKR",
-       "RUS"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr",
-      "black-sea"
-     ],
-     "h": "Russia strikes Ukraine's grid, Black Sea ports; more than 600,000 lose power in Dnipropetrovsk",
-     "fact": "Ukraine's air force said Russia launched 164 drones and three missiles between 6 p.m. on November 7 and 8 a.m. on November 8 local time, and that 137 drones were shot down or neutralized. DTEK said more than 600,000 residents in the Dnipropetrovsk region lost power, and Russia's Defense Ministry claimed it hit three cargo ships around Odesa, a claim that could not be verified.",
-     "fc": [],
-     "src": [
-      "https://www.ukrinform.net/amp/rubric-ato/4182552-adf-neutralises-137-of-164-russian-drones-overnight.html",
-      "https://www.rte.ie/news/2026/1108/1598404-ukraine-russia/",
-      "https://gcaptain.com/russia-says-it-hit-three-cargo-ships-in-black-sea/"
-     ],
-     "loc": {
-      "isos": [
-       "RUS",
-       "UKR"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "fp": [],
-     "h": "Japan seeks equal treatment for Takaichi at APEC; formal summit with China unlikely, Bloomberg says",
-     "fact": "Bloomberg reported on November 9, citing people familiar with the matter, that Japan has asked China to confirm Prime Minister Sanae Takaichi will be treated like other leaders at the Asia-Pacific Economic Cooperation summit in Shenzhen on November 18–19. A formal Japan-China summit is unlikely, with no more than a handshake expected, the report said.",
-     "fc": [
-      {
-       "id": "f12",
-       "e": "down"
-      }
-     ],
-     "src": [
-      "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/11/09/japan-works-to-shield-takaichi-from-any-xi-snub-at-china039s-apec-summit"
-     ],
-     "loc": {
-      "isos": [
-       "JPN",
-       "CHN"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "fp": [],
-     "h": "China's factory-gate prices rise 5.7 percent in October; consumer prices up 0.7 percent",
-     "fact": "China's National Bureau of Statistics said on November 9 that the producer price index rose 5.7 percent in October from a year earlier and the consumer price index rose 0.7 percent. Investing.com said the producer price increase was the fastest since June 2022.",
-     "fc": [],
-     "src": [
-      "https://english.news.cn/20261109/afda6ffee5f34853820eb2f9e4f8caaa/c.html",
-      "https://english.news.cn/20261109/8cba51c016304f11a089bb1d290bf020/c.html",
-      "https://www.investing.com/news/economic-indicators/china-cpi-inflation-misses-forecasts-in-oct-factorygate-prices-accelerate-5010405"
-     ],
-     "loc": {
-      "isos": [
-       "CHN"
-      ]
-     }
-    }
-   ],
-   "more": [
-    {
-     "case": "iran",
-     "fp": [
-      "red-sea-bab-el-mandeb",
-      "iran-war"
-     ],
-     "t": "Houthi rebels fired missiles at Riyadh on the morning of November 8, and an Aramco building in the King Abdullah Financial District was damaged; Saudi Arabia's Energy Ministry said falling debris caused minor damage and there were no casualties.",
-     "src": [
-      "https://www.turkiyetoday.com/region/aramco-tower-in-riyadh-financial-district-damaged-as-houthi-missiles-fly-3231959",
-      "https://www.timesofisrael.com/liveblog-november-08-2026/"
-     ]
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "t": "IRGC spokesman Hossein Mohebbi said on November 7 that Iran has lifted its self-imposed 2,000-kilometer limit on missile range.",
-     "src": [
-      "https://www.arabnews.com/middle-east/iran-says-it-has-lifted-its-self-imposed-limit-on-missile-ranges-3010423",
-      "https://www.cbsnews.com/live-updates/iran-war-trump-us-strait-hormuz-persian-gulf/"
-     ]
-    },
-    {
-     "case": null,
-     "fp": [],
-     "t": "A drone attack on the Khor Mor gas field in Iraq's Kurdistan region at 11 p.m. local time on November 8 cut gas supplies to power plants; a Kurdistan Regional Government electricity spokesman said 2,500 to 2,800 megawatts of generating capacity was lost. No group has claimed responsibility.",
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/9/drone-attack-suspends-production-at-iraqs-khor-mor-gasfield",
-      "https://www.arabnews.com/middle-east/drone-attack-targets-iraqs-khor-mor-gas-field-sources-say-3010589"
-     ]
-    },
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "t": "Ukrainian drones reportedly struck the Kirishi refinery in Russia's Leningrad region overnight on November 8–9; Governor Alexander Drozdenko said 113 drones were downed and that the Kirishi industrial zone was hit.",
-     "src": [
-      "https://kyivindependent.com/ukrainian-forces-reportedly-strike-russias-second-largest-oil-refinery-in-overnight-drone-attack/",
-      "https://tass.com/politics/2214565"
-     ]
-    },
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "t": "The Russian-installed management of the Zaporizhzhia nuclear plant said on November 8 that the plant lost its external power line and is running on diesel generators; Ukraine's nuclear operator Energoatom said it was the plant's 16th loss of off-site power this year.",
-     "src": [
-      "https://www.rte.ie/news/2026/1108/1598404-ukraine-russia/",
-      "https://newsukraine.rbc.ua/news/zaporizhzhia-nuclear-plant-suffers-16th-blackout-1794128692.html"
-     ]
-    },
-    {
-     "case": null,
-     "fp": [
-      "us-cuba-blockade"
-     ],
-     "t": "The State Department on November 5 sanctioned two individuals, eight entities including two Chinese companies, and five vessels over the Cuban regime's foreign military support and illicit revenue networks; China's Commerce Ministry objected on November 7.",
-     "src": [
-      "https://www.state.gov/releases/office-of-the-spokesman/2026/11/further-sanctions-on-the-cuban-regimes-foreign-military-support-and-illicit-revenue-networks-fact-sheet/",
-      "https://news.rthk.hk/rthk/en/component/k2/1876928-20261107.htm"
-     ]
-    },
-    {
-     "case": null,
-     "fp": [
-      "us-mexico-cartels"
-     ],
-     "t": "Mexico's navy said it arrested Rafael Álvarez, the alleged leader of the Jalisco New Generation Cartel cell \"Los Rs,\" in Zapopan, Jalisco, on November 8, using intelligence from the U.S. Drug Enforcement Administration.",
-     "src": [
-      "https://aljazeera.com/news/2026/11/9/mexico-arrests-major-leader-of-jalisco-cartel"
-     ]
-    },
-    {
-     "case": null,
-     "fp": [
-      "sudan-civil-war"
-     ],
-     "t": "Military sources told Anadolu that Sudan's army and the Joint Force took Ayyal Bakhit in West Kordofan on November 7.",
-     "src": [
-      "https://www.middleeastmonitor.com/20261108-sudanese-army-takes-control-of-key-area-in-west-kordofan/"
-     ]
-    },
-    {
-     "case": null,
-     "fp": [
-      "eastern-drc-m23"
-     ],
-     "t": "Citing local sources, the U.N. Office for the Coordination of Humanitarian Affairs said at least 30 civilians were killed in an attack in the Beni area of the Democratic Republic of the Congo overnight on November 5–6; local authorities blamed the Allied Democratic Forces (ADF).",
-     "src": [
-      "https://news.un.org/en/story/2026/11/1168757"
-     ]
-    },
-    {
-     "case": null,
-     "fp": [
-      "haiti-gang-crisis"
-     ],
-     "t": "Haitian police said Mathias Saintil, leader of the Boston gang in Cité Soleil, was neutralized by gunfire, while a Haitian rights group said he died on November 6 after a drone strike the night before.",
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/7/one-less-gang-leader-haitis-prime-minister-celebrates-police-operation",
-      "https://www.yahoo.com/news/world/articles/haiti-gang-leader-killed-drone-223037822.html"
-     ]
-    },
-    {
-     "case": null,
-     "fp": [
-      "s-caucasus"
-     ],
-     "t": "Armenian Prime Minister Nikol Pashinyan said on November 6 that Armenia's interest in the Collective Security Treaty Organization has run its course.",
-     "src": [
-      "https://oc-media.org/friday-6-november-2026/"
-     ]
-    },
-    {
-     "case": null,
-     "fp": [
-      "somalia-somaliland"
-     ],
-     "t": "In Somalia, Ibrahim Idle Suleiman was sworn in as the new head of the Supreme Court at the presidential palace on November 7; the opposition Somali Future Council called it a \"coup\" on November 8.",
-     "src": [
-      "https://somaliatoday.com/politics/somali-opposition-calls-chief-justices-dismissal-a-coup-2026-11-08/"
-     ]
-    },
-    {
-     "case": null,
-     "fp": [
-      "levant",
-      "syria"
-     ],
-     "t": "Israeli Defense Minister Israel Katz said on November 8 that Israel will not withdraw from its security zones in Gaza, Lebanon and Syria, according to AFP.",
-     "src": [
-      "https://www.freemalaysiatoday.com/category/world/2026/11/08/israeli-defence-minister-says-mission-not-complete-on-iran"
      ]
     }
    ]
