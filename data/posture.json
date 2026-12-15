@@ -311,19 +311,19 @@
   ]
  },
  "fleet": {
-  "asof": "2026-12-07",
+  "asof": "2026-12-14",
   "src": "미 해군연구소(USNI) 함대 추적(해군·공개 자료 기준의 대략적 위치)",
-  "url": "https://news.usni.org/2026/12/07/usni-news-fleet-and-marine-tracker-dec-7-2026",
+  "url": "https://news.usni.org/2026/12/14/usni-news-fleet-and-marine-tracker-dec-14-2026",
   "items": [
    {
     "name": "조지 워싱턴",
-    "g": "필리핀해",
+    "g": "요코스카",
     "type": "cv",
     "home": "요코스카(일본)",
     "fwd": true,
-    "lat": 20.0,
-    "lon": 130.0,
-    "where": "필리핀해 · 작전 중"
+    "lat": 35.3,
+    "lon": 139.7,
+    "where": "요코스카(일본) · 12월 12일 귀항(7개월 초계 마침)"
    },
    {
     "name": "조지 H.W. 부시",
@@ -350,8 +350,7 @@
     "home": "샌디에이고",
     "lat": 16.5,
     "lon": 63.5,
-    "where": "아라비아해 · 작전 중",
-    "note": "전단의 상륙함 앵커리지는 12월 7일 요코스카를 출항했습니다"
+    "where": "아라비아해 · 작전 중"
    },
    {
     "name": "복서 상륙전단",

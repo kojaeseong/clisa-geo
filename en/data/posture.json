@@ -311,19 +311,19 @@
   ]
  },
  "fleet": {
-  "asof": "2026-12-07",
+  "asof": "2026-12-14",
   "src": "USNI News Fleet Tracker (approximate positions based on Navy and public information)",
-  "url": "https://news.usni.org/2026/12/07/usni-news-fleet-and-marine-tracker-dec-7-2026",
+  "url": "https://news.usni.org/2026/12/14/usni-news-fleet-and-marine-tracker-dec-14-2026",
   "items": [
    {
     "name": "USS George Washington",
-    "g": "Philippine Sea",
+    "g": "Yokosuka",
     "type": "cv",
     "home": "Yokosuka (Japan)",
     "fwd": true,
-    "lat": 20.0,
-    "lon": 130.0,
-    "where": "Philippine Sea · operating"
+    "lat": 35.3,
+    "lon": 139.7,
+    "where": "Yokosuka (Japan) · returned December 12 after a seven-month patrol"
    },
    {
     "name": "USS George H.W. Bush",
@@ -350,8 +350,7 @@
     "home": "San Diego",
     "lat": 16.5,
     "lon": 63.5,
-    "where": "Arabian Sea · operating",
-    "note": "USS Anchorage, part of the group, departed Yokosuka on December 7"
+    "where": "Arabian Sea · operating"
    },
    {
     "name": "USS Boxer amphibious ready group",
