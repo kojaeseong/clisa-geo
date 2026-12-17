@@ -282,7 +282,41 @@ function setupSearch(){
 const BRIEF_P = fetch("/data/daily.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null);
 /* v3.86(2026-10-08 결재) 미군 해외 배치는 data/posture.json(매주·매월 예약 작업이 고침)을 따로 받아 자료에 붙인다. 못 받으면 미군 배치 없이 연다 */
 const POSTURE_P = fetch("/data/posture.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null);
-fetch("/data/eurasia.json", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => POSTURE_P.then(p => { if (p && p.res && p.fleet && p.events) d.posture = p; else delete d.posture; return d; })).then(d => { init(d); return fetch("/data/world-50m.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); }).then(w => initGlobe(w)).catch(err => {
+/* v4.126(2026-12-17) 페이지 경량화: 처음 여는 화면에 필요한 몫(e-core.json)만 먼저 받고, 사안 전문·특집·세계 질서·나라 상세는
+   그 화면을 열 때 따로 받는다. 나뉜 파일이 없거나 화면의 판(meta clisa-build)과 다르면 예전처럼 eurasia.json 한 파일로 연다 —
+   무거울 뿐 화면은 그대로다. 나뉜 파일은 tools/split_data.py가 만든다(자료를 고친 뒤 돌리지 않아도 화면은 틀리지 않는다) */
+const DBUILD = (document.querySelector('meta[name="clisa-build"]') || {}).content || "";
+const jget = u => fetch(u, {cache: "no-cache"}).then(r => r.ok ? r.json() : Promise.reject(new Error(u)));
+const fullData = () => jget("/data/eurasia.json");
+function partData(name){
+  if (!DBUILD) return fullData();
+  return jget("/data/e-" + name + ".json").then(x => { if (!x || x._b !== DBUILD) throw new Error("판이 다름"); return x; }).catch(fullData);
+}
+const PART_OK = {deep:false, tabs:false, ideas:false}, PART_P = {}, TAB_WANT = {};
+const PART_KEYS = ["features", "fc_reviews", "thinkers", "grand", "exits", "philosophy", "history"];
+function mergeParts(x){
+  if (!D) return;
+  const full = !x._part;  /* eurasia.json 한 파일을 받은 경우 */
+  if (full) D.strategies = x.strategies || [];
+  else if (x.strategies) { const by = {}; x.strategies.forEach(s => by[s.id] = s); D.strategies = D.strategies.map(s => Object.assign({}, s, by[s.id] || {})); }  /* 사안은 코어의 요약 위에 덧씌운다 */
+  PART_KEYS.forEach(k => { if (x[k] != null) D[k] = x[k]; });
+  if (full) PART_OK.deep = PART_OK.tabs = PART_OK.ideas = true; else PART_OK[x._part] = true;
+  SR.idx = null; calcFocus(); requestDraw(true);  /* 사안이 붙으면 지구본 '분석 대상 지역' 색과 검색 색인이 달라진다 */
+  if (S.tab === "detail") renderDetail();
+}
+function loadParts(names){
+  return Promise.all(names.map(n => PART_OK[n] ? null : (PART_P[n] || (PART_P[n] = partData(n).then(mergeParts).catch(() => { PART_OK[n] = true; })))));
+}
+/* 나라 상세는 나라별 파일로 받는다(나라 화면을 열 때만) */
+const CF_P = {};
+function loadCountry(iso){
+  const c = D && D.countries[iso]; if (!c || c._f || CF_P[iso]) return;
+  const get = () => DBUILD ? jget("/data/c/" + iso + ".json").then(x => { if (!x || x._b !== DBUILD) throw new Error("판이 다름"); return x; }) : Promise.reject(new Error("판 없음"));
+  CF_P[iso] = get().then(x => { if (x && x.x) { Object.assign(c, x.x); c._f = 1; } })
+    .catch(() => fullData().then(f => { const y = ((f && f.countries) || {})[iso]; if (y) { Object.assign(c, y); c._f = 1; } }).catch(() => {}))
+    .then(() => { if (S.sel === iso) renderDetail(); });
+}
+partData("core").then(d => POSTURE_P.then(p => { if (p && p.res && p.fleet && p.events) d.posture = p; else delete d.posture; return d; })).then(d => { init(d); return jget("/data/world-globe.json").catch(() => jget("/data/world-50m.json")); }).then(w => initGlobe(w)).catch(err => {
   console.error(err);
   const l = $("#loading"); if (l) l.textContent = "데이터를 불러오지 못했습니다. 페이지를 새로고침해 주세요.";
 });
@@ -290,9 +324,40 @@ const RENDERED = {};
 const markR = (t, f) => function(){ RENDERED[t] = true; return f.apply(this, arguments); };
 renderStrat = markR("strat", renderStrat); renderForecasts = markR("forecast", renderForecasts); renderGrand = markR("grand", renderGrand); renderIdeas = markR("ideas", renderIdeas); renderMethod = markR("method", renderMethod); renderFeature = markR("feature", renderFeature); renderDiscuss = markR("discuss", renderDiscuss);
 const TAB_RENDER = {industry: () => renderIndustry(), brief: () => renderBrief(), strat: () => renderStrat(), forecast: () => renderForecasts(), grand: () => renderGrand(), ideas: () => renderIdeas(), method: () => renderMethod(), feature: () => renderFeature(), discuss: () => renderDiscuss()};
-function ensureRendered(t){ if (D && TAB_RENDER[t] && !RENDERED[t]) TAB_RENDER[t](); }
+/* 화면별로 따로 받는 몫: 사안 전문(deep), 특집·전망 검토(tabs), 세계 질서·역사와 사상(ideas) */
+const TAB_PART = {strat:["deep", "tabs"], forecast:["deep", "tabs"], feature:["tabs"], grand:["ideas"], ideas:["ideas"], method:["ideas"]};
+function tabWait(t, msg){ const p = document.getElementById("pane-" + t); if (p) p.innerHTML = '<div class="sec"><p class="note">' + (msg || "불러오는 중…") + '</p></div>'; }
+function ensureRendered(t){
+  if (!D || !TAB_RENDER[t] || RENDERED[t]) return;
+  const need = (TAB_PART[t] || []).filter(k => !PART_OK[k]);
+  if (need.length) { tabWait(t); if (!TAB_WANT[t]) { TAB_WANT[t] = 1; loadParts(need).then(() => { if (!RENDERED[t] && S.tab === t) TAB_RENDER[t](); }); } return; }
+  TAB_RENDER[t]();
+  const p = document.getElementById("pane-" + t); if (p && !p.textContent.trim()) tabWait(t, "자료를 불러오지 못했습니다. 페이지를 새로고침해 주세요.");
+}
 
 const PUB = () => !!(D && D.meta && D.meta.edition === "public");
+/* 지구본 색(분석 대상 지역)과 국가별 전망 수: 코어만으로 한 번, 사안 전문이 붙으면 다시 */
+function calcFocus(){
+  FOCUS = {}; FCN = {};
+  if (!D || !D.forecasts || !D.flashpoints) return;
+  const addF = (iso, v) => { FOCUS[iso] = (FOCUS[iso] || 0) + v; };
+  D.forecasts.forEach(f => f.countries.forEach(i => { addF(i, 1); FCN[i] = (FCN[i] || 0) + 1; }));
+  D.flashpoints.forEach(fp => fp.countries.forEach(i => addF(i, 1)));
+  (D.strategies || []).forEach(c => { (c.deciders ? c.deciders.items : []).forEach(d => addF(d.iso, 3)); const r = String(c.recipient || ""); addF(c.subject || (r.includes("우크라이나") ? "UKR" : r.includes("대만") ? "TWN" : "KOR"), 3); });
+  const fmx = Math.max(1, ...Object.values(FOCUS)); for (const k of Object.keys(FOCUS)) FOCUS[k] = Math.round(100 * Math.sqrt(FOCUS[k] / fmx));
+}
+/* 주소로 바로 들어온 화면이 무엇인지: 그 화면의 자료를 미리 받아 두고 그 탭을 연다(예전에는 늘 세계 정세를 먼저 그렸다) */
+function routeTab(p){
+  const m = /^\/([a-z]+)\//.exec(p || ""); if (!m) return null;
+  const k = m[1];
+  if (k === "case") return "strat";
+  if (k === "forecast" || k === "grand" || k === "ideas" || k === "feature" || k === "industry" || k === "brief" || k === "life") return k === "life" ? "brief" : k;
+  if (k === "method" || k === "guide" || k === "about") return "method";
+  if (k === "country") return "detail";
+  if (k === "region") return "region";
+  if (/^(power|leader|digest|subscribe|links|privacy|start)$/.test(k)) return "page";
+  return null;
+}
 function initGlobe(w){
   if (!D) return;
   if (!narrow() && !document.documentElement.classList.contains("legoff") && !S.zfold) S.zfoldAuto = true;  /* v4.38c 범례를 펼쳐 둔 방문자는 권역 판을 접은 채로 */
@@ -313,12 +378,12 @@ function init(d){
   if (PUB()) { const as = document.querySelector(".top .asof"); if (as) as.remove(); } else { $("#asof").textContent = D.meta.asof; $("#ver").textContent = " · " + D.meta.version; }
   if (PUB()) { const tb = $("#tab-discuss"); if (tb) tb.remove(); }
   else { const b = document.createElement("span"); b.className = "edtag"; b.textContent = ""; $(".brand").appendChild(b); }
+  /* 처음 화면에 없는 몫은 빈 그릇으로 두어, 늦게 온 자료를 기다리는 동안에도 화면이 멈추지 않게 한다 */
+  if (!Array.isArray(D.strategies)) D.strategies = [];
+  ["features", "fc_reviews", "thinkers"].forEach(k => { if (!Array.isArray(D[k])) D[k] = []; });
+  ["grand", "exits", "philosophy", "history"].forEach(k => { if (!D[k] || typeof D[k] !== "object") D[k] = {}; });
   D.flashpoints.forEach((fp, i) => fp.phase = (i * 0.137) % 1);
-  const addF = (iso, v) => { FOCUS[iso] = (FOCUS[iso] || 0) + v; };
-  D.forecasts.forEach(f => f.countries.forEach(i => { addF(i, 1); FCN[i] = (FCN[i] || 0) + 1; }));
-  D.flashpoints.forEach(fp => fp.countries.forEach(i => addF(i, 1)));
-  (D.strategies || []).forEach(c => { (c.deciders ? c.deciders.items : []).forEach(d => addF(d.iso, 3)); const r = String(c.recipient || ""); addF(c.subject || (r.includes("우크라이나") ? "UKR" : r.includes("대만") ? "TWN" : "KOR"), 3); });
-  const fmx = Math.max(1, ...Object.values(FOCUS)); for (const k of Object.keys(FOCUS)) FOCUS[k] = Math.round(100 * Math.sqrt(FOCUS[k] / fmx));
+  calcFocus();
   $("#loading").remove();
   readColors(); setupInteraction(); resize();
   new ResizeObserver(resize).observe(wrap);
@@ -329,9 +394,14 @@ function init(d){
   setLayer(S.layer);
   renderOverview(); renderDetail();
   /* v3.43 첫 화면은 언제나 정세 브리핑(최신 호 전문). 특정 주소·#표식으로 들어오면 그 화면 */
-  if (!HASH0) switchTab("overview");  /* v3.99(2026-10-12 결재): 첫 화면은 지구본과 세계 정세(맨 위 정세 브리핑) */
+  const RTAB = routeTab(location.pathname);
+  if (!HASH0) switchTab(RTAB || "overview");  /* v3.99(2026-10-12 결재): 첫 화면은 지구본과 세계 정세(맨 위 정세 브리핑). v4.126: 주소가 가리키는 화면을 먼저 연다 */
   const Q0 = ROUTES && /[?&]q(=|&|$)/.test(location.search) ? (new URLSearchParams(location.search).get("q") || "") : null;
-  if (!applyRoute()) applyHash(); HASH_READY = true; ROUTE_FIRST = false; routeSync(true);
+  const applyAll = () => { if (!applyRoute()) applyHash(); HASH_READY = true; ROUTE_FIRST = false; routeSync(true);
+    /* 주소가 맞지 않는 화면(없는 나라·권역 등)을 먼저 열었으면 빈 칸을 두지 않고 세계 정세로 돌아간다 */
+    if ((S.tab === "detail" && !S.sel && !S.selFp) || (S.tab === "region" && !S.zone)) switchTab("overview"); };
+  const RN = RTAB ? (TAB_PART[RTAB] || []) : [];
+  if (RN.some(k => !PART_OK[k])) loadParts(RN).then(applyAll); else applyAll();  /* 그 화면의 자료를 받은 뒤 주소를 적용한다(0.2초 안) */
   if (Q0 !== null) { srOpen(); if (Q0) { $("#srchq").value = Q0; srRender(); } }
   setupSearch();
   ttsSetup();
@@ -1364,7 +1434,9 @@ function loadBrief(){
 const BH_CUT = 6, BH_N = 2;  /* 2026-10-12 결재: 최근 2개 호(발행일 기준) */
 function bhFx(i, d){
   const fc = (i.fc || []).map(fcChip).join("");
-  const C = i.case ? (D.strategies || []).find(s => s.id === i.case) : null, moved = C && C.hs7 && (C.hs7.changes || []).some(x => x.d === d);
+  const C = i.case ? (D.strategies || []).find(s => s.id === i.case) : null;
+  const changed = C && C.hs7 ? (C.hs7.changes || []).map(x => x.d) : ((D._hs7d || {})[i.case] || []);  /* v4.126: 사안 전문을 받기 전에는 코어에 실린 변경 날짜만 본다 */
+  const moved = changed.indexOf(d) >= 0;
   return fc + (moved ? '<span class="bh-gx"><span class="lb-fx lb-fx-on">그래프 변경</span><button type="button" class="bh-go" data-golife="' + esc(i.case) + '">국민의 삶 →</button></span>' : "");
 }
 function bhFact(i){ return i.fact && !i.link ? '<span class="lb-f">' + esc(i.fact) + "</span>" : ""; }  /* v4.01(2026-10-12 결재): 한 줄 정보 아래 사실 1~2문장(판단과의 연결 문장이 있는 예전 형식 호는 전문 쪽에서 봄) */
@@ -1457,6 +1529,9 @@ function renderDetail(){
       '<div class="region"><h4>국가 밖 행위자</h4><div class="chips" style="margin:0">' + chip("EUR") + "</div></div></div>";
     return;
   }
+  const cn = D.countries[S.sel];
+  if (cn && cn.pg && !cn._f) loadCountry(cn.iso || S.sel);  /* 나라 상세는 그 나라 파일로 */
+  if (cn && !cn._f) loadParts(["deep", "ideas"]);  /* 의지 지표·국내 여론은 사안 자료를 쓴다(늦게 오면 이 화면을 다시 그린다) */
   const c = D.countries[S.sel], m = c.mil || {}, e = c.econ || {}, p = c.pol || {};
   const fps = D.flashpoints.filter(f => f.countries.includes(c.iso));
   const fcs = D.forecasts.filter(f => f.countries.includes(c.iso));
@@ -1464,7 +1539,7 @@ function renderDetail(){
   const fig = (label, val, sub) => "<div><dt>" + label + "</dt><dd>" + val + (sub ? "<small>" + sub + "</small>" : "") + "</dd></div>";
   el.innerHTML =
     back + '<div class="sec"><p class="eyebrow">' + esc(c.region) + '</p><h2 style="margin-top:4px">' + esc(c.name_ko) + " " + (c.situation ? ttsBtn("country:" + c.iso) : "") + '</h2><p class="meta" style="margin-top:4px">' + esc(c.leader) + "</p>" + leaderLink(c.iso, "결정권자 분석 · ") + " " + powerLink(c.iso, "권력 구조 · ") + "</div>" +
-    '<p class="lead">' + esc(c.situation) + "</p>" + linksHtml(c) + gsBlock(c) + countryIntentHtml(c) + countryPublicsHtml(c) + histBlock(c) +
+    '<p class="lead">' + (c.situation ? esc(c.situation) : '<span class="note">내용을 불러오는 중…</span>') + "</p>" + linksHtml(c) + gsBlock(c) + countryIntentHtml(c) + countryPublicsHtml(c) + histBlock(c) +
     '<section class="sec"><h3>능력 지표</h3><dl class="figs">' +
       fig("국방비", fmtUsdBn(m.spend_usd_bn), m.spend_year ? m.spend_year + "년" : "") +
       fig("현역 병력", fmtPeople(m.active_personnel)) +
@@ -3394,7 +3469,7 @@ function applyHash(){
 }
 /* v3.42 경로 주소: 배포본(meta app-routes)에서는 화면마다 /case/korea/, /grand/ 같은 실제 주소를 쓴다. 내부판은 예전처럼 #표식 */
 const ROUTES = !!document.querySelector('meta[name="app-routes"]'); let ROUTE_FIRST = true;
-const hasPage = iso => { const c = D && D.countries[iso]; return !!(c && c.tier === 1 && c.situation); };
+const hasPage = iso => { const c = D && D.countries[iso]; return !!(c && c.tier === 1 && (c.situation || c.pg === 1)); };
 function routeOf(){
   const t = S.tab;
   if (t === "overview") return /^\/(outlook|heatmap|ripple)\/$/.test(location.pathname) ? location.pathname : "/";  /* v4.77 시황판·전망으로 보기 주소 유지 */

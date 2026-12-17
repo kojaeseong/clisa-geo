@@ -310,7 +310,41 @@ function setupSearch(){
 const BRIEF_P = fetch("/en/data/daily.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null);
 /* v3.86(2026-10-08 결재) 미군 해외 배치는 data/posture.json(매주·매월 예약 작업이 고침)을 따로 받아 자료에 붙인다. 못 받으면 미군 배치 없이 연다 */
 const POSTURE_P = fetch("/en/data/posture.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null);
-fetch("/en/data/eurasia.json", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => POSTURE_P.then(p => { if (p && p.res && p.fleet && p.events) d.posture = p; else delete d.posture; return d; })).then(d => { init(d); return fetch("/data/world-50m.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); }).then(w => initGlobe(w)).catch(err => {
+/* 2026-12-17 page weight: fetch only what the opening screen needs (e-core.json) here, and load case detail, features,
+   world order and country pages when that screen is opened. If the split files are missing or were built for another
+   build (meta clisa-build), fall back to the single eurasia.json — heavier, never wrong. tools/split_data.py builds them */
+const DBUILD = (document.querySelector('meta[name="clisa-build"]') || {}).content || "";
+const jget = u => fetch(u, {cache: "no-cache"}).then(r => r.ok ? r.json() : Promise.reject(new Error(u)));
+const fullData = () => jget("/en/data/eurasia.json");
+function partData(name){
+  if (!DBUILD) return fullData();
+  return jget("/en/data/e-" + name + ".json").then(x => { if (!x || x._b !== DBUILD) throw new Error("stale part"); return x; }).catch(fullData);
+}
+const PART_OK = {deep:false, tabs:false, ideas:false}, PART_P = {}, TAB_WANT = {};
+const PART_KEYS = ["features", "fc_reviews", "thinkers", "grand", "exits", "philosophy", "history"];
+function mergeParts(x){
+  if (!D) return;
+  const full = !x._part;
+  if (full) D.strategies = x.strategies || [];
+  else if (x.strategies) { const by = {}; x.strategies.forEach(s => by[s.id] = s); D.strategies = D.strategies.map(s => Object.assign({}, s, by[s.id] || {})); }
+  PART_KEYS.forEach(k => { if (x[k] != null) D[k] = x[k]; });
+  if (full) PART_OK.deep = PART_OK.tabs = PART_OK.ideas = true; else PART_OK[x._part] = true;
+  SR.idx = null; calcFocus(); requestDraw(true);
+  if (S.tab === "detail") renderDetail();
+}
+function loadParts(names){
+  return Promise.all(names.map(n => PART_OK[n] ? null : (PART_P[n] || (PART_P[n] = partData(n).then(mergeParts).catch(() => { PART_OK[n] = true; })))));
+}
+/* country detail comes as one small file per country, only when its page is opened */
+const CF_P = {};
+function loadCountry(iso){
+  const c = D && D.countries[iso]; if (!c || c._f || CF_P[iso]) return;
+  const get = () => DBUILD ? jget("/en/data/c/" + iso + ".json").then(x => { if (!x || x._b !== DBUILD) throw new Error("stale part"); return x; }) : Promise.reject(new Error("no build"));
+  CF_P[iso] = get().then(x => { if (x && x.x) { Object.assign(c, x.x); c._f = 1; } })
+    .catch(() => fullData().then(f => { const y = ((f && f.countries) || {})[iso]; if (y) { Object.assign(c, y); c._f = 1; } }).catch(() => {}))
+    .then(() => { if (S.sel === iso) renderDetail(); });
+}
+partData("core").then(d => POSTURE_P.then(p => { if (p && p.res && p.fleet && p.events) d.posture = p; else delete d.posture; return d; })).then(d => { init(d); return jget("/data/world-globe.json").catch(() => jget("/data/world-50m.json")); }).then(w => initGlobe(w)).catch(err => {
   console.error(err);
   const l = $("#loading"); if (l) l.textContent = "Couldn’t load the data. Please refresh the page.";
 });
@@ -318,9 +352,40 @@ const RENDERED = {};
 const markR = (t, f) => function(){ RENDERED[t] = true; return f.apply(this, arguments); };
 renderStrat = markR("strat", renderStrat); renderForecasts = markR("forecast", renderForecasts); renderGrand = markR("grand", renderGrand); renderIdeas = markR("ideas", renderIdeas); renderMethod = markR("method", renderMethod); renderFeature = markR("feature", renderFeature); renderDiscuss = markR("discuss", renderDiscuss);
 const TAB_RENDER = {industry: () => renderIndustry(), brief: () => renderBrief(), strat: () => renderStrat(), forecast: () => renderForecasts(), grand: () => renderGrand(), ideas: () => renderIdeas(), method: () => renderMethod(), feature: () => renderFeature(), discuss: () => renderDiscuss()};
-function ensureRendered(t){ if (D && TAB_RENDER[t] && !RENDERED[t]) TAB_RENDER[t](); }
+/* parts fetched per screen: case detail (deep), features & forecast reviews (tabs), world order & ideas (ideas) */
+const TAB_PART = {strat:["deep", "tabs"], forecast:["deep", "tabs"], feature:["tabs"], grand:["ideas"], ideas:["ideas"], method:["ideas"]};
+function tabWait(t, msg){ const p = document.getElementById("pane-" + t); if (p) p.innerHTML = '<div class="sec"><p class="note">' + (msg || "Loading…") + '</p></div>'; }
+function ensureRendered(t){
+  if (!D || !TAB_RENDER[t] || RENDERED[t]) return;
+  const need = (TAB_PART[t] || []).filter(k => !PART_OK[k]);
+  if (need.length) { tabWait(t); if (!TAB_WANT[t]) { TAB_WANT[t] = 1; loadParts(need).then(() => { if (!RENDERED[t] && S.tab === t) TAB_RENDER[t](); }); } return; }
+  TAB_RENDER[t]();
+  const p = document.getElementById("pane-" + t); if (p && !p.textContent.trim()) tabWait(t, "Could not load the data. Please reload the page.");
+}
 
 const PUB = () => !!(D && D.meta && D.meta.edition === "public");
+/* globe colour (focus) and forecast counts: once from the core, again when case detail arrives */
+function calcFocus(){
+  FOCUS = {}; FCN = {};
+  if (!D || !D.forecasts || !D.flashpoints) return;
+  const addF = (iso, v) => { FOCUS[iso] = (FOCUS[iso] || 0) + v; };
+  D.forecasts.forEach(f => f.countries.forEach(i => { addF(i, 1); FCN[i] = (FCN[i] || 0) + 1; }));
+  D.flashpoints.forEach(fp => fp.countries.forEach(i => addF(i, 1)));
+  (D.strategies || []).forEach(c => { (c.deciders ? c.deciders.items : []).forEach(d => addF(d.iso, 3)); const r = String(c.recipient || ""); addF(c.subject || (r.includes("Ukraine") ? "UKR" : r.includes("Taiwan") ? "TWN" : "KOR"), 3); });
+  const fmx = Math.max(1, ...Object.values(FOCUS)); for (const k of Object.keys(FOCUS)) FOCUS[k] = Math.round(100 * Math.sqrt(FOCUS[k] / fmx));
+}
+/* which tab a direct address opens: fetch that screen's part first and open it (before, the overview was always drawn first) */
+function routeTab(p){
+  const m = /^\/([a-z]+)\//.exec(p || ""); if (!m) return null;
+  const k = m[1];
+  if (k === "case") return "strat";
+  if (k === "forecast" || k === "grand" || k === "ideas" || k === "feature" || k === "industry" || k === "brief" || k === "life") return k === "life" ? "brief" : k;
+  if (k === "method" || k === "guide" || k === "about") return "method";
+  if (k === "country") return "detail";
+  if (k === "region") return "region";
+  if (/^(power|leader|digest|subscribe|links|privacy|start)$/.test(k)) return "page";
+  return null;
+}
 function initGlobe(w){
   if (!D) return;
   if (!narrow() && !document.documentElement.classList.contains("legoff") && !S.zfold) S.zfoldAuto = true;  /* v4.38c 범례를 펼쳐 둔 방문자는 권역 판을 접은 채로 */
@@ -341,12 +406,12 @@ function init(d){
   if (PUB()) { const as = document.querySelector(".top .asof"); if (as) as.remove(); } else { $("#asof").textContent = D.meta.asof; $("#ver").textContent = " · " + D.meta.version; }
   if (PUB()) { const tb = $("#tab-discuss"); if (tb) tb.remove(); }
   else { const b = document.createElement("span"); b.className = "edtag"; b.textContent = ""; $(".brand").appendChild(b); }
+  /* parts left out of the opening payload stay empty so the screen never stops while they arrive */
+  if (!Array.isArray(D.strategies)) D.strategies = [];
+  ["features", "fc_reviews", "thinkers"].forEach(k => { if (!Array.isArray(D[k])) D[k] = []; });
+  ["grand", "exits", "philosophy", "history"].forEach(k => { if (!D[k] || typeof D[k] !== "object") D[k] = {}; });
   D.flashpoints.forEach((fp, i) => fp.phase = (i * 0.137) % 1);
-  const addF = (iso, v) => { FOCUS[iso] = (FOCUS[iso] || 0) + v; };
-  D.forecasts.forEach(f => f.countries.forEach(i => { addF(i, 1); FCN[i] = (FCN[i] || 0) + 1; }));
-  D.flashpoints.forEach(fp => fp.countries.forEach(i => addF(i, 1)));
-  (D.strategies || []).forEach(c => { (c.deciders ? c.deciders.items : []).forEach(d => addF(d.iso, 3)); const r = String(c.recipient || ""); addF(c.subject || (r.includes("Ukraine") ? "UKR" : r.includes("Taiwan") ? "TWN" : "KOR"), 3); });
-  const fmx = Math.max(1, ...Object.values(FOCUS)); for (const k of Object.keys(FOCUS)) FOCUS[k] = Math.round(100 * Math.sqrt(FOCUS[k] / fmx));
+  calcFocus();
   $("#loading").remove();
   readColors(); setupInteraction(); resize();
   new ResizeObserver(resize).observe(wrap);
@@ -357,9 +422,14 @@ function init(d){
   setLayer(S.layer);
   renderOverview(); renderDetail();
   /* v3.43 첫 화면은 언제나 정세 브리핑(최신 호 전문). 특정 주소·#표식으로 들어오면 그 화면 */
-  if (!HASH0) switchTab("overview");  /* v3.99(2026-10-12 결재): 첫 화면은 지구본과 세계 정세(맨 위 정세 브리핑) */
+  const RTAB = routeTab(LOC());
+  if (!HASH0) switchTab(RTAB || "overview");  /* v3.99: first screen is the globe and world affairs; v4.126: open the screen the address names first */
   const Q0 = ROUTES && /[?&]q(=|&|$)/.test(location.search) ? (new URLSearchParams(location.search).get("q") || "") : null;
-  if (!applyRoute()) applyHash(); HASH_READY = true; ROUTE_FIRST = false; routeSync(true);
+  const applyAll = () => { if (!applyRoute()) applyHash(); HASH_READY = true; ROUTE_FIRST = false; routeSync(true);
+    /* if the address named a screen that does not exist (unknown country or region), go back to world affairs instead of an empty pane */
+    if ((S.tab === "detail" && !S.sel && !S.selFp) || (S.tab === "region" && !S.zone)) switchTab("overview"); };
+  const RN = RTAB ? (TAB_PART[RTAB] || []) : [];
+  if (RN.some(k => !PART_OK[k])) loadParts(RN).then(applyAll); else applyAll();
   if (Q0 !== null) { srOpen(); if (Q0) { $("#srchq").value = Q0; srRender(); } }
   setupSearch();
   ttsSetup();
@@ -1388,7 +1458,9 @@ function loadBrief(){
 const BH_CUT = 6, BH_N = 2;  /* 2026-10-12 결재: 최근 2개 호(발행일 기준) */
 function bhFx(i, d){
   const fc = (i.fc || []).map(fcChip).join("");
-  const C = i.case ? (D.strategies || []).find(s => s.id === i.case) : null, moved = C && C.hs7 && (C.hs7.changes || []).some(x => x.d === d);
+  const C = i.case ? (D.strategies || []).find(s => s.id === i.case) : null;
+  const changed = C && C.hs7 ? (C.hs7.changes || []).map(x => x.d) : ((D._hs7d || {})[i.case] || []);
+  const moved = changed.indexOf(d) >= 0;
   return fc + (moved ? "<span class=\"bh-gx\"><span class=\"lb-fx lb-fx-on\">Graphs updated</span><button type=\"button\" class=\"bh-go\" data-golife=\"" + esc(i.case) + "\">People's Lives →</button></span>" : "");
 }
 function bhFact(i){ return i.fact && !i.link ? '<span class="lb-f">' + esc(i.fact) + "</span>" : ""; }  /* v4.01(2026-10-12 결재): 한 줄 정보 아래 사실 1~2문장(판단과의 연결 문장이 있는 예전 형식 호는 전문 쪽에서 봄) */
@@ -1481,6 +1553,9 @@ function renderDetail(){
       "<div class=\"region\"><h4>Non-state actors</h4><div class=\"chips\" style=\"margin:0\">" + chip("EUR") + "</div></div></div>";
     return;
   }
+  const cn = D.countries[S.sel];
+  if (cn && cn.pg && !cn._f) loadCountry(cn.iso || S.sel);
+  if (cn && !cn._f) loadParts(["deep", "ideas"]);
   const c = D.countries[S.sel], m = c.mil || {}, e = c.econ || {}, p = c.pol || {};
   const fps = D.flashpoints.filter(f => f.countries.includes(c.iso));
   const fcs = D.forecasts.filter(f => f.countries.includes(c.iso));
@@ -1488,7 +1563,7 @@ function renderDetail(){
   const fig = (label, val, sub) => "<div><dt>" + label + "</dt><dd>" + val + (sub ? "<small>" + sub + "</small>" : "") + "</dd></div>";
   el.innerHTML =
     back + '<div class="sec"><p class="eyebrow">' + esc(c.region) + '</p><h2 style="margin-top:4px">' + esc(c.name_ko) + " " + (c.situation ? ttsBtn("country:" + c.iso) : "") + '</h2><p class="meta" style="margin-top:4px">' + esc(c.leader) + "</p>" + leaderLink(c.iso, "Decision-maker analysis · ") + " " + powerLink(c.iso, "Power structure · ") + "</div>" +
-    '<p class="lead">' + esc(c.situation) + "</p>" + linksHtml(c) + gsBlock(c) + countryIntentHtml(c) + countryPublicsHtml(c) + histBlock(c) +
+    '<p class="lead">' + (c.situation ? esc(c.situation) : '<span class="note">Loading…</span>') + "</p>" + linksHtml(c) + gsBlock(c) + countryIntentHtml(c) + countryPublicsHtml(c) + histBlock(c) +
     "<section class=\"sec\"><h3>Capabilities</h3><dl class=\"figs\">" +
       fig("Defense spending", fmtUsdBn(m.spend_usd_bn), m.spend_year ? m.spend_year + "" : "") +
       fig("Active-duty troops", fmtPeople(m.active_personnel)) +
@@ -3419,7 +3494,7 @@ function applyHash(){
 }
 /* v3.42 경로 주소: 배포본(meta app-routes)에서는 화면마다 /case/korea/, /grand/ 같은 실제 주소를 쓴다. 내부판은 예전처럼 #표식 */
 const ROUTES = !!document.querySelector('meta[name="app-routes"]'); let ROUTE_FIRST = true;
-const hasPage = iso => { const c = D && D.countries[iso]; return !!(c && c.tier === 1 && c.situation); };
+const hasPage = iso => { const c = D && D.countries[iso]; return !!(c && c.tier === 1 && (c.situation || c.pg === 1)); };
 function routeOf(){
   const t = S.tab;
   if (t === "overview") return /^\/(outlook|heatmap|ripple)\/$/.test(LOC()) ? LOC() : "/";  /* v4.77 시황판·전망으로 보기 주소 유지 */

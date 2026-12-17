@@ -24,7 +24,14 @@
   var CASEURL = {iran:1, ukraine:1, korea:1, taiwan:1, poland:1};
   function e(s){return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var A = null, DL = null;
-  Promise.all([fetch(P + '/app/app.json').then(function(r){return r.json()}), fetch(P + '/data/daily.json').then(function(r){return r.json()})])
+  /* v2026-12-17 경량화: 정문에 쓰는 몫만 담은 data/door.json을 받는다(없거나 판이 다르면 예전처럼 app/app.json) */
+  var DB = (document.querySelector('meta[name="clisa-build"]') || {}).content || '';
+  function appJson(){
+    return (DB ? fetch(P + '/data/door.json').then(function(r){ if (!r.ok) throw 0; return r.json(); })
+      .then(function(j){ if (!j || j._b !== DB) throw 0; return j; }) : Promise.reject())
+      .catch(function(){ return fetch(P + '/app/app.json').then(function(r){ return r.json(); }); });
+  }
+  Promise.all([appJson(), fetch(P + '/data/daily.json').then(function(r){return r.json()})])
     .then(function(x){A = x[0]; DL = x[1]; tick()}).catch(function(){});
   function wide(){return matchMedia('(min-width: 900px)').matches}
   function tick(){
