@@ -311,8 +311,10 @@ function loadParts(names){
 }
 /* 나라 상세는 나라별 파일로 받는다(나라 화면을 열 때만) */
 const CF_P = {};
+let FULLDATA = false;  /* 나뉜 파일이 낡아 eurasia.json 한 파일로 연 경우: 나라 파일도 받을 필요가 없다 */
 function loadCountry(iso){
   const c = D && D.countries[iso]; if (!c || c._f || CF_P[iso]) return;
+  if (FULLDATA) { c._f = 1; return; }
   const get = () => DBUILD ? jget("/data/c/" + iso + ".json").then(x => { if (!x || x._b !== DBUILD) throw new Error("판이 다름"); return x; }) : Promise.reject(new Error("판 없음"));
   CF_P[iso] = get().then(x => { if (x && x.x) { Object.assign(c, x.x); c._f = 1; } })
     .catch(() => fullData().then(f => { const y = ((f && f.countries) || {})[iso]; if (y) { Object.assign(c, y); c._f = 1; } }).catch(() => {}))
@@ -381,6 +383,8 @@ function init(d){
   if (PUB()) { const tb = $("#tab-discuss"); if (tb) tb.remove(); }
   else { const b = document.createElement("span"); b.className = "edtag"; b.textContent = ""; $(".brand").appendChild(b); }
   /* 처음 화면에 없는 몫은 빈 그릇으로 두어, 늦게 온 자료를 기다리는 동안에도 화면이 멈추지 않게 한다 */
+  FULLDATA = !d._part;  /* 나뉜 파일이 없거나 낡아 eurasia.json 한 파일로 열었을 때 */
+  if (FULLDATA) PART_OK.deep = PART_OK.tabs = PART_OK.ideas = true;  /* 한 파일에 다 들어 있다: 다시 받지 않는다 */
   if (!Array.isArray(D.strategies)) D.strategies = [];
   ["features", "fc_reviews", "thinkers"].forEach(k => { if (!Array.isArray(D[k])) D[k] = []; });
   ["grand", "exits", "philosophy", "history"].forEach(k => { if (!D[k] || typeof D[k] !== "object") D[k] = {}; });

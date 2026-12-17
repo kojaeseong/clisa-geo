@@ -339,8 +339,10 @@ function loadParts(names){
 }
 /* country detail comes as one small file per country, only when its page is opened */
 const CF_P = {};
+let FULLDATA = false;  /* the split files were missing or stale, so eurasia.json was loaded whole: country files are not needed */
 function loadCountry(iso){
   const c = D && D.countries[iso]; if (!c || c._f || CF_P[iso]) return;
+  if (FULLDATA) { c._f = 1; return; }
   const get = () => DBUILD ? jget("/en/data/c/" + iso + ".json").then(x => { if (!x || x._b !== DBUILD) throw new Error("stale part"); return x; }) : Promise.reject(new Error("no build"));
   CF_P[iso] = get().then(x => { if (x && x.x) { Object.assign(c, x.x); c._f = 1; } })
     .catch(() => fullData().then(f => { const y = ((f && f.countries) || {})[iso]; if (y) { Object.assign(c, y); c._f = 1; } }).catch(() => {}))
@@ -409,6 +411,8 @@ function init(d){
   if (PUB()) { const tb = $("#tab-discuss"); if (tb) tb.remove(); }
   else { const b = document.createElement("span"); b.className = "edtag"; b.textContent = ""; $(".brand").appendChild(b); }
   /* parts left out of the opening payload stay empty so the screen never stops while they arrive */
+  FULLDATA = !d._part;  /* split files missing or stale: the whole eurasia.json was loaded */
+  if (FULLDATA) PART_OK.deep = PART_OK.tabs = PART_OK.ideas = true;
   if (!Array.isArray(D.strategies)) D.strategies = [];
   ["features", "fc_reviews", "thinkers"].forEach(k => { if (!Array.isArray(D[k])) D[k] = []; });
   ["grand", "exits", "philosophy", "history"].forEach(k => { if (!D[k] || typeof D[k] !== "object") D[k] = {}; });
