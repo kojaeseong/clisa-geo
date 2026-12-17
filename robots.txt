@@ -26,4 +26,3 @@ User-agent: img2dataset
 Disallow: /
 
 Sitemap: https://clisa.ai/sitemap.xml
-Sitemap: https://clisa.ai/en/sitemap.xml

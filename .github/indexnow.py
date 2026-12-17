@@ -4,7 +4,20 @@ HOST = "clisa.ai"; KEY = "1ecf6a0e1a553be4f7fec946ac445678"; BASE = "https://" +
 def locs(f):
     try: return re.findall(r"<loc>([^<]+)</loc>", open(f, encoding="utf-8").read())
     except FileNotFoundError: return []
-SM = set(locs("sitemap.xml") + locs("en/sitemap.xml"))
+def all_locs(f="sitemap.xml", out=None, depth=0):
+    """2026-12-17부터 sitemap.xml은 인덱스다. 하위 사이트맵(sitemap-ko.xml, en/sitemap.xml)의 주소를 펼친다."""
+    out = set() if out is None else out
+    try: text = open(f, encoding="utf-8").read()
+    except FileNotFoundError: return out
+    found = re.findall(r"<loc>([^<]+)</loc>", text)
+    if "<sitemapindex" in text:
+        for loc in found:
+            child = loc[len(BASE):] if loc.startswith(BASE) else None
+            if child and depth < 3: all_locs(child, out, depth + 1)
+    else:
+        out.update(found)
+    return out
+SM = all_locs()
 if os.environ.get("ALL") == "true":
     urls = sorted(SM)
 else:
@@ -16,7 +29,7 @@ else:
     for f in files:
         if f == "index.html": urls.add(BASE)
         elif f.endswith("/index.html"): urls.add(BASE + f[:-len("index.html")])
-        elif f in ("sitemap.xml", "en/sitemap.xml"): pass
+        elif f.endswith("sitemap.xml"): pass
     urls = sorted(u for u in urls if u in SM)
 print(len(urls), "개 주소")
 if not urls: sys.exit(0)
