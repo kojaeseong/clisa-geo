@@ -228,6 +228,8 @@ function srLand(paneId, vs, from){
 }
 function srOpen(){
   if (!SR.LD && !SR.ldw) { SR.ldw = 1; fetch("/data/search_leaders.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : Promise.reject()).then(j => { SR.LD = j; SR.idx = null; if (!$("#srch").hidden) { srBuild(); srRender(); } }).catch(() => { SR.ldw = 0; }); }
+  /* v4.126: 사안 전문·특집·세계 질서는 화면을 열 때 받는다. 검색은 모든 탭을 찾아야 하므로, 아직 받지 않은 것이 있으면 받아 두고 색인을 다시 만든다 */
+  if (!PART_OK.deep || !PART_OK.tabs || !PART_OK.ideas) loadParts(["deep", "tabs", "ideas"]).then(() => { if (!$("#srch").hidden) { srBuild(); srRender(); } });
   if (!SR.idx) srBuild(); $("#srch").hidden = false; const i = $("#srchq"); i.focus(); i.select(); srRender(); }
 function srClose(){ srLogFlush(); $("#srch").hidden = true; $("#srchopen").focus({preventScroll:true}); }
 function srGo(i){
@@ -1506,6 +1508,7 @@ function renderDetail(){
   const el = $("#pane-detail");
   const back = '<button type="button" class="chip back" data-navback="1" data-prev="' + esc(S.prevTab || "overview") + '">← 이전 화면</button>';
   if (S.selFp) {
+    if (!PART_OK.deep || !PART_OK.ideas) loadParts(["deep", "ideas"]);  /* 같은 화면을 자료가 온 뒤 다시 그린다 */
     const fp = D.flashpoints.find(f => f.id === S.selFp);
     const fcs = D.forecasts.filter(f => f.fp === fp.id);
     el.innerHTML =
@@ -1531,7 +1534,7 @@ function renderDetail(){
   }
   const cn = D.countries[S.sel];
   if (cn && cn.pg && !cn._f) loadCountry(cn.iso || S.sel);  /* 나라 상세는 그 나라 파일로 */
-  if (cn && !cn._f) loadParts(["deep", "ideas"]);  /* 의지 지표·국내 여론은 사안 자료를 쓴다(늦게 오면 이 화면을 다시 그린다) */
+  if (cn && !cn._f) loadParts(["deep"]);  /* 의지 지표·국내 여론은 사안 자료를 쓴다(늦게 오면 이 화면을 다시 그린다) */
   const c = D.countries[S.sel], m = c.mil || {}, e = c.econ || {}, p = c.pol || {};
   const fps = D.flashpoints.filter(f => f.countries.includes(c.iso));
   const fcs = D.forecasts.filter(f => f.countries.includes(c.iso));

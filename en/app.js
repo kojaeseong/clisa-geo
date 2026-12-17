@@ -256,6 +256,8 @@ function srLand(paneId, vs, from){
 }
 function srOpen(){
   if (!SR.LD && !SR.ldw) { SR.ldw = 1; fetch("/en/data/search_leaders.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : Promise.reject()).then(j => { SR.LD = j; SR.idx = null; if (!$("#srch").hidden) { srBuild(); srRender(); } }).catch(() => { SR.ldw = 0; }); }
+  /* parts are fetched per screen; search must cover every tab, so fetch the rest and rebuild the index */
+  if (!PART_OK.deep || !PART_OK.tabs || !PART_OK.ideas) loadParts(["deep", "tabs", "ideas"]).then(() => { if (!$("#srch").hidden) { srBuild(); srRender(); } });
   if (!SR.idx) srBuild(); $("#srch").hidden = false; const i = $("#srchq"); i.focus(); i.select(); srRender(); }
 function srClose(){ srLogFlush(); $("#srch").hidden = true; $("#srchopen").focus({preventScroll:true}); }
 function srGo(i){
@@ -1530,6 +1532,7 @@ function renderDetail(){
   const el = $("#pane-detail");
   const back = '<button type="button" class="chip back" data-navback="1" data-prev="' + esc(S.prevTab || "overview") + "\">← Back</button>";
   if (S.selFp) {
+    if (!PART_OK.deep || !PART_OK.ideas) loadParts(["deep", "ideas"]);  /* the pane is redrawn when they arrive */
     const fp = D.flashpoints.find(f => f.id === S.selFp);
     const fcs = D.forecasts.filter(f => f.fp === fp.id);
     el.innerHTML =
@@ -1555,7 +1558,7 @@ function renderDetail(){
   }
   const cn = D.countries[S.sel];
   if (cn && cn.pg && !cn._f) loadCountry(cn.iso || S.sel);
-  if (cn && !cn._f) loadParts(["deep", "ideas"]);
+  if (cn && !cn._f) loadParts(["deep"]);
   const c = D.countries[S.sel], m = c.mil || {}, e = c.econ || {}, p = c.pol || {};
   const fps = D.flashpoints.filter(f => f.countries.includes(c.iso));
   const fcs = D.forecasts.filter(f => f.countries.includes(c.iso));
