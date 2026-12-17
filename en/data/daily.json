@@ -1,6 +1,186 @@
 {
  "issues": [
   {
+   "date": "2026-12-17",
+   "items": [
+    {
+     "case": "ukraine",
+     "h": "U.S., Russian, and Ukrainian officials meet at border as swap brings 1,002 Ukrainians home",
+     "fact": "President Volodymyr Zelensky said 502 prisoners of war returned on December 16, the second day of the exchange, bringing the two-day total to 1,002; Russia’s Defense Ministry confirmed the return of 502 Russians. The same day, U.S. envoys Steve Witkoff and Jared Kushner met officials from both sides at the Belarus-Ukraine border. David Arakhamia, who leads the Servant of the People faction in parliament, said the sides discussed further humanitarian steps.",
+     "fc": [
+      {
+       "id": "f01",
+       "e": "none"
+      },
+      {
+       "id": "f28",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "ukraine",
+       "L",
+       "미국의 3자 회담 중재"
+      ]
+     ],
+     "src": [
+      "https://kyivindependent.com/ukraine-brings-home-502-pows-on-2nd-day-of-largest-prisoner-exchange-of-russias-war/",
+      "https://kyivindependent.com/ukrainian-russian-us-officials-hold-talks-on-belarusian-border-amid-pow-exchange/"
+     ],
+     "loc": {
+      "isos": [
+       "UKR",
+       "RUS",
+       "USA",
+       "BLR"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "EU leaders put off new Ukraine funding, hope to open remaining accession talks by year’s end",
+     "fact": "In their conclusions from a December 16 summit in Brussels, EU leaders welcomed disbursements from the €90 billion loan for Ukraine but did not settle on new funding, saying they would return to the issue at their next meeting. They said they look forward to opening the remaining accession negotiation clusters for Ukraine and Moldova by the end of the year.",
+     "fc": [
+      {
+       "id": "f73",
+       "e": "down"
+      }
+     ],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [],
+     "src": [
+      "https://data.consilium.europa.eu/doc/document/ST-20-2026-INIT/en/pdf",
+      "https://kyivindependent.com/european-leaders-agree-to-open-ukraines-final-accession-clusters-by-end-of-year-eu-council-says/"
+     ],
+     "loc": {
+      "lat": 50.84,
+      "lon": 4.38,
+      "place": "Brussels (Belgium)",
+      "isos": [
+       "UKR"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "EU and India sign free trade agreement 19 years after talks began",
+     "fact": "The European Union and India signed a free trade agreement on December 16 at a leaders’ meeting in Brussels attended by Indian Prime Minister Narendra Modi, capping negotiations first launched in 2007. By trade value, the deal liberalizes about 96 percent of EU exports to India and about 99 percent of Indian exports to the EU, counting partial liberalization. It will take effect once ratified.",
+     "fc": [],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://www.aninews.in/news/world/europe/india-eu-sign-landmark-fta-in-presence-of-pm-modi-eu-leaders-costa-von-der-leyen20261216204729/",
+      "https://eualive.net/shortened-eu-summit-comforts-zelenskyy-after-g20-snub/",
+      "https://www.businesstoday.in/world/story/brussels-greenlights-historic-eu-india-trade-pact-sets-december-16-signing-ceremony-572249-2026-12-10"
+     ],
+     "loc": {
+      "lat": 50.84,
+      "lon": 4.38,
+      "place": "Brussels (Belgium)",
+      "isos": [
+       "IND"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "Tanker sinks after attack in the Gulf of Aden off Djibouti; four crew missing",
+     "fact": "The U.K. Maritime Trade Operations agency (UKMTO) said a tanker sank on December 16 after being struck by an unidentified projectile in the Gulf of Aden, 33 nautical miles northeast of Djibouti. Maritime security firm Vanguard Tech said four of the 23 crew members were missing, Al Jazeera reported. No group has claimed the attack, and it is not clear who carried it out.",
+     "fc": [
+      {
+       "id": "f75",
+       "e": "up"
+      }
+     ],
+     "fp": [
+      "red-sea-bab-el-mandeb"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/16/oil-tanker-sunk-four-crew-missing-after-attack-off-djibouti"
+     ],
+     "loc": {
+      "lat": 11.95,
+      "lon": 43.55,
+      "place": "Gulf of Aden (northeast of Djibouti)",
+      "isos": [
+       "YEM"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "Israeli shell hits UN peacekeeping post in southern Syria, killing Nepali troops",
+     "fact": "UN Secretary-General António Guterres said on December 16 that Israeli fire struck a UN Disengagement Observer Force (UNDOF) position in the Golan, killing two Nepali peacekeepers and wounding 12. Israel’s military said a shell had inadvertently hit the UN facility and promised an investigation; the UN Department of Peace Operations later said the death toll had risen to four.",
+     "fc": [],
+     "fp": [
+      "syria"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/16/israeli-strike-kills-four-un-peacekeepers-in-syria-what-we-know",
+      "https://peacekeeping.un.org/en/news/four-nepalese-peacekeepers-killed-after-israeli-military-strikes-un-position-in-the-golan"
+     ],
+     "loc": {
+      "lat": 33.41,
+      "lon": 35.86,
+      "place": "Near Mount Hermon (southern Syria)",
+      "isos": [
+       "ISR",
+       "SYR",
+       "NPL"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "Russian missile and drone strikes on Kharkiv during the day on December 16 killed at least three people and injured more than 20, Kharkiv regional governor Oleh Syniehubov said.",
+     "src": [
+      "https://www.ukrinform.net/rubric-ato/4195991-death-toll-from-russian-strikes-on-kharkiv-rises-to-three-25-injured.html",
+      "https://kyivindependent.com/russia-launches-daytime-missile-drone-attacks-on-kharkiv-killing-at-least-2-injuring-over-20/"
+     ],
+     "case": "ukraine",
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "ukraine",
+       "R",
+       "러시아의 공습 지속"
+      ]
+     ]
+    },
+    {
+     "t": "In annual defense policy bill talks, there is no path forward on language limiting the Iran war, Senate Majority Leader John Thune said on December 16. “At least at the moment, we don’t have a path forward,” he told Reuters.",
+     "src": [
+      "https://www.usnews.com/news/world/articles/2026-12-16/top-us-senate-republican-sees-no-path-for-iran-war-restrictions-in-funding-talks"
+     ],
+     "case": "iran",
+     "fp": [
+      "iran-war"
+     ],
+     "pull": []
+    },
+    {
+     "t": "France’s Court of Cassation on December 16 declined to refer a constitutional challenge from National Rally presidential candidate Marine Le Pen to the Constitutional Council, clearing the way for a March 4 hearing on her appeal of her conviction for misusing EU funds, ahead of the first round of the presidential election in April 2027.",
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/17/frances-top-court-rejects-marine-le-pens-graft-case-challenge"
+     ],
+     "case": null,
+     "fp": [],
+     "pull": []
+    }
+   ]
+  },
+  {
    "date": "2026-12-16",
    "items": [
     {
@@ -6262,156 +6442,6 @@
      ],
      "case": null,
      "fp": []
-    }
-   ]
-  },
-  {
-   "date": "2026-11-11",
-   "items": [
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "Rubio says strikes on Iran are unnecessary if economic pressure achieves the same goal; Iran's Rezaei denies talks",
-     "fact": "Secretary of State Marco Rubio, speaking in Paris on November 10 after a G7 foreign ministers' meeting, said there was no need to strike Iran: “We don't need to conduct military strikes if we're achieving the same objective through economic means and economic pressure.” The same day, Mohsen Rezaei, secretary of Iran's Supreme National Security Council, called reports of talks with Washington “complete lies” in a broadcast interview and said the Strait of Hormuz would stay closed until all seven of Iran's conditions were met, according to Anadolu.",
-     "fc": [
-      {
-       "id": "f04",
-       "e": "down"
-      },
-      {
-       "id": "f03",
-       "e": "none"
-      },
-      {
-       "id": "f38",
-       "e": "none"
-      },
-      {
-       "id": "f70",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://english.aawsat.com/world/5339816-rubio-says-no-need-major-combat-operations-against-iran-given-us-economic-campaign",
-      "https://www.middleeastmonitor.com/20261110-iran-denies-ongoing-talks-with-us-planned-meeting-in-qatar/"
-     ],
-     "loc": {
-      "lat": 48.86,
-      "lon": 2.35,
-      "place": "Paris (France)",
-      "isos": [
-       "USA",
-       "IRN",
-       "FRA"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "h": "U.S.-brokered Russia-Ukraine talks in Abu Dhabi run about four hours on day one; Rubio says they appear to have been “very productive”",
-     "fact": "Russian and Ukrainian delegations met for about four hours in Abu Dhabi on November 10 in talks mediated by the United States, with a second day set for November 11, the AP reported. Ukrainian President Volodymyr Zelensky called the session constructive and quite substantive and said it covered prisoner exchanges, the return of detained civilians and of children deported from Ukraine, and security guarantees.",
-     "fc": [
-      {
-       "id": "f01",
-       "e": "none"
-      },
-      {
-       "id": "f28",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.pbs.org/newshour/world/russia-and-ukraine-hold-nearly-4-hours-of-u-s-mediated-talks-in-abu-dhabi",
-      "https://www.npr.org/2026/11/10/g-s1-152773/russia-ukraine-war-talks"
-     ],
-     "loc": {
-      "lat": 24.45,
-      "lon": 54.38,
-      "place": "Abu Dhabi (United Arab Emirates)",
-      "isos": [
-       "USA",
-       "RUS",
-       "UKR",
-       "ARE"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "Tanker struck northeast of Lima, Oman; ship attacks around Hormuz hit a wartime monthly high of 37 in October",
-     "fact": "The United Kingdom Maritime Trade Operations center (UKMTO) said a tanker was struck by an unidentified projectile in waters northeast of Lima, Oman, on November 10 but did not say who was responsible. Reuters reported that, according to the Washington Institute for Near East Policy, 37 ships were attacked in and around the Strait of Hormuz in October, the most in any month since the war began, and that 10 more attacks had been recorded so far in November.",
-     "fc": [],
-     "src": [
-      "https://boereport.com/2026/11/10/tankers-continue-to-burn-in-the-middle-east-despite-hopes-for-de-escalation/",
-      "https://www.aa.com.tr/en/middle-east/tanker-struck-by-unidentified-projectile-off-oman-uk-maritime-agency/4119386",
-      "https://www.adomonline.com/oil-rises-from-two-month-low-as-hormuz-shipping-attacks-offset-iran-truce-hopes/"
-     ],
-     "loc": {
-      "lat": 25.95,
-      "lon": 56.42,
-      "place": "Waters northeast of Lima (Oman)",
-      "isos": [
-       "OMN"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "fp": [],
-     "h": "Indonesian Vice President Gibran offers his resignation to Prabowo",
-     "fact": "State Secretary Prasetyo Hadi said on November 10 that Vice President Gibran Rakabuming Raka had offered his resignation during a meeting of more than two hours with President Prabowo Subianto. It was not disclosed whether Prabowo had accepted it. Gibran has been under pressure since a court found that his educational documents did not meet the eligibility requirements to run in the election.",
-     "fc": [],
-     "src": [
-      "https://www.kpbs.org/news/international/2026/11/10/indonesias-vp-offers-resignation-as-questions-mount-over-his-eligibility"
-     ],
-     "loc": {
-      "lat": -6.17,
-      "lon": 106.83,
-      "place": "Jakarta (Indonesia)",
-      "isos": [
-       "IDN"
-      ]
-     }
-    }
-   ],
-   "more": [
-    {
-     "t": "Russia launched 163 drones and one Kh-59/69 guided missile at Ukraine between 6 p.m. on November 10 and 8 a.m. on November 11, local time, Ukraine's air force said, adding that 144 drones were shot down or suppressed and 17 locations were hit.",
-     "src": [
-      "https://www.ukrinform.net/rubric-ato/4183607-air-defense-neutralizes-14-banderol-missiles-130-russian-drones-overnight.html"
-     ],
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ]
-    },
-    {
-     "t": "Russia's oil refining capacity has fallen by about 30 percent since late October because of renewed Ukrainian drone attacks, Reuters reported, citing industry sources.",
-     "src": [
-      "https://www.adomonline.com/oil-rises-from-two-month-low-as-hormuz-shipping-attacks-offset-iran-truce-hopes/"
-     ],
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ]
-    },
-    {
-     "t": "Qatar's Foreign Ministry said at a press briefing in Doha on November 10 that it was receiving positive responses from both Washington and Tehran on a diplomatic solution and that negotiations were making progress, though it could not assess how close a deal was.",
-     "src": [
-      "https://www.turkiyetoday.com/region/qatar-sees-progress-in-us-iran-talks-cites-positive-signals-from-both-sides-3232133"
-     ],
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ]
     }
    ]
   }
