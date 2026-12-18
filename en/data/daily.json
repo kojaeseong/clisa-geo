@@ -1,6 +1,170 @@
 {
  "issues": [
   {
+   "date": "2026-12-18",
+   "items": [
+    {
+     "case": "iran",
+     "h": "At least eight tankers hit in Gulf waters in a day as maritime sources blame Iran",
+     "fact": "Maritime security sources told Reuters on December 17 that Iran had struck at least eight tankers over the previous 24 hours, including near the Iraqi port of Basra and off Fujairah in the United Arab Emirates; Iran did not respond. The Revolutionary Guards’ navy declared a new phase in its management of shipping through the Strait of Hormuz on December 16. February Brent crude futures settled up 4 percent at $89.66 a barrel on December 17.",
+     "fc": [
+      {
+       "id": "f13",
+       "e": "down"
+      },
+      {
+       "id": "f03",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [
+      [
+       "iran",
+       "R",
+       "이란의 호르무즈 카드"
+      ]
+     ],
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war",
+      "https://www.brecorder.com/news/40454011/iran-says-oil-tankers-on-fire-in-hormuz-announces-new-phase-of-management",
+      "https://www.nationthailand.com/news/world/40074764"
+     ],
+     "loc": {
+      "isos": [
+       "IRN",
+       "IRQ",
+       "ARE",
+       "SAU"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "ECB and Bank of Japan raise rates on consecutive days",
+     "fact": "The European Central Bank raised its three key interest rates by 25 basis points each on December 17, taking the deposit rate to 2.75 percent, and said the energy shock that started in March had proved more persistent over recent months. The Bank of Japan followed on December 18, voting 7–2 to lift its short-term policy rate to around 1.5 percent, a level last seen in April 1995, Jiji Press reported.",
+     "fc": [],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+      "https://www.nippon.com/en/articles/-/59168"
+     ],
+     "loc": {
+      "isos": [
+       "EUR",
+       "JPN"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "EU adopts 22nd Russia sanctions package, extends economic sanctions’ renewal period to 36 months",
+     "fact": "EU member states adopted a 22nd package of sanctions against Russia on December 17, adding 82 individuals and 81 entities to the list and adding 74 shadow-fleet vessels. It also extended the duration of all economic sanctions from 12 to 36 months, the European Commission said.",
+     "fc": [],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [],
+     "src": [
+      "https://finance.ec.europa.eu/news/eu-adopts-22nd-package-sanctions-against-russia-2026-12-17_en",
+      "https://english.news.cn/20261217/540afc0f245a452fb4d7946f4a302e8b/c.html"
+     ],
+     "loc": {
+      "lat": 50.84,
+      "lon": 4.38,
+      "place": "Brussels (Belgium)",
+      "isos": [
+       "EUR",
+       "RUS"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "Kremlin reverses itself within hours on excluding Black Sea from holiday truce",
+     "fact": "Kremlin spokesman Dmitry Peskov said on December 17 that the Christmas and New Year truce Russia had proposed would not cover the Black Sea, then said hours later that it would, provided Ukraine carried out no attacks there, the Kyiv Independent reported. In an interview released the same day, President Volodymyr Zelensky said negotiations could not be put off until April.",
+     "fc": [
+      {
+       "id": "f01",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "rus-ukr",
+      "black-sea"
+     ],
+     "pull": [],
+     "src": [
+      "https://kyivindependent.com/ukraine-war-latest-ukraine-disrupts-production-of-250-russian-iskander-missiles-all-planned-yars-missiles-general-staff-says/",
+      "https://kyivindependent.com/black-sea-excluded-from-proposed-christmas-new-year-ceasefire-kremlin-claims/",
+      "https://kyivindependent.com/russia-wants-to-keep-the-war-going-peace-talks-should-not-be-put-off-until-april-zelensky-says/"
+     ],
+     "loc": {
+      "isos": [
+       "RUS",
+       "UKR"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "Philippine Senate convicts Vice President Sara Duterte, removing her and barring her from public office",
+     "fact": "The Philippine Senate, sitting as an impeachment court, voted 15–4 with one abstention on December 17 to convict Vice President Sara Duterte on the charges in Article II of the articles of impeachment, including amassing unexplained wealth, and ordered her removed and barred from public office. Duterte had announced a 2028 presidential bid, AP reported.",
+     "fc": [],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://www.pna.gov.ph/article/senate-court-convicts-vp-sara-bars-her-from-public-office",
+      "https://www.pbs.org/newshour/world/philippine-senators-remove-vice-president-sara-duterte-from-office-over-unexplained-wealth"
+     ],
+     "loc": {
+      "isos": [
+       "PHL"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "Ukraine’s General Staff said its drones struck the Ryazan oil refinery in Russia early on December 17 (local time), damaging two primary crude distillation units; Ryazan Governor Pavel Malkov said homes were damaged and five people were injured.",
+     "src": [
+      "https://kyivindependent.com/ukraine-war-latest-ukraine-disrupts-production-of-250-russian-iskander-missiles-all-planned-yars-missiles-general-staff-says/"
+     ],
+     "case": "ukraine",
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "ukraine",
+       "L",
+       "우크라이나의 후방 타격"
+      ]
+     ]
+    },
+    {
+     "t": "Russian attacks across Ukraine killed 12 people, including a child, and injured at least 73 over the day to December 17, the Kyiv Independent reported.",
+     "src": [
+      "https://kyivindependent.com/ukraine-war-latest-ukraine-disrupts-production-of-250-russian-iskander-missiles-all-planned-yars-missiles-general-staff-says/"
+     ],
+     "case": "ukraine",
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "ukraine",
+       "R",
+       "러시아의 공습 지속"
+      ]
+     ]
+    }
+   ]
+  },
+  {
    "date": "2026-12-17",
    "items": [
     {
@@ -6223,225 +6387,6 @@
      "fp": [
       "rus-ukr"
      ]
-    }
-   ]
-  },
-  {
-   "date": "2026-11-12",
-   "items": [
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "h": "U.S.-brokered Abu Dhabi talks yield a deal in principle on a prisoner swap, no breakthrough",
-     "fact": "Two days of U.S.-brokered talks in Abu Dhabi ended November 11 with Ukraine's chief negotiator, foreign intelligence chief Rustem Umerov, and Russian presidential aide Vladimir Medinsky saying the sides had agreed in principle on a large-scale prisoner exchange. There was no major progress toward ending the war, and U.S. special envoy Steve Witkoff and Jared Kushner (President Donald Trump's son-in-law) are set to meet President Vladimir Putin in Moscow on November 12.",
-     "fc": [
-      {
-       "id": "f01",
-       "e": "down"
-      },
-      {
-       "id": "f28",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://kyivindependent.com/ukraine-war-latest-large-scale-prisoner-exchange-agreed-as-2nd-day-of-abu-dhabi-talks-concludes-umerov-says/",
-      "https://en.interfax.com.ua/news/general/1235062.html",
-      "https://www.wkrg.com/news/ap-russia-and-ukraine-hold-a-second-day-of-us-brokered-talks-in-abu-dhabi/amp/"
-     ],
-     "loc": {
-      "lat": 24.45,
-      "lon": 54.38,
-      "place": "Abu Dhabi (UAE)",
-      "isos": [
-       "RUS",
-       "UKR",
-       "USA",
-       "ARE"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "Ghalibaf says Iran and Oman set the rules in Hormuz; Vance reported to weigh meeting Rezaei",
-     "fact": "Iranian parliament speaker Mohammad Bagher Ghalibaf told Al Jazeera in an interview published November 11 that the Strait of Hormuz is “governed by the laws of the two littoral states that border it,” Iran and Oman, and repeated that the U.S. must lift its blockade and sanctions, among other conditions, before talks can begin. The same day, The Wall Street Journal reported that Vice President JD Vance was considering a face-to-face meeting with Mohsen Rezaei, secretary of Iran's Supreme National Security Council, and that the discussions were preliminary.",
-     "fc": [
-      {
-       "id": "f03",
-       "e": "down"
-      },
-      {
-       "id": "f38",
-       "e": "none"
-      },
-      {
-       "id": "f70",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/11/strait-of-hormuz-will-never-return-to-pre-war-status-ghalibaf",
-      "https://www.israelhayom.com/2026/11/11/report-vance-considers-face-to-face-meeting-with-irans-national-security-chief/"
-     ],
-     "loc": {
-      "isos": [
-       "IRN",
-       "USA",
-       "OMN"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "Trump says he wants “a total victory, not a 93 percent victory” in Iran, says ending the war is “just a question of when”",
-     "fact": "Speaking at Arlington National Cemetery on Veterans Day, November 11, President Donald Trump said of the Iran war, “We won,” and that it was “just a question of when we want to end it.” He added: “We want to make sure we have a total victory, not a 93 percent victory.”",
-     "fc": [
-      {
-       "id": "f04",
-       "e": "up"
-      },
-      {
-       "id": "f03",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "http://www.jpost.com/american-politics/article-914616",
-      "https://www.middleeasteye.net/live-blog/live-blog-update/trump-vows-total-victory-against-iran"
-     ],
-     "loc": {
-      "lat": 38.88,
-      "lon": -77.07,
-      "place": "Arlington National Cemetery (U.S.)",
-      "isos": [
-       "USA",
-       "IRN"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "Eisenkot urges Netanyahu in a letter to hold off on “dangerous moves” until a new government is in place",
-     "fact": "Gadi Eisenkot, who has been tasked with forming Israel's next government, wrote to caretaker Prime Minister Benjamin Netanyahu on November 11 urging him to refrain from dangerous moves that can wait until a new government is sworn in. Gulf News, citing Israeli media, reported that Netanyahu had pushed for action against Iran despite objections from IDF Chief of Staff Eyal Zamir, a claim that has not been confirmed.",
-     "fc": [
-      {
-       "id": "f04",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://gulfnews.com/world/mena/us-israel-iran-war-tehran-threatens-american-bases-from-middle-east-to-europe-houthi-missile-debris-lands-in-makkah-eisenkot-cautions-netanyahu-1.500744472"
-     ],
-     "loc": {
-      "isos": [
-       "ISR",
-       "IRN"
-      ]
-     }
-    },
-    {
-     "case": "taiwan",
-     "fp": [
-      "taiwan-strait"
-     ],
-     "h": "Taiwan's defense minister says China ran “area denial drills” in the western Pacific with the Liaoning carrier group",
-     "fact": "Taiwanese Defense Minister Wellington Koo told reporters at the Legislative Yuan in Taipei on November 10 that China “has indeed conducted area denial drills in the Western Pacific” with the Liaoning carrier group and other formations, Reuters reported. National Security Council Secretary-General Joseph Wu had said that as of November 3 more than 100 Chinese navy and coast guard vessels were deployed across the western Pacific. China has not formally announced the drills.",
-     "fc": [
-      {
-       "id": "f07",
-       "e": "none"
-      },
-      {
-       "id": "f24",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.taipeitimes.com/News/front/archives/2026/11/10/2003867493",
-      "https://www.taiwannews.com.tw/en/news/6471672"
-     ],
-     "loc": {
-      "lat": 25.04,
-      "lon": 121.56,
-      "place": "Taipei (Taiwan)",
-      "isos": [
-       "TWN",
-       "CHN"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "fp": [],
-     "h": "Indonesian Vice President Gibran hands his resignation to the MPR a day after House factions moved to impeach him",
-     "fact": "Indonesian Vice President Gibran Rakabuming Raka delivered his resignation to leaders of the People's Consultative Assembly (MPR) at the parliament complex in Jakarta on the morning of November 12, local time, Antara reported. A day earlier, every faction in the House of Representatives had submitted a motion invoking the House's right to express an opinion, the first step toward impeachment.",
-     "fc": [],
-     "src": [
-      "https://en.antaranews.com/news/441971/gibran-conveys-vp-resignation-letter-to-mpr-leaders",
-      "https://en.antaranews.com/news/441795/all-house-factions-submit-proposal-to-impeach-vp-gibran"
-     ],
-     "loc": {
-      "lat": -6.21,
-      "lon": 106.8,
-      "place": "Jakarta (Indonesia)",
-      "isos": [
-       "IDN"
-      ]
-     }
-    }
-   ],
-   "more": [
-    {
-     "t": "Russia struck Kyiv with ballistic missiles shortly after 1 a.m. local time on November 12, hours after the Abu Dhabi talks ended, according to the Kyiv Post.",
-     "src": [
-      "https://kyivindependent.com/russia-attacks-kyiv-with-ballistic-missiles-hours-after-peace-talks-end/",
-      "https://www.kyivpost.com/post/89855"
-     ],
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ]
-    },
-    {
-     "t": "The Saudi-led coalition said November 11 that it intercepted five missiles and two drones fired by the Houthis toward Riyadh and the kingdom's western and southern regions. Saudi civil defense said debris from ballistic missiles fell on the village of Sabuhah in the Mecca region, Gulf News reported.",
-     "src": [
-      "https://english.news.cn/20261112/437f12a56b8e40b58459a23a66e872c4/c.html",
-      "https://gulfnews.com/world/mena/us-israel-iran-war-tehran-threatens-american-bases-from-middle-east-to-europe-houthi-missile-debris-lands-in-makkah-eisenkot-cautions-netanyahu-1.500744472"
-     ],
-     "case": "iran",
-     "fp": [
-      "red-sea-bab-el-mandeb",
-      "iran-war"
-     ]
-    },
-    {
-     "t": "Al Jazeera reported November 11 that Iran's Islamic Revolutionary Guard Corps claimed three tankers caught fire after hitting mines on an “unauthorized route” in the eastern Strait of Hormuz; the claim could not be independently verified.",
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/11/iran-denies-talks-with-us-says-hormuz-will-stay-shut-until-demands-are-met"
-     ],
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ]
-    },
-    {
-     "t": "The leaders' segment of the UN climate conference, COP31, opened a two-day run in Antalya, Turkey, on November 11, with more than 70 world leaders and senior officials scheduled to speak, AP reported.",
-     "src": [
-      "https://www.koreatimes.co.kr/world/20261112/world-leaders-urge-stronger-and-faster-action-at-un-climate-talks-over-inadequate-response"
-     ],
-     "case": null,
-     "fp": []
     }
    ]
   }
