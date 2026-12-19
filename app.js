@@ -1489,7 +1489,7 @@ function worldSecHtml(){
   return '<section class="sec"><h3>주간 정세 요약 ' + ttsBtn("digest") + '</h3><p class="meta" style="margin:-2px 0 8px">매주 갱신 · <a class="dgo" href="/digest/" style="display:inline-block;margin-left:2px;padding:2px 10px;border:1px solid var(--accent);border-radius:4px;text-decoration:none;font-weight:600">주간 정세 요약 전체 보기 →</a></p>' + dgvHtml() + '<div class="digest">' + D.digest.map((g, gi) => '<article><div class="h">' + ((g.ids || []).length ? '<button type="button" class="bh" data-dg="' + gi + '" title="지구본에서 위치 보기">' + esc(g.t) + PIN + "</button>" : esc(g.t)) + "</div><p>" + esc(g.d) + '</p><div class="chips">' + g.ids.map(chip).join("") + "</div></article>").join("") + "</div></section>" +
     ((!PUB() && D.discuss && D.discuss.threads.length) ? '<section class="sec"><h3>진행 중인 논의</h3>' + D.discuss.threads.map(t => '<button type="button" class="row-btn" data-go="discuss"><span class="nm">' + esc(t.title) + '</span><span class="meta">' + esc(t.opened) + " 개설 · " + esc(t.status) + "</span></button>").join("") + "</section>" : "") +
     '<section class="sec"><h3>분쟁지 · 심각도 순</h3><ul class="list">' + fps.map(fp =>
-      '<li><button type="button" class="row-btn" data-fp="' + esc(fp.id) + '"><span class="fp-head"><span class="nm">' + esc(fp.name_ko) + "</span>" + pips(fp.severity) + '</span><span class="meta"><span class="mono">' + esc(fp.last_major_event?.date || "") + "</span> " + esc(fp.last_major_event?.text || "") + "</span>" + (fp.why ? '<span class="meta fp-why"><b>왜 중요한가</b> · ' + esc(fp.why) + "</span>" : "") + "</button></li>").join("") + "</ul></section>";
+      '<li><button type="button" class="row-btn" data-fp="' + esc(fp.id) + '"><span class="fp-head"><span class="nm">' + esc(fp.name_ko) + "</span>" + pips(fp.severity) + '</span><span class="meta"><span class="mono">' + esc(fp.last_major_event?.date || "") + "</span> " + esc(fp.last_major_event?.text || "") + (fp.asof_label ? " (" + esc(fp.asof_label) + ")" : "") + "</span>" + (fp.why ? '<span class="meta fp-why"><b>왜 중요한가</b> · ' + esc(fp.why) + "</span>" : "") + "</button></li>").join("") + "</ul></section>";
 }
 function renderOverview(){
   if (!D) return;
@@ -1517,7 +1517,7 @@ function renderDetail(){
     const fcs = D.forecasts.filter(f => f.fp === fp.id);
     el.innerHTML =
       back + '<div class="sec"><p class="eyebrow">분쟁지</p><h2 style="margin-top:4px">' + esc(fp.name_ko) + '</h2><p class="meta" style="margin-top:6px">' + pips(fp.severity) + " 심각도 " + fp.severity + '/5 · <span class="mono">' + fp.lat.toFixed(2) + "°, " + fp.lon.toFixed(2) + "°</span></p></div>" +
-      '<p class="lead">' + esc(fp.status_ko) + "</p>" + (fp.why ? '<p class="fp-why-d"><b>왜 중요한가</b> · ' + esc(fp.why) + "</p>" : "") +
+      (fp.asof_label ? '<p class="meta" style="margin:0 0 4px">' + esc(fp.asof_label) + "</p>" : "") + '<p class="lead">' + esc(fp.status_ko) + "</p>" + (fp.why ? '<p class="fp-why-d"><b>왜 중요한가</b> · ' + esc(fp.why) + "</p>" : "") +
       (fp.last_major_event ? '<section class="sec"><h3>최근 주요 사건</h3><ul class="tl"><li><span class="d">' + esc(fp.last_major_event.date) + "</span><span>" + esc(fp.last_major_event.text) + "</span></li></ul></section>" : "") +
       '<section class="sec"><h3>관련국</h3><div class="chips" style="margin:0">' + fp.countries.map(chip).join("") + "</div></section>" +
       (fcs.length ? '<section class="sec"><h3>관련 전망</h3><ul class="list">' + fcs.map(f => forecastRow(f, true)).join("") + "</ul></section>" : "") +
