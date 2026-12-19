@@ -1,6 +1,239 @@
 {
  "issues": [
   {
+   "date": "2026-12-19",
+   "items": [
+    {
+     "case": "korea",
+     "h": "Trump tells Lee at Mar-a-Lago that U.S. troops would have to leave Korea without a trade deal",
+     "fact": "At talks with President Lee Jae-myung at Mar-a-Lago in Florida on December 18 (the morning of December 19 in Korea), President Donald Trump cited a $90 billion U.S. trade deficit with South Korea and said that if the two sides could not reach a deal on trade and military costs, U.S. troops would have to leave. Lee said Seoul would raise defense spending to 3.5 percent of GDP over the long term and take responsibility for its own defense, and a senior official in the presidential office cautioned against over-interpreting Trump’s comments, the Herald Business reported.",
+     "fc": [
+      {
+       "id": "f56",
+       "e": "up"
+      },
+      {
+       "id": "f77",
+       "e": "none"
+      },
+      {
+       "id": "f05",
+       "e": "down"
+      },
+      {
+       "id": "f22",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "korea"
+     ],
+     "pull": [
+      [
+       "korea",
+       "R",
+       "미국의 '해결에서 관리로'"
+      ]
+     ],
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/19/trump-threatens-to-pull-us-troops-from-south-korea-over-trade-deficit",
+      "https://biz.heraldcorp.com/article/10974724",
+      "https://www.dt.co.kr/article/12101390"
+     ],
+     "loc": {
+      "lat": 26.68,
+      "lon": -80.04,
+      "place": "Mar-a-Lago (Palm Beach, Florida, U.S.)",
+      "isos": [
+       "USA",
+       "KOR"
+      ]
+     }
+    },
+    {
+     "case": "poland",
+     "h": "Drones hit three merchant ships off Romania’s Sulina, setting a tanker on fire",
+     "fact": "Romanian authorities said drones struck three merchant ships in the Black Sea off Sulina, at the mouth of the Danube, on December 18, setting the Panama-flagged tanker Oris Sofi on fire; the Kyiv Independent reported that the captain, first reported missing, had been rescued with injuries. Romania’s Foreign Ministry called the strikes “yet another irresponsible escalation” and said Russia’s war of aggression has direct consequences for Romania’s security, but did not say where the drones were launched from.",
+     "fc": [
+      {
+       "id": "f62",
+       "e": "up"
+      }
+     ],
+     "fp": [
+      "eastern-flank-airspace-romania-black-sea",
+      "black-sea"
+     ],
+     "pull": [
+      [
+       "poland",
+       "R",
+       "러시아의 문턱 아래 공격"
+      ]
+     ],
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/18/drones-hit-three-ships-off-romania-leaving-one-captain-missing",
+      "https://kyivindependent.com/drones-strike-3-ships-off-romanias-black-sea-coast/"
+     ],
+     "loc": {
+      "lat": 45.15,
+      "lon": 29.75,
+      "place": "Off Sulina (Romania)",
+      "isos": [
+       "ROU"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "UN Security Council fails to agree on next secretary-general, turns to an acting chief",
+     "fact": "Panama’s UN ambassador, Eloy Alfaro de Alba, said on December 18 that Security Council members could not agree on a successor to Secretary-General António Guterres before his term ends on December 31 and would appoint an interim chief, Reuters reported. Diplomats said Catherine Pollard, the under-secretary-general for management strategy, policy and compliance, had been put forward for the interim post; council members will meet again on December 21.",
+     "fc": [],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://www.usnews.com/news/world/articles/2026-12-18/un-to-pick-caretaker-chief-after-no-deal-on-secretary-general-diplomat-says",
+      "https://www.washingtonpost.com/world/2026/12/18/un-secretary-general-caretaker-guterres/5b23db2e-fb38-11f1-bec4-04625276562d_story.html"
+     ],
+     "loc": {
+      "lat": 40.75,
+      "lon": -73.97,
+      "place": "New York (UN headquarters)",
+      "isos": [
+       "USA"
+      ]
+     }
+    },
+    {
+     "case": "korea",
+     "h": "Japan revises security documents, to decide on nuclear-powered submarines by end of fiscal 2027",
+     "fact": "At an extraordinary cabinet meeting on December 18, Japan’s government revised its National Security Strategy, National Defense Strategy, and Defense Buildup Program, explicitly stating for the first time that it would study the possibility of introducing nuclear-powered submarines and setting the end of fiscal 2027 for a decision, Jiji Press reported. Xinhua reported that the three non-nuclear principles were retained but reworded from upholding to observing them, leaving room for future review.",
+     "fc": [
+      {
+       "id": "f19",
+       "e": "none"
+      }
+     ],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://www.nippon.com/en/articles/-/59200",
+      "https://english.news.cn/20261218/a731be2b9737434ba6a26a487482f117/c.html"
+     ],
+     "loc": {
+      "lat": 35.68,
+      "lon": 139.75,
+      "place": "Tokyo (Japan)",
+      "isos": [
+       "JPN"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "Zelensky says he proposed to Trump extending the holiday truce beyond January 8",
+     "fact": "In a voice message to reporters on December 18, President Volodymyr Zelensky said he had suggested to President Trump during a December 11 call that they try to extend the holiday truce beyond January 8, the Kyiv Independent reported. It was not confirmed whether Russia would accept an extension.",
+     "fc": [
+      {
+       "id": "f01",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [],
+     "src": [
+      "https://kyivindependent.com/ukraine-proposes-extending-holiday-ceasefires-with-russia-to-prevent-war-from-resuming-zelensky-says/"
+     ],
+     "loc": {
+      "isos": [
+       "UKR",
+       "USA",
+       "RUS"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "UN Security Council sets UNIFIL’s tasks during its withdrawal from Lebanon",
+     "fact": "The UN Security Council on December 18 adopted a French-drafted resolution 13–0, with Russia and China abstaining, under which the UN Interim Force in Lebanon (UNIFIL) will carry out limited tasks such as mine clearance and liaison between the Lebanese and Israeli militaries during their 2027 withdrawal. Lebanese Prime Minister Nawaf Salam welcomed it as helping to prevent a security vacuum but lamented that it did not include a permanent ceasefire.",
+     "fc": [],
+     "fp": [
+      "levant"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/18/lebanon-cautiously-welcomes-un-resolution-on-phased-peacekeeper-withdrawal"
+     ],
+     "loc": {
+      "isos": [
+       "LBN"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "Sergei Aksyonov, the Russian-installed head of Crimea, said traffic on the Crimean Bridge was suspended early on December 18 (the Kyiv Independent reported the bridge was hit again), and Russia’s Transport Ministry said rail traffic resumed at about 12:40 p.m. local time that day.",
+     "src": [
+      "https://kyivindependent.com/explosions-heard-near-crimean-bridge-as-ukraine-reportedly-targets-key-crossing-again/"
+     ],
+     "case": "ukraine",
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "ukraine",
+       "L",
+       "우크라이나의 후방 타격"
+      ]
+     ]
+    },
+    {
+     "t": "President Vladimir Putin raised the authorized strength of Russia’s armed forces to 2,443,830, including 1,552,700 service members, by a decree published on December 18, the fifth increase this year, the Kyiv Independent reported.",
+     "src": [
+      "https://kyivindependent.com/putin-increases-size-of-russian-army-for-5th-time-in-2026/"
+     ],
+     "case": "ukraine",
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": []
+    },
+    {
+     "t": "Iraqi Prime Minister Ali al-Zaidi visited Jurf al-Sakhar, the former stronghold of the Iran-backed armed group Kataib Hezbollah, on December 18 and said there was no place for armed groups; federal security forces were deployed there the same day, Al Jazeera reported.",
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/18/iraqi-pm-to-visit-former-kataib-hezbollah-stronghold-jurf-al-sakhar"
+     ],
+     "case": "iran",
+     "fp": [],
+     "pull": []
+    },
+    {
+     "t": "The UN Security Council unanimously adopted Resolution 2845 on December 18, extending the UN peacekeeping mission in the Democratic Republic of the Congo until December 20, 2027, and calling on Rwanda to withdraw its troops, Al Jazeera reported.",
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/19/un-extends-peacekeeping-mission-in-dr-congo-for-a-year"
+     ],
+     "case": null,
+     "fp": [
+      "eastern-drc-m23"
+     ],
+     "pull": []
+    },
+    {
+     "t": "The New York Times reported on December 18 that the State Department had formally notified Congress of about $6 billion in arms sales to Israel; Senator Jeanne Shaheen, the ranking Democrat on the Foreign Relations Committee, and other Democrats criticized the department for bypassing the customary informal congressional review. The State Department said it had consulted Congress fully, Al Jazeera reported.",
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/19/white-house-accused-of-bypassing-congress-in-6bn-arms-sale-to-israel"
+     ],
+     "case": null,
+     "fp": [],
+     "pull": []
+    }
+   ]
+  },
+  {
    "date": "2026-12-18",
    "items": [
     {
@@ -6215,177 +6448,6 @@
      "case": null,
      "fp": [
       "pak_afg"
-     ]
-    }
-   ]
-  },
-  {
-   "date": "2026-11-13",
-   "items": [
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "h": "Putin meets U.S. envoys; Kremlin says what could be a record prisoner swap is in the works",
-     "fact": "After Russian President Vladimir Putin met U.S. special envoy Steve Witkoff and Jared Kushner at the Kremlin on November 12, presidential aide Yuri Ushakov said the talks would continue and that the terms of what would likely be the largest prisoner exchange to date are being finalized. Witkoff said, “We’ve set a new meeting.”",
-     "fc": [
-      {
-       "id": "f01",
-       "e": "none"
-      },
-      {
-       "id": "f28",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "http://en.kremlin.ru/events/president/news/81252",
-      "https://www.ukrinform.net/rubric-polytics/4184078-witkoff-kushner-hope-europe-will-join-next-round-of-peace-talks-after-meeting-with-putin.html",
-      "https://www.themoscowtimes.com/2026/11/12/kremlin-says-putins-talks-with-us-envoys-were-useful-ukraine-peace-talks-to-continue-a94236"
-     ],
-     "loc": {
-      "lat": 55.75,
-      "lon": 37.62,
-      "place": "Moscow (Russia)",
-      "isos": [
-       "RUS",
-       "USA",
-       "UKR"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "h": "Zelensky says Starshield speed cap is back; SpaceX official says “this is false”",
-     "fact": "Ukrainian President Volodymyr Zelensky said on November 12 that the Starshield satellite terminals used by Ukraine’s military are being systematically capped at 161 km/h (100 mph), making Russian jet-powered drones far harder to intercept. A SpaceX official told the U.S. outlet TWZ, “This is false,” and “There has been no change.”",
-     "fc": [],
-     "src": [
-      "https://kyivindependent.com/starshield-speed-restrictions-return-hampering-efforts-to-intercept-russian-drones-zelensky-says/",
-      "https://www.ukrinform.net/rubric-polytics/4183889-zelensky-on-starshield-restrictions-some-in-us-treat-our-territory-as-though-it-were-not-ukrainian.html",
-      "https://www.twz.com/news-features/ukraine-says-starshield-disruptions-are-back-as-u-s-negotiators-meet-with-putin"
-     ],
-     "loc": {
-      "isos": [
-       "UKR",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "Trump says the U.S. doesn’t need an Iran deal; on force, “it’s possible I would do it right now”",
-     "fact": "President Donald Trump posted on social media on November 12 (U.S. time): “We don’t need a deal with Iran. Those days have long since passed.” The same day, asked by a Salem News Channel host what he would do if Iran threatened U.S. allies and ships, he said that if he saw things going the other way he would act, and “it’s possible I would do it right now.”",
-     "fc": [
-      {
-       "id": "f03",
-       "e": "down"
-      },
-      {
-       "id": "f38",
-       "e": "down"
-      },
-      {
-       "id": "f70",
-       "e": "down"
-      },
-      {
-       "id": "f04",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.visiontimes.com/2026/11/12/trump-says-us-no-longer-needs-iran-deal-as-talks-stall-fears-of-further-conflict-grow.html",
-      "https://www.aa.com.tr/en/us-israel-iran-war/trump-says-he-may-use-force-against-iran-right-now-if-us-allies-and-ships-are-threatened/4123516"
-     ],
-     "loc": {
-      "isos": [
-       "USA",
-       "IRN"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "CENTCOM dismisses report it advised Israel to prepare for renewed Iran operations",
-     "fact": "Israeli public broadcaster KAN, citing a U.S. official, reported that U.S. Central Command advised Israel to prepare for a possible resumption of military operations against Iran in the near future. In comments to Anadolu Agency published November 13, a CENTCOM official dismissed the account as “pure speculation” and said there had been no change to the U.S. force posture in the region.",
-     "fc": [
-      {
-       "id": "f04",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.aa.com.tr/en/us-israel-iran-war/centcom-calls-israeli-media-report-of-possible-iran-war-resumption-pure-speculation-/4123553"
-     ],
-     "loc": {
-      "isos": [
-       "USA",
-       "ISR",
-       "IRN"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "fp": [],
-     "h": "Kremlin points to first-ever three-way summit China is planning in Shenzhen",
-     "fact": "Presidential aide Yuri Ushakov said on November 12 that a meeting between Russian President Vladimir Putin and President Donald Trump is planned on the sidelines of the APEC summit in Shenzhen, and that he hopes the trilateral summit China is organizing there, the first of its kind, will help stabilize the international situation. The Kremlin did not name the three parties; Secretary of State Marco Rubio said on November 10 that a U.S.-China-Russia leaders’ meeting on the APEC sidelines “should be possible” (Reuters).",
-     "fc": [],
-     "src": [
-      "http://en.kremlin.ru/events/president/news/81252",
-      "https://www.businessday.co.za/world/2026-11-12-xi-and-trump-may-meet-putin-at-asia-pacific-summit-for-nuclear-talks/",
-      "https://theprint.in/world/chinas-foreign-minister-says-call-with-rubio-was-positive-and-constructive/3096473/"
-     ],
-     "loc": {
-      "lat": 22.54,
-      "lon": 114.06,
-      "place": "Shenzhen (China)",
-      "isos": [
-       "CHN",
-       "RUS",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "fp": [],
-     "h": "Nvidia’s Jensen Huang resigns as CEO; CFO Colette Kress named interim chief",
-     "fact": "Nvidia announced on November 12 (U.S. time) that Jensen Huang had resigned as president, CEO and board member, effective immediately, and that CFO Colette Kress will serve as interim CEO while keeping her current role. The company gave no reason, and the board has begun a search for a permanent CEO.",
-     "fc": [],
-     "src": [
-      "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm"
-     ],
-     "loc": {
-      "lat": 37.35,
-      "lon": -121.95,
-      "place": "Santa Clara (U.S.)",
-      "isos": [
-       "USA"
-      ]
-     }
-    }
-   ],
-   "more": [
-    {
-     "t": "The ninth European Political Community summit met in Dublin on November 12. Speaking there, Ukrainian President Volodymyr Zelensky said Ukraine is trying to get details on the Starshield limits from the American side, “but so far, we know very little” (Ukrinform).",
-     "src": [
-      "https://irish-presidency.consilium.europa.eu/en/events/meeting-of-the-european-political-community-epc/",
-      "https://www.ukrinform.net/rubric-polytics/4183889-zelensky-on-starshield-restrictions-some-in-us-treat-our-territory-as-though-it-were-not-ukrainian.html"
-     ],
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
      ]
     }
    ]
