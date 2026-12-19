@@ -1347,8 +1347,8 @@ function renderBrief(){
   el.innerHTML = '<section class="sec dbrief" id="brief"><div class="bh"><h2>정세 브리핑</h2><span class="bd">' + fmtKD(cur.date) + "</span>" + ttsBtn("brief") + "</div>" +
     '<p class="note">최근 발생한 주요 사건을 클리사 지오폴리틱스의 판단·전망과 연결해 정리합니다. 화살표(↑·↓)는 해당 사건이 전망의 실현 가능성을 높이는지 낮추는지를 표시한 것입니다. 전망 확률은 매주 검토해 수정합니다.</p>' +
     dailyIssue(cur) + "</section>" + (cur === BR.issues[0] ? dueHtml() + worldSecHtml() : "") +  /* v4.59 개편 ②: 최신 호 아래에 다가오는 일정·정세 요약·분쟁지 */
-    (others.length ? '<section class="sec"><h3>지난 정세 브리핑</h3><ul class="list blist">' + others.map(o => '<li><a class="row-btn" href="/brief/' + esc(o.date) + '/" data-brief="' + esc(o.date) + '"><span class="mono">' + fmtKD(o.date) + '</span> <span class="nm">' + esc((o.items[0] || {}).h || "") + "</span></a></li>").join("") + "</ul>" + '<button type="button" class="bh-more" data-barch>이전 정세 브리핑 더 보기</button>' + "</section>" : "");
-  el.scrollTop = 0;
+    briefCalHtml() + (others.length ? '<section class="sec"><h3>지난 정세 브리핑</h3><ul class="list blist">' + others.map(o => '<li><a class="row-btn" href="/brief/' + esc(o.date) + '/" data-brief="' + esc(o.date) + '"><span class="mono">' + fmtKD(o.date) + '</span> <span class="nm">' + esc((o.items[0] || {}).h || "") + "</span></a></li>").join("") + "</ul>" + '<button type="button" class="bh-more" data-barch>이전 정세 브리핑 더 보기</button>' + "</section>" : "");
+  if (!PART_OK.tabs) loadParts(["tabs"]).then(bcalRedraw); el.scrollTop = 0;
 }
 /* 2026-11-24 대통령님 결재: 지난 정세 브리핑 목록은 매일 자료의 최근 30개 호까지만 보이므로, 그보다 앞선 호를 원본 목록 쪽(/brief/의 ul.idx)에서 받아 이어 붙인다 */
 document.addEventListener("click", ev => {
@@ -3057,7 +3057,7 @@ const FCT = {
   nLow: p => p + "%로 낮게 본 대로 실현되지 않은 것입니다.", nHigh: p => p + "%로 높게 본 일이 실현되지 않은 것이므로 「빗나간 전망」에 오릅니다.",
   ocFirst: (p, a, b) => "처음 확률 " + p + "%를 그대로 뒀을 때의 점수 · 실현되면 " + a + ", 실현되지 않으면 " + b,
   sibH: "같은 사안의 전망", shareH: "공유", shareX: "X에 공유", copy: "주소 복사", sub: "새 글 구독",
-  calH: "언제 무엇이 판가름 나는가", calNote: "점 하나가 전망 하나입니다. 진할수록 실현될 확률이 높다고 본 전망이고, 누르면 그 전망으로 갑니다.",
+  mPick: "판가름 날 달 고르기", mPrev: "이전 달", mNext: "다음 달", issL: "사안", calH: "언제 무엇이 판가름 나는가", calNote: "점 하나가 전망 하나입니다. 진할수록 실현될 확률이 높다고 본 전망이고, 누르면 그 전망으로 갑니다.",
   calM: (y, m, first) => (first ? y + "년<br>" : "") + m + "월", calRest: (y, m0) => y + "년 " + (m0 === 7 ? "하반기" : m0 + "~12월"), calY: y => y + "년",
   legP: "확률", legB: ["20% 이하", "21~40%", "41~60%", "61~80%", "81% 이상"],
   hDays: done => done ? "일 뒤 다음 결과" : "일 뒤 첫 결과", hToday: "오늘 판가름", hK: (d, c) => d + " 판가름 · " + c, hNote: "결과가 나오면 이 자리에 맞았는지 틀렸는지 표시합니다.", hStart: d => d + " 처음",
@@ -3287,8 +3287,7 @@ function renderForecasts(){
       const cc = cs.find(c => c.id === sel), on = [S.fcq === "chg" ? FCT.fChg : "", mc ? FCT.fM(mc.lt) : ""].filter(Boolean);
       return '<section class="sec" id="f-all"><h3>' + (cc ? esc(cc.title.split(":")[0]) + " · " + FCT.listHc : FCT.listH) + '</h3>' +
         (on.length ? '<p class="fon">' + esc(on.join(" · ")) + ' <button type="button" class="chip" data-fcx="1">' + FCT.fX + "</button></p>" : "") +
-        '<div class="chips fcm" role="group" aria-label="' + FCT.calH + '" style="margin:0 0 6px">' + cols.map(c => { const n = mb.filter(c.t).length; return n || S.fcm === c.k ? '<button type="button" class="chip' + (S.fcm === c.k ? " on" : "") + '" data-fcm="' + c.k + '" aria-pressed="' + (S.fcm === c.k) + '" aria-label="' + esc(FCT.calAria(c.lt, n)) + '">' + esc(c.y && c.y !== +t0.slice(0, 4) && c.m ? FCT.calMT(c.y, c.m) : c.m ? FCT.calMS(c.m) : c.lt) + ' <span class="mono">' + n + "</span></button>" : ""; }).join("") + "</div>" +
-        '<div class="chips fcf" role="group" aria-label="사안별 전망 거르기" style="margin:0 0 8px">' + opts.filter(o => o[2] || o[0] === sel).map(o => '<button type="button" class="chip' + (o[0] === sel ? " on" : "") + '" data-fcf="' + o[0] + '" aria-pressed="' + (o[0] === sel) + '">' + esc(o[1]) + ' <span class="mono">' + o[2] + "</span></button>").join("") + "</div>" +
+        '<div class="fcstrip"><span class="fcs-l">' + FCT.mPick + '</span><div class="fcs-row"><button type="button" class="fcs-ar" data-fcmv="-1" aria-label="' + FCT.mPrev + '">‹</button><div class="mps" role="group" aria-label="' + FCT.calH + '">' + cols.map((c, ci) => { const n = mb.filter(c.t).length; if (!n && S.fcm !== c.k) return ""; const yl = c.y && c.m && (c.m === 1 || ci === 0) ? c.y : ""; return '<button type="button" class="mp' + (S.fcm === c.k ? " on" : "") + '" data-fcm="' + c.k + '" aria-pressed="' + (S.fcm === c.k) + '" aria-label="' + esc(FCT.calAria(c.lt, n)) + '"><i>' + (yl || "&nbsp;") + '</i><span>' + esc(c.m ? FCT.calMS(c.m) : c.lt) + '</span><b>' + n + "</b></button>"; }).join("") + '</div><button type="button" class="fcs-ar" data-fcmv="1" aria-label="' + FCT.mNext + '">›</button></div><label class="fcs-sel"><span>' + FCT.issL + '</span><select data-fcfsel>' + opts.filter(o => o[2] || o[0] === sel).map(o => '<option value="' + o[0] + '"' + (o[0] === sel ? " selected" : "") + '>' + esc(o[1]) + " (" + o[2] + ")</option>").join("") + "</select></label></div>" +
         (!shown.length ? '<p class="note">' + FCT.fNone + "</p>" : cc ? '<p class="note" style="margin:0 0 4px">사안의 가능한 전개마다, 성립 조건과 이어진 전망과 그 전개 쪽(또는 반대쪽)으로 기울게 하는 신호 전망을 묶었습니다. 전개의 확률은 사안 분석의 값이며, 같은 전망이 여러 전개에 나올 수 있습니다.</p>' + fcByBranch(cc, shown) : '<ul class="fsoon">' + shown.map(f => fcSoonRow(f, t0)).join("") + "</ul>") + "</section>"; })() +
     fcRecHtml(fs, op0, done, brier, t0) +
     (FCR().length ? '<section class="sec" id="f-week"><h3>주간 전망 점검</h3><p class="note" style="margin-bottom:8px">매주 월요일, 지난 한 주의 사건을 반영해 전망의 확률을 다시 봅니다. 조정한 전망과 그대로 둔 전망을 이유와 함께 밝힙니다.</p>' + FCR().map((r, i) => weekHtml(r, i === 0)).join("") + "</section>" : "") +
@@ -3744,6 +3743,36 @@ document.addEventListener("click", ev => {
   const sel = () => { const m = b.parentElement.querySelector(".mail"); if (m) { const r = document.createRange(); r.selectNodeContents(m); const w = getSelection(); w.removeAllRanges(); w.addRange(r); } done(false); };
   try { navigator.clipboard.writeText(v).then(() => done(true), sel); } catch(e){ sel(); }
 });
+const BCAL_T = {h: "날짜 고르기", brief: "정세 브리핑", chg: "확률 변경", pick: "점이 있는 날을 누르면 그날의 브리핑과 확률 변경이 함께 나옵니다.", prev: "이전 달", next: "다음 달", wd: ["일","월","화","수","목","금","토"], mt: (y, m) => y + "년 " + m + "월", dayH: (k, b, v) => fmtKD(k) + (b ? " · 브리핑 " + b + "건" : "") + (v ? " · 확률 변경 " + v + "건" : ""), aria: (k, b, v) => fmtKD(k) + (b ? " 브리핑 " + b + "건" : "") + (v ? " 확률 변경 " + v + "건" : "")};
+/* v4.130(2026-12-20 결재): 전망과 검증 달 띠(끌기·‹ ›)와 사안 내림 목록, 정세 브리핑 날짜 고르기 */
+function briefCalHtml(){
+  const L = BCAL_T, bd = {}, rv = {}; ((BR && BR.issues) || []).forEach(x => bd[x.date] = x);
+  (D.fc_reviews || []).forEach(r => { (rv[r.date] = rv[r.date] || []).push(...(r.items || [])); });
+  const last = ((BR && BR.issues[0]) || {}).date || "", ym = S.bcal || last.slice(0, 7); if (!ym) return "";
+  const y = +ym.slice(0, 4), m = +ym.slice(5, 7), first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(), nd = new Date(Date.UTC(y, m, 0)).getUTCDate(), two = n => (n < 10 ? "0" : "") + n;
+  let cells = ""; for (let i = 0; i < first; i++) cells += '<span class="bc-c e"></span>';
+  for (let d = 1; d <= nd; d++) { const k = y + "-" + two(m) + "-" + two(d), b = bd[k], v = rv[k];
+    cells += (b || v) ? '<button type="button" class="bc-c has' + (S.bday === k ? " on" : "") + '" data-bcd="' + k + '" aria-pressed="' + (S.bday === k) + '" aria-label="' + esc(L.aria(k, b ? b.items.length : 0, v ? v.length : 0)) + '"><em>' + d + '</em><span class="bc-dots">' + (b ? '<u class="bb"></u>' : "") + (v ? '<u class="vv"></u>' : "") + "</span></button>" : '<span class="bc-c"><em>' + d + "</em></span>"; }
+  const k = S.bday && S.bday.slice(0, 7) === ym ? S.bday : null, b = k && bd[k], v = k && rv[k];
+  const day = k ? '<div class="bc-day"><h4>' + esc(L.dayH(k, b ? b.items.length : 0, v ? v.length : 0)) + "</h4><ul>" +
+    (b ? b.items.map(it => '<li><span class="bc-tag tb">' + L.brief + '</span><a href="/brief/' + k + '/" data-brief="' + k + '">' + esc(it.h || "") + "</a></li>").join("") : "") +
+    (v ? v.map(it => { const f = (D.forecasts || []).find(x => x.id === it.id); return '<li><span class="bc-tag tv">' + L.chg + '</span><button type="button" class="bc-fc" data-fcgo="' + esc(it.id) + '">' + esc(f ? (f.s || f.q) : it.id) + "</button> " + it.from + "% → " + it.to + "%</li>"; }).join("") : "") + "</ul></div>" : '<p class="note">' + L.pick + "</p>";
+  return '<section class="sec" id="bcal"><h3>' + L.h + '</h3><div class="bc-mh"><button type="button" class="bc-ar" data-bcm="-1" aria-label="' + L.prev + '">‹</button><b>' + esc(L.mt(y, m)) + '</b><button type="button" class="bc-ar" data-bcm="1" aria-label="' + L.next + '">›</button></div><div class="bc-g">' + L.wd.map(w => '<span class="bc-w">' + w + "</span>").join("") + cells + '</div><div class="bc-leg"><span><u class="bb"></u>' + L.brief + '</span><span><u class="vv"></u>' + L.chg + "</span></div>" + day + "</section>";
+}
+function bcalRedraw(){ const s = document.getElementById("bcal"); if (s) s.outerHTML = briefCalHtml(); }
+document.addEventListener("click", ev => {
+  const mv = ev.target.closest("[data-fcmv]");
+  if (mv) { const ks = [...document.querySelectorAll("#f-all .mps [data-fcm]")].map(x => x.dataset.fcm); if (!ks.length) return; let i = ks.indexOf(S.fcm); i = i < 0 ? (+mv.dataset.fcmv > 0 ? 0 : ks.length - 1) : Math.max(0, Math.min(ks.length - 1, i + +mv.dataset.fcmv)); S.fcm = ks[i]; renderForecasts(); const a = document.getElementById("f-all"); if (a) a.scrollIntoView({block: "start"}); const on = document.querySelector("#f-all .mps .on"); if (on) on.scrollIntoView({inline: "center", block: "nearest"}); return; }
+  const m = ev.target.closest("[data-bcm]"), d = ev.target.closest("[data-bcd]");
+  if (m) { const ym = S.bcal || (((BR && BR.issues[0]) || {}).date || "").slice(0, 7); let y = +ym.slice(0, 4), mo = +ym.slice(5, 7) + +m.dataset.bcm; if (mo < 1) { mo = 12; y--; } if (mo > 12) { mo = 1; y++; } S.bcal = y + "-" + (mo < 10 ? "0" : "") + mo; bcalRedraw(); return; }
+  if (d) { S.bday = S.bday === d.dataset.bcd ? null : d.dataset.bcd; bcalRedraw(); }
+});
+document.addEventListener("change", ev => { const s = ev.target.closest && ev.target.closest("[data-fcfsel]"); if (!s) return; S.fcf = s.value; renderForecasts(); const a = document.getElementById("f-all"); if (a) a.scrollIntoView({block: "start"}); });
+(() => { let dr = null; document.addEventListener("mousedown", ev => { const r = ev.target.closest && ev.target.closest(".mps"); if (r) dr = {r, x: ev.clientX, s: r.scrollLeft, mv: 0}; });
+  document.addEventListener("mousemove", ev => { if (!dr) return; const dx = ev.clientX - dr.x; if (Math.abs(dx) > 4) dr.mv = 1; dr.r.scrollLeft = dr.s - dx; });
+  document.addEventListener("mouseup", () => { if (dr && dr.mv) { const r = dr.r; r.dataset.drag = "1"; setTimeout(() => { delete r.dataset.drag; }, 0); } dr = null; });
+  document.addEventListener("click", ev => { const r = ev.target.closest && ev.target.closest(".mps"); if (r && r.dataset.drag) { ev.stopPropagation(); ev.preventDefault(); } }, true); })();
+
 })();
 /* v4.32(2026-10-23 결재, 머리말 제목 중복 정리): 쪽의 제목 h1이 있는 쪽(국가·권력 구조·특집·브리핑 등)에서는 머리글의 사이트 이름(p.bh1)이 제목이 아니다.
    탭 화면(전망과 검증·전략 분석 등)처럼 보이는 h1이 없으면 사이트 이름을 1단계 제목(role=heading)으로 알려 화면 읽기 프로그램이 제목 없이 두지 않게 한다 */
