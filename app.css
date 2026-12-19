@@ -1495,3 +1495,7 @@ html[lang="en"] .app.noglobe :is(#pane-industry,#pane-brief) .ind-cells .ind-cb 
 /* v4.127(2026-12-20 결재): 전망과 검증, 세계 질서와 권력은 지구본 없이 글 칸 1000px 가운데, 지구본 보기 방식 단락은 감춤 */
 .app.noglobe :is(#pane-forecast,#pane-grand) > *{width:100%; max-width:1000px; margin-inline:auto}
 .app.noglobe #pane-grand #g-score, .app.noglobe #pane-grand .toc [data-jump="g-score"]{display:none}
+
+/* v4.128(2026-12-20 결재): 분쟁 지점 '왜 중요한가' */
+.fp-why{display:block;margin-top:4px;color:var(--ink-2)}
+.fp-why-d{margin:10px 0 0;padding:10px 14px;border-left:3px solid var(--accent,#2563eb);background:rgba(37,99,235,.05);font-size:15px;line-height:1.6}
