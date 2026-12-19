@@ -3476,6 +3476,8 @@ function infoWrap(){
   const first = pn.firstElementChild; pn.insertBefore(top, first); if (first) first.id = "i-method";
   const foot = pn.querySelector("footer.site-foot");
   INFO.slice(1).filter(([k]) => k !== "partners").forEach(([k]) => { const x = document.createElement("section"); x.id = "i-" + k; x.className = "info-sec"; pn.insertBefore(x, foot); });
+  /* 2026-12-19 고침: 나뉜 자료(v4.126) 뒤로 이 탭이 늦게 그려지면 infoGo가 먼저 돌아 이용 안내·소개·파트너가 비고 그 자리로 내려가지 않았다. 칸을 만든 뒤 채우고, 고른 부분으로 내려간다 */
+  Promise.all(["guide", "about"].map(infoLoad)).then(() => { const k = S.info; if (!k || k === "method") return; const t = k === "partners" ? document.querySelector("#pane-method #partners") : document.getElementById("i-" + k); if (t) t.scrollIntoView({block: "start"}); });
 }
 function infoLoad(k){
   const x = document.getElementById("i-" + k); if (!x || x.dataset.ok) return Promise.resolve();
