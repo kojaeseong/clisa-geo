@@ -3601,7 +3601,7 @@ switchTab = function(t){
   _switchTab(t);
   if (VIEW0 && VIEW0.key !== viewKey()) viewRestore();  /* v3.79 사안·일정·나라로 옮긴 지구본을 그 화면을 떠나면 되돌린다 */
   if (S.mark && !VIEW0) markSet(null);
-  document.querySelector(".app").classList.toggle("noglobe", S.tab === "method" || S.tab === "ideas" || S.tab === "industry" || S.tab === "feature" || (S.tab === "brief" && !S.bdate));  /* v4.19(2026-10-18 결재): 특집도 지구본 없이, 글 칸은 680px(글자 확대 반영 시 약 770px)로 가운데 */  /* v3.99(2026-10-12 결재): 산업별 미래와 국민의 삶도 지구본 없이 넓은 글 칸 */
+  document.querySelector(".app").classList.toggle("noglobe", S.tab === "method" || S.tab === "ideas" || S.tab === "industry" || S.tab === "feature" || (S.tab === "brief" && !S.bdate) || S.tab === "forecast" || S.tab === "grand");  /* v4.127(2026-12-20 결재): 전망과 검증, 세계 질서와 권력도 지구본 없이 글 칸 가운데 */  /* v4.19(2026-10-18 결재): 특집도 지구본 없이, 글 칸은 680px(글자 확대 반영 시 약 770px)로 가운데 */  /* v3.99(2026-10-12 결재): 산업별 미래와 국민의 삶도 지구본 없이 넓은 글 칸 */
   if (S.tab === "brief" || S.tab === "industry") fitTrends(document.getElementById("pane-" + S.tab));
   if (S.tab === "page") usfFill();  /* v3.86(2026-10-08 결재): 역사와 사상도 지구본 없이 */  /* v3.79 사이트 안내(분석 방법·이용 안내·운영자 인사말)는 지구본 없이 글만 */
   if (HASH_READY && ROUTES) routeSync(false);
