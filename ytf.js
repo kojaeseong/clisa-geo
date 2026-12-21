@@ -5,7 +5,7 @@
    /video/<이름>.mp4 를 가리키는 <video>를 찾아, 정지 화면(같은 포스터)과 재생 단추로 바꾸고,
    누르면 그 자리에서 유튜브 재생기(youtube-nocookie, 끝난 뒤 추천은 같은 채널)를 불러온다.
    누르기 전에는 유튜브에서 아무것도 받지 않는다. 스크립트가 없으면 링크로 유튜브에서 열린다. */
-/* 2026-12-20 대통령님 지시: 클리사 리딩 1회 숏츠 국문판을 유튜브 재생에 더함(영문판은 공개 뒤). */
+/* 2026-12-20 대통령님 지시: 클리사 리딩 1회 숏츠 국문판을 유튜브 재생에 더함(영문판은 같은 날 공개 뒤 더함). */
 (function () {
   var MAP = {
     "feature-2026-10-03-population-ko": [["9KstrUCx6sI", "1편 · 인구", "2분 11초"], ["cNYSI1se5lU", "2편 · 안보", "1분 59초"]],
@@ -15,6 +15,7 @@
     "digest-2026-12-14-ko": "2zbnZTviA3E",
     "digest-2026-12-14-en": "ZFzbA9g-tQ0",
     "feature-2026-12-17-reading1-ko": "yt4hHi38pU0",
+    "feature-2026-12-17-reading1-en": "yW3SAp7rn1I",
     "feature-2026-11-22-g20-ko": "gynrl82Ldik",
     "feature-2026-11-22-g20-en": "HrwEwqFE8A0",
     "feature-2026-11-18-lameduck-ko": "HKVU5c5XlTI",

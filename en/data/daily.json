@@ -1,6 +1,308 @@
 {
  "issues": [
   {
+   "date": "2026-12-21",
+   "items": [
+    {
+     "case": "poland",
+     "h": "Romania’s president says Russian drones launched from Crimea hit three merchant ships in the Black Sea",
+     "fact": "At a security meeting at the Interior Ministry on December 19, Romanian President Nicusor Dan said there was no doubt that the drones that struck three merchant ships in Romanian waters the previous day were Russian drones sent from the Crimean Peninsula, citing their flight paths and analysis of debris from earlier attacks. Moscow has repeatedly denied involvement, the AP reported.",
+     "fc": [
+      {
+       "id": "f62",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "eastern-flank-airspace-romania-black-sea",
+      "black-sea"
+     ],
+     "pull": [],
+     "src": [
+      "https://abcnews.com/International/wireStory/romanian-president-blames-russia-drone-attacks-3-ships-139059914",
+      "https://www.euronews.com/2026/12/19/captain-missing-after-drones-strike-three-merchant-ships-in-black-sea"
+     ],
+     "loc": {
+      "lat": 44.43,
+      "lon": 26.1,
+      "place": "Bucharest (Romania)",
+      "isos": [
+       "ROU",
+       "RUS"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "Bulk carrier and tanker hit in the Strait of Hormuz; drone strikes a tanker off Iraq",
+     "fact": "The United Kingdom Maritime Trade Operations (UKMTO) said on December 21 that a bulk carrier in the Strait of Hormuz had been hit by an unknown projectile that started a fire, and that, in a separate incident, a tanker had been struck on the bow by a projectile. The tanker’s fire was put out, and no one aboard was hurt. Iraq’s Security Media Cell said a drone struck the tanker SHT2 in a ship-to-ship transfer zone in Iraqi territorial waters on the afternoon of December 20, causing no casualties.",
+     "fc": [
+      {
+       "id": "f13",
+       "e": "down"
+      },
+      {
+       "id": "f03",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [
+      [
+       "iran",
+       "R",
+       "이란의 호르무즈 카드"
+      ]
+     ],
+     "src": [
+      "https://gcaptain.com/two-vessels-struck-by-projectiles-in-strait-of-hormuz/",
+      "https://www.seatrade-maritime.com/security/four-vessels-struck-off-iraq-and-in-strait-of-hormuz"
+     ],
+     "loc": {
+      "lat": 26.57,
+      "lon": 56.25,
+      "place": "Strait of Hormuz",
+      "isos": [
+       "IRN",
+       "IRQ",
+       "OMN"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "Senate procedural vote on defense bill fails 56–42, likely ending a 65-year run of annual passage",
+     "fact": "A procedural Senate vote to advance the National Defense Authorization Act fell short early on December 20, local time, 56–42, with 60 votes needed. Democrats had demanded language limiting offensive military operations against Iran, and with no Senate session days left this year, Congress appears set to break a 65-year streak of passing the bill annually.",
+     "fc": [
+      {
+       "id": "f53",
+       "e": "down"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [
+      [
+       "iran",
+       "L",
+       "미국의 정치 시계"
+      ]
+     ],
+     "src": [
+      "https://abc7amarillo.com/news/nation-world/defense-bill-fails-in-senate-for-first-time-in-65-years",
+      "https://legis1.com/news/ndaa-vote-senate-fails-to-advance-as-parties"
+     ],
+     "loc": {
+      "lat": 38.89,
+      "lon": -77.01,
+      "place": "Washington (U.S.)",
+      "isos": [
+       "USA"
+      ]
+     }
+    },
+    {
+     "case": "poland",
+     "h": "NYT reports U.S. intelligence believes Russia’s GRU was behind the Serbian explosives plant blasts",
+     "fact": "Citing unnamed U.S. officials and an allied intelligence official, The New York Times reported on December 19 that U.S. intelligence believed the December 12 blasts at the Prva Iskra explosives plant in Baric, Serbia, were deliberate sabotage by Russia’s military intelligence service, the GRU. The explosions killed at least 14 to 16 people, depending on the account, and injured more than 1,700. The U.S. government has not announced the assessment publicly, and the Russian government has not formally responded.",
+     "fc": [
+      {
+       "id": "f62",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "russia-hybrid-campaign-western-europe",
+      "balkans-serbia-bosnia-kosovo"
+     ],
+     "pull": [
+      [
+       "poland",
+       "R",
+       "러시아의 문턱 아래 공격"
+      ]
+     ],
+     "src": [
+      "https://kyivindependent.com/us-intelligence-believes-russian-spies-behind-massive-blasts-at-serbian-defense-plant-sources-tell-nyt/",
+      "https://www.yahoo.com/news/world/articles/u-officials-russia-deadly-serbia-210927924.html"
+     ],
+     "loc": {
+      "lat": 44.65,
+      "lon": 20.26,
+      "place": "Baric (Serbia)",
+      "isos": [
+       "USA",
+       "RUS",
+       "SRB"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "Russian officials say Ukraine struck the Crimean Bridge again, two days after the last attack, with about 200 drones and missiles",
+     "fact": "Sergei Aksyonov, the Russian-installed head of Crimea, said Ukraine had attacked the Crimean Bridge with about 200 drones and missiles overnight on December 19–20, local time. Suburban train service between Kerch and Taman was temporarily suspended. Russian Deputy Prime Minister Marat Khusnullin said the bridge had suffered no critical damage, and Ukraine did not comment officially.",
+     "fc": [
+      {
+       "id": "f01",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "ukraine",
+       "L",
+       "우크라이나의 후방 타격"
+      ]
+     ],
+     "src": [
+      "https://www.irishtimes.com/world/europe/2026/12/20/ukraine-attacks-crimea-bridge-for-the-second-time-in-days/",
+      "https://thedefensepost.com/2026/12/20/russia-says-ukraine-fired-over-200-drones-missiles-at-crimean-bridge/"
+     ],
+     "loc": {
+      "lat": 45.31,
+      "lon": 36.51,
+      "place": "Crimean Bridge (Kerch Strait)",
+      "isos": [
+       "UKR",
+       "RUS"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "Saudi-led coalition says a Houthi drone hit a Jeddah gas company and vows a firm response",
+     "fact": "Turki al-Malki, spokesman for the Saudi-led coalition, said on December 20 that a Houthi drone had attacked Khazeen Gas, a liquefied petroleum gas company in the Red Sea city of Jeddah, that authorities were responding, and that such attacks would be met with a firm response. Hours earlier, the Houthis had warned they would target Saudi Red Sea ports in response to coalition strikes on Yemen’s Ras Isa port, Al Jazeera reported.",
+     "fc": [
+      {
+       "id": "f75",
+       "e": "up"
+      }
+     ],
+     "fp": [
+      "red-sea-bab-el-mandeb",
+      "iran-war"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/20/saudi-led-coalition-says-houthi-drone-hits-jeddah-gas-facility",
+      "https://english.alarabiya.net/News/middle-east/2026/12/20/houthi-drone-attack-targets-gas-company-in-saudi-arabia-s-jeddah-coalition-says"
+     ],
+     "loc": {
+      "lat": 21.49,
+      "lon": 39.19,
+      "place": "Jeddah (Saudi Arabia)",
+      "isos": [
+       "YEM",
+       "SAU"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "Hezbollah holds its largest anti-government rally in Beirut; two killed in gunfire as crowds disperse",
+     "fact": "Hezbollah staged its largest anti-government rally yet near the government headquarters in Beirut on December 20, where Secretary-General Naim Qassem called for the expulsion of the U.S. ambassador and said there would be no limits on the protests. As participants dispersed, gunfire from unidentified assailants in a nearby Sunni-majority neighborhood killed two people, and the Lebanese army said it had arrested the shooter, Reuters reported.",
+     "fc": [],
+     "fp": [
+      "levant"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.al-monitor.com/originals/2026/12/two-killed-after-hezbollah-stages-largest-anti-government-rally-yet-beirut",
+      "https://www.thenationalnews.com/news/mena/2026/12/20/two-killed-as-gunmen-open-fire-on-hezbollah-supporters-after-mass-beirut-rally/"
+     ],
+     "loc": {
+      "lat": 33.89,
+      "lon": 35.5,
+      "place": "Beirut (Lebanon)",
+      "isos": [
+       "LBN"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "India and Pakistan summon each other’s diplomats over a deadly border shooting",
+     "fact": "Pakistan’s Foreign Ministry said on December 20 that it had summoned India’s deputy high commissioner over what it said was the killing of an unarmed farmer by India’s Border Security Force near the border at Kasur, in Punjab province, on December 17. India’s Foreign Ministry summoned a senior official from Pakistan’s High Commission the same day to protest, saying an intruder who had crossed the border opened fire and its troops responded in self-defense, Reuters reported.",
+     "fc": [
+      {
+       "id": "f09",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "india_pakistan"
+     ],
+     "pull": [],
+     "src": [
+      "https://kelo.com/2026/12/20/india-and-pakistan-summon-diplomats-over-border-gunfire-incident/",
+      "https://www.aljazeera.com/news/2026/12/20/pakistan-and-india-summon-diplomats-over-border-incident"
+     ],
+     "loc": {
+      "lat": 31.12,
+      "lon": 74.45,
+      "place": "Kasur (Pakistan)",
+      "isos": [
+       "PAK",
+       "IND"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "A senior Sudanese army source claimed the army had bombed the Rapid Support Forces headquarters in Nyala, South Darfur, on the night of December 14, killing at least 150 RSF fighters; the RSF did not immediately comment, Al Jazeera reported.",
+     "src": [
+      "https://aljazeera.com/news/2026/12/15/sudans-army-bombs-rsf-military-headquarters-in-nyala"
+     ],
+     "case": null,
+     "fp": [
+      "sudan-civil-war"
+     ],
+     "pull": []
+    },
+    {
+     "t": "During a press tour of the border in Si Sa Ket province on December 14, the Thai military said Cambodian forces were building up troops and repairing positions damaged by Thai shelling around the Preah Vihear temple, with the two sides about 500 meters apart, The Nation reported.",
+     "src": [
+      "https://www.nationthailand.com/news/asean/40074627"
+     ],
+     "case": null,
+     "fp": [
+      "thai_cambodia"
+     ],
+     "pull": []
+    },
+    {
+     "t": "Roy Vincent Trinidad, the Philippine military’s spokesman for the West Philippine Sea, said at a December 16 briefing that the military had monitored 26 Chinese navy and coast guard vessels at four South China Sea locations on December 8–14, including 10 at Scarborough Shoal and seven at Second Thomas Shoal, The Defense Post reported.",
+     "src": [
+      "https://thedefensepost.com/2026/12/17/chinese-forces-philippines-pacific-side/"
+     ],
+     "case": null,
+     "fp": [
+      "scarborough",
+      "second_thomas"
+     ],
+     "pull": []
+    },
+    {
+     "t": "ABC News reported on December 16, citing sources, that the U.S. military was planning exercises at Naval Station Guantanamo Bay in Cuba in the coming weeks that could involve hundreds of troops, and a U.S. defense official said moving forces for training was a routine part of maintaining readiness.",
+     "src": [
+      "https://abc7news.com/story/us-plans-send-additional-troops-guantanamo-bay-exercises-sources/20168743"
+     ],
+     "case": null,
+     "fp": [
+      "us-cuba-blockade"
+     ],
+     "pull": []
+    }
+   ]
+  },
+  {
    "date": "2026-12-19",
    "items": [
     {
@@ -6303,152 +6605,6 @@
       "somalia-somaliland"
      ],
      "pull": []
-    }
-   ]
-  },
-  {
-   "date": "2026-11-14",
-   "items": [
-    {
-     "case": null,
-     "fp": [],
-     "h": "Trump to meet Xi and Putin in Shenzhen next week; White House says nuclear arms cuts on the agenda",
-     "fact": "The White House said President Donald Trump will hold a three-way meeting with Chinese President Xi Jinping and Russian President Vladimir Putin on the sidelines of next week’s APEC summit in Shenzhen, and assistant White House spokeswoman Olivia Wales said he “will discuss reducing nuclear weapons” (Anadolu Agency, reported November 14). A senior U.S. official said Washington does not expect an agreement, calling the meeting “the entry point, the first conversation” at the leader level.",
-     "fc": [
-      {
-       "id": "f39",
-       "e": "none"
-      },
-      {
-       "id": "f11",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.aa.com.tr/en/world/morning-briefing-nov-14-2026/4124855"
-     ],
-     "loc": {
-      "lat": 22.54,
-      "lon": 114.06,
-      "place": "Shenzhen (China)",
-      "isos": [
-       "USA",
-       "CHN",
-       "RUS"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "IRGC claims it hit a U.S. radar in Bahrain; CENTCOM says it downed two drones, with no damage",
-     "fact": "Iran’s Islamic Revolutionary Guard Corps said it targeted a U.S. early-warning radar in Bahrain on November 13 in retaliation for a November 12 attack on a telecommunications tower in Sirik (Drop Site News). U.S. Central Command denied the claim, saying U.S. forces shot down two one-way attack drones launched toward Bahrain and that there were no injuries or damage (Fox News).",
-     "fc": [
-      {
-       "id": "f04",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.foxnews.com/live-news/oil-prices-war-strikes-donald-trump-iran-11-13-26",
-      "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-november-13-2026",
-      "https://www.dropsitenews.com/p/iran-hits-us-radar-in-bahrain-van"
-     ],
-     "loc": {
-      "isos": [
-       "IRN",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "Iran tells IAEA it won’t resume monitoring talks, citing “threats” from the U.S. president",
-     "fact": "Iran told the International Atomic Energy Agency in a letter that monitoring talks cannot proceed amid “a series of persistent, explicit, and public threats by the President of the United States of America,” according to a confidential IAEA report sent to member states on November 13 and cited by The Associated Press. The report voiced growing concern about the Isfahan fuel enrichment plant, saying the agency does not know its exact location or whether it holds nuclear material.",
-     "fc": [
-      {
-       "id": "f68",
-       "e": "down"
-      },
-      {
-       "id": "f69",
-       "e": "down"
-      },
-      {
-       "id": "f38",
-       "e": "down"
-      }
-     ],
-     "src": [
-      "https://www.dropsitenews.com/p/iran-hits-us-radar-in-bahrain-van",
-      "https://www.justsecurity.org/164357/early-edition-november-13-2026/"
-     ],
-     "loc": {
-      "lat": 48.21,
-      "lon": 16.37,
-      "place": "Vienna (Austria)",
-      "isos": [
-       "IRN",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "fp": [],
-     "h": "Turkey and Qatar sign mutual defense pact",
-     "fact": "Turkish President Recep Tayyip Erdoğan and Qatar’s emir, Sheikh Tamim bin Hamad Al Thani, signed five agreements, including a mutual defense pact, on November 13 at the 12th Turkey-Qatar High Strategic Committee meeting at the Dolmabahçe presidential office in Istanbul (Anadolu Agency, Khaleej Times). Erdoğan said Turkey will keep working with Doha to prevent a return to war (Khaleej Times).",
-     "fc": [],
-     "src": [
-      "https://www.aa.com.tr/en/world/morning-briefing-nov-14-2026/4124855",
-      "https://www.khaleejtimes.com/world/mena/us-israel-iran-saudi-arabia-yemen-war-live-updates-november-13-2026"
-     ],
-     "loc": {
-      "lat": 41.04,
-      "lon": 29.0,
-      "place": "Istanbul (Turkey)",
-      "isos": [
-       "TUR",
-       "QAT"
-      ]
-     }
-    }
-   ],
-   "more": [
-    {
-     "t": "The navy of Iran’s Islamic Revolutionary Guard Corps claimed November 13 that a liquefied natural gas carrier on an “unauthorized and dangerous route” in the Strait of Hormuz had hit a naval mine and exploded (Reuters; unconfirmed).",
-     "src": [
-      "https://www.justsecurity.org/164357/early-edition-november-13-2026/"
-     ],
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ]
-    },
-    {
-     "t": "Israel’s Channel 12 reported that caretaker Prime Minister Benjamin Netanyahu met Prime Minister-designate Gadi Eisenkot on November 12 and discussed a possible resumption of strikes on Iran (Anadolu Agency).",
-     "src": [
-      "https://www.aa.com.tr/en/middle-east/netanyahu-discusses-possible-resumption-of-attacks-on-iran-with-eisenkot-israeli-media/4124854"
-     ],
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ]
-    },
-    {
-     "t": "Pakistan’s military said it killed 74 militants over the past 10 days in northwestern and southwestern regions bordering Afghanistan (AP, reported November 13).",
-     "src": [
-      "https://www.justsecurity.org/164357/early-edition-november-13-2026/"
-     ],
-     "case": null,
-     "fp": [
-      "pak_afg"
-     ]
     }
    ]
   }

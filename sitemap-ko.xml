@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://clisa.ai/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://clisa.ai/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://clisa.ai/brief/2026-12-21/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://clisa.ai/brief/2026-12-19/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://clisa.ai/brief/2026-12-18/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://clisa.ai/brief/2026-12-17/</loc><lastmod>2026-12-17</lastmod></url>
@@ -33,8 +34,9 @@
   <url><loc>https://clisa.ai/brief/2026-11-14/</loc><lastmod>2026-11-14</lastmod></url>
   <url><loc>https://clisa.ai/brief/2026-11-13/</loc><lastmod>2026-11-13</lastmod></url>
   <url><loc>https://clisa.ai/brief/2026-11-12/</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://clisa.ai/brief/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://clisa.ai/digest/2026-12-14/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://clisa.ai/brief/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://clisa.ai/digest/2026-12-21/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://clisa.ai/digest/2026-12-14/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://clisa.ai/digest/2026-12-07/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://clisa.ai/digest/2026-11-30/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://clisa.ai/digest/2026-11-23/</loc><lastmod>2026-11-23</lastmod></url>
@@ -45,7 +47,7 @@
   <url><loc>https://clisa.ai/digest/2026-10-12/</loc><lastmod>2026-10-12</lastmod></url>
   <url><loc>https://clisa.ai/digest/2026-10-05/</loc><lastmod>2026-10-05</lastmod></url>
   <url><loc>https://clisa.ai/digest/2026-09-28/</loc><lastmod>2026-09-28</lastmod></url>
-  <url><loc>https://clisa.ai/digest/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://clisa.ai/digest/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://clisa.ai/forecast/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://clisa.ai/forecast/f01/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://clisa.ai/forecast/f02/</loc><lastmod>2026-10-26</lastmod></url>
@@ -132,11 +134,11 @@
   <url><loc>https://clisa.ai/forecast/f85/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://clisa.ai/forecast/f86/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://clisa.ai/case/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://clisa.ai/case/iran/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://clisa.ai/case/korea/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://clisa.ai/case/poland/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://clisa.ai/case/taiwan/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://clisa.ai/case/ukraine/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://clisa.ai/case/iran/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://clisa.ai/case/korea/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://clisa.ai/case/poland/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://clisa.ai/case/taiwan/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://clisa.ai/case/ukraine/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://clisa.ai/country/AUS/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://clisa.ai/country/BLR/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://clisa.ai/country/BRA/</loc><lastmod>2026-11-16</lastmod></url>
