@@ -311,9 +311,9 @@
   ]
  },
  "fleet": {
-  "asof": "2026-12-14",
+  "asof": "2026-12-21",
   "src": "미 해군연구소(USNI) 함대 추적(해군·공개 자료 기준의 대략적 위치)",
-  "url": "https://news.usni.org/2026/12/14/usni-news-fleet-and-marine-tracker-dec-14-2026",
+  "url": "https://news.usni.org/2026/12/21/usni-news-fleet-and-marine-tracker-dec-21-2026",
   "items": [
    {
     "name": "조지 워싱턴",
@@ -323,7 +323,7 @@
     "fwd": true,
     "lat": 35.3,
     "lon": 139.7,
-    "where": "요코스카(일본) · 12월 12일 귀항(7개월 초계 마침)"
+    "where": "요코스카(일본) 정박"
    },
    {
     "name": "조지 H.W. 부시",
@@ -354,12 +354,12 @@
    },
    {
     "name": "복서 상륙전단",
-    "g": "인도양",
+    "g": "사타힙(태국)",
     "type": "ar",
     "home": "샌디에이고",
-    "lat": -10.0,
-    "lon": 75.0,
-    "where": "인도양 · 작전 중"
+    "lat": 12.7,
+    "lon": 100.9,
+    "where": "맵타풋·사타힙 해군 구역(태국) · 12월 21일 입항, 기항 중"
    },
    {
     "name": "트리폴리 상륙전단",
