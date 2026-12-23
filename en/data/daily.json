@@ -1,6 +1,129 @@
 {
  "issues": [
   {
+   "date": "2026-12-23",
+   "items": [
+    {
+     "case": "iran",
+     "h": "Trump says “no immediate plan” on Iran after first meeting with Eisenkot",
+     "fact": "President Donald Trump told reporters after his first meeting with Israeli Prime Minister Gadi Eisenkot at Mar-a-Lago in Florida on December 22, Eastern time, that “we have no immediate plan” on Iran. On Hamas, he said he hoped the group would disarm and that he would support Israel going in and taking care of Hamas if that didn’t happen.",
+     "fc": [
+      {
+       "id": "f04",
+       "e": "down"
+      }
+     ],
+     "fp": [
+      "iran-war",
+      "levant"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.jns.org/news/u-s-news/looks-like-a-nice-man-to-me-plenty-tough-too-trump-says-of-eisenkot-at-mar-a-lago",
+      "https://www.al-monitor.com/originals/2026/12/trump-hosts-eisenkot-says-no-immediate-plan-attack-iran",
+      "https://www.timesofisrael.com/in-first-meeting-trump-lauds-eisenkots-tremendous-victory-says-no-immediate-plan-to-attack-iran"
+     ],
+     "loc": {
+      "lat": 26.68,
+      "lon": -80.04,
+      "place": "Palm Beach (United States)",
+      "isos": [
+       "USA",
+       "ISR",
+       "IRN"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "Trump says “we’ll see” on signing the chip export control bill; China threatens countermeasures",
+     "fact": "Asked in Palm Beach on December 22 whether he would sign the Export Controls Modernization Act passed by Congress, President Trump said only, “We’ll see, I’m looking at it now.” China’s Commerce Ministry said the same day that it would take resolute countermeasures if the United States pressed ahead with the law.",
+     "fc": [
+      {
+       "id": "f53",
+       "e": "none"
+      },
+      {
+       "id": "f39",
+       "e": "none"
+      },
+      {
+       "id": "f40",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "chips-fabs"
+     ],
+     "pull": [],
+     "src": [
+      "https://abcnews.com/Politics/trump-noncommittal-signing-chip-export-control-bill-congress/story?id=139132170",
+      "https://www.washingtontimes.com/news/2026/dec/22/china-vows-retaliation-new-us-curbs-exports-advanced-computer-chips/",
+      "https://casrai.org/news/china-vows-countermeasures-us-export-controls-modernization-act-2026"
+     ],
+     "loc": {
+      "lat": 26.68,
+      "lon": -80.04,
+      "place": "Palm Beach (United States)",
+      "isos": [
+       "USA",
+       "CHN"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "Russia strikes Kyiv and Zaporizhzhia ahead of the Christmas truce, killing seven",
+     "fact": "Russian ballistic missiles struck Kyiv on the night of December 22, local time, killing one person and injuring 14 — the injury toll is Mayor Vitali Klitschko’s as of 1:02 a.m. on December 23 — and cutting power, heating, and water in parts of the city. In Zaporizhzhia, an attack that lasted about three hours the same night killed six people and injured nine, Ukraine’s State Emergency Service said. The first 48-hour truce begins at 12:01 a.m. Moscow time on December 24.",
+     "fc": [
+      {
+       "id": "f01",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "ukraine",
+       "R",
+       "러시아의 공습 지속"
+      ]
+     ],
+     "src": [
+      "https://www.aol.co.uk/articles/russian-attacks-kyiv-hit-apartment-174954000.html",
+      "https://glavnoe.in.ua/en/news-en/massive-russian-missile-attack-on-kyiv-kills-one-injures-at-least-14",
+      "https://kyivindependent.com/6-killed-9-injured-in-zaporizhzhia-as-city-faces-mounting-russian-attacks",
+      "https://tass.com/defense/2234743/amp"
+     ],
+     "loc": {
+      "lat": 50.45,
+      "lon": 30.52,
+      "place": "Kyiv (Ukraine)",
+      "isos": [
+       "RUS",
+       "UKR"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "Iran’s Foreign Ministry on December 22 condemned a December 21 attack on a vehicle on the Basra–Baghdad highway in Iraq’s Dhi Qar province, which killed three Iranians and one Iraqi, as a “terrorist attack by American criminals,” and said Iran “will use all its capabilities and tools to defend its nationals, rights, and interests,” AP reported.",
+     "src": [
+      "https://www.arabnews.com/middle-east/iran-blames-us-for-a-rare-drone-strike-in-iraq-that-killed-3-iranians-and-an-iraqi-3017316",
+      "https://abc7.com/post/iraq-attack-today-iran-blames-usa-rare-drone-strike-dhi-qar-killed-3-iranians-iraqi-amid-ongoing-war/20187954/"
+     ],
+     "case": "iran",
+     "fp": [
+      "iran-war"
+     ],
+     "pull": []
+    }
+   ]
+  },
+  {
    "date": "2026-12-22",
    "items": [
     {
@@ -6214,239 +6337,6 @@
       "second_thomas",
       "paracels"
      ],
-     "pull": []
-    }
-   ]
-  },
-  {
-   "date": "2026-11-17",
-   "items": [
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "CENTCOM says a third U.S. carrier, the Theodore Roosevelt, has reached the Middle East",
-     "fact": "The aircraft carrier USS Theodore Roosevelt has arrived in the Middle East, U.S. Central Command said on social media on November 16, according to the AP, joining the USS George H.W. Bush and USS George Washington and bringing the number of carriers in the region to three. Citing the Navy, the AP said 13 destroyers, two cruisers and a littoral combat ship are in the Arabian Sea, with two more destroyers in the Red Sea.",
-     "fc": [
-      {
-       "id": "f04",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.timesfreepress.com/news/2026/nov/16/third-us-aircraft-carrier-arrives-in-the-middle-east-as-trump-keeps-options-open-in-the-iran-war/"
-     ],
-     "loc": {
-      "isos": [
-       "USA",
-       "IRN"
-      ]
-     },
-     "pull": [
-      [
-       "iran",
-       "R",
-       "미국의 봉쇄·공습 압박"
-      ]
-     ]
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "IRGC claims two tankers hit mines in Hormuz; UKMTO reports a tanker struck by a projectile",
-     "fact": "Iran’s Islamic Revolutionary Guard Corps claimed through state media on November 16 that two oil tankers had hit mines and exploded in the Strait of Hormuz, and that six tankers had caught fire in similar incidents on November 15–16 (Reuters). The U.K. Maritime Trade Operations agency (UKMTO) said the same day that a tanker leaving the strait was hit by an unknown projectile, starting an engine-room fire, with no injuries.",
-     "fc": [
-      {
-       "id": "f03",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.jpost.com/middle-east/article-915014",
-      "https://www.iranintl.com/en/liveblog/202611143682"
-     ],
-     "loc": {
-      "lat": 26.57,
-      "lon": 56.25,
-      "place": "Strait of Hormuz",
-      "isos": [
-       "IRN"
-      ]
-     },
-     "pull": [
-      [
-       "iran",
-       "R",
-       "이란의 호르무즈 카드"
-      ]
-     ]
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "CNN: U.S. intelligence sees signs of an Iranian ‘dirty bomb’ plot in Washington; White House sees no credible threat",
-     "fact": "CNN reported on November 16, citing seven U.S. officials, that U.S. intelligence has picked up signs that Iran is planning a “dirty bomb” or chemical attack in Washington targeting senior Trump administration officials, though the intelligence does not point to an imminent attack. The White House said there are currently no credible threats to the homeland, and Iran’s U.N. mission called the allegations fabricated.",
-     "fc": [],
-     "src": [
-      "https://www.jpost.com/middle-east/iran-news/article-915109",
-      "https://www.timesofisrael.com/liveblog-november-17-2026/"
-     ],
-     "loc": {
-      "lat": 38.9,
-      "lon": -77.04,
-      "place": "Washington (U.S.)",
-      "isos": [
-       "IRN",
-       "USA"
-      ]
-     },
-     "pull": []
-    },
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "h": "EU sanctions nearly 50 Russian banks as Kallas says “Russia is really escalating”",
-     "fact": "At a foreign ministers’ meeting in Brussels on November 16, the EU sanctioned nearly 50 Russian banks and financial institutions, several energy-linked businesspeople and dozens of people accused of spreading pro-Russian propaganda and disinformation (AP). Member states accused Russia of dragging out talks while bombing power plants, and EU foreign policy chief Kaja Kallas said, “We see that Russia is really escalating.”",
-     "fc": [],
-     "src": [
-      "https://www.pbs.org/newshour/world/eu-accuses-russia-of-stalling-ukraine-peace-talks-to-target-power-plants-as-winter-nears",
-      "https://www.aljazeera.com/news/2026/11/16/russian-attacks-kill-three-in-ukraine-eu-accuses-moscow-of-prolonging-war"
-     ],
-     "loc": {
-      "lat": 50.85,
-      "lon": 4.35,
-      "place": "Brussels (Belgium)",
-      "isos": [
-       "RUS",
-       "UKR"
-      ]
-     },
-     "pull": [
-      [
-       "ukraine",
-       "L",
-       "러시아의 재정 압박"
-      ]
-     ]
-    },
-    {
-     "case": "korea",
-     "fp": [
-      "korea"
-     ],
-     "h": "Trump on Kim Jong Un: “He may come … That’s up to President Xi”",
-     "fact": "Leaving the White House on the morning of November 16 (local time), President Donald Trump said he might meet North Korean leader Kim Jong Un during his trip to China: “He may come. I don’t know. That’s up to President Xi,” ABC News reported. There was no reported response from North Korea.",
-     "fc": [
-      {
-       "id": "f05",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://abcnews.com/Politics/live-updates/trump-asia-trip-2026/?id=138187702"
-     ],
-     "loc": {
-      "isos": [
-       "USA",
-       "PRK",
-       "CHN"
-      ]
-     },
-     "pull": []
-    },
-    {
-     "case": "korea",
-     "fp": [
-      "korea"
-     ],
-     "h": "Jo Yong Won meets Putin in Moscow, denounces U.S. ‘hostile policy’ toward North Korea at forum",
-     "fact": "Jo Yong Won, a Workers’ Party secretary and close aide to Kim Jong Un, met President Vladimir Putin in Moscow on November 16 and conveyed Kim’s best wishes, TASS reported. At an international forum in Moscow the same day attended by delegates from more than 70 countries, he denounced what he called the United States’ “chronic hostile policy” toward North Korea, according to KCNA, citing TASS.",
-     "fc": [
-      {
-       "id": "f05",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.koreajoongangdaily.com/korea/north-korean-leaders-close-aide-meets-senior-officials-in-moscow-amid-deepening-ties/12976273",
-      "https://www.ajunews.com/view/20261117100608358"
-     ],
-     "loc": {
-      "lat": 55.76,
-      "lon": 37.62,
-      "place": "Moscow (Russia)",
-      "isos": [
-       "PRK",
-       "RUS"
-      ]
-     },
-     "pull": [
-      [
-       "korea",
-       "R",
-       "중·러의 북한 끌어안기"
-      ]
-     ]
-    }
-   ],
-   "more": [
-    {
-     "t": "Ukrainian regional officials said Russian attacks on November 16 killed three people, one each in Sadove, in the Kherson region; Dnipro; and Bilenke, in the Zaporizhzhia region (Al Jazeera).",
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/16/russian-attacks-kill-three-in-ukraine-eu-accuses-moscow-of-prolonging-war"
-     ],
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "pull": []
-    },
-    {
-     "t": "North Korean leader Kim Jong Un inspected the expansion project at Samjiyon Airport near the Chinese border and tourism construction sites around Mount Paektu on November 15–16, ordering that the airport be brought up to International Civil Aviation Organization standards, KCNA reported on November 17.",
-     "src": [
-      "https://www.hankookilbo.com/news/article/A2026111708490002741",
-      "https://biz.heraldcorp.com/article/10939171"
-     ],
-     "case": "korea",
-     "fp": [],
-     "pull": []
-    },
-    {
-     "t": "U.N. Secretary-General António Guterres said on November 16 that the United States and Iran need a serious diplomatic process to end their “neither peace nor war” situation (Iran International).",
-     "src": [
-      "https://www.iranintl.com/en/liveblog/202611143682"
-     ],
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "pull": []
-    },
-    {
-     "t": "The Israeli military claimed on November 16 that its air force struck a weapons shipment bound for Hezbollah overnight near Janta, Lebanon (Iran International).",
-     "src": [
-      "https://www.iranintl.com/en/liveblog/202611143682"
-     ],
-     "case": null,
-     "fp": [
-      "levant"
-     ],
-     "pull": []
-    },
-    {
-     "t": "Bahrain’s public prosecutor’s office said on November 16 that a court had sentenced defendants in a case involving a group linked to Iran’s Revolutionary Guard to terms ranging from 15 years to life (Iran International).",
-     "src": [
-      "https://www.iranintl.com/en/liveblog/202611143682"
-     ],
-     "case": "iran",
-     "fp": [],
      "pull": []
     }
    ]
