@@ -1,6 +1,125 @@
 {
  "issues": [
   {
+   "date": "2026-12-24",
+   "items": [
+    {
+     "case": "ukraine",
+     "h": "Russia strikes Ukraine right up to the start of a 48-hour Christmas truce",
+     "fact": "Russia fired missiles and drones at Kyiv and other major cities during the day on December 23, local time, and Reuters reported that attacks from the night of December 22 through December 23 killed at least 20 people. The first 48-hour truce took effect at around 11 p.m. Kyiv time on December 23 (around midnight Moscow time on December 24), and Russia’s Defense Ministry said Russia would observe the truce but respond to any Ukrainian violations.",
+     "fc": [
+      {
+       "id": "f01",
+       "e": "none"
+      },
+      {
+       "id": "f28",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "ukraine",
+       "R",
+       "러시아의 공습 지속"
+      ],
+      [
+       "ukraine",
+       "L",
+       "미국의 3자 회담 중재"
+      ]
+     ],
+     "src": [
+      "https://www.devdiscourse.com/article/international/4025381-russian-missile-attacks-on-ukraine-kill-at-least-20-people-hours-before-christmas-ceasefire",
+      "https://www.devdiscourse.com/article/international/4025362-russian-defence-ministry-says-forces-observing-ceasefire",
+      "https://uk.news.yahoo.com/ukraine-russia-war-latest-christmas-043210869.html"
+     ],
+     "loc": {
+      "lat": 50.45,
+      "lon": 30.52,
+      "place": "Kyiv (Ukraine)",
+      "isos": [
+       "RUS",
+       "UKR"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "Trump says chip export bill could sink chip stocks, stays mum on signing",
+     "fact": "In an interview with The Wall Street Journal on December 22, U.S. time, President Trump said the Export Controls Modernization Act, which has cleared Congress, “could drive these stocks down very substantially,” referring to chip stocks. He was reported to be studying the bill in great detail but did not say whether he would sign or veto it.",
+     "fc": [
+      {
+       "id": "f53",
+       "e": "down"
+      },
+      {
+       "id": "f40",
+       "e": "none"
+      },
+      {
+       "id": "f39",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "chips-fabs"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.yahoo.com/news/politics/articles/trump-may-veto-republican-ai-171423199.html",
+      "https://www.devdiscourse.com/article/international/4024766-trump-says-well-see-when-asked-if-he-will-sign-ai-chips-export-control-bill",
+      "https://www.investing.com/news/economy-news/trump-says-chip-export-bill-will-likely-cause-trade-war-wsj-5102066"
+     ],
+     "loc": {
+      "isos": [
+       "USA",
+       "CHN"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "Philippine Congress confirms Senator Sotto as vice president after Duterte’s removal",
+     "fact": "The Philippine Senate and House of Representatives, meeting separately on December 23, each confirmed Senate President Pro Tempore Vicente Sotto III, President Ferdinand Marcos Jr.’s nominee, as vice president, and Sotto was sworn in at the Supreme Court on December 24. Former Vice President Sara Duterte was convicted and removed by the Senate impeachment court on December 17 on a charge of unexplained wealth. Sotto’s term runs through June 30, 2028.",
+     "fc": [],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://mindanews.com/top-stories/2026/12/sotto-confirmed-by-congress-leonen-to-administer-oath/",
+      "https://rappler.com/philippines/sotto-takes-oath-as-vice-president",
+      "https://www.philstar.com/headlines/2026/12/24/2578904/tito-sotto-takes-oath-new-vice-president",
+      "https://jen.jiji.com/partners/pna/2026122422273m/"
+     ],
+     "loc": {
+      "lat": 14.58,
+      "lon": 120.99,
+      "place": "Manila (Philippines)",
+      "isos": [
+       "PHL"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "SpaceX said on December 23, U.S. time, that in October it had capped the speed at which Starlink-based communications in Ukraine could be used on the move at a default of 80 mph (128 kph), Ukraine’s highest road speed limit, saying it had found that about 3,500 Starshield service lines contracted by the U.S. Air Force for land and sea use, along with commercial terminals, were being widely used for unauthorized drone warfare, Reuters reported.",
+     "src": [
+      "https://www.yahoo.com/news/us/articles/spacex-says-slowed-starlink-ukraine-191210600.html",
+      "https://www.nbcnews.com/tech/tech-news/spacex-says-slowed-starlink-ukraine-unauthorized-drone-use-rcna616184"
+     ],
+     "case": "ukraine",
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": []
+    }
+   ]
+  },
+  {
    "date": "2026-12-23",
    "items": [
     {
@@ -6157,185 +6276,6 @@
      "case": null,
      "fp": [
       "sudan-civil-war"
-     ],
-     "pull": []
-    }
-   ]
-  },
-  {
-   "date": "2026-11-18",
-   "items": [
-    {
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "h": "Ukraine strikes Crimean Bridge for a second day; arch of road span collapses",
-     "fact": "Ukraine struck the Crimean Bridge for a second straight day, overnight on November 16–17 local time, and President Volodymyr Zelensky confirmed the attack. RFE/RL said images appeared to show that a 227-meter arch of the road span had fallen into the Kerch Strait and the rail section was damaged; Sergei Aksyonov, the Russian-installed head of Crimea, said the attack killed two people in Crimea.",
-     "fc": [
-      {
-       "id": "f01",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.rferl.org/a/russia-ukraine-trade-strikes-on-key-bridges/33900167.html",
-      "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-november-17-2026"
-     ],
-     "loc": {
-      "lat": 45.31,
-      "lon": 36.51,
-      "place": "Kerch Strait (Crimea)",
-      "isos": [
-       "UKR",
-       "RUS"
-      ]
-     },
-     "pull": [
-      [
-       "ukraine",
-       "L",
-       "우크라이나의 후방 타격"
-      ]
-     ]
-    },
-    {
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "h": "After IRGC claims drone strike on U.S. radar in Bahrain, U.S. jets hit missile site on Iran's Qeshm Island",
-     "fact": "The IRGC claimed on November 17 that it attacked a U.S. radar at Bahrain's Sheikh Isa Air Base with drones; U.S. Central Command said the drones were intercepted without damage. The same day, a U.S. military official said U.S. fighter jets struck an IRGC missile launch site on Qeshm Island in self-defense, using precision munitions (The National, Iran International), and local Iranian authorities said there was no damage to residential areas or vital infrastructure.",
-     "fc": [
-      {
-       "id": "f04",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "https://www.thenationalnews.com/news/us/2026/11/17/us-jets-strike-irgc-missile-launch-site-on-irans-qeshm-island-in-self-defence/",
-      "https://www.iranintl.com/en/202611172999"
-     ],
-     "loc": {
-      "lat": 26.85,
-      "lon": 55.9,
-      "place": "Qeshm Island (Iran)",
-      "isos": [
-       "USA",
-       "IRN"
-      ]
-     },
-     "pull": [
-      [
-       "iran",
-       "R",
-       "미국의 봉쇄·공습 압박"
-      ]
-     ]
-    },
-    {
-     "case": null,
-     "fp": [],
-     "h": "Putin arrives in Shenzhen for APEC; Kremlin says bilateral meeting with Trump also planned",
-     "fact": "Russian President Vladimir Putin arrived in Shenzhen, China, host of the Asia-Pacific Economic Cooperation (APEC) summit, on November 17 (TASS). The Kremlin announced on November 16 that Putin would hold talks with Chinese President Xi Jinping and a trilateral meeting with the Chinese and U.S. leaders, and that a bilateral meeting with U.S. President Donald Trump was also planned.",
-     "fc": [
-      {
-       "id": "f01",
-       "e": "none"
-      }
-     ],
-     "src": [
-      "http://en.kremlin.ru/events/president/news/81268",
-      "https://tass.com/politics/2219925"
-     ],
-     "loc": {
-      "lat": 22.54,
-      "lon": 114.06,
-      "place": "Shenzhen (China)",
-      "isos": [
-       "RUS",
-       "CHN",
-       "USA"
-      ]
-     },
-     "pull": []
-    },
-    {
-     "case": null,
-     "fp": [],
-     "h": "Trump holds Quad meeting in Manila, announces Quad maritime patrol aircraft drills",
-     "fact": "President Donald Trump arrived in Manila at 5:33 p.m. local time on November 17, held a Quad meeting with the leaders of Japan, Australia, and India, and announced that the Quad would conduct an exercise featuring maritime patrol aircraft (ABC News, AP). The same day he signed a joint trade statement with Thailand and said Thailand would remove tariffs on U.S. goods and buy $2.6 billion in U.S. farm products (AP reported the cuts would cover most goods).",
-     "fc": [],
-     "src": [
-      "https://abcnews.com/Politics/live-updates/trump-asia-trip-2026/?id=138187702",
-      "https://www.pbs.org/newshour/world/trump-arrives-in-philippines-to-kick-off-asia-trip-with-economic-deals-and-talks-with-allies"
-     ],
-     "loc": {
-      "lat": 14.6,
-      "lon": 120.98,
-      "place": "Manila (Philippines)",
-      "isos": [
-       "USA",
-       "PHL",
-       "JPN",
-       "AUS",
-       "IND",
-       "THA"
-      ]
-     },
-     "pull": []
-    }
-   ],
-   "more": [
-    {
-     "t": "Russia hit Kyiv's Southern and Northern bridges with ballistic missiles between November 16 and 17, according to President Zelensky, and the power company DTEK said strikes on the morning of November 17 left 700,000 households in Dnipropetrovsk Oblast without electricity (ISW).",
-     "src": [
-      "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-november-17-2026"
-     ],
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "pull": [
-      [
-       "ukraine",
-       "R",
-       "러시아의 공습 지속"
-      ]
-     ]
-    },
-    {
-     "t": "Ukraine's General Staff claimed a strike on the Salavat petrochemical complex and its Unmanned Systems Forces claimed one on the Ufa refinery overnight on November 16–17, local time; Bashkortostan officials acknowledged the drone attack but said the plants were operating normally without significant damage (ISW).",
-     "src": [
-      "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-november-17-2026"
-     ],
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
-     ],
-     "pull": []
-    },
-    {
-     "t": "Responding on November 17 to a CNN report that Iran was planning a dirty bomb or chemical attack in Washington, Trump said that if so, “they will pay a price the likes of which no country has ever paid before” (AP).",
-     "src": [
-      "https://www.pbs.org/newshour/world/trump-arrives-in-philippines-to-kick-off-asia-trip-with-economic-deals-and-talks-with-allies"
-     ],
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "pull": []
-    },
-    {
-     "t": "Philippine President Ferdinand Marcos Jr. said on November 17, at the close of the ASEAN summit, that talks on a South China Sea code of conduct were 85 to 90 percent complete; Foreign Secretary Theresa Lazaro had said on November 15 that three of four key issues, including whether the code would be legally binding, remained open (Philstar).",
-     "src": [
-      "https://www.philstar.com/headlines/2026/11/17/2570791/asean-summit-day-3-trumps-late-arrival-handover-singapore"
-     ],
-     "case": null,
-     "fp": [
-      "scarborough",
-      "second_thomas",
-      "paracels"
      ],
      "pull": []
     }
