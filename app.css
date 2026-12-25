@@ -1524,3 +1524,12 @@ html[lang="en"] .app.noglobe :is(#pane-industry,#pane-brief) .ind-cells .ind-cb 
 .bc-day h4{margin:0 0 6px;font-size:15px}.bc-day ul{margin:0;padding-left:18px}.bc-day li{margin:5px 0;font-size:14.5px}
 .bc-tag{font-size:12px;font-weight:700;margin-right:6px}.bc-tag.tb{color:#2563eb}.bc-tag.tv{color:#c97a10}
 .bc-fc{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+
+/* 2026-12-25 결재(이탈리아 파트너의 '빽빽하다' 지적): 정세 브리핑 — 지구본(위치 보기)은 두고 본문 글자와 꼭지 사이 여백을 넓힘 */
+#pane-brief .dbrief{gap:22px}
+#pane-brief .dbrief .bi{gap:12px;padding-top:22px}
+#pane-brief .dbrief .bi h4{font-size:17.5px}
+#pane-brief .dbrief .bi>p{font-size:16px;line-height:1.7}
+#pane-brief .dbrief .bl{font-size:15px;line-height:1.65}
+#pane-brief .dbrief .bm ul,#pane-brief .dbrief .bw ul{font-size:15px;line-height:1.65;gap:8px}
+@media (max-width:600px){#pane-brief .dbrief .bi>p{font-size:15.5px}}

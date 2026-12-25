@@ -256,3 +256,15 @@ html[data-theme="dark"] body .td-gs:not(#_z) button.on{background:#1F4FD8!import
 .td-p6 span{border:1px solid var(--line,#D2D8DE);border-radius:999px;padding:4px 10px}
 .td-p6 i{margin-left:auto;font-style:normal;font-size:18px;color:var(--accent,#1F4FD8)}
 .td-p6:hover{border-color:var(--accent,#1F4FD8)}
+
+/* 2026-12-25 결재(이탈리아 파트너의 '빽빽하다' 지적): 전망으로 보기 — 지구본 없이 글 칸 가운데, 글자 크기 */
+html.hm-on main.stage{grid-template-columns:minmax(0,1fr)!important}html.hm-on #pane-overview,html.hm-on #panel{min-width:0}
+html.hm-on #pane-overview>.f2:not(.hm2):not(.td2){width:100%;min-width:0;max-width:860px;margin-inline:auto}
+.f2:not(.hm2):not(.td2) p.f2-sub{font-size:15px!important;line-height:1.65!important}
+.f2 .f2-ver{font-size:15px;line-height:1.65}
+.f2 .f2-ev{padding:20px 22px 18px;margin-bottom:14px}
+.f2 .f2-meta{font-size:13.5px}.f2 .f2-eh h4{font-size:18px}
+.f2 .f2-then,.f2 .f2-imp li{font-size:16px;line-height:1.65}.f2 .f2-then{margin-top:12px}
+.f2 .f2-imp{margin-top:14px;padding:14px 16px}.f2 .f2-imp .f2-ml{font-size:14px}.f2 .f2-imp ul{row-gap:7px}
+.f2 .f2-q,.f2 .f2-why{font-size:15px;line-height:1.65}.f2 .f2-flt{font-size:14px}
+@media (max-width:600px){.f2 .f2-ev{padding:16px 16px 14px}.f2 .f2-then,.f2 .f2-imp li{font-size:15.5px}}

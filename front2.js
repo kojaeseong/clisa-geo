@@ -4,7 +4,7 @@
   var EN = document.documentElement.lang === "en", P = EN ? "/en" : "", FD = null, EL = null;
   var T = EN ? {
     vt: ["By Forecast", "By Population", "By Pathway"], hm: "Heat Map", hmT: "Geopolitical Heat Map", rp: "Chain Reactions", rpT: "Current events and their ripple effects", h: "What could happen, and whose lives would it change—and how?",
-    sub: "For each forecast with a resolution date, the cards show which scenario the event would make more or less likely, and how the safety and incomes of people in South Korea, the U.S. and three European regions would change if that scenario came about.",
+    sub: "For each forecast with a resolution date, the cards show which scenario the event would make more or less likely, and how the safety and incomes of people in South Korea, the United States, Japan and Europe would change if that scenario came about.",
     nl: "Latest briefings · Select one to see forecasts on that issue",
     ver: "Track record", verGo: "Forecasts and Track Record →",
     verT: function(n, h, m){ var w = function(k){ return k < 10 ? ["no","one","two","three","four","five","six","seven","eight","nine"][k] : String(k); };
@@ -25,7 +25,7 @@
     noneC: "This forecast is not yet linked to a scenario in the issue analysis, so its effects on people have not been calculated.",
     pplL: function(n){ return "If the \u201c" + n + "\u201d scenario comes about"; }, pplD: function(n){ return "Losses under the \u201c" + n + "\u201d scenario, which this event makes less likely"; }, note: function(n){ return " · values for " + n; },
     chance: "Chance", na: "Not calculated", sim: "About the same", balt: " (Baltic states only)",
-    GS: {KOR: "South Korea", USA: "United States", NEU: "Nordic and Baltic", SEU: "Southern Europe", WCEU: "Western and Central Europe"},
+    GS: {KOR: "South Korea", USA: "United States", DEU: "Germany", GBR: "United Kingdom", FRA: "France", ITA: "Italy", JPN: "Japan", NEU: "Nordic and Baltic", SEU: "Spain, Portugal and Greece", WCEU: "Rest of Europe"},
     CN: {"개인": "Personal safety", "공동체": "Community", "정치": "Politics", "경제": "Economy"},
     hist: function(H, d){ return "Probability " + H + " · resolves " + d; }, scLab: function(c){ return "Scenarios and probabilities: " + c; },
     rel: {same: "same event as this forecast", "+": "more likely if this happens", "-": "less likely if this happens"},
@@ -37,7 +37,7 @@
     mon: ["January","February","March","April","May","June","July","August","September","October","November","December"]
   } : {
     vt: ["전망으로 보기", "국민별로 보기", "나비효과 지도로 보기"], hm: "시황판으로 보기", hmT: "지정학 시황판", rp: "통합 신경망 보기", rpT: "통합 신경망", h: "어떤 일이 일어날 수 있으며, 그 일이 누구의 삶을 어떻게 바꾸는가?",
-    sub: "결과 확인 날짜가 정해진 전망마다, 그 일이 발생하면 가능성이 커지거나 줄어드는 전개와, 그 전개가 현실이 될 때 한국·미국과 유럽 3개 지역 국민의 안전과 소득에 생기는 변화를 함께 보여 드립니다.",
+    sub: "결과 확인 날짜가 정해진 전망마다, 그 일이 발생하면 가능성이 커지거나 줄어드는 전개와, 그 전개가 현실이 될 때 한국, 미국, 일본과 유럽 국민의 안전과 소득에 생기는 변화를 함께 보여 드립니다.",
     nl: "최근 정세 브리핑 · 누르면 그 사안의 전망만 봅니다",
     ver: "검증", verGo: "전망과 검증 →",
     verT: function(n, h, m){ return "결과가 나온 전망 " + n + "개 가운데 적중 " + h + "개" + (m ? ", 빗나감 " + m + "개" : "") + "."; },
@@ -57,7 +57,7 @@
     noneC: "사안 분석의 전개 시나리오와 아직 연결하지 않은 전망이어서, 국민 생활에 대한 영향은 계산하지 않았습니다.",
     pplL: function(n){ return "‘" + n + "’ 전개가 현실이 되면"; }, pplD: function(n){ return "‘" + n + "’ 전개가 현실이 되면 생길 손실 · 이 일이 발생하면 그 가능성이 줄어듭니다"; }, note: function(n){ return " · " + n + " 값"; },
     chance: "가능성", na: "계산 없음", sim: "현재와 비슷함", balt: " (발트 3국)",
-    GS: {KOR: "한국", USA: "미국", NEU: "북유럽·발트", SEU: "남유럽", WCEU: "서유럽·중유럽"},
+    GS: {KOR: "한국", USA: "미국", DEU: "독일", GBR: "영국", FRA: "프랑스", ITA: "이탈리아", JPN: "일본", NEU: "북유럽·발트", SEU: "스페인·포르투갈·그리스", WCEU: "서·중·동유럽"},
     CN: {"개인": "개인 안전", "공동체": "공동체", "정치": "정치", "경제": "경제"},
     hist: function(H, d){ return "확률 " + H + " · 검증 " + d; }, scLab: function(c){ return c + " 사안의 전개와 확률"; },
     rel: {same: "이 전망과 같은 사건", "+": "가능성 커짐", "-": "가능성 줄어듦"},
@@ -68,7 +68,7 @@
     foot: "클리사 지오폴리틱스의 분석은 AI(Anthropic의 Claude)의 도움을 받아 작성하고 운영자가 검토해 공개합니다. 카드의 국민별 변화는 전망된 일 자체의 결과가 아니라, 연결된 전개가 현실이 될 때의 인간 안보 추정치입니다. 분쟁 사망은 각 국민의 인구에 맞춰 한 해 사람 수로 적었습니다. 한반도 급변 전개는 하위 전개 가운데 가장 가능성이 높은 국지 충돌 값을, 러시아-NATO 사안의 북유럽·발트 칸은 발트 3국 값을 씁니다."
   };
   var COL = {same: "#1F4FD8", "+": "#D63A1F", "-": "#0E8A6C", strat: "#7A3FB8", none: "#6B7580"};
-  var ISOS = {KOR: ["KOR"], USA: ["USA"], NEU: ["DNK","FIN","ISL","NOR","SWE","EST","LVA","LTU"], BALT: ["EST","LVA","LTU"], SEU: ["ITA","ESP","PRT","GRC"], WCEU: ["DEU","FRA","GBR","POL"]};
+  var ISOS = {KOR: ["KOR"], USA: ["USA"], NEU: ["DNK","FIN","ISL","NOR","SWE","EST","LVA","LTU"], BALT: ["EST","LVA","LTU"], DEU: ["DEU"], GBR: ["GBR"], FRA: ["FRA"], ITA: ["ITA"], JPN: ["JPN"], SEU: ["ESP","PRT","GRC"], WCEU: ["POL"]};
   var RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var h = function(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); };
   var todayIso = function(){ return new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10); };
@@ -281,7 +281,7 @@
     if (VIEW() === "hm") { drawHeat(el); return; }
     if (VIEW() === "rp") { drawRipple(el); return; }
     if (VIEW() === "td") { drawToday(el); return; }
-    document.documentElement.classList.remove("hm-on", "td-on");
+    document.documentElement.classList.remove("hm-on", "td-on"); document.documentElement.classList.add("hm-on");  /* 2026-12-25 결재: 전망으로 보기도 같은 줄의 다른 보기처럼 지구본 없이 */
     EL = el;
     ALL = FD.fcs.filter(function(f){ return !(EN && f.ko); }).sort(function(a, b){ return a.due.localeCompare(b.due) || b.p - a.p; });  /* 2026-11-08 ru1108: 국문만 낸 전망(ko)은 영문 첫 화면에서 뺀다 */
     var ft = el.querySelector(":scope > .site-foot");  /* 화면 앱이 붙인 바닥글은 그대로 둔다 */
@@ -307,7 +307,7 @@
       d.querySelectorAll(".f2-bar div").forEach(function(x, j){ x.animate([{transform: "scaleX(0)"}, {transform: "scaleX(1)"}], {duration: 460, delay: 120 + j * 50, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards"}); }); } }
   }
   function focus(f){
-    var A = window.CLISA; if (!A || !A.focus) return;
+    var A = window.CLISA; if (!A || !A.focus) return; if (f && document.documentElement.classList.contains("hm-on")) return;  /* 지구본이 없는 화면에서는 옮기지 않는다 */
     if (!f) { if (marked) { marked = false; try { A.focus(null); } catch (e) {} } return; }
     var HG = hitG(f), C = f.case ? FD.cases[f.case] : null;
     try {
@@ -350,7 +350,7 @@
   function tdFix(){ var po = document.getElementById("pane-overview"); if (po && po.offsetParent !== null && VIEW() === "td" && !document.getElementById("td2")) go(po); }  /* 다른 탭에서 돌아올 때 주소가 바뀌기 전에 그려져 통합 신경망이 남던 것 */
   document.addEventListener("clisa:tab", function(ev){ if (ev.detail === "overview") { setTimeout(tdFix, 60); setTimeout(tdFix, 500); } });
   document.addEventListener("clisa:tab", function(ev){ if (ev.detail !== "overview") { document.documentElement.classList.remove("hm-on", "td-on"); focus(null); } else { var po2 = document.getElementById("pane-overview"); if (po2 && VIEW() === "td") { if (!document.getElementById("td2")) go(po2); document.documentElement.classList.add("hm-on", "td-on"); return; } if (po2 && ((VIEW() === "hm" && !document.getElementById("hm2f")) || (VIEW() === "rp" && !document.getElementById("rp2f")))) { go(po2); if ((VIEW() === "hm" && document.getElementById("hm2f")) || (VIEW() === "rp" && document.getElementById("rp2f"))) document.documentElement.classList.add("hm-on"); return; }  /* 2026-11-07: 다른 탭에서 '세계 정세'로 돌아오면 주소(/)와 다른 보기(시황판)가 남아 지구본과 함께 보이던 것 — 주소에 맞는 보기로 다시 그린다 */
-      if ((VIEW() === "hm" && document.getElementById("hm2f")) || (VIEW() === "rp" && document.getElementById("rp2f"))) document.documentElement.classList.add("hm-on"); if (SEL && FD) focus(SEL); } });
+      if ((VIEW() === "hm" && document.getElementById("hm2f")) || (VIEW() === "rp" && document.getElementById("rp2f")) || (VIEW() === "fc" && po2 && po2.querySelector(".f2-list"))) document.documentElement.classList.add("hm-on"); if (SEL && FD) focus(SEL); } });
   /* 시황판 ↔ 전망으로 보기: 같은 화면 안에서 바꾸고 주소만 바꾼다(뒤로 가기 지원) */
   document.addEventListener("click", function(ev){ var a = ev.target.closest && ev.target.closest("a[data-f2v]"); if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey) return; ev.preventDefault(); ev.stopPropagation();
     if (a.getAttribute("href") !== location.pathname) history.pushState(null, "", a.getAttribute("href")); var po = document.getElementById("pane-overview"); if (po) go(po); }, true);
