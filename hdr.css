@@ -323,3 +323,8 @@ header.hd .strips{gap:6px!important}
 
 /* 2026-12-10 대통령님 결재: 국민의 삶을 메뉴에서 뺌(주소와 다른 화면의 연결은 그대로). 그 쪽을 보고 있을 때만 메뉴에 보인다 */
 #tab-brief:not([aria-current]):not(.on){display:none!important}
+
+/* 2026-12-25 결재: 메뉴에서 '정세 브리핑과 특집'을 '전망과 검증' 앞으로(보이는 순서). 읽는 순서는 tabs2.js가 같게 맞춘다 */
+header.hd nav.gnav .hd-nl>a[data-tab="forecast"]{order:2}
+header.hd nav.gnav .hd-nl>a[data-tab="forecast"]~*{order:3}
+header.hd nav.gnav .hd-nl>a[data-nav="brieftab"]{order:1}

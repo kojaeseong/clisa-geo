@@ -10,6 +10,8 @@
     ["ideas", ["/ideas/"]]
   ];
   function key(a) { return a.getAttribute("data-tab") || a.getAttribute("data-nav"); }
+  /* 2026-12-25 결재: '정세 브리핑과 특집'을 '전망과 검증' 앞으로. 보이는 순서는 hdr.css의 order, 여기서는 키보드와 화면 낭독기의 순서를 맞춘다 */
+  (function () { var nl = document.querySelector("header.hd .hd-nl"), b = nl && nl.querySelector(':scope > a[data-nav="brieftab"]'), f = nl && nl.querySelector(':scope > a[data-tab="forecast"]'); if (b && f && (f.compareDocumentPosition(b) & 4)) nl.insertBefore(b, f); })();
   function run() {
     var nl = document.querySelector("header.hd .hd-nl"); if (!nl) return;
     var path = location.pathname.replace(/^\/en(?=\/)/, ""), g = null;
