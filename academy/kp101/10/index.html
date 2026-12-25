@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="ko">
+<head><script>try{var t=localStorage.getItem("ep.theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유권자: 지역, 이념, 세대, 성별 | 클리사 아카데미</title>
+<meta name="description" content="지역주의는 언제 왜 생겼는지, 세대와 성별에 따른 투표 차이는 무엇을 뜻하는지를 연구와 선거 자료로 살피고, 여론조사 읽는 법을 설명합니다.">
+<link rel="canonical" href="https://clisa.ai/academy/kp101/10/">
+<link rel="alternate" hreflang="ko" href="https://clisa.ai/academy/kp101/10/">
+<link rel="alternate" hreflang="en" href="https://clisa.ai/en/academy/kp101/10/">
+<link rel="alternate" hreflang="x-default" href="https://clisa.ai/academy/kp101/10/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3CradialGradient id='f_s' cx='34%25' cy='30%25' r='78%25'%3E%3Cstop offset='0' stop-color='%235B8BFF'/%3E%3Cstop offset='.55' stop-color='%231F4FD8'/%3E%3Cstop offset='1' stop-color='%230B2A86'/%3E%3C/radialGradient%3E%3CradialGradient id='f_h' cx='32%25' cy='26%25' r='38%25'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='f_d' cx='38%25' cy='34%25' r='72%25'%3E%3Cstop offset='.45' stop-color='%23061a5c' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23061a5c' stop-opacity='.38'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='f_c'%3E%3Ccircle cx='16' cy='16' r='13.24'/%3E%3C/clipPath%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_s)'/%3E%3Cg clip-path='url(%23f_c)'%3E%3Cpath d='M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z' fill='%23C8102E'/%3E%3Cpath d='M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z' fill='%23F59E0B'/%3E%3Cpath d='M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z' fill='%230EA5A4'/%3E%3Cpath d='M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z' fill='%23D3D8DE'/%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_d)'/%3E%3Cpath d='M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29' fill='none' stroke='%23fff' stroke-width='1.00' opacity='.9' stroke-linecap='round'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_h)' opacity='.45'/%3E%3Ccircle cx='16' cy='16' r='13.44' fill='none' stroke='%230B2A86' stroke-opacity='.35' stroke-width='0.25'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="클리사 지오폴리틱스">
+<meta property="og:title" content="유권자: 지역, 이념, 세대, 성별">
+<meta property="og:description" content="지역주의는 언제 왜 생겼는지, 세대와 성별에 따른 투표 차이는 무엇을 뜻하는지를 연구와 선거 자료로 살피고, 여론조사 읽는 법을 설명합니다.">
+<meta property="og:url" content="https://clisa.ai/academy/kp101/10/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://clisa.ai/academy/card.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://clisa.ai/academy/card.png?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>:root{--bg:#E9ECEF;--panel:#fff;--panel-2:#F2F4F6;--ink:#101418;--ink-2:#2F3842;--muted:#6B7580;--line:#D2D8DE;--accent:#1F4FD8;--accent-soft:rgba(31,79,216,.09);--coop:#0E8A6C;--conflict:#D63A1F;
+--sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent)}.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px 16px 0}.brand{display:flex;align-items:center;gap:10px 12px;text-decoration:none;color:var(--ink);margin-right:auto;min-height:36px}
+.brand svg{width:28px;height:28px;flex:none}.brand b{font:800 21px/1 "Archivo",var(--sans);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}.brand span{font:800 12.5px var(--sans);color:var(--ink);letter-spacing:.18em;margin-left:2px}
+@media(max-width:600px){.brand b{font-size:18px}.brand svg{width:24px;height:24px}.brand span{display:none}}
+@media(max-width:560px){.brand svg{order:1}.brand b{order:2;flex:1 1 calc(100% - 44px);min-width:0;font-size:min(18px,4.6vw)}}
+.top>nav:not(.gnav){display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;padding-bottom:10px}.top>nav:not(.gnav) a{text-decoration:none}
+main.wrap{background:var(--panel);margin:16px auto;border:1px solid var(--line);border-radius:6px;padding:20px 16px 8px}
+@media(min-width:600px){main.wrap{padding:28px 32px 12px}}
+.eyebrow{margin:0;font:500 13px var(--sans);color:var(--accent)}h1{font-size:25px;line-height:1.4;margin:4px 0 8px}h2{font-size:19px;line-height:1.45;margin:28px 0 8px}
+h3{font-size:16px;margin:20px 0 6px;color:var(--ink-2)}.meta,.note{color:var(--muted);font-size:14px}.lead{font-size:17px}
+.go{display:inline-block;margin:6px 0 14px;padding:8px 14px;border:1px solid var(--accent);border-radius:4px;text-decoration:none;font-size:15px;background:var(--accent-soft)}
+article.bi{border-top:1px solid var(--line);padding:6px 0 10px}article.bi:first-of-type{border-top:0}
+.bl{background:var(--panel-2);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 4px 4px 0}.bl b{display:block;font-size:13px;color:var(--accent)}
+dl.tw dt{font-weight:600;color:var(--ink-2);margin-top:14px}dl.tw dd{margin:2px 0 0}
+ul.fcs{list-style:none;padding:0;margin:6px 0}ul.fcs li{border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:8px 0}
+.fq{font-weight:500}.fp{font:500 15px var(--mono);color:var(--accent);white-space:nowrap}.fm{font-size:13px;color:var(--muted)}.fe-up{color:var(--conflict)}.fe-down{color:var(--coop)}
+.fb{font-size:15px;color:var(--ink-2);margin-top:4px}.chips a{display:inline-block;margin:2px 6px 2px 0;padding:2px 10px;border:1px solid var(--line);border-radius:14px;font-size:14px;text-decoration:none}
+details.src{font-size:14px;color:var(--muted);margin:6px 0}details.src ul{margin:4px 0;padding-left:20px}
+.gs3{display:grid;gap:10px}@media(min-width:600px){.gs3{grid-template-columns:1fr 1fr}.gs3 .wide{grid-column:1/-1}}.gs3 div{background:var(--panel-2);border-radius:4px;padding:8px 12px}.gs3 h4{margin:0;font-size:14px}.gs3 ul{margin:4px 0;padding-left:18px}
+ul.tl{list-style:none;padding:0}ul.tl li{display:grid;grid-template-columns:92px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--line)}ul.tl .d{font:13px var(--mono);color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:12px;font-size:15px}
+ul.idx{padding-left:0;list-style:none}ul.idx li{padding:8px 0;border-top:1px solid var(--line)}ul.idx .d{font:13px var(--mono);color:var(--muted);display:block}
+.bw{background:var(--panel-2);border-radius:4px;padding:8px 14px;margin:14px 0}.bw h2{margin-top:6px}.bw1{border-top:1px solid var(--line);padding-top:10px;margin-top:14px}.fch{color:var(--muted)}.fw{border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:8px 0}.fw summary{cursor:pointer}.fw ul{list-style:none;padding:0}.fw li{margin:8px 0}.fw .pp{font:600 13px var(--mono);color:var(--accent)}
+footer{max-width:760px;margin:0 auto 32px;padding:0 16px;font-size:13px;color:var(--muted)}footer p{margin:6px 0}
+.gnav{order:10; flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:flex-end; gap:0 2px; border-bottom:1px solid var(--line); margin-top:-6px}
+.gnav>a,.gmore>summary{display:block; padding:8px 10px 7px; font:500 14px/1.4 var(--sans); color:var(--ink-2); text-decoration:none; border-bottom:2px solid transparent; margin-bottom:-1px; white-space:nowrap; cursor:pointer; list-style:none}
+.gmore>summary::-webkit-details-marker{display:none} .gmore>summary::after{content:"\25BE"; font-size:10px; margin-left:4px; color:var(--muted)}
+.gnav>a:hover,.gmore>summary:hover{color:var(--accent)}
+.gnav>a[],.gmore.cur>summary{color:var(--ink); border-bottom-color:var(--accent); font-weight:600}
+.gmore{position:relative}
+.gmore-m{position:absolute; left:0; top:calc(100% + 2px); z-index:60; background:var(--panel); border:1px solid var(--line); border-radius:8px; box-shadow:0 8px 24px rgba(14,23,38,.12); padding:6px; min-width:168px; display:flex; flex-direction:column}
+.gmore-m a{padding:8px 10px; border-radius:6px; color:var(--ink-2); text-decoration:none; font-size:14px; white-space:nowrap}
+.gmore-m a:hover{background:var(--panel-2)} .gmore-m a[]{color:var(--accent); font-weight:600}
+.gnav .wide-btn{margin-left:auto; border:0; background:none; color:var(--muted); cursor:pointer; padding:8px 6px; font-size:15px; line-height:1}
+.gnav .wide-btn[aria-pressed="true"]{color:var(--accent); font-weight:600}
+@media (max-width:960px){ .gnav .wide-btn{display:none} .gnav>.gx{display:none} }
+@media (min-width:961px){ .gmore{display:none} }
+@media (max-width:600px){ .gnav{margin-top:-4px} .gnav>a,.gmore>summary{padding:8px 6px 7px; font-size:13px} .gmore-m{left:auto; right:0} .gmore{margin-left:auto} }
+/* v3.43e 좁은 화면(폭 375px 이하, 글자 크기를 키운 휴대전화): 메뉴가 한 줄을 넘으면 간격부터, 그다음 글자를 줄인다(gnavFit). 그래도 넘치면 '더 보기'는 오른쪽 끝에 두어 펼친 목록이 화면 안에 들어오게 한다 */
+.gnav.t1>a,.gnav.t1 .gmore>summary{padding-left:4px; padding-right:4px}
+.gnav.t2>a,.gnav.t2 .gmore>summary{padding-left:3px; padding-right:3px; font-size:12px; letter-spacing:-.2px}
+.gnav.t2 .gmore>summary::after{margin-left:2px}
+/* 머리글 윗줄(세계 시각·검색창·띠): 아래는 위쪽 규칙을 그대로 옮겨 둔 사본. 글 쪽도 같은 모양을 쓰도록(고칠 때는 양쪽을 함께) */
+.toggles{display:flex; gap:8px}
+.clocks{display:none; grid-template-columns:repeat(4, auto); grid-template-rows:repeat(2, auto); grid-auto-flow:column; gap:2px 10px; margin:0 6px 0 auto; align-self:center; flex:none}
+@supports (grid-template-columns: subgrid){ .clocks{grid-template-columns:repeat(4, auto auto auto); column-gap:6px} .clocks .clk{display:grid; grid-column:span 3; grid-template-columns:subgrid; align-items:baseline} .clocks .clk .d{min-width:6px} .top.snug .clocks{column-gap:5px} }  /* v3.43h 도시 이름·시각을 열에 맞춘다(한 칸 = 이름|시각|날짜차) */
+.toggles{flex:0 1 auto; min-width:0}
+.clk .t b{font-weight:inherit} .clk .t b.off{opacity:0} @media (prefers-reduced-motion: reduce){ .clk .t b.off{opacity:1} }
+@media (min-width: 1200px){ .clocks:not([hidden]){display:grid} } .clocks.tight{display:none !important}
+.top.snug .brand .ko{letter-spacing:.1em; font-size:12px} .top.snug .srch-open{flex-basis:240px; width:240px} .top.snug .clocks{gap:2px 8px} .top.snug .clk .t{font-size:13px} .top.snug .clk .c{font-size:10.5px}
+.clk{display:flex; align-items:baseline; gap:6px; white-space:nowrap} .clk .c{font:600 11px var(--sans); color:var(--muted)} .clk .t{font:500 14px var(--mono); color:var(--ink); font-variant-numeric:tabular-nums} .clk .d{font:500 10px var(--mono); color:var(--conflict)}
+@media (max-width: 960px){ #astrip{display:none !important} }
+.srch-open{display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--ink-2); font-size:13px; cursor:pointer}
+.srch-open:hover{border-color:var(--ink-2)}
+.srch-open svg{width:14px; height:14px}
+.srch-open kbd{font:11px var(--mono); color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:0 4px}
+@media (max-width: 560px){ .srch-open span, .srch-open kbd{display:none} .srch-open{padding:6px 9px} .srch{padding:calc(12px + env(safe-area-inset-top,0px)) 8px 8px} .srch-box{max-height:calc(100svh - 24px)} .srch-hint{display:none} }
+.srch-open{width:320px; min-width:240px; flex:0 1 320px; height:40px; font-size:14px; padding:0 10px 0 12px; border-radius:8px; justify-content:flex-start; color:var(--muted); box-shadow:inset 0 1px 2px rgba(0,0,0,.04)}
+.srch-open span{flex:1; text-align:left}
+.srch-open svg{width:15px; height:15px; color:var(--ink-2)}
+@media (max-width: 560px){
+  .toggles{width:100%}
+  .srch-open{flex:1; min-width:0; height:40px; padding:0 12px}
+  .srch-open span{display:inline!important}
+  .srch-open kbd{display:none}
+}
+@media (max-width: 560px){
+  .top{gap:8px 10px}
+  .brand{display:contents}
+  .brand .logo{order:1}
+  .brand h1{order:2; flex:1 1 calc(100% - 44px); min-width:0; font-size:min(18px, 4.6vw); white-space:nowrap}
+  .brand .edtag{order:3}
+  .brand .asof{order:4; flex:none; white-space:nowrap; font-size:11px}
+  .toggles{order:5; flex:1; width:auto; min-width:0}
+  .top:not(:has(.asof)) .toggles{flex:1 1 100%} /* v3.20d 공개판은 기준일이 없으므로 검색창이 한 줄을 다 쓴다 */
+}
+.bstrip{order:9; flex:1 1 100%; display:flex; align-items:center; gap:10px; min-width:0; text-align:left; cursor:pointer; background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:6px; padding:7px 12px; color:var(--ink); font:500 13px var(--sans)}
+.bstrip:hover{border-color:var(--accent)}
+.bstrip .bs-k{font-weight:700; color:var(--accent); white-space:nowrap}
+.bstrip .bs-d{font:500 12px var(--mono); color:var(--muted); white-space:nowrap}
+.bstrip .bs-t{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.bstrip .bs-go{color:var(--accent); font-weight:700}
+.bstrip .bs-t{transition:opacity .35s ease} .bstrip .bs-t.fade{opacity:0}
+.bstrip .bs-n{font:500 11.5px var(--mono); color:var(--muted); white-space:nowrap}
+@media (max-width: 560px){ .bstrip{order:9; font-size:12.5px; padding:6px 10px; gap:8px} .bstrip .bs-d{display:none} }
+.strips{order:9; flex:1 1 100%; display:flex; gap:12px; min-width:0} .strips .bstrip{order:0; flex:1 1 0; min-width:0} .astrip{border-left-color:var(--conflict)} .astrip .bs-k{color:var(--conflict)}
+@media (min-width: 961px){ .bstrip{font-size:14.5px} }
+a.bstrip,a.srch-open{text-decoration:none}
+
+.ac-sign{margin-top:28px;font-weight:600;text-align:right}.ac-h1 .ac-brand{margin:0}.ac-h1 .ac-brand b{font-size:26px}.ac-h1 .ac-brand svg{width:40px;height:40px}
+.ac-brand{display:flex;align-items:center;gap:10px;margin:0 0 14px;text-decoration:none;color:var(--ink)}
+.ac-brand svg{width:30px;height:30px}.ac-brand b{font:800 18px var(--sans);letter-spacing:.02em}.ac-brand span{font:600 12px var(--mono);color:var(--muted);letter-spacing:.08em}
+.note-art{font-size:17px;line-height:1.9}
+.note-art p,.note-art li{margin:0 0 1.05em}
+.note-art h1{font-size:26px;line-height:1.45;margin:6px 0 12px}
+.note-art h2{font-size:20.5px;line-height:1.5;margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line)}
+.note-art h2:first-of-type{border-top:0}
+.note-art h3{font-size:18px;line-height:1.5;margin:1.9em 0 .6em;color:#16307F}.note-art h4{font-size:16.5px;line-height:1.5;margin:1.6em 0 .5em;padding-top:.6em;border-top:1px dashed var(--line)}
+.note-art .byline{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 4px}
+.note-art blockquote{margin:1em 0;padding:4px 16px;border-left:3px solid var(--accent);background:var(--panel-2)}
+.note-art table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;margin:1em 0}
+.note-art th,.note-art td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+.note-art th{background:var(--panel-2);font-weight:600}
+.tbl-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ac-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 18px}
+.ac-btn{font:600 14px var(--sans);border:1px solid var(--accent);color:var(--accent);background:var(--accent-soft);border-radius:18px;padding:6px 14px;cursor:pointer}
+.ac-btn[aria-pressed=true]{background:var(--accent);color:#fff}
+details.ac-toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:0 0 18px;font-size:15px;line-height:1.7}
+details.ac-toc summary{cursor:pointer;font-weight:600}details.ac-toc ol{margin:6px 0 4px;padding-left:20px}
+figure.afig{margin:1.6em 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.afig-svg{width:100%;height:auto;display:block;font-family:var(--sans)}
+.afo{font:13.5px/1.5 var(--sans);color:#2F3842}.afo b{color:#101418}
+figure.afig figcaption{font-size:14px;line-height:1.65;color:var(--ink-2);margin-top:10px}figure.afig figcaption b{display:block;color:var(--ink);font-size:15px}figure.afig figcaption span{color:var(--muted)}
+.pays{display:grid;gap:14px}@media(min-width:620px){.pays{grid-template-columns:1fr 1fr}}
+.pay-t{font-weight:700;margin:0 0 6px!important}.pay table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0}
+.pay th,.pay td{border:1px solid var(--line);padding:8px;text-align:center}.pay td.eq{font-weight:800;background:rgba(31,79,216,.10);color:var(--accent)}
+table.jv{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5;margin:0}table.jv th,table.jv td{border:1px solid #fff;padding:12px 10px;vertical-align:middle}
+table.jv th{background:var(--panel-2);font-weight:600;font-size:13.5px}table.jv td{font-weight:600}.jn{display:block;font-size:18px;line-height:1.2}
+.ac-report{margin:28px 0 8px;padding:12px 14px;border-radius:6px;background:var(--panel-2);font-size:14.5px;line-height:1.7}
+details.ac-fold{margin:1.2em 0;border-top:1px solid var(--line);padding-top:8px}details.ac-fold>summary{cursor:pointer;font:700 19px/1.5 var(--sans);margin:.6em 0}
+details.ac-fold ul{font-size:15px;line-height:1.75}details.ac-sol{margin:1.2em 0;border:1px solid var(--line);border-radius:8px;padding:6px 14px;background:#FAFBFC}details.ac-sol>summary{cursor:pointer;font-weight:700;color:#16307F;padding:6px 0}details.ac-sol[open]>summary{margin-bottom:6px;border-bottom:1px dashed var(--line)}.ac-refs ul{font-size:15px;line-height:1.75}.ac-refs{margin-top:2.2em;border-top:1px solid var(--line)}.note-art .ac-refs h2{margin-top:.3em}
+.ac-pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:12px;font-size:15px}
+.ac-list{list-style:none;padding:0;margin:8px 0}.ac-list li{margin:0!important;display:grid;grid-template-columns:70px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:16px}
+.ac-list .n{font:500 13px var(--mono);color:var(--muted);padding-top:3px}.ac-list .soon{color:var(--muted)}.ac-list .soon em{font-style:normal;font-size:13px;margin-left:6px;border:1px solid var(--line);border-radius:10px;padding:0 8px}
+.ac-card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:14px 0}.ac-card h2{margin:0 0 4px;border:0;padding:0}
+.ac-dept{display:grid;gap:12px}@media(min-width:620px){.ac-dept{grid-template-columns:1fr 1fr}}.ac-dept div{background:var(--panel-2);border-radius:6px;padding:10px 14px}.ac-dept h3{margin:0 0 4px}
+.ac-dept ul{margin:4px 0;padding-left:18px;font-size:15px}
+.afl{display:flex;flex-direction:column;gap:6px;align-items:stretch}@media(min-width:720px){.afl{flex-direction:row;align-items:stretch}}.afl-b{flex:1;border:1px solid #9DB4F0;border-radius:8px;padding:10px 12px;background:#F4F7FE}.afl-b b{display:block;font-size:15.5px;color:#16307F}.afl-b p{margin:4px 0 0!important;font-size:13.5px;line-height:1.55;color:#2F3842}.afl-b i{color:#6B7580;font-style:normal}.afl-n{font-size:16px;color:#1F4FD8;margin-right:4px}.afl-a{align-self:center;color:#1F4FD8;font-size:20px;line-height:1}@media(max-width:719px){.afl-a{transform:rotate(90deg)}}.afl-back{margin:10px 0 0!important;font-size:13.5px;color:#2F3842;border-top:1px dashed #9DB4F0;padding-top:8px}.afig-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}table.atb{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;line-height:1.5;margin:0}table.atb th,table.atb td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}table.atb tr:first-child th{background:var(--panel-2);font-size:13px}table.atb tr th:first-child{white-space:nowrap;font-weight:700}table.atb-2x2 td{width:44%;line-height:1.6}table.atb-2x2 td i{color:#6B7580;font-style:normal;font-size:13px}@media(max-width:600px){table.atb{min-width:0}table.atb,table.atb tbody,table.atb tr,table.atb th,table.atb td{display:block}table.atb tr:first-child{display:none}table.atb tr{border-bottom:1px solid var(--line);padding:8px 0}table.atb th,table.atb td{border:0;padding:3px 0}table.atb td::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted)}}.afig-tl{min-width:640px}.afig-hint{display:none;margin:0 0 6px!important;font-size:12.5px;color:var(--muted);text-align:center}@media(max-width:699px){.afig-hint{display:block}}.amap-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#2F3842;margin-top:10px}.amap-leg i{display:inline-block;width:18px;height:11px;border-radius:2px;margin-right:6px;vertical-align:middle}.amap-l{columns:2;font-size:13.5px;margin:10px 0 0!important;padding-left:22px}.amap-l li{margin:0 0 2px!important}@media(min-width:620px){.amap-l{columns:4}}.afig-lvw{display:grid;gap:14px;align-items:center}@media(min-width:620px){.afig-lvw{grid-template-columns:260px 1fr}}.afig-lv{width:100%;max-width:260px;margin:0 auto;display:block;font-family:var(--sans)}
+.afig-lvl{margin:0!important;padding-left:0;list-style:none;font-size:15px;line-height:1.6}.afig-lvl li{margin:0 0 10px!important;padding-left:12px;border-left:3px solid #9DB4F0}.afig-lvl b{display:block}
+.ac-dept li{margin:2px 0!important;line-height:1.6}.ac-dept .core{grid-column:1/-1}
+.lang-sw{display:inline-flex;align-items:center;flex:none;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink-2);font-size:14px;text-decoration:none;white-space:nowrap}
+.toggles{display:flex;gap:8px;align-items:center}
+.ac-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+.ac-tbrand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.ac-tbrand svg{width:32px;height:32px}.ac-tbrand b{font:800 20px var(--sans)}.ac-tbrand span{font:600 11.5px var(--mono);color:var(--muted);letter-spacing:.08em}
+.ac-tnav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-right:auto}.ac-tnav a{color:var(--ink-2);text-decoration:none}.ac-tnav a:hover{color:var(--accent)}
+.ac-tside{display:flex;align-items:center;gap:10px}.ac-sw{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 14px 0 6px;border:1px solid #D2D8DE;border-radius:999px;background:#fff;color:#101418;text-decoration:none;white-space:nowrap;flex:none;transition:border-color .15s,box-shadow .15s}.ac-sw:hover{border-color:#1F4FD8;box-shadow:0 1px 6px rgba(31,79,216,.15)}.ac-sw-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#EAF0FD;color:#1F4FD8;flex:none}.ac-sw-tx{display:flex;flex-direction:column;line-height:1.15}.ac-sw b{font-size:13.5px;font-weight:700}.ac-sw small{font-size:11px;font-weight:500;color:#6B7580}@media(max-width:600px){.ac-sw small{display:none}.ac-sw{padding:0 12px 0 5px;gap:7px}}
+@media(max-width:600px){.ac-top{padding:12px 16px}.ac-tnav{order:3;flex:1 1 100%;font-size:14px}.ac-tside{margin-left:auto}.ac-tbrand b{font-size:18px}.ac-tbrand span{display:none}}
+.speaking{background:rgba(31,79,216,.10);box-shadow:0 0 0 5px rgba(31,79,216,.10);border-radius:4px;transition:background .3s,box-shadow .3s}
+.asw{display:inline-flex;align-items:center;height:40px;padding:4px;border-radius:999px;background:#E6E9EE;box-shadow:inset 0 1.5px 3px rgba(16,20,24,.14),inset 0 -1px 0 rgba(255,255,255,.7);flex:none;position:relative;white-space:nowrap}.asw a{position:relative;z-index:1;display:inline-flex;align-items:center;height:32px;padding:0 15px;border-radius:999px;font-size:13.5px;font-weight:700;color:#5B6572;text-decoration:none;letter-spacing:-.01em;transition:color .15s}.asw a:hover{color:#101418}.asw a.on{color:#fff}.asw .asw-k{position:absolute;top:4px;bottom:4px;border-radius:999px;background:linear-gradient(180deg,#3E6BF0 0%,#1F4FD8 100%);box-shadow:0 1px 2px rgba(11,42,134,.45),0 3px 8px rgba(31,79,216,.35),inset 0 1px 0 rgba(255,255,255,.28);z-index:0;transition:left .22s cubic-bezier(.4,0,.2,1),width .22s cubic-bezier(.4,0,.2,1)}@media(max-width:600px){.asw a{padding:0 10px;font-size:13px;flex:1;justify-content:center}.toggles{flex-wrap:wrap}.toggles .asw{order:3;width:100%;margin:0}}.srch-open span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media(max-width:600px){.ac-tside{display:contents}.ac-top .asw{order:5;width:100%}.ac-top .ac-tnav{order:6}}</style>
+<link rel="stylesheet" href="/theme_ac.css?v=09b917e9c0">
+</head>
+<body>
+<header class="ac-top"><a class="ac-tbrand" href="/academy/"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="ach_s" cx="34%" cy="30%" r="78%"><stop offset="0" stop-color="#5B8BFF"/><stop offset=".55" stop-color="#1F4FD8"/><stop offset="1" stop-color="#0B2A86"/></radialGradient><radialGradient id="ach_h" cx="32%" cy="26%" r="38%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="ach_d" cx="38%" cy="34%" r="72%"><stop offset=".45" stop-color="#061a5c" stop-opacity="0"/><stop offset="1" stop-color="#061a5c" stop-opacity=".38"/></radialGradient></defs><clipPath id="ach_c"><circle cx="16" cy="16" r="13.24"/></clipPath><circle cx="16" cy="16" r="13.44" fill="url(#ach_s)"/><g clip-path="url(#ach_c)"><path d="M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z" fill="#C8102E"/><path d="M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z" fill="#F59E0B"/><path d="M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z" fill="#0EA5A4"/><path d="M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z" fill="#D3D8DE"/><circle cx="16" cy="16" r="13.44" fill="url(#ach_d)"/><path d="M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29" fill="none" stroke="#fff" stroke-width="0.60" opacity=".9" stroke-linecap="round"/></g><circle cx="16" cy="16" r="13.44" fill="url(#ach_h)" opacity=".45"/><circle cx="16" cy="16" r="13.44" fill="none" stroke="#0B2A86" stroke-opacity=".35" stroke-width="0.25"/></svg><b>클리사 아카데미</b><span>CLISA ACADEMY</span></a><nav class="ac-tnav"><a href="/academy/">학과와 강좌</a><a href="/academy/ir101/">국제정치 입문</a><a href="/academy/pp101/">정치사상 입문</a><a href="/academy/cp101/">비교정치 입문</a><a href="/academy/kp101/">한국정치 입문</a></nav><div class="ac-tside"><nav class="asw" aria-label="클리사 영역"><a href="/">지오폴리틱스</a><a href="/academy/" class="on" aria-current="page">아카데미</a><a href="/play/">게임</a><span class="asw-k"></span></nav><button type="button" class="ac-th" aria-pressed="false" aria-label="밤 화면으로 보기" title="밤 화면으로 보기"><svg class="i-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg><svg class="i-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button><a class="lang-sw" id="langsw" href="/en/academy/kp101/10/" hreflang="en" lang="en" title="View in English">English</a></div></header>
+<main class="wrap">
+<article class="note-art"><a class="ac-brand" href="/academy/"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="acg_s" cx="34%" cy="30%" r="78%"><stop offset="0" stop-color="#5B8BFF"/><stop offset=".55" stop-color="#1F4FD8"/><stop offset="1" stop-color="#0B2A86"/></radialGradient><radialGradient id="acg_h" cx="32%" cy="26%" r="38%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="acg_d" cx="38%" cy="34%" r="72%"><stop offset=".45" stop-color="#061a5c" stop-opacity="0"/><stop offset="1" stop-color="#061a5c" stop-opacity=".38"/></radialGradient></defs><clipPath id="acg_c"><circle cx="16" cy="16" r="13.24"/></clipPath><circle cx="16" cy="16" r="13.44" fill="url(#acg_s)"/><g clip-path="url(#acg_c)"><path d="M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z" fill="#C8102E"/><path d="M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z" fill="#F59E0B"/><path d="M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z" fill="#0EA5A4"/><path d="M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z" fill="#D3D8DE"/><circle cx="16" cy="16" r="13.44" fill="url(#acg_d)"/><path d="M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29" fill="none" stroke="#fff" stroke-width="0.60" opacity=".9" stroke-linecap="round"/></g><circle cx="16" cy="16" r="13.44" fill="url(#acg_h)" opacity=".45"/><circle cx="16" cy="16" r="13.44" fill="none" stroke="#0B2A86" stroke-opacity=".35" stroke-width="0.25"/></svg><b>클리사 아카데미</b><span>CLISA ACADEMY</span></a><h1>한국정치 입문 10회차 — 유권자: 지역, 이념, 세대, 성별</h1><p class="byline">지은이 클리사 아카데미(AI 작성·AI와 운영자 검토) · 발행 책임 고재성 · 2026년 12월 초안</p><p class="byline">본보기 강좌: 서울대 국제대학원 한국학전공 「글로벌 시대의 한국과 정치」(김한나, 2019년 2학기) 10주 「한국 유권자들의 특성: 지역주의」·11주 「한국 유권자들의 특성: 이념, 세대, 무당파층」, 같은 전공 한정훈 교수 강의 7주 「한국의 지역주의」</p><div class="ac-tools"><button type="button" class="ac-btn" id="acListen" aria-pressed="false" data-l="▶ 듣기" data-s="■ 멈춤">▶ 듣기</button></div><details class="ac-toc" open><summary>이 회차의 차례</summary><ol><li><a href="#s1">이번 회차의 질문</a></li><li><a href="#s2">1. 지역: 투표의 차이는 언제 나타났는가</a></li><li><a href="#s3">2. 지역주의는 왜 생겼는가: 경쟁하는 설명들</a></li><li><a href="#s4">3. 이념과 세대: 2002년 이후</a></li><li><a href="#s5">4. 성별: 20대의 격차와 무당파</a></li><li><a href="#s6">5. 여론조사를 읽는 법</a></li><li><a href="#s7">6. 고전과 이론: 유권자의 차이를 보는 틀</a></li><li><a href="#s8">7. 2026년에 대입하기: 통일, 미국, 중국, 병역을 보는 세대의 차이는 정책을 얼마나 움직이는가</a></li><li><a href="#s9">확인 문제</a></li><li><a href="#s10">토론 질문</a></li><li><a href="#s11">심화</a></li><li><a href="#s12">읽을거리</a></li><li><a href="#s13">출처와 개정 기록</a></li></ol></details><h2 id="s1">이번 회차의 질문</h2>
+<p>1963년 대통령 선거에서 박정희 후보는 경북에서 55.6%, 전남에서 57.2%를 얻었습니다. 8년 뒤인 1971년에는 경북 75.6%, 전남 34.4%였습니다. 두 지역의 투표가 크게 달라지는 데 걸린 시간은 수백 년이 아니라 8년이었습니다. 이 차이는 누가, 무엇이 만들었습니까? 그 뒤에 더해진 이념, 세대, 성별의 차이는 지역의 차이를 대신했습니까, 그 위에 겹쳤습니까?</p>
+<p>이번 회차는 중앙선거관리위원회의 개표 기록으로 지역별 투표가 달라진 시점을 확인하고, 그 원인에 대한 학자들의 서로 다른 설명을 나란히 놓습니다. 이어 이념, 세대, 성별의 차이와 여론조사를 읽는 법을 다룹니다. 여기 나오는 숫자는 표를 던진 사람들의 분포이지 어느 지역, 세대, 성별의 성격이 아닙니다.</p>
+<h2 id="s2">1. 지역: 투표의 차이는 언제 나타났는가</h2>
+<p><strong>경북과 전남.</strong> 아래 표는 1963년부터 2025년까지의 직선 대통령 선거마다 경북에서 가장 많이 득표한 후보를 골라, 그 후보가 경북과 전남에서 얻은 득표율을 비교한 것입니다(중앙선거관리위원회 선거통계시스템). 1971년까지는 대구와 광주가 각각 경북과 전남에 들어 있었습니다.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>선거</th>
+<th>경북 1위 후보</th>
+<th>경북</th>
+<th>전남</th>
+<th>차이(%포인트)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1963</td>
+<td>박정희</td>
+<td>55.6%</td>
+<td>57.2%</td>
+<td>-1.6</td>
+</tr>
+<tr>
+<td>1967</td>
+<td>박정희</td>
+<td>64.0%</td>
+<td>44.6%</td>
+<td>19.4</td>
+</tr>
+<tr>
+<td>1971</td>
+<td>박정희</td>
+<td>75.6%</td>
+<td>34.4%</td>
+<td>41.2</td>
+</tr>
+<tr>
+<td>1987</td>
+<td>노태우</td>
+<td>66.4%</td>
+<td>8.2%</td>
+<td>58.2</td>
+</tr>
+<tr>
+<td>1992</td>
+<td>김영삼</td>
+<td>64.7%</td>
+<td>4.2%</td>
+<td>60.5</td>
+</tr>
+<tr>
+<td>1997</td>
+<td>이회창</td>
+<td>61.9%</td>
+<td>3.2%</td>
+<td>58.7</td>
+</tr>
+<tr>
+<td>2002</td>
+<td>이회창</td>
+<td>73.5%</td>
+<td>4.6%</td>
+<td>68.8</td>
+</tr>
+<tr>
+<td>2007</td>
+<td>이명박</td>
+<td>72.6%</td>
+<td>9.2%</td>
+<td>63.4</td>
+</tr>
+<tr>
+<td>2012</td>
+<td>박근혜</td>
+<td>80.8%</td>
+<td>10.0%</td>
+<td>70.8</td>
+</tr>
+<tr>
+<td>2017</td>
+<td>홍준표</td>
+<td>48.6%</td>
+<td>2.5%</td>
+<td>46.2</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>윤석열</td>
+<td>72.8%</td>
+<td>11.4%</td>
+<td>61.3</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>김문수</td>
+<td>66.9%</td>
+<td>8.5%</td>
+<td>58.3</td>
+</tr>
+</tbody>
+</table></div>
+<p>차이는 두 번 크게 벌어졌습니다. 1963년에서 1971년 사이, 그리고 직접선거가 중단되었다가 돌아온 1987년입니다. 후보 구도가 선거마다 달라 작은 변동을 추세로 읽을 수는 없지만, 1987년 뒤로 차이가 46%포인트 아래로 내려간 적은 없습니다.</p>
+<p><strong>1987년의 4개 지역.</strong> 지역의 구도는 처음부터 영남과 호남의 둘이 아니었습니다. 1987년 노태우 후보는 대구에서 70.7%, 김영삼 후보는 부산에서 56.0%, 김대중 후보는 광주에서 94.4%, 김종필 후보는 충남에서 45.0%를 얻었습니다. 이듬해 총선의 4당 체제(5회차)와 1990년의 3당 합당(9회차)이 이 분포 위에서 이루어졌습니다.</p>
+<p><strong>2025년과 2026년.</strong> 2025년 6월 3일 대통령 선거(투표율 79.4%)에서 더불어민주당 이재명 후보는 49.42%, 국민의힘 김문수 후보는 41.15%, 개혁신당 이준석 후보는 8.34%를 얻었습니다. 이재명 후보의 득표율은 광주 84.8%, 대구 23.2%였습니다. 2026년 6월 3일 지방선거(투표율 61.0%)에서는 더불어민주당이 광역단체장 16곳 가운데 12곳, 국민의힘이 4곳에서 당선자를 냈습니다. 시장 선거의 1위와 2위 득표율은 부산이 더불어민주당 50.5%와 국민의힘 47.9%, 대구가 국민의힘 53.9%와 더불어민주당 45.1%였고, 전남광주통합특별시에서는 더불어민주당 후보가 79.0%를 얻었습니다. 같은 날 부산의 광역 비례대표 투표에서는 국민의힘 49.6%, 더불어민주당 44.3%로 순서가 달랐습니다. 같은 지역의 투표도 후보와 선거의 종류에 따라 달라집니다.</p>
+<h2 id="s3">2. 지역주의는 왜 생겼는가: 경쟁하는 설명들</h2>
+<p>지역주의의 뜻부터 하나가 아닙니다. 윤광일은 2022년 『옥스퍼드 한국정치 핸드북』의 「지역주의」 장에서, 한국 정치의 지역주의는 유권자가 출생지에 따라 투표를 정하는 지역별 투표 양상을 가리키지만 역사, 지역 사이의 감정, 지역 정당 체계 같은 여러 관점에서 달리 이해되어 왔다고 정리합니다. 원인에 대한 설명은 크게 4가지입니다.</p>
+<p><strong>불균등 발전.</strong> 산업화 시기의 지역 격차를 원인으로 봅니다. 윤경훈(2009)의 정리에 따르면 김만흠(1991), 최장집(1993), 손호철(1993), 황태연(1996)이 경제 발전 과정에서 생긴 지역 격차가 지역 사이의 대립을 낳았다고 본 주요 연구입니다. 4명의 저작은 직접 확인하지 못해 각자의 논지는 옮기지 않습니다.</p>
+<p><strong>정치 엘리트의 동원.</strong> 격차가 있다고 곧 투표가 달라지지는 않으며, 정치인이 그것을 이용할 때 균열이 된다고 봅니다. 2009년의 서평과 저자 인터뷰에 따르면, 박상훈은 『만들어진 현실』에서 지역주의의 뿌리를 먼 옛날에서 찾는 통념을 비판했습니다. 그는 문제를 두 지역 주민의 대립이 아니라 권위주의 산업화 과정에서 생긴 호남 출신에 대한 차별로 보고, 정치의 문제를 지역주의 탓으로 돌려 이득을 보는 세력이 지역주의 담론을 동원했다고 주장했습니다.</p>
+<p><strong>합리적 선택.</strong> 유권자의 감정이 아니라 계산에 주목합니다. 윤경훈(2009)은 조기숙의 『합리적 선택』(1996)을 이 관점의 연구로 듭니다. 조기숙은 『지역주의 선거와 합리적 유권자』(2000)를 낸 뒤의 언론 인터뷰에서 지역감정이 선거에서 힘을 가지려면 인사와 지역 개발의 차별이 있고, 정당과 후보가 그 감정에 기대며, 대통령 후보가 지역을 대표하고, 다른 큰 쟁점이 없어야 한다고 설명했습니다. 강원택은 2000년 논문에서 이를 비판했습니다. 지역에 돌아올 혜택은 투표하지 않은 사람도 누리며 실제로 돌아올지도 확실하지 않으므로, 지역 전체의 투표를 하나의 단위로 두고 합리성을 찾을 수는 없다는 것입니다.</p>
+<p><strong>정체성과 편견.</strong> 윤광일은 편견, 사회적 정체성, 균열 이론을 함께 써서, 출생지에 바탕을 둔 정체성과 편견이 투표와 정당 체계를 정해 왔고 가까운 장래에 크게 바뀌지 않을 것이라고 봅니다.</p>
+<p><strong>무엇이 시험대인가.</strong> 1절의 표는 어느 설명도 혼자서는 충분하지 않다는 것을 알려 줍니다(이 강의의 해석). 오래된 지역감정이 원인이라면 1963년에 경북과 전남의 득표율이 비슷했던 것을 설명하기 어렵습니다. 불균등 발전은 1960년대의 변화와 맞지만, 산업화의 지리가 1987년 한 해에 바뀌지는 않았습니다. 엘리트 동원은 경북 출신과 전남 출신 후보가 맞선 1971년, 후보 4명의 연고지가 달랐던 1987년의 변화와 맞지만, 동원한 정치인들이 떠난 2000년대에도 차이가 남은 까닭은 정체성이나 정당 체계로 보충해야 합니다.</p>
+<p><strong>결과의 평가도 하나가 아닙니다.</strong> 권기돈(Keedon Kwon)은 2004년 논문에서 지역주의가 민주주의에 해롭다는 점을 인정하면서도, 민주화 이행기에는 도움이 된 면이 있다고 주장했습니다. 원칙의 대결을 지역에 기반을 둔 세력들의 실용적 경쟁으로 바꾸었고, 주요 정치인 모두에게 최소한의 권력을 보장해 선거의 규칙을 지킬 동기를 주었다는 것입니다. 박상훈(2001)은 이념적 대표의 폭이 좁고 정당의 사회적 기반이 약한 것이 문제이므로, 유권자의 의식 개혁이나 지역 화합이 아니라 대표 체제의 민주화로 풀어야 한다고 보았습니다.</p>
+<h2 id="s4">3. 이념과 세대: 2002년 이후</h2>
+<p><strong>이념은 무엇을 가리키는가.</strong> 강원택은 2005년 논문에서 한국의 이념 갈등이 계급이 아니라 연령을 중심으로 나타난다는 점에서 서구와 다르다고 보았습니다. 자료를 분석한 결과 두 축이 두드러졌습니다. 반공 이데올로기를 받아들이는가 거부하는가의 축, 그리고 자유주의와 권위의 축입니다. 시장과 분배를 둘러싼 서구식 좌우의 축은 영향이 제한적이었습니다. 2002년 대통령 선거와 2004년 총선을 다룬 2008년 논문에서는, 당시의 세대 격차가 권위주의 시기와 그 유산에 대한 평가의 차이를 반영한다고 결론지었습니다.</p>
+<p>여론조사의 '진보'와 '보수'는 대개 응답자가 스스로 매긴 위치입니다. 서울대 통일평화연구원의 2025년 「통일의식조사」에서는 진보적 34.1%, 중도 41.2%, 보수적 24.7%였습니다. 같은 이름을 고른 사람들이 경제, 대북 정책, 가족 문제에서도 같은 생각이라는 뜻은 아니며, 분포는 조사 시점에 따라 바뀝니다.</p>
+<p><strong>나이인가, 태어난 때인가, 그해의 사건인가.</strong> 연령대별 차이는 3가지 효과가 섞인 결과입니다. 연령 효과는 누구나 나이가 들면서 겪는 변화이고, 코호트 효과는 같은 때 태어나 젊은 시절의 경험을 나눈 집단이 평생 지니는 차이이며, 기간 효과는 전쟁이나 경제 위기처럼 그 시점에 모든 연령이 함께 겪는 변화입니다.</p>
+<p><strong>이 강의가 만든 예.</strong> 2015년 조사에서 어떤 정책에 찬성한 비율이 30대 60%, 40대 50%, 50대 40%였다고 합시다. 한 번의 조사로는 '나이가 들면 반대한다'와 '늦게 태어난 세대가 찬성한다'를 구별할 수 없습니다. 10년 뒤 같은 질문을 하면 예측이 달라집니다.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>원인이 하나뿐이라면</th>
+<th>2025년 30대</th>
+<th>2025년 40대</th>
+<th>2025년 50대</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>연령 효과</td>
+<td>60%</td>
+<td>50%</td>
+<td>40%</td>
+</tr>
+<tr>
+<td>코호트 효과</td>
+<td>새로 들어온 집단이라 모름</td>
+<td>60%(2015년의 30대)</td>
+<td>50%(2015년의 40대)</td>
+</tr>
+<tr>
+<td>기간 효과(모두 10%포인트 감소)</td>
+<td>50%</td>
+<td>40%</td>
+<td>30%</td>
+</tr>
+</tbody>
+</table></div>
+<p>현실에서는 셋이 겹칩니다. 나이는 조사한 해에서 태어난 해를 뺀 값이라, 둘을 알면 나머지 하나가 저절로 정해집니다. 그래서 통계만으로는 셋을 깨끗이 나눌 수 없고 가정이 필요합니다. 이선 포스(Ethan Fosse)와 크리스토퍼 윈십(Christopher Winship)은 2019년의 검토 논문에서 연구가 수백 편 넘게 쌓였는데도 분석 방법에 대한 합의가 거의 없다고 썼습니다.</p>
+<p><strong>386세대 논쟁.</strong> 이내영·정한울(2013)은 5년 단위 출생 집단을 2002년부터 2012년까지의 대통령 선거 3번에 걸쳐 비교했습니다. 1953년 이전 출생자에게서는 나이가 들며 보수화하는 연령 효과가 뚜렷했고, 1973년 이후 출생자에게서는 찾기 어려웠습니다. 1958~1967년생은 2002년과 비교하면 보수화했으나 변화가 일관되지 않았습니다. 노환희·송정민·강원택(2013)은 각 세대의 값에서 그 선거의 전체 평균을 빼는 방식으로 기간 효과를 통제했고, 1960년대에 태어난 386세대가 후보 선택, 이념, 무당파 성향에서 일정한 위치를 유지했다며 세대 효과를 강조했습니다. 같은 집단에 대한 결론이 출생 연도의 구분과 비교 방식에 따라 달라진 사례입니다(이 강의의 해석).</p>
+<h2 id="s5">4. 성별: 20대의 격차와 무당파</h2>
+<p><strong>무엇이 관측되었는가.</strong> 지상파 방송 3사(KBS·MBC·SBS)의 2025년 대통령 선거 출구조사에서 20대(18~19세 포함)의 후보 선택은 성별에 따라 크게 달랐습니다. 언론 보도에 따르면 이 조사는 6월 3일 전국 325개 투표소에서 했고, 표본오차는 95% 신뢰수준에서 ±0.8%포인트입니다. 응답자 수는 보도마다 8만 146명, 약 8만 명, 약 10만 명으로 다릅니다. 사전투표자는 약 1만 1,500명의 전화조사로 보완했습니다. 단위는 %입니다.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>연령대</th>
+<th>이재명 남/여</th>
+<th>김문수 남/여</th>
+<th>이준석 남/여</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20대</td>
+<td>24.0 / 58.1</td>
+<td>36.9 / 25.3</td>
+<td>37.2 / 10.3</td>
+</tr>
+<tr>
+<td>30대</td>
+<td>37.9 / 57.3</td>
+<td>34.5 / 31.2</td>
+<td>25.8 / 9.3</td>
+</tr>
+<tr>
+<td>40대</td>
+<td>72.8 / 72.6</td>
+<td>21.0 / 23.4</td>
+<td>5.3 / 3.0</td>
+</tr>
+<tr>
+<td>50대</td>
+<td>71.5 / 68.1</td>
+<td>24.2 / 27.6</td>
+<td>3.2 / 3.3</td>
+</tr>
+<tr>
+<td>60대</td>
+<td>48.6 / 47.5</td>
+<td>47.7 / 50.0</td>
+<td>2.7 / 1.9</td>
+</tr>
+<tr>
+<td>70세 이상</td>
+<td>31.3 / 36.2</td>
+<td>65.8 / 62.6</td>
+<td>2.1 / 1.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>2가지를 조심해야 합니다. 첫째, 이 조사의 전체 예측은 이재명 51.7%, 김문수 39.3%로 실제보다 2.28%포인트 높고 1.85%포인트 낮았습니다. 공표한 오차범위 밖이며, 연령과 성별로 나눈 값의 오차는 더 큽니다. 둘째, 평균은 개인을 말해 주지 않습니다. 이 조사에서도 20대 남성의 약 4분의 1은 이재명 후보를, 20대 여성의 3분의 1을 넘는 사람들은 김문수 후보나 이준석 후보를 골랐습니다.</p>
+<p><strong>왜 그런가.</strong> 연구가 쌓이는 중이라 정설은 없습니다. 아래는 모두 초록으로 확인한 내용이며, 한국을 다룬 연구는 2025년이 아니라 2022년 선거를 분석했습니다. 로널드 잉글하트(Ronald Inglehart)와 피파 노리스(Pippa Norris)는 2000년 60여 개 나라의 자료로, 선진 산업사회에서 여성이 남성보다 왼쪽으로 옮겨 가는 '현대적 젠더 격차'가 나타난다고 보고했습니다. 한상익(2023)은 2022년 대통령 선거의 20대 이하 자료를 분석해 한국의 젊은 유권자에게서도 이 격차가 나타났다고 해석했습니다. 강주현(2023)은 선거의 쟁점에 주목해, 여성가족부 폐지에 대한 의견이 후보 평가와 투표 선택에, 여성 병역의무화와 남성 육아휴직에 대한 의견이 후보 평가에 영향을 주었다고 보고했습니다. 수현 크리스틴 리(Soohyun Christine Lee, 2024)는 2022년 보수 후보 쪽의 반페미니즘 선거운동이 젊은 남성의 지지를 모은 배경으로, 경제적 불안정이 결혼과 가족에 대한 전통적 규범과 겹쳐 생긴 불안을 들었습니다. 매슈 젠킨스(Matthew D. Jenkins)와 해나 준 김(Hannah June Kim)은 2024년 논문에서, 여성에 대한 부정적 태도가 특정 정치인에 대한 지지와는 관련이 있었지만 대통령 후보 선택과는 관련이 없었다고 보고했습니다. 투표의 격차를 곧바로 상대 성별에 대한 태도의 증거로 볼 수 없다는 뜻입니다(이 강의의 해석).</p>
+<p>이 격차가 연령 효과인지 코호트 효과인지는 같은 출생 집단이 30대와 40대가 되었을 때의 자료가 있어야 알 수 있습니다.</p>
+<p><strong>무당파.</strong> 박원호·송정민(2012)은 지지 정당이 없는 유권자가 늘었다는 통념의 경험적 근거가 약하며, 무당파가 하나의 집단도 아니라고 보고했습니다. 정치에 관심이 없는 사람부터 관심은 많지만 정당을 비판적으로 고르는 사람까지 섞여 있습니다.</p>
+<h2 id="s6">5. 여론조사를 읽는 법</h2>
+<p><strong>표본오차.</strong> 무작위로 뽑은 1,000명의 조사에서 95% 신뢰수준의 최대 오차는 ±3.1%포인트입니다. 사람 수가 4분의 1이 되면 오차는 2배가 됩니다. 1,000명 조사에서 20대 남성이 90명쯤이라면 그 집단의 오차는 약 ±10.3%포인트입니다. 두 후보의 차이에는 한 값의 오차보다 더 넓은 오차를 잡아야 합니다. 중앙선거여론조사심의위원회도 오차범위 안의 작은 차이나 변화에는 큰 의미를 두지 말고 추이를 보라고 안내합니다.</p>
+<p><strong>접촉률과 응답률.</strong> 「선거여론조사기준」(2026년 5월 21일 개정)은 둘을 따로 정의합니다. 접촉률은 조사 대상이 되는 사람 가운데 실제로 접촉한 비율, 응답률은 접촉한 사람 가운데 끝까지 응답한 비율입니다. 보도에 따르면 한국갤럽의 2026년 8월 25~27일 조사(만 18세 이상 1,001명, 전화조사원 인터뷰, ±3.1%포인트)는 접촉률 44.5%, 응답률 9.5%였습니다. 둘을 곱하면 약 4.2%입니다. 응답률이 낮다고 곧 틀린 조사는 아니지만, 응답한 사람과 거절한 사람의 생각이 다르면 표본오차로 잡히지 않는 편향이 생깁니다.</p>
+<p><strong>가중값.</strong> 응답자의 성별·연령·지역 구성을 전체 유권자에 맞추는 보정입니다. 기준 제5조는 성별, 연령대별, 지역별 가중값 배율이 0.7~1.5를 벗어난 선거여론조사의 공표와 보도를 금지합니다. 가중값은 인구 구성을 맞출 뿐, 같은 20대 안에서 정치에 관심이 많은 사람이 더 많이 응답한 편향은 고치지 못합니다.</p>
+<p><strong>문항과 보기.</strong> 2025년 여름 두 기관이 "남북한 통일이 얼마나 필요하다고 생각하십니까"라고 물었습니다.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>조사</th>
+<th>기간과 표본</th>
+<th>응답 보기</th>
+<th>필요하다</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>서울대 통일평화연구원(한국갤럽 수행)</td>
+<td>2025년 8월 8일~9월 1일, 만 19~74세 1,200명, 방문 면접, ±2.8%포인트</td>
+<td>5개. 가운데에 '반반/보통이다'</td>
+<td>41.1%</td>
+</tr>
+<tr>
+<td>통일연구원(한국리서치 수행)</td>
+<td>2025년 7월 10일~8월 13일, 만 18세 이상 1,000명, 대면 면접, ±3.1%포인트</td>
+<td>4개. 중간 보기 없음</td>
+<td>49.0%</td>
+</tr>
+</tbody>
+</table></div>
+<p>질문의 문구는 사실상 같은데 결과는 약 8%포인트 다릅니다. 앞의 조사에서는 28.5%가 중간 보기를 골랐습니다. 조사 기관, 연령 범위, 날짜도 다르지만, 두 숫자를 한 줄로 이어 '한 달 사이 8%포인트 하락'이라고 쓰면 틀린 기사가 됩니다.</p>
+<p><strong>공표의 규칙.</strong> 전국 단위 선거여론조사는 1,000명, 시·도 단위는 800명, 국회의원 지역구는 500명, 지방의회의원 지역구는 300명보다 표본이 작으면 결과를 공표할 수 없습니다. 결과는 위원회 홈페이지에 먼저 등록해야 하며, 보도할 때는 의뢰자, 조사 기관, 일시, 대상, 방법, 표본의 크기, 응답률, 표본오차, 질문 내용 등을 함께 밝혀야 합니다. 공직선거법 제108조 제1항에 따라 선거일 전 6일부터 투표 마감 시각까지는 정당 지지도나 당선인을 예상하게 하는 조사의 결과를 새로 공표하거나 인용해 보도할 수 없습니다.</p>
+<h2 id="s7">6. 고전과 이론: 유권자의 차이를 보는 틀</h2>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>학자</th>
+<th>주장</th>
+<th>이 회차의 사실과 만나는 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>윤경훈(2009)이 정리한 연구들</td>
+<td>경제 발전 과정의 격차가 지역 대립의 바탕</td>
+<td>1963년과 1971년 사이의 변화</td>
+</tr>
+<tr>
+<td>박상훈(2001, 2009)</td>
+<td>지역주의는 정치가 만든 문제이며, 풀 곳은 대표 체제</td>
+<td>1987년의 급격한 확대</td>
+</tr>
+<tr>
+<td>조기숙(2000년 인터뷰) 대 강원택(2000)</td>
+<td>유권자의 합리적 선택 대 집합적 합리성의 한계</td>
+<td>지역의 이익과 개인의 한 표</td>
+</tr>
+<tr>
+<td>윤광일(2022)</td>
+<td>출생지에 바탕을 둔 정체성과 편견</td>
+<td>2000년대 이후에도 남은 차이</td>
+</tr>
+<tr>
+<td>권기돈(2004)</td>
+<td>지역주의가 민주화 이행을 도운 면도 있음</td>
+<td>4당 체제와 선거 규칙의 수용</td>
+</tr>
+<tr>
+<td>강원택(2005, 2008)</td>
+<td>이념은 반공과 권위에 대한 태도의 차이이며 세대와 겹침</td>
+<td>2002년 선거의 세대 격차</td>
+</tr>
+<tr>
+<td>이내영·정한울(2013), 노환희 외(2013)</td>
+<td>연령 효과와 코호트 효과의 구별</td>
+<td>386세대의 해석</td>
+</tr>
+<tr>
+<td>잉글하트·노리스(2000)</td>
+<td>선진 산업사회에서 여성이 남성보다 왼쪽으로 이동</td>
+<td>2022년과 2025년의 20대</td>
+</tr>
+</tbody>
+</table></div>
+<p>립셋과 로칸의 균열 이론(비교정치 입문 8회차)은 사회의 갈등이 정당으로 굳는 과정을 설명합니다. 한국의 사례가 더하는 것은 순서입니다. 사회의 차이가 먼저 있고 정당이 그것을 대표한 것인지, 정당과 후보의 경쟁이 차이를 정치적 균열로 키운 것인지가 2절의 논쟁입니다. 새 균열은 옛 균열을 지우지도 않았습니다. 세대와 성별의 차이가 주목받은 2025년에도 경북과 전남의 차이는 58%포인트였습니다(이 강의의 해석).</p>
+<h2 id="s8">7. 2026년에 대입하기: 통일, 미국, 중국, 병역을 보는 세대의 차이는 정책을 얼마나 움직이는가</h2>
+<p><strong>2025년의 자료.</strong> 서울대 통일평화연구원의 2025년 「통일의식조사」(5절의 표와 같은 조사) 보고서에서 연령별 응답을 옮겼습니다. 단위는 %입니다.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>응답</th>
+<th>19~29세</th>
+<th>30대</th>
+<th>40대</th>
+<th>50대</th>
+<th>60~74세</th>
+<th>가장 큰 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>통일이 필요하다(매우+약간)</td>
+<td>24.4</td>
+<td>30.4</td>
+<td>39.0</td>
+<td>45.2</td>
+<td>55.9</td>
+<td>31.5</td>
+</tr>
+<tr>
+<td>한국도 핵무기를 가져야 한다(매우+다소 찬성)</td>
+<td>51.9</td>
+<td>49.4</td>
+<td>48.4</td>
+<td>48.6</td>
+<td>58.4</td>
+<td>10.0</td>
+</tr>
+<tr>
+<td>미국은 협력 대상이다</td>
+<td>79.1</td>
+<td>85.6</td>
+<td>83.6</td>
+<td>80.5</td>
+<td>77.3</td>
+<td>8.3</td>
+</tr>
+<tr>
+<td>중국은 경계 또는 적대 대상이다</td>
+<td>54.7</td>
+<td>55.1</td>
+<td>50.4</td>
+<td>47.8</td>
+<td>53.4</td>
+<td>7.3</td>
+</tr>
+<tr>
+<td>미중 갈등이 심화되면 중립을 지켜야 한다</td>
+<td>53.7</td>
+<td>54.6</td>
+<td>53.0</td>
+<td>54.2</td>
+<td>52.6</td>
+<td>2.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>연령별 표본은 189~316명이어서 한 값의 오차가 약 ±5.5~7.1%포인트입니다. 이 5개 문항 가운데 오차를 크게 넘는 차이는 통일의 필요성 하나입니다. 핵무기와 미국에 대한 차이는 가장 먼 두 연령대만 골라 비교해도 오차를 조금 넘고, 중국과 중립에 대한 차이는 오차 안에 있습니다. 다만 강의가 고르지 않은 문항에서도 차이는 나타납니다. 같은 조사에서 금강산 관광 재개에 찬성한 응답도 19~29세 39.2%, 60~74세 53.6%로 오차(약 ±8.9%포인트)를 넘게 달랐습니다. 차이의 크기는 문항마다 다릅니다.</p>
+<p><strong>세대인가, 기간인가.</strong> 같은 조사에서 2019년과 2025년을 비교하면 통일이 필요하다는 응답은 19~29세 41.1%에서 24.4%로, 60대 이상은 66.8%에서 55.9%로, 모든 연령대에서 줄었습니다. 출생 집단을 추적하는 통일연구원 조사에서도 2014년과 2025년 사이 1960년대생은 72.1%에서 52.4%로, 1980년대생은 60.2%에서 49.3%로 줄었습니다. 같은 때 태어난 집단 안에서도 낮아졌으니, 세대의 차이 위에 기간 효과가 겹쳤다고 볼 수 있습니다(이 강의의 해석). 보도에 따르면 서울대의 2026년 조사(한국갤럽 수행, 7월 1~26일, 만 19~74세 1,200명 방문 면접, ±2.8%포인트)에서 통일이 필요하다는 응답은 전체 39.0%, 20대 25.2%, 30대 27.0%였습니다.</p>
+<p><strong>정책에 뜻하는 것 1: 통일.</strong> 보도에 따르면 2026년 서울대 조사에서 정부가 가장 중요하게 추진할 대북 정책의 목표로 '평화공존·평화정착'을 고른 응답은 61.6%, '개혁개방·경제공동체'는 22.6%, '남북통일'은 15.3%였습니다. 이 결과는 평화 관리를 앞세워야 한다는 근거로도, 통일의 필요성을 더 설득해야 한다는 근거로도 쓰일 수 있습니다. 어느 쪽이 옳은지는 여론조사가 정해 주지 않습니다(이 강의의 해석).</p>
+<p><strong>정책에 뜻하는 것 2: 핵무장.</strong> 보도에 따르면 2026년 서울대 조사에서 자체 핵무장 찬성은 61.1%로 한 해 전 51.8%보다 늘었고, 5절의 한국갤럽 8월 조사에서 핵무기 보유 주장에 대한 찬반을 묻자 찬성 65%, 반대 30%였습니다. 서울대 연구원은 일반적인 찬반을 물은 결과이므로 비용이나 외교적 부담에 대한 동의로 해석할 수 없다고 밝혔습니다. 다수가 찬성해도 정부의 결정에는 조약, 제재, 동맹, 안보 이익에 대한 별도의 판단이 필요합니다(이 강의의 해석).</p>
+<p><strong>정책에 뜻하는 것 3: 병역.</strong> 보도에 따르면 2026년 6월 29일~7월 1일의 전국지표조사(엠브레인퍼블릭·케이스탯리서치·코리아리서치·한국리서치, 만 18세 이상 1,000명, 전화 면접, ±3.1%포인트, 응답률 20.0%)는 병사 봉급을 올리고 자원자로만 군대를 구성하는 모병제 도입을 물었습니다. 찬성 45%, 반대 44%였습니다. 40대와 50대는 각각 53%가 찬성했고, 18~29세와 30대는 각각 52%가 반대했습니다. 다만 연령별 표본 수와 20대의 남녀별 응답은 보도에 없어, 이 차이가 오차를 넘는지, 병역 의무를 지는 20대 남성의 생각이 어떤지는 알 수 없습니다. 병역 제도는 국회가 법률로 정합니다.</p>
+<p><strong>검증표.</strong> 아래 전망은 클리사 지오폴리틱스의 '전망과 검증' 탭에 실린 것입니다. 표의 확률은 이 강의를 쓸 때의 값이며, 현재 확률은 같은 탭에서 보실 수 있습니다. 국내 선거의 결과는 예측하지 않습니다.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>전망</th>
+<th>기한</th>
+<th>확률</th>
+<th>이 틀에서 보는 의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2028년 말까지 남북 이산가족 상봉 또는 대규모 생사 확인이 한 번 이상 이뤄진다 (f18)</td>
+<td>2028년 12월 31일</td>
+<td>25%</td>
+<td>통일의 필요성에 대한 연령별 차이가 크더라도 추진할 수 있는 인도적 사안입니다. 실현되더라도 통일 여론이 바뀌었다는 증거는 아니며, 실현되지 않는 까닭도 국내 여론보다 북한의 태도에서 찾아야 합니다(이 강의의 해석)</td>
+</tr>
+<tr>
+<td>2030년 말까지 한국이나 일본이 핵무기 개발 결정, 핵확산금지조약 탈퇴, 비핵 원칙 폐기 가운데 하나를 공식화한다 (f19)</td>
+<td>2030년 12월 31일</td>
+<td>20%</td>
+<td>한국 국민의 다수가 핵무기 보유에 찬성하고 연령별 차이도 작지만 확률은 낮습니다. 여론은 정부가 움직일 수 있는 범위를 넓힐 뿐 결정을 대신하지 않습니다. 이 전망은 일본의 결정도 함께 묻습니다(이 강의의 해석)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s9">확인 문제</h2>
+<ol>
+<li>1963년과 1971년의 경북·전남 득표율은 지역주의의 어떤 설명에 불리하고 어떤 설명에 유리합니까?</li>
+<li>조기숙의 합리적 선택 설명은 무엇이며, 강원택은 2000년에 이를 어떤 이유로 비판했습니까?</li>
+<li>연령 효과, 코호트 효과, 기간 효과를 구별하십시오. 한 번의 조사로 셋을 나눌 수 없는 까닭은 무엇입니까?</li>
+<li>「선거여론조사기준」이 정한 가중값 배율의 범위는 얼마이며, 가중값이 고치지 못하는 편향은 무엇입니까?</li>
+</ol>
+<h2 id="s10">토론 질문</h2>
+<ol>
+<li>지역별 득표율이 크게 다르다는 사실을 '지역감정'이라고 부르는 것과 '지역 정당 체계'라고 부르는 것은 해결책에서 무엇을 다르게 합니까?</li>
+<li>선거일 전 6일 동안의 공표 금지는 유권자를 보호합니까, 정보를 빼앗습니까?</li>
+<li>출구조사의 성별 격차를 보도할 때 어떤 정보를 함께 실어야 집단에 대한 고정관념을 키우지 않겠습니까?</li>
+</ol>
+<h2 id="s11">심화</h2>
+<p>논문 초록을 읽고, 개표와 조사의 산술을 풀어 봅니다.</p>
+<h3>원전 읽기</h3>
+<p><strong>대목 1. 개인의 합리성과 집단의 투표(강원택, 「지역주의 투표와 합리적 선택」, 2000, 초록)</strong></p>
+<blockquote>
+<p>무엇보다 지역주의 투표라는 집합적 수준의 현상을 하나의 단위로 두고 그 속에서 합리성을 찾으려 했다는 것이 이 글에서 비판의 핵심이다.</p>
+</blockquote>
+<p><em>해설.</em> 어느 지역의 득표율이 90%라고 해서 그 지역이 한 사람처럼 계산했다고 볼 수는 없습니다.</p>
+<p><strong>대목 2. 이념의 축(강원택, 「한국의 이념 갈등과 진보·보수의 경계」, 2005, 초록)</strong></p>
+<blockquote>
+<p>이념갈등이 계급이 아니라 연령을 중심으로 나타나고 있다는 점에서 서구의 이념갈등과는 상이하다는 것이 이 글에서의 출발점이다. … 즉 보수-진보의 갈등이 좌-우의 차원을 의미하는 것이라고 보기는 어렵다.</p>
+</blockquote>
+<p><em>해설.</em> 2000년대 초의 자료로 내린 결론입니다. 그 뒤에도 같은지는 새 자료로 확인해야 합니다.</p>
+<h3>직접 풀어 보기</h3>
+<p><strong>문제 1. 지역의 득표를 표의 수로 보기(실제 자료).</strong> 2025년 대통령 선거에서 이재명 후보는 영남 5개 시·도(부산 895,213, 대구 379,130, 울산 315,820, 경북 442,683, 경남 851,733)와 호남 3개 시·도(광주 844,682, 전북 1,023,272, 전남 1,111,941)에서 득표했습니다. (1) 영남과 호남의 합을 각각 구하십시오. (2) 유효 투표는 영남 8,500,584표, 호남 3,529,276표입니다. 두 지역의 득표율은 얼마입니까? (3) 표의 수와 비율이 주는 인상은 왜 다릅니까?</p>
+<p><strong>문제 2. 여론조사의 산술(실제 자료).</strong> 7절 표의 통일 필요성은 19~29세 24.4%(189명), 60~74세 55.9%(316명)이고, 핵무기 보유 찬성은 각각 51.9%, 58.4%입니다. (1) 두 연령대의 차이와 그 차이의 95% 오차를 구하십시오. 차이의 오차는 1.96 × √(p₁(1−p₁)/n₁ + p₂(1−p₂)/n₂)입니다. (2) 연령별 구성비는 15.8, 16.8, 19.2, 21.9, 26.3%입니다. 통일 필요성의 전체 값을 다시 계산하십시오. (3) 이 계산이 놓치는 것은 무엇입니까?</p>
+<details class="ac-sol"><summary>풀이 보기</summary>
+<p><strong>문제 1.</strong></p>
+<ol>
+<li>영남 2,884,579표, 호남 2,979,895표입니다. 차이는 95,316표뿐입니다.</li>
+<li>영남 약 33.9%, 호남 약 84.4%입니다. 김문수 후보는 영남 57.5%, 호남 9.2%였습니다.</li>
+<li>영남의 유효 투표가 호남의 약 2.4배이기 때문입니다. 비율만 보면 두 지역이 각각 한 후보의 것처럼 읽히지만, 이재명 후보는 영남에서 호남과 비슷한 수의 표를 얻었고 김문수 후보도 호남에서 32만 5,557표를 얻었습니다.</li>
+</ol>
+<p><strong>문제 2.</strong></p>
+<ol>
+<li>통일 필요성은 차이 31.5%포인트, 오차 약 ±8.2%포인트로 0에서 멀리 떨어져 있습니다. 핵무기 보유는 차이 6.5%포인트, 오차 약 ±9.0%포인트여서 연령 차이가 있다고 말할 수 없습니다.</li>
+<li>0.158 × 24.4 + 0.168 × 30.4 + 0.192 × 39.0 + 0.219 × 45.2 + 0.263 × 55.9 ≈ 41.1%로 보고서의 값과 같습니다.</li>
+<li>공식은 단순 무작위 추출을 가정합니다. 이 조사는 지역별로 나누어 추출하고 가중값을 주었으므로 실제 오차는 다를 수 있습니다. 75세 이상은 조사 대상이 아니며, 문항과 비응답에서 생기는 오차도 들어 있지 않습니다.</li>
+</ol>
+</details><h3>실증 연구와 반론</h3>
+<p><strong>출생지인가, 거주지인가.</strong> 강우창(Woo Chang Kang)은 2016년 『저널 오브 이스트 아시안 스터디스』에서, 지역 투표를 출생지에 대한 심리적 애착으로만 설명해 온 연구를 넓혔습니다. 2007년 대통령 선거에서 사는 지역의 단기 경제 상황이 투표에 영향을 주었고, 지역 정당에 대한 오랜 소속감과 전국 경제에 대한 평가를 고려해도 그 관계가 남았다는 것입니다.</p>
+<p><strong>집계 자료의 함정.</strong> 1절의 표는 시·도 단위의 비율입니다. 여기서 '어느 지역 사람은 어떻다'로 건너뛰면 생태학적 오류(집단의 수치로 개인을 단정하는 잘못)가 됩니다.</p>
+<p><strong>작은 집단의 숫자.</strong> 통일연구원의 2025년 조사에서 2001년 이후 출생한 Z세대는 1,000명 가운데 50명이었습니다. 단순 무작위 추출이라면 오차가 약 ±13.9%포인트입니다. 이 집단의 통일 필요성은 2021년 10월 27.0%, 2022년 4월 51.4%로 조사마다 크게 흔들렸습니다. 한 해의 변화를 읽기 전에 사람 수를 확인해야 합니다.</p>
+<section class="ac-refs"><h2 id="s12">읽을거리</h2>
+<ul>
+<li>강원택, 『한국의 선거 정치: 이념, 지역, 세대와 미디어』(푸른길, 2003)</li>
+<li>박상훈, 『만들어진 현실: 한국의 지역주의, 무엇이 문제이고, 무엇이 문제가 아닌가』(후마니타스, 2009)</li>
+<li>이갑윤, 『한국의 선거와 지역주의』(오름, 1998)</li>
+<li>Kwang-Il Yoon, "Regionalism," in <em>The Oxford Handbook of South Korean Politics</em> (Oxford University Press, 2022), 68–86</li>
+<li>강원택, 「지역주의 투표와 합리적 선택」, 『한국정치학회보』 34권 2호(2000): 51–67</li>
+<li>박상훈, 「한국의 유권자는 지역주의에 의해 투표하나」, 『한국정치학회보』 35권 2호(2001): 113–134</li>
+<li>강원택, 「한국의 이념 갈등과 진보·보수의 경계」, 『한국정당학회보』 4권 2호(2005): 193–217</li>
+<li>Won-Taek Kang, "How Ideology Divides Generations: The 2002 and 2004 South Korean Elections," <em>Canadian Journal of Political Science</em> 41, no. 2 (2008): 461–480</li>
+<li>Keedon Kwon, "Regionalism in South Korea: Its Origins and Role in Her Democratization," <em>Politics &amp; Society</em> 32, no. 4 (2004): 545–574</li>
+<li>이내영·정한울, 「세대균열의 구성 요소: 코호트 효과와 연령 효과」, 『의정연구』 40호(2013): 37–83</li>
+<li>노환희·송정민·강원택, 「한국 선거에서의 세대 효과」, 『한국정당학회보』 12권 1호(2013): 113–140</li>
+<li>박원호·송정민, 「정당은 유권자에게 얼마나 유의미한가?」, 『한국정치연구』 21권 2호(2012): 115–143</li>
+<li>Ronald Inglehart and Pippa Norris, "The Developmental Theory of the Gender Gap," <em>International Political Science Review</em> 21, no. 4 (2000): 441–463</li>
+<li>한상익, 「20대 대선에서 20대 이하 유권자들의 후보 지지 요인」, 『한국과 국제사회』 7권 3호(2023)(심화)</li>
+<li>Soohyun Christine Lee, "Anti-Gender Politics, Economic Insecurity, and Right-Wing Populism: The Rise of Modern Sexism among Young Men in South Korea," <em>Social Politics</em> 32, no. 3: 584–611(온라인 2024)(심화)</li>
+<li>Matthew D. Jenkins and Hannah June Kim, "The Role of Misogyny in the 2022 Korean Presidential Election," <em>Journal of East Asian Studies</em> 24, no. 2 (2024): 169–196(심화)</li>
+<li>Ethan Fosse and Christopher Winship, "Analyzing Age-Period-Cohort Data," <em>Annual Review of Sociology</em> 45 (2019): 467–492(심화)</li>
+<li>윤경훈, 「韓国政治における地域主義研究の論争的考察」, 『류쓰케이자이대학 논집』 44권 3호(2009): 45쪽부터(일본어)</li>
+<li>서울대 통일평화연구원, 『2025 통일의식조사』; 통일연구원, 『KINU 통일의식조사 2025』</li>
+</ul>
+</section><section class="ac-refs"><h2 id="s13">출처와 개정 기록</h2>
+<ul>
+<li>선거 결과: 중앙선거관리위원회 선거통계시스템에서 1963~2025년 직선 대통령 선거 12회의 시·도별 개표 결과와 2026년 지방선거의 광역단체장 당선인 명부, 부산·대구·전남광주통합특별시의 시장 선거와 부산의 광역 비례대표 개표 결과를 2026년 12월 25일 직접 조회했습니다. 차이(반올림 전 값 기준), 합계, 투표율(투표수 ÷ 선거인수)은 이 강의가 계산했고, 투표율은 뉴스1 등의 보도와 같았습니다.</li>
+<li>출구조사: 경향신문·머니투데이(2025년 6월 3일)와 한국기자협회보 보도로 확인했고 방송사 원자료와 질문지는 보지 못했습니다. 응답자 수는 경향신문 8만 146명, 한국기자협회보 약 10만 명으로 달라 어느 쪽이 맞는지 확인하지 못했습니다.</li>
+<li>여론조사 규정: 중앙선거여론조사심의위원회 홈페이지에 실린 현행 「선거여론조사기준」(2026년 5월 21일 개정, 고시 제2026-1호) 제2조·제4조·제5조·제18조와 공직선거법(2026년 4월 22일 개정) 제108조 제1항을 대조했습니다. 오차범위 해석은 같은 홈페이지의 문답에 따랐습니다.</li>
+<li>통일의식조사: 서울대 2025년 보고서와 통일연구원 2025년 보고서의 원문에서 문항, 표본, 연령별 표를 대조했습니다. 중국에 대한 값은 '경계 대상'과 '적대 대상'을 이 강의가 더한 것입니다. 통일연구원의 '386세대'(1961~1970년생)와 'IMF세대'(1981~1990년생)는 1960년대생, 1980년대생으로 줄여 썼습니다. 서울대 2026년 조사(9월 28일 발표)는 파이낸셜뉴스·세계일보·한국경제 등의 보도로만 확인했고 질문지는 보지 못했습니다.</li>
+<li>그 밖의 조사: 한국갤럽(2026년 8월 28일 발표)은 위키트리·코리아타임스, 전국지표조사(2026년 7월 2일 발표)는 경기일보·위키트리 보도로 확인했고 원자료는 보지 못했습니다.</li>
+<li>학술 문헌: 강원택(2000·2005·2008), 박상훈(2001), 권기돈(2004), 이내영·정한울(2013), 노환희 외(2013), 박원호·송정민(2012), 윤광일(2022), 한상익(2023), 강주현(2023), 수현 크리스틴 리(2024), 젠킨스·김(2024), 잉글하트·노리스(2000), 포스·윈십(2019), 강우창(2016)은 초록만 확인했고 본문은 읽지 못했습니다. 원전 읽기 대목 1·2는 초록의 문장입니다. 박상훈(2009)은 프레시안 서평과 세계일보 인터뷰(2009년), 조기숙은 대한매일(현 서울신문) 2000년 4월 3일 인터뷰(기사에는 이름이 '조기선'으로 잘못 실림)로만 확인했습니다. 김만흠, 최장집(『한국 민주주의의 이론』), 손호철, 황태연의 저작은 읽지 못했고 윤경훈의 논문에 소개된 범위에서만 언급했습니다. 이갑윤(1998)과 강원택(2003)은 서지만 확인했습니다.</li>
+<li>전망 f18·f19: 클리사 지오폴리틱스 '전망과 검증' 공개 자료(2026년 12월 25일 공개판)에서 글자 그대로 옮겼습니다.</li>
+<li>본보기 강좌: 스탠퍼드대 IR 116과 연세대 「한국정치의 이해」에는 유권자를 따로 다루는 주차가 없어 밝히지 않았습니다.</li>
+<li>개정 기록: 2026년 12월 초안.</li>
+<li>2026년 12월 25일 독립 검토 10건 반영(투표율·부산 비례대표를 선관위 자료로 확인, 출구조사 응답자 수 병기, 「선거여론조사기준」을 2026년 5월 개정 현행본으로, 공표 금지 근거 제108조 제1항 대조, 불균등 발전론을 윤경훈(2009)의 정리로 한정, 박상훈·조기숙 서술의 근거 명시, 2026년 조사에 기관·기간·문항·'보도에 따르면' 추가, '통일에만 연령 차이'라는 과장 수정, 대북 정책·핵무장·모병제 문단의 가치 판단 삭제).</li>
+</ul></section><p class="ac-report">잘못된 내용을 발견하시면 <a href="mailto:academy@clisa.ai">academy@clisa.ai</a>로 알려 주십시오. 수정한 내용은 개정 기록에 남깁니다.</p></article><nav class="ac-pn"><span><a href="/academy/kp101/09/">← 이전 회차</a></span><a href="/academy/kp101/">강좌 목록</a><span><a href="/academy/kp101/11/">다음 회차 →</a></span></nav><script>(function(){var b=document.getElementById('acListen');if(!b)return;var S=window.speechSynthesis;if(!S){b.hidden=true;return}
+var L=document.documentElement.lang==='en'?'en-US':'ko-KR',SEL='.note-art h1,.note-art h2,.note-art h3,.note-art h4,.note-art>p,.note-art>blockquote,.note-art>ul>li,.note-art>ol>li,.note-art figcaption,.ac-sol>p,.ac-sol>ol>li,.ac-sol>ul>li',
+SKIP='a,button,summary,input,select,textarea,label',RM=matchMedia('(prefers-reduced-motion: reduce)').matches,q=null,pos=0,on=false,used=false,cur=null,gen=0,hold=0;
+var EN_=/^\s*(?:[\uac00-\ud7a3]|\d{1,2}|[A-Za-z]|[ivxIVX]{1,4}|[①-⑳])\s*$/;function cl(x){x=x.replace(/\s+/g,' ');for(var k=0;k<3;k++)x=x.replace(/\(([^()]*)\)|（[^（）]*）|\[[^\[\]]*\]/g,function(m,y){return y!==undefined&&EN_.test(y)?y.trim()+',':''});x=x.replace(/\b((?:[A-Z]\.){2,})/g,function(m){return m.replace(/\./g,'')}).replace(/\b(e\.g|i\.e|etc|vs|Mr|Mrs|Ms|Dr|St|No|pp?|vol|eds?|Jr|Sr)\./g,'$1').replace(/\b([A-Z])\.\s(?=[A-Z])/g,'$1 ');return x.replace(/\s+([,.;:!?。、])/g,'$1').replace(/\s+/g,' ').trim()}
+var wl=null,wp=false;function wake(x){try{if(x){if(!wl&&!wp&&navigator.wakeLock){wp=true;navigator.wakeLock.request('screen').then(function(w){wp=false;if(!on){w.release();return}wl=w;w.addEventListener('release',function(){wl=null})}).catch(function(){wp=false})}}else if(wl){wl.release();wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&on)wake(true)});
+var SPL=null;try{SPL=new RegExp('(?<=[.!?。])\\s+')}catch(e){}
+function build(){q=[];document.querySelectorAll(SEL).forEach(function(el){if(el.closest('.ac-refs')||el.classList.contains('byline')||el.classList.contains('ac-report'))return;
+var t=cl(el.closest('.ac-sol')?el.textContent:el.innerText);if(!t)return;(SPL?t.split(SPL):(t.match(/[^.!?。]+[.!?。]?/g)||[t])).forEach(function(x){x=x.trim();if(x)q.push({t:x,el:el})})})}
+function mark(el,f){if(cur===el&&!f)return;if(cur&&cur!==el)cur.classList.remove('speaking');cur=el;if(!el)return;el.classList.add('speaking');
+if(Date.now()<hold||!el.offsetParent)return;var big=el.getBoundingClientRect().height>innerHeight*.6;el.scrollIntoView({block:big?'start':'center',behavior:RM?'auto':'smooth'})}
+function ui(x){b.setAttribute('aria-pressed',x?'true':'false');b.textContent=x?b.dataset.s:b.dataset.l}
+function stop(keep){gen++;on=false;wake(false);S.cancel();ui(false);if(!keep){mark(null);}}
+function play(i){if(!q)build();while(i<q.length&&q[i].el.closest('details:not([open])'))i++;if(i>=q.length){stop();pos=0;return}var g=++gen,f=!on;on=true;used=true;ui(true);wake(true);pos=i;mark(q[i].el,f);
+var u=new SpeechSynthesisUtterance(q[i].t);u.lang=L;u.rate=1;u.onend=u.onerror=function(){if(g===gen&&on)play(i+1)};S.cancel();S.speak(u)}
+b.addEventListener('click',function(){if(on){stop(true);return}play(pos)});
+document.addEventListener('click',function(e){if(!used||e.target.closest(SKIP)||String(getSelection?getSelection():'').length)return;
+var el=e.target.closest(SEL);if(!el)return;if(!q)build();for(var i=0;i<q.length;i++)if(q[i].el===el){hold=0;play(i);return}});
+var h=function(){if(on)hold=Date.now()+10000};addEventListener('wheel',h,{passive:true});addEventListener('touchmove',h,{passive:true});
+addEventListener('keydown',function(e){if(/^(PageUp|PageDown|ArrowUp|ArrowDown|Home|End| )$/.test(e.key))h()});
+addEventListener('pagehide',function(){stop()})})();</script>
+</main>
+<footer><p>클리사 아카데미의 강의 노트는 AI(Anthropic의 Claude)가 쓰고, 다른 AI와 운영자가 사실과 인용을 독립적으로 검토합니다. 다만 이 검토는 완벽한 검수가 아니어서 잘못된 내용이 남아 있을 수 있습니다.</p><p>강의 노트는 학습을 위한 자료이며 투자·법률·정책 자문이 아닙니다. 2026년 사안에 대입한 부분의 확률 전망은 클리사 지오폴리틱스가 판단 근거와 함께 제시한 추정치입니다.</p><p>© 2026 고재성 · <a href="/academy/about/">대표 인사말</a> · <a href="/">클리사 지오폴리틱스</a></p><p>클리사 아카데미의 화면·강의 노트와 도표는 저작권법의 보호를 받습니다. 링크 공유와 부분 인용은 가능하며, 인용할 때는 '클리사 아카데미'와 해당 페이지 주소를 출처로 밝혀 주십시오(본문을 40자 이상 복사하면 출처가 자동으로 붙습니다). 전부 또는 상당 부분을 복제·재배포하려면 <a href="mailto:academy@clisa.ai">academy@clisa.ai</a>로 먼저 허락을 받아 주십시오.</p><p><a href="mailto:academy@clisa.ai">academy@clisa.ai</a></p></footer>
+<script>(function(){try{var m=location.search.match(/[?&]nostat=([01])/);if(m){if(m[1]==='1')localStorage.setItem('clisa_nostat','1');else localStorage.removeItem('clisa_nostat');}if(localStorage.getItem('clisa_nostat'))return;}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "58e343ace23448bcb4d24c4bde3a2dd9"}');document.head.appendChild(s);})();</script>
+<script>document.addEventListener("copy",function(e){var s=window.getSelection&&getSelection();if(!s||s.isCollapsed||!e.clipboardData)return;
+var a=document.activeElement;if(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.isContentEditable))return;var t=s.toString();if(t.replace(/\s+/g,"").length<40)return;
+var u=location.origin+location.pathname+location.hash,b=document.createElement("div"),q=function(x){return x.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+for(var i=0;i<s.rangeCount;i++)b.appendChild(s.getRangeAt(i).cloneContents());
+e.clipboardData.setData("text/plain",t.replace(/\s+$/,"")+"\n\n출처: 클리사 아카데미("+u+")");e.clipboardData.setData("text/html",b.innerHTML+'<p>출처: <a href="'+q(u)+'">클리사 아카데미</a>('+q(u)+")</p>");e.preventDefault()});</script>
+<script>(function(){var n=document.querySelector(".asw");if(!n)return;var o=n.querySelector("a.on"),k=n.querySelector(".asw-k");function f(){k.style.left=o.offsetLeft+"px";k.style.width=o.offsetWidth+"px"}f();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventListener("resize",f);addEventListener("load",f);if(window.ResizeObserver)new ResizeObserver(f).observe(n)})();</script>
+<script defer src="/theme_ac.js?v=09b917e9c0"></script>
+</body>
+</html>
