@@ -949,7 +949,7 @@ function opsFilter(ids){OPSF=ids;
  if(!ids)document.getElementById('opspop').hidden=true}
 var _vCasesOps=vCases;vCases=function(){_vCasesOps.apply(this,arguments);OPSF=null;opsMount()};
 
-var FBT={btn:'Send feedback',lead:'Tell us about anything that’s broken or wrong in the game, anything you’d like changed, or features you’d like to see. If you’d like a reply, include your email address. You can also email us at ',mail:'clisageo@clisa.ai',body:'Your message',email:'Email address (optional)',send:'Send',done:'Thanks, we’ve received your feedback.',need:'Please enter at least 5 characters.',bad:'Please check your email address.',fail:'Please try again in a moment.',priv:'Anything you send through “Send feedback,” including your email address, is used only to review your feedback and reply to it.'};
+var FBT={btn:'Send feedback',lead:'Tell us about anything that’s broken or wrong in the game, anything you’d like changed, or features you’d like to see. If you’d like a reply, include your email address. You can also email us at ',mail:'clisa@clisa.ai',body:'Your message',email:'Email address (optional)',send:'Send',done:'Thanks, we’ve received your feedback.',need:'Please enter at least 5 characters.',bad:'Please check your email address.',fail:'Please try again in a moment.',priv:'Anything you send through “Send feedback,” including your email address, is used only to review your feedback and reply to it.'};
 var FB_T0=0;
 function fbHook(){var f=app.querySelector('.foot2');if(!f||f.querySelector('#fbopen'))return;f.insertAdjacentHTML('beforeend','<i>·</i><button type="button" id="fbopen">'+FBT.btn+'</button>')}
 var _show3=show;show=function(h,c){_show3(h,c);try{fbHook()}catch(e){}};

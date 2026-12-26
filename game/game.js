@@ -947,7 +947,7 @@ function opsFilter(ids){OPSF=ids;
  if(!ids)document.getElementById('opspop').hidden=true}
 var _vCasesOps=vCases;vCases=function(){_vCasesOps.apply(this,arguments);OPSF=null;opsMount()};
 /* ── 의견 보내기(2026-12-04 운영자 결재) ── 바닥글 단추 → 창에서 내용과 이메일(선택)을 받아 앱 의견 접수(/msg)로 보낸다. 받는 메일 주소도 함께 보여 준다 */
-var FBT={btn:'의견 보내기',lead:'게임에서 잘못된 곳, 고쳤으면 하는 점, 바라는 기능을 알려 주십시오. 답장을 원하시면 이메일 주소를 함께 적어 주십시오. 이메일로 보내셔도 됩니다: ',mail:'clisageo@clisa.ai',body:'내용',email:'이메일 주소(선택)',send:'보내기',done:'의견을 받았습니다. 고맙습니다.',need:'내용을 5자 이상 적어 주십시오.',bad:'이메일 주소를 확인해 주십시오.',fail:'잠시 뒤에 다시 시도해 주십시오.',priv:'의견 보내기로 보내신 내용과 이메일 주소는 의견을 검토하고 답하는 데에만 씁니다.'};
+var FBT={btn:'의견 보내기',lead:'게임에서 잘못된 곳, 고쳤으면 하는 점, 바라는 기능을 알려 주십시오. 답장을 원하시면 이메일 주소를 함께 적어 주십시오. 이메일로 보내셔도 됩니다: ',mail:'clisa@clisa.ai',body:'내용',email:'이메일 주소(선택)',send:'보내기',done:'의견을 받았습니다. 고맙습니다.',need:'내용을 5자 이상 적어 주십시오.',bad:'이메일 주소를 확인해 주십시오.',fail:'잠시 뒤에 다시 시도해 주십시오.',priv:'의견 보내기로 보내신 내용과 이메일 주소는 의견을 검토하고 답하는 데에만 씁니다.'};
 var FB_T0=0;
 function fbHook(){var f=app.querySelector('.foot2');if(!f||f.querySelector('#fbopen'))return;f.insertAdjacentHTML('beforeend','<i>·</i><button type="button" id="fbopen">'+FBT.btn+'</button>')}
 var _show3=show;show=function(h,c){_show3(h,c);try{fbHook()}catch(e){}};

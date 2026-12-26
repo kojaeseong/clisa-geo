@@ -3387,7 +3387,7 @@ function renderMethod(){
 }
 
 /* v3.3 */
-const MAIL = "clisageo@clisa.ai";
+const MAIL = "clisa@clisa.ai";
 let HASH_READY = false;
 function leadBold(t){
   const m = String(t).match(/^(.+?\.)\s(.+)$/s);
@@ -3415,7 +3415,7 @@ function footHtml(noMail){
     "<p>이 사이트의 내용은 정보 제공을 위한 분석이며 투자·법률·정책 자문이 아닙니다. 확률 전망은 판단 근거와 함께 제시한 추정치입니다.</p>" +
     "<p>이 사이트는 회원 가입이 없습니다. 의견 메일로 받은 주소와 내용은 답신과 오류 정정에만 사용하며, 처리 후 1년 뒤 삭제됩니다.</p>" +
     '<p>© 2026 고재성 · <a href="/about/#partners">파트너</a> · <a href="/about/">운영자 인사말</a> · <a href="/subscribe/">새 글 구독</a> · <a href="/method/">사이트 안내</a></p>' +
-    "<p>클리사 지오폴리틱스의 화면·문안과 자료 편집물은 저작권법의 보호를 받습니다. 링크 공유와 부분 인용은 가능하며, 인용할 때는 '클리사 지오폴리틱스'와 해당 페이지 주소를 출처로 밝혀 주십시오(본문을 40자 이상 복사하면 출처가 자동으로 붙습니다). 전부 또는 상당 부분을 복제·재배포하려면 <a href='mailto:clisageo@clisa.ai'>clisageo@clisa.ai</a>로 먼저 허락을 받아 주십시오.</p></footer>";
+    "<p>클리사 지오폴리틱스의 화면·문안과 자료 편집물은 저작권법의 보호를 받습니다. 링크 공유와 부분 인용은 가능하며, 인용할 때는 '클리사 지오폴리틱스'와 해당 페이지 주소를 출처로 밝혀 주십시오(본문을 40자 이상 복사하면 출처가 자동으로 붙습니다). 전부 또는 상당 부분을 복제·재배포하려면 <a href='mailto:clisa@clisa.ai'>clisa@clisa.ai</a>로 먼저 허락을 받아 주십시오.</p></footer>";
 }
 window.CLISA_FOOT = footHtml;  /* v4.84 (2026-11-05): sub2.js adds this footer to tabs that lacked it (briefing, features, industry, region) */
 function caseFbHtml(c){
