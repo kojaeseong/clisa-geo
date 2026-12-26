@@ -1,6 +1,139 @@
 {
  "issues": [
   {
+   "date": "2026-12-26",
+   "items": [
+    {
+     "case": "ukraine",
+     "h": "Russia hits Kyiv with ballistic missiles an hour after Christmas truce ends",
+     "fact": "The 48-hour truce expired at 11:01 p.m. Kyiv time on December 25. About an hour later, around midnight, Russia struck Kyiv with ballistic missiles, killing one person and injuring at least 13, the Kyiv City Military Administration said. Mayor Vitali Klitschko said water supplies were cut to the entire left bank of the Dnipro River and part of the right bank. Russia’s Defense Ministry claimed Ukraine had committed 3,556 violations during the truce.",
+     "fc": [
+      {
+       "id": "f01",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "ukraine",
+       "R",
+       "러시아의 공습 지속"
+      ]
+     ],
+     "src": [
+      "https://www.kyivpost.com/post/94002",
+      "https://kyivindependent.com/russia-launches-ballistic-missile-at-kyiv-shortly-after-christmas-ceasefire-ends/",
+      "https://tass.com/defense/2241419"
+     ],
+     "loc": {
+      "lat": 50.45,
+      "lon": 30.52,
+      "place": "Kyiv (Ukraine)",
+      "isos": [
+       "RUS",
+       "UKR"
+      ]
+     }
+    },
+    {
+     "case": "poland",
+     "h": "Finland says downed object was “highly likely” a Russian Kh-101 cruise missile",
+     "fact": "Finnish President Alexander Stubb told a news conference on December 25 that the object that entered Finnish airspace from Russia on December 23 and was shot down by a Finnish Air Force F/A-18 was “highly likely” a Russian Kh-101 cruise missile carrying explosives. He said there was “no reason to believe” it was a deliberate act against Finland, “at least not so far.”",
+     "fc": [],
+     "fp": [
+      "baltic-kaliningrad-suwalki",
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "poland",
+       "R",
+       "러시아의 문턱 아래 공격"
+      ]
+     ],
+     "src": [
+      "https://yle.fi/a/74-20264001",
+      "https://www.pbs.org/newshour/world/finnish-president-says-its-highly-likley-downed-object-was-a-russian-cruise-missile",
+      "https://kyivindependent.com/object-shot-down-in-finnish-airspace-highly-likely-russian-kh-101-cruise-missile-stubb-says/"
+     ],
+     "loc": {
+      "isos": [
+       "RUS",
+       "FIN"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "Tanker hit off Saudi Arabia; Bessent says IRGC is “lying” about mine strikes",
+     "fact": "The U.K. Maritime Trade Operations agency (UKMTO) said on December 25 that a tanker was hit by an unidentified projectile about 66 nautical miles northeast of Al Jubail, Saudi Arabia, starting a fire that was later put out, and that all crew were safe. Iran’s military repeated claims that ships had struck mines around the Strait of Hormuz, while U.S. Treasury Secretary Scott Bessent wrote on X on December 24 that “the crumbling IRGC leadership is lying” and that the strait “is open for all except the IRGC.”",
+     "fc": [
+      {
+       "id": "f13",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.thehawk.in/news/world/middle-east/tanker-hit-by-unknown-projectile-off-saudi-arabias-al-jubail-crew-safe-ukmto",
+      "https://gulfnews.com/uae/middle-east-war-trump-claims-us-controls-irans-oil-and-hormuz-as-tehran-says-three-us-drones-downed-1.500795685",
+      "https://www.benzinga.com/markets/economic-data/26/12/64440217/scott-bessent-accuses-iran-lying-tankers-hitting-mines-hormuz-open-irgc"
+     ],
+     "loc": {
+      "lat": 27.8,
+      "lon": 50.5,
+      "place": "Off Al Jubail (Saudi Arabia)",
+      "isos": [
+       "SAU",
+       "IRN",
+       "USA"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "Hasina’s party says she’ll try to return by land December 28; authorities say she’ll be arrested",
+     "fact": "Hasina’s Awami League said late on December 25 that the former prime minister, who has been living in India, would try to cross back into Bangladesh through the Petrapole-Benapole land border on December 28. Sheikh Hasina was sentenced to death in absentia for crimes against humanity over the deadly 2024 crackdown on protesters, and authorities say she will be arrested on arrival. At least 26 people had died since she announced her return plans in November, AP reported.",
+     "fc": [],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://www.click2houston.com/news/world/2026/12/26/bangladeshs-ousted-leader-hasina-to-return-home-monday-as-tensions-rise-in-the-country/",
+      "https://www.aljazeera.com/news/2026/12/25/sandbags-and-diplomacy-bangladesh-on-alert-for-possible-hasina-return"
+     ],
+     "loc": {
+      "lat": 23.04,
+      "lon": 88.89,
+      "place": "Benapole (Bangladesh)",
+      "isos": [
+       "BGD",
+       "IND"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "Kuwait’s Foreign Ministry said on December 25 that drone attacks on the country a day earlier had been carried out by armed groups from Iraqi territory, condemning them as “a dangerous escalation” and urging the Iraqi government to take steps to stop them.",
+     "src": [
+      "https://www.usnews.com/news/world/articles/2026-12-25/drone-attacks-on-kuwait-were-launched-from-iraqi-territory-kuwait-foreign-ministry-says",
+      "https://www.thenationalnews.com/news/gulf/2026/12/25/kuwait-accuses-armed-groups-in-iraq-of-launching-drone-attack-on-thursday/"
+     ],
+     "case": "iran",
+     "fp": [
+      "iran-war"
+     ],
+     "pull": []
+    }
+   ]
+  },
+  {
    "date": "2026-12-25",
    "items": [
     {
@@ -5970,257 +6103,6 @@
      ],
      "case": null,
      "fp": [],
-     "pull": []
-    }
-   ]
-  },
-  {
-   "date": "2026-11-20",
-   "items": [
-    {
-     "case": null,
-     "h": "Trump, Xi and Putin hold first three-way summit in Shenzhen; joint statement backs nuclear risk talks, more oil supply",
-     "fact": "President Donald Trump, Chinese President Xi Jinping and Russian President Vladimir Putin met in Shenzhen on November 19, the first trilateral meeting among the three countries' sitting leaders (RFE/RL). The joint statement, released by the Kremlin and the White House, included the principle that there are no winners in a nuclear war, dialogue on reducing nuclear risks, expanded oil and gas supplies and UN reform, but made no mention of the Iran war (CBS, RFE/RL).",
-     "fc": [
-      {
-       "id": "f39",
-       "e": "none"
-      },
-      {
-       "id": "f01",
-       "e": "none"
-      }
-     ],
-     "fp": [],
-     "pull": [],
-     "src": [
-      "https://www.cbsnews.com/news/trump-xi-putin-china-apec-summit/",
-      "https://www.rferl.org/a/trump-xi-putin-summit-four-key-takeaways/33902100.html"
-     ],
-     "loc": {
-      "lat": 22.54,
-      "lon": 114.06,
-      "place": "Shenzhen (China)",
-      "isos": [
-       "USA",
-       "CHN",
-       "RUS"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "h": "Putin rules out deals after Crimean Bridge strikes, invites European envoys to Moscow",
-     "fact": "Putin said in Shenzhen on November 19 that after the strikes on the Crimean Bridge, Russia would respond rather than make agreements, and that it had shelved a partial ceasefire plan it had been weighing (TASS, Meduza). He said discussing European security without Europeans was pointless and that Russia would decide the format of dialogue with Ukraine once European envoys came to Moscow and set out their position (TASS, Reuters).",
-     "fc": [
-      {
-       "id": "f01",
-       "e": "down"
-      }
-     ],
-     "fp": [
-      "rus-ukr"
-     ],
-     "pull": [],
-     "src": [
-      "https://tass.com/politics/2221989",
-      "https://meduza.io/amp/en/news/2026/11/19/trump-tells-european-leaders-that-putin-wants-to-end-the-war-in-ukraine-but-putin-says-moscow-won-t-negotiate-with-kyiv-after-crimean-bridge-strikes",
-      "https://www.themoscowtimes.com/2026/11/19/us-china-can-help-end-ukraine-war-trump-tells-xi-before-trilateral-with-putin-a94307"
-     ],
-     "loc": {
-      "lat": 22.54,
-      "lon": 114.06,
-      "place": "Shenzhen (China)",
-      "isos": [
-       "RUS",
-       "UKR"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "h": "U.S. envoys join Coalition of the Willing meeting in Berlin; Kushner backs European seat at the table",
-     "fact": "Germany, France and the United Kingdom hosted a Coalition of the Willing meeting at the Chancellery in Berlin on November 19, attended by U.S. envoys Jared Kushner and Steve Witkoff. Kushner said, “We do believe that Russia having Europe at the table will be essential for ending the war” (Al Jazeera). He also claimed Russia had agreed to security guarantees for Ukraine modeled on NATO's Article 5 and that thousands of prisoners of war would return in the coming weeks; Russia has not confirmed this (United24).",
-     "fc": [
-      {
-       "id": "f01",
-       "e": "none"
-      }
-     ],
-     "fp": [
-      "rus-ukr"
-     ],
-     "pull": [],
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/19/european-leaders-unite-in-berlin-to-reaffirm-support-for-ukraine",
-      "https://united24media.com/war-in-ukraine/coalition-of-the-willing-agrees-to-new-support-packages-for-ukraine-zelenskyy-says-24544"
-     ],
-     "loc": {
-      "lat": 52.52,
-      "lon": 13.37,
-      "place": "Berlin (Germany)",
-      "isos": [
-       "DEU",
-       "USA",
-       "UKR",
-       "FRA",
-       "GBR"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "h": "Houthi missiles hit Saudi wealth fund tower in Riyadh; Saudi Arabia reports “material damage”",
-     "fact": "Saudi authorities said a Houthi attack before dawn on November 19 caused material damage to the Public Investment Fund (PIF) tower in Riyadh's King Abdullah Financial District, with no injuries (CBS, The National). The Houthis claimed on November 18 that they had fired cruise missiles at Riyadh's airport and financial center, and the Saudi-led coalition said the same day that it had struck 60 targets in Houthi-held areas of Yemen since November 17 (CBS).",
-     "fc": [
-      {
-       "id": "f75",
-       "e": "none"
-      }
-     ],
-     "fp": [
-      "red-sea-bab-el-mandeb",
-      "iran-war"
-     ],
-     "pull": [],
-     "src": [
-      "https://www.cbsnews.com/live-updates/iran-war-us-gulf-retaliation-strikes-strait-of-hormuz/",
-      "https://www.thenationalnews.com/news/gulf/2026/11/19/saudi-sovereign-wealth-fund-tower-in-riyadh-damaged-in-houthi-strike/"
-     ],
-     "loc": {
-      "lat": 24.76,
-      "lon": 46.64,
-      "place": "Riyadh (Saudi Arabia)",
-      "isos": [
-       "YEM",
-       "SAU"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "h": "Trump says he is “not rushing” on Iran, points to the new year",
-     "fact": "Returning from China on November 19, Trump told Israel's Channel 12, “I'm not rushing to make any decisions on Iran,” adding that he would see what happens after the new year starts (CBS). A day earlier, the aircraft carrier USS George Washington left the U.S. Central Command area of responsibility, leaving the USS George H.W. Bush and USS Theodore Roosevelt in the Middle East (CBS, ABC).",
-     "fc": [
-      {
-       "id": "f04",
-       "e": "down"
-      },
-      {
-       "id": "f03",
-       "e": "none"
-      }
-     ],
-     "fp": [
-      "iran-war"
-     ],
-     "pull": [
-      [
-       "iran",
-       "L",
-       "미국의 정치 시계"
-      ]
-     ],
-     "src": [
-      "https://www.cbsnews.com/live-updates/iran-war-us-gulf-retaliation-strikes-strait-of-hormuz/",
-      "https://abcnews.com/International/live-updates/iran-live-updates-tanker-attacked-strait-hormuz-ukmto/?id=138171071"
-     ],
-     "loc": {
-      "isos": [
-       "USA",
-       "IRN"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "h": "Russian daytime drone attacks on Kyiv damage Austrian and Dutch embassies",
-     "fact": "Repeated Russian drone attacks on Kyiv during the day on November 19 killed one person, injured at least four and damaged the Austrian and Dutch embassy buildings and the windows of St. Volodymyr's Cathedral, AFP reported. EU foreign policy chief Kaja Kallas said the bloc would summon Russia's envoy (United24).",
-     "fc": [],
-     "fp": [
-      "rus-ukr"
-     ],
-     "pull": [
-      [
-       "ukraine",
-       "R",
-       "러시아의 공습 지속"
-      ]
-     ],
-     "src": [
-      "https://www.freemalaysiatoday.com/category/world/2026/11/20/russian-strikes-on-kyiv-kill-one-damage-dutch-austrian-embassies",
-      "https://united24media.com/war-in-ukraine/eu-to-summon-russian-envoy-after-strikes-damage-embassies-in-kyiv-24545",
-      "https://www.africanews.com/amp/2026/11/20/ukraine-russian-strikes-damage-austrian-and-dutch-embassies-in-kyiv/"
-     ],
-     "loc": {
-      "lat": 50.45,
-      "lon": 30.52,
-      "place": "Kyiv (Ukraine)",
-      "isos": [
-       "RUS",
-       "UKR",
-       "NLD"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "h": "Takaichi and Xi shake hands but hold no summit at APEC in Shenzhen",
-     "fact": "Japanese Prime Minister Sanae Takaichi and Chinese President Xi Jinping held no bilateral meeting during the APEC summit in Shenzhen, and a Japanese government official said formal talks would be difficult, the Yomiuri Shimbun reported. The two leaders shook hands at an event before the November 18 dinner, but Xi did not appear to respond when Takaichi spoke to him.",
-     "fc": [
-      {
-       "id": "f12",
-       "e": "down"
-      }
-     ],
-     "fp": [],
-     "pull": [],
-     "src": [
-      "https://asianews.network/mending-japan-china-ties-looks-to-be-a-long-battle-president-xi-briefly-civil-to-pm-takaichi-at-apec-summit/"
-     ],
-     "loc": {
-      "lat": 22.54,
-      "lon": 114.06,
-      "place": "Shenzhen (China)",
-      "isos": [
-       "JPN",
-       "CHN"
-      ]
-     }
-    }
-   ],
-   "more": [
-    {
-     "t": "On November 19, Iran's foreign ministry spokesman dismissed as false allegations that Iran is developing chemical weapons (Times of Israel).",
-     "src": [
-      "https://www.timesofisrael.com/liveblog-november-19-2026/"
-     ],
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "pull": []
-    },
-    {
-     "t": "Reza Najafi, Iran's ambassador to international organizations in Vienna, said on November 19 that Iran would not cooperate with the International Atomic Energy Agency (IAEA) unconditionally and without limits while it is under bombardment, and would instead decide case by case (CBS).",
-     "src": [
-      "https://www.cbsnews.com/live-updates/iran-war-us-gulf-retaliation-strikes-strait-of-hormuz/"
-     ],
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "pull": []
-    },
-    {
-     "t": "Arthur Miller, the Pentagon's deputy comptroller, said on November 19 that the Iran war has cost more than $48 billion since February (CBS).",
-     "src": [
-      "https://www.cbsnews.com/live-updates/iran-war-us-gulf-retaliation-strikes-strait-of-hormuz/"
-     ],
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
      "pull": []
     }
    ]
