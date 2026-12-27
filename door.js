@@ -1,7 +1,7 @@
 /* 2026-12-10 시안: PC 첫 화면 정문(앱 방식). 오늘 보기일 때 맨 위에 질문 하나, 오늘의 브리핑, 사안 목록, 전망 성적을 둔다. 900px 이상에서만. */
 (function(){
   var EN = /^\/en\//.test(location.pathname), P = EN ? '/en' : '';
-  if (!/^\/(en\/)?$/.test(location.pathname)) return;
+  if (window.__clisaDoor) return; window.__clisaDoor = 1;  /* 2026-12-27: 다른 쪽에서 들어와 '세계 정세'를 눌러도 정문을 보인다(전에는 첫 주소가 /일 때만) */
   var T = EN ? {
     q: 'Which part of the world should we brief you on first?',
     sub: 'Pick an issue and we’ll show you what happened this week and what we expect next.',
@@ -31,12 +31,16 @@
       .then(function(j){ if (!j || j._b !== DB) throw 0; return j; }) : Promise.reject())
       .catch(function(){ return fetch(P + '/app/app.json').then(function(r){ return r.json(); }); });
   }
-  Promise.all([appJson(), fetch(P + '/data/daily.json').then(function(r){return r.json()})])
-    .then(function(x){A = x[0]; DL = x[1]; tick()}).catch(function(){});
+  /* 자료는 미리 받아 두고(넓은 화면만), 첫 화면이 그려지면 바로 정문을 붙인다 */
+  (function go(){
+    if (!wide()) { setTimeout(go, 1000); return; }
+    Promise.all([appJson(), fetch(P + '/data/daily.json').then(function(r){return r.json()})])
+      .then(function(x){A = x[0]; DL = x[1]; tick()}).catch(function(){});
+  })();
   function wide(){return matchMedia('(min-width: 900px)').matches}
   function tick(){
     var box = document.querySelector('.f2.td2'), D = window.CLISA && CLISA.data && CLISA.data();
-    if (!A || !box || !D || !D.forecasts) { setTimeout(tick, 300); return; }
+    if (!A || !box || !D || !D.forecasts) { setTimeout(tick, 80); return; }
     put(box, D);
     new MutationObserver(function(){var b = document.querySelector('.f2.td2'); if (!b) return; if (!b.querySelector('#door')) put(b, D); else ft3(b)}).observe(document.getElementById('pane-overview') || document.body, {childList: true, subtree: true});
   }

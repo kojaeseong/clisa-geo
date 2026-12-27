@@ -3819,3 +3819,4 @@ document.addEventListener("change", ev => { const s = ev.target.closest && ev.ta
 ;(function(){try{var s=document.createElement("script");s.src="/rp3.js?v=cb2269725d";s.defer=true;document.head.appendChild(s);}catch(e){}})();  /* rp3_1106 ripple chips */
 
 ;(function(){try{var v="efa93903ab",d=document,l=d.createElement("link");l.rel="stylesheet";l.href="/sub2.css?v="+v;d.head.appendChild(l);var s=d.createElement("script");s.src="/sub2.js?v="+v;s.defer=true;d.head.appendChild(s);}catch(e){}})();  /* sub1105 newsletter */
+;(function(){try{var d=document;if(!d.querySelector('link[href*="/door.css"]')){var l=d.createElement("link");l.rel="stylesheet";l.href="/door.css?v=935d0c167e";d.head.appendChild(l);}if(!d.querySelector('script[src*="/door.js"]')){var s=d.createElement("script");s.src="/door.js?v=9d77e812af";s.defer=true;d.head.appendChild(s);}}catch(e){}})();  /* 2026-12-27 정문을 모든 쪽에서 */
