@@ -329,7 +329,7 @@ const markR = (t, f) => function(){ RENDERED[t] = true; return f.apply(this, arg
 renderStrat = markR("strat", renderStrat); renderForecasts = markR("forecast", renderForecasts); renderGrand = markR("grand", renderGrand); renderIdeas = markR("ideas", renderIdeas); renderMethod = markR("method", renderMethod); renderFeature = markR("feature", renderFeature); renderDiscuss = markR("discuss", renderDiscuss);
 const TAB_RENDER = {industry: () => renderIndustry(), brief: () => renderBrief(), strat: () => renderStrat(), forecast: () => renderForecasts(), grand: () => renderGrand(), ideas: () => renderIdeas(), method: () => renderMethod(), feature: () => renderFeature(), discuss: () => renderDiscuss()};
 /* 화면별로 따로 받는 몫: 사안 전문(deep), 특집·전망 검토(tabs), 세계 질서·역사와 사상(ideas) */
-const TAB_PART = {strat:["deep", "tabs"], forecast:["deep", "tabs"], feature:["tabs"], grand:["ideas"], ideas:["ideas"], method:["ideas"]};
+const TAB_PART = {strat:["deep", "tabs", "ideas"], forecast:["deep", "tabs"], feature:["tabs"], grand:["ideas"], ideas:["ideas"], method:["ideas"]};
 function tabWait(t, msg){ const p = document.getElementById("pane-" + t); if (p) p.innerHTML = '<div class="sec"><p class="note">' + (msg || "불러오는 중…") + '</p></div>'; }
 function ensureRendered(t){
   if (!D || !TAB_RENDER[t] || RENDERED[t]) return;
@@ -2989,8 +2989,16 @@ function renderStrat(){
   caseMark();
 }
 /* 사안으로 이동: 사안 단추, 주소(/case/사안/), 이전 화면에서 쓴다 */
+let GO_WAIT = 0;
 function goCase(id, smooth){
-  S.scase = id; renderStrat(); if (S.tab !== "strat") switchTab("strat");
+  S.scase = id;
+  /* 2026-12-27: 나뉜 자료(deep·tabs)가 오기 전에 사안을 누르면 화면을 그리다 멈춰 주소만 바뀌던 오류. 먼저 자료를 받고 다시 간다 */
+  if (!PART_OK.deep || !PART_OK.tabs || !PART_OK.ideas) {
+    if (S.tab !== "strat") switchTab("strat");
+    if (!GO_WAIT) { GO_WAIT = 1; loadParts(["deep", "tabs", "ideas"]).then(() => { GO_WAIT = 0; if (S.tab === "strat" && S.scase) goCase(S.scase); }); }
+    return;
+  }
+  renderStrat(); if (S.tab !== "strat") switchTab("strat");
   else if (!ROUTES && HASH_READY) { try { history.replaceState(null, "", "#" + id); } catch(e){} }
   const a = document.getElementById("case-" + id); if (!a) return;
   const pn = document.getElementById("pane-strat"); pn.classList.add("cv-off"); clearTimeout(pn._cv); pn._cv = setTimeout(() => cvRestore(pn), 2500);

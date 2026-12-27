@@ -6,7 +6,7 @@
     q: 'Which part of the world should we brief you on first?',
     sub: 'Pick an issue and we’ll show you what happened this week and what we expect next.',
     br: 'Today’s briefing', items: function(n){return n + (n === 1 ? ' story' : ' stories')}, all: 'Read the full briefing →',
-    iss: 'By issue', wk: function(n){return n ? n + (n === 1 ? ' story' : ' stories') + ' in 7 days' : 'No new stories in 7 days'},
+    iss: 'By issue', x1: 'Stories from the past 7 days', x2: 'Forecasts resolving soonest', x3: 'No new stories in the past 7 days.', wk: function(n){return n ? n + (n === 1 ? ' story' : ' stories') + ' in 7 days' : 'No new stories in 7 days'},
     sc: 'Our track record', scs: function(n){var w = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'][n] || n; return w + (n === 1 ? ' forecast has' : ' forecasts have') + ' been settled. Each shows the first probability we published, the last one before the outcome was known, and whether that last call was right.'},
     hit: 'Right', miss: 'Wrong', half: 'Partly right',
     err: 'Error score', scale: 'Lower is better: 0 is perfect, and saying 50% every time scores 0.25.',
@@ -15,7 +15,7 @@
     q: '오늘은 무엇부터 보고드릴까요?',
     sub: '사안 하나를 고르시면 이번 주에 무슨 일이 있었고 앞으로 어떻게 될지 보고드립니다.',
     br: '오늘의 정세 브리핑', items: function(n){return n + '건'}, all: '브리핑 전체 보기 →',
-    iss: '사안으로 보기', wk: function(n){return n ? '7일간 ' + n + '건' : '7일간 소식 없음'},
+    iss: '사안으로 보기', x1: '최근 7일의 소식', x2: '기한이 가까운 전망', x3: '최근 7일의 소식이 없습니다.', wk: function(n){return n ? '7일간 ' + n + '건' : '7일간 소식 없음'},
     sc: '클리사 전망 성적', scs: function(n){return '결과가 나온 전망 ' + n + '건입니다. 처음 밝힌 확률과 결과가 정해지기 전 마지막 확률을 함께 보여 드리고, 맞았는지는 그 마지막 판단으로 봅니다.'},
     hit: '맞음', miss: '빗나감', half: '절반',
     err: '오차 점수', scale: '낮을수록 좋습니다. 0이면 완벽하고, 늘 50%라고 말하면 0.25입니다.',
@@ -54,8 +54,8 @@
   function put(box, D){
     if (!wide() || box.querySelector('#door')) return;
     var I0 = DL.issues[0], d0 = new Date(I0.date + 'T00:00:00Z'); d0.setUTCDate(d0.getUTCDate() - 6); var w7 = d0.toISOString().slice(0, 10);
-    var cnt = {}, last = {};
-    DL.issues.forEach(function(iss){iss.items.forEach(function(it){cases(it).forEach(function(c){if (iss.date >= w7) cnt[c] = (cnt[c] || 0) + 1; if (!last[c]) last[c] = it.h})})});
+    var cnt = {}, last = {}, news = {};
+    DL.issues.forEach(function(iss){iss.items.forEach(function(it){cases(it).forEach(function(c){if (iss.date >= w7) { cnt[c] = (cnt[c] || 0) + 1; (news[c] = news[c] || []).push([iss.date, it.h]); } if (!last[c]) last[c] = it.h})})});
     var n0 = I0.items.length + ((I0.more || []).length || 0);
     var h = '<div id="door"><div class="dr-l"><h2 class="dr-q">' + e(T.q) + '</h2><p class="dr-sub">' + e(T.sub) + '</p>';
     h += '<a class="dr-br" href="' + P + '/brief/"><div class="dr-bh"><b>' + e(T.br) + '</b><span>' + e(T.md(I0.date)) + ' · ' + e(T.items(n0)) + '</span></div><ol>' +
@@ -63,8 +63,13 @@
     var L = A.apps.slice().sort(function(x, y){return (cnt[y[0]] || 0) - (cnt[x[0]] || 0)});
     h += '<div class="dr-h3">' + e(T.iss) + '</div><div class="dr-list">' + L.map(function(a){
       var C = ((A.boards || {})[a[0]] || {}).cur, line = C && C.ok && C.short ? wkL(C) + C.short : (last[a[0]] ? (EN ? 'Latest: ' : '최근 소식 · ') + last[a[0]] : '');
-      var href = CASEURL[a[0]] ? P + '/case/' + a[0] + '/' : P + '/app/#ask/i/' + a[0];
-      return '<a class="dr-row" href="' + href + '"><i style="background:' + e(a[3]) + '"></i><span class="t"><b>' + e(a[1]) + '</b><small>' + e(line) + '</small></span><span class="c' + (cnt[a[0]] ? ' on' : '') + '">' + e(T.wk(cnt[a[0]] || 0)) + '</span><span class="ar">›</span></a>'}).join('') + '</div></div>';
+      var on = CASEURL[a[0]], inner = '<i style="background:' + e(a[3]) + '"></i><span class="t"><b>' + e(a[1]) + '</b><small>' + e(line) + '</small></span><span class="c' + (cnt[a[0]] ? ' on' : '') + '">' + e(T.wk(cnt[a[0]] || 0)) + '</span><span class="ar">›</span>';
+      if (on) return '<a class="dr-row" href="' + P + '/case/' + a[0] + '/">' + inner + '</a>';
+      /* 2026-12-27: 홈페이지에 사안 쪽이 없는 두 줄(미중 무역과 반도체, 그 밖의 세계)은 앱으로 보내지 않고 그 자리에서 펼친다 */
+      var F = D.forecasts.filter(function(f){return f.status === 'open' && (A.rule.fcases[f.id] || []).indexOf(a[0]) >= 0}).sort(function(x, y){return x.due < y.due ? -1 : 1}).slice(0, 5);
+      return '<button type="button" class="dr-row dr-x" aria-expanded="false" aria-controls="drx-' + a[0] + '">' + inner + '</button><div class="dr-xp" id="drx-' + a[0] + '" hidden><b>' + e(T.x1) + '</b>' +
+        ((news[a[0]] || []).length ? '<ul>' + news[a[0]].map(function(n){return '<li><a href="' + P + '/brief/' + n[0] + '/"><span class="d">' + e(T.md(n[0])) + '</span><span>' + e(n[1]) + '</span></a></li>'}).join('') + '</ul>' : '<p>' + e(T.x3) + '</p>') +
+        (F.length ? '<b>' + e(T.x2) + '</b><ul>' + F.map(function(f){return '<li><a href="' + P + '/forecast/' + encodeURIComponent(f.id) + '/"><span class="d">' + f.p + '%</span><span>' + e(f.s || f.q) + '</span></a></li>'}).join('') + '</ul>' : '') + '</div>'}).join('') + '</div></div>';
     var S = D.forecasts.filter(function(f){return f.status === 'yes' || f.status === 'no'}).map(function(f){var r = CLISA.fcRes(f), H = (D.fc_hist || {})[f.id] || f.hist || [];
       var pv = function(x){return x.p != null ? x.p : x[1]}, dv = function(x){return String(x.d || x.date || x[0] || '')}, R0 = f.resolved || f.due, HB = H.filter(function(x){return !R0 || dv(x) < R0}); if (!HB.length) HB = H.slice(0, 1); var p0 = H.length ? pv(H[0]) : f.p, p1 = HB.length ? pv(HB[HB.length - 1]) : f.p; /* 2026-12-13 결재: 결과가 정해지기 전 마지막 확률 */ return {f: f, r: r, p0: p0, p1: p1}}).sort(function(a, b){return String(b.f.resolved || b.f.due).localeCompare(String(a.f.resolved || a.f.due))});
     var B = S.filter(function(x){return x.r.b != null}), avg = B.length ? B.reduce(function(s, x){return s + x.r.b}, 0) / B.length : null;
@@ -73,6 +78,7 @@
       '<ul>' + S.map(function(x){return '<li><a href="' + P + '/forecast/' + encodeURIComponent(x.f.id) + '/"><span class="q">' + e(x.f.q) + '</span><span class="v">' + x.p0 + '% → ' + x.p1 + '% <em class="' + x.r.r + '">' + e(T[x.r.r] || '') + '</em></span></a></li>'}).join('') + '</ul>' +
       '<a class="dr-lk" href="' + P + '/forecast/">' + e(T.allf) + '</a></div></div></div><div class="dr-more">' + e(T.more) + '</div>';
     var hd = box.querySelector('.td-hd'); if (hd) hd.insertAdjacentHTML('afterend', h); else box.insertAdjacentHTML('afterbegin', h);
+    box.querySelectorAll('#door .dr-x').forEach(function(b){b.addEventListener('click', function(){var x = b.nextElementSibling, o = x.hidden; x.hidden = !o; b.setAttribute('aria-expanded', o ? 'true' : 'false')})});
     box.classList.add('door-on');
     ft3(box);
   }
