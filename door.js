@@ -9,7 +9,7 @@
     iss: 'By issue', x1: 'Stories from the past 7 days', x2: 'Forecasts resolving soonest', x3: 'No new stories in the past 7 days.', wk: function(n){return n ? n + (n === 1 ? ' story' : ' stories') + ' in 7 days' : 'No new stories in 7 days'},
     sc: 'Our track record', scs: function(n){var w = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'][n] || n; return w + (n === 1 ? ' forecast has' : ' forecasts have') + ' been settled. Each shows the first probability we published, the last one before the outcome was known, and whether that last call was right.'},
     hit: 'Right', miss: 'Wrong', half: 'Partly right',
-    err: 'Error score', scale: 'Lower is better: 0 is perfect, and saying 50% every time scores 0.25.',
+    err: 'Brier score', scale: 'Lower is better: 0 is perfect, and saying 50% every time scores 0.25.',
     allf: 'All forecasts and how they’re scored →', more: 'More from today', md: function(d){var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return m[+d.slice(5,7)-1]+' '+(+d.slice(8,10))}
   } : {
     q: '오늘은 무엇부터 보고드릴까요?',
@@ -18,7 +18,7 @@
     iss: '사안으로 보기', x1: '최근 7일의 소식', x2: '기한이 가까운 전망', x3: '최근 7일의 소식이 없습니다.', wk: function(n){return n ? '7일간 ' + n + '건' : '7일간 소식 없음'},
     sc: '클리사 전망 성적', scs: function(n){return '결과가 나온 전망 ' + n + '건입니다. 처음 밝힌 확률과 결과가 정해지기 전 마지막 확률을 함께 보여 드리고, 맞았는지는 그 마지막 판단으로 봅니다.'},
     hit: '맞음', miss: '빗나감', half: '절반',
-    err: '오차 점수', scale: '낮을수록 좋습니다. 0이면 완벽하고, 늘 50%라고 말하면 0.25입니다.',
+    err: '오차 점수(브라이어 점수)', scale: '낮을수록 좋습니다. 0이면 완벽하고, 늘 50%라고 말하면 0.25입니다.',
     allf: '전망과 검증 전체 보기 →', more: '오늘의 정세 더 자세히 보기', md: function(d){return (+d.slice(5,7)) + '월 ' + (+d.slice(8,10)) + '일'}
   };
   var CASEURL = {iran:1, ukraine:1, korea:1, taiwan:1, poland:1};
