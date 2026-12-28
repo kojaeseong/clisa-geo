@@ -7,18 +7,18 @@
     sub: 'Pick an issue and we’ll show you what happened this week and what we expect next.',
     br: 'Today’s briefing', items: function(n){return n + (n === 1 ? ' story' : ' stories')}, all: 'Read the full briefing →',
     iss: 'By issue', x1: 'Stories from the past 7 days', x2: 'Forecasts resolving soonest', x3: 'No new stories in the past 7 days.', wk: function(n){return n ? n + (n === 1 ? ' story' : ' stories') + ' in 7 days' : 'No new stories in 7 days'},
-    sc: 'Our track record', scs: function(n){var w = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'][n] || n; return w + (n === 1 ? ' forecast has' : ' forecasts have') + ' been settled. Each shows the first probability we published, the last one before the outcome was known, and whether that last call was right.'},
-    hit: 'Right', miss: 'Wrong', half: 'Partly right',
-    err: 'Brier score', scale: 'Lower is better: 0 is perfect, and saying 50% every time scores 0.25.',
+    sc: 'Our track record', scs: function(n){var w = ['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'][n] || n; return w + (n === 1 ? ' forecast has' : ' forecasts have') + ' been settled. Each shows the first probability we published and the last one before the outcome was known. Whether the call was right is judged by the average probability.'},
+    hit: 'Right', miss: 'Wrong', half: 'Neutral',
+    err: 'Brier score', avg: 'average', scale: 'Lower is better: 0 is perfect, and saying 50% every time scores 0.25.',
     allf: 'All forecasts and how they’re scored →', more: 'More from today', md: function(d){var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return m[+d.slice(5,7)-1]+' '+(+d.slice(8,10))}
   } : {
     q: '오늘은 무엇부터 보고드릴까요?',
     sub: '사안 하나를 고르시면 이번 주에 무슨 일이 있었고 앞으로 어떻게 될지 보고드립니다.',
     br: '오늘의 정세 브리핑', items: function(n){return n + '건'}, all: '브리핑 전체 보기 →',
     iss: '사안으로 보기', x1: '최근 7일의 소식', x2: '기한이 가까운 전망', x3: '최근 7일의 소식이 없습니다.', wk: function(n){return n ? '7일간 ' + n + '건' : '7일간 소식 없음'},
-    sc: '클리사 전망 성적', scs: function(n){return '결과가 나온 전망 ' + n + '건입니다. 처음 밝힌 확률과 결과가 정해지기 전 마지막 확률을 함께 보여 드리고, 맞았는지는 그 마지막 판단으로 봅니다.'},
-    hit: '맞음', miss: '빗나감', half: '절반',
-    err: '오차 점수(브라이어 점수)', scale: '낮을수록 좋습니다. 0이면 완벽하고, 늘 50%라고 말하면 0.25입니다.',
+    sc: '클리사 전망 성적', scs: function(n){return '결과가 나온 전망 ' + n + '건입니다. 처음 밝힌 확률과 결과가 정해지기 전 마지막 확률을 함께 보여 드리고, 맞았는지는 기간 평균 확률로 봅니다.'},
+    hit: '맞음', miss: '빗나감', half: '중립',
+    err: '오차 점수(브라이어 점수)', avg: '평균', scale: '낮을수록 좋습니다. 0이면 완벽하고, 늘 50%라고 말하면 0.25입니다.',
     allf: '전망과 검증 전체 보기 →', more: '오늘의 정세 더 자세히 보기', md: function(d){return (+d.slice(5,7)) + '월 ' + (+d.slice(8,10)) + '일'}
   };
   var CASEURL = {iran:1, ukraine:1, korea:1, taiwan:1, poland:1};
@@ -79,7 +79,7 @@
     var B = S.filter(function(x){return x.r.b != null}), avg = B.length ? B.reduce(function(s, x){return s + x.r.b}, 0) / B.length : null;
     h += '<div class="dr-r"><div class="dr-sc"><b class="dr-st">' + e(T.sc) + '</b><p>' + e(T.scs(S.length)) + '</p>' +
       (avg != null ? '<div class="dr-big"><span>' + e(T.err) + '</span><strong>' + avg.toFixed(3) + '</strong></div><p class="dr-scale">' + e(T.scale) + '</p>' : '') +
-      '<ul>' + S.map(function(x){return '<li><a href="' + P + '/forecast/' + encodeURIComponent(x.f.id) + '/"><span class="q">' + e(x.f.q) + '</span><span class="v">' + x.p0 + '% → ' + x.p1 + '% <em class="' + x.r.r + '">' + e(T[x.r.r] || '') + '</em></span></a></li>'}).join('') + '</ul>' +
+      '<ul>' + S.map(function(x){return '<li><a href="' + P + '/forecast/' + encodeURIComponent(x.f.id) + '/"><span class="q">' + e(x.f.q) + '</span><span class="v">' + x.p0 + '% → ' + x.p1 + '% · ' + T.avg + ' ' + x.r.pz + '% <em class="' + x.r.r + '">' + e(T[x.r.r] || '') + '</em></span></a></li>'}).join('') + '</ul>' +
       '<a class="dr-lk" href="' + P + '/forecast/">' + e(T.allf) + '</a></div></div></div><div class="dr-more">' + e(T.more) + '</div>';
     var hd = box.querySelector('.td-hd'); if (hd) hd.insertAdjacentHTML('afterend', h); else box.insertAdjacentHTML('afterbegin', h);
     box.querySelectorAll('#door .dr-x').forEach(function(b){b.addEventListener('click', function(){var x = b.nextElementSibling, o = x.hidden; x.hidden = !o; b.setAttribute('aria-expanded', o ? 'true' : 'false')})});

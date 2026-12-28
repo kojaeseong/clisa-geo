@@ -943,7 +943,7 @@ function caseView(id){
 window.CLISA = {markSet: m => markSet(m), recolor: () => { readColors(); requestDraw(true); }, state: () => S, data: () => D,
   /* v4.59 개편 ②: 전망으로 보기(front2.js)가 지구본을 옮기고, 결과가 나온 전망의 적중 여부와 점수를 화면 앱과 같은 계산으로 받는다 */
   focus: m => { if (!m) { markSet(null); return; } if (m.c) viewGo(m.c[0], m.c[1], m.k || 1, true); else { const v = isoView(m.isos || []); if (v) viewGo(v[0], v[1], v[2], true); } markSet({isos: m.isos || [], label: m.label || "", lon: m.lon, lat: m.lat, place: m.place}); },
-  fcRes: f => { const hm = fcHM(f), z = fcFz(f), e = fcEnd(f); return {r: hm === FCT.hit ? "hit" : hm === FCT.miss ? "miss" : hm === FCT.half ? "half" : "void", b: f.status === "void" ? null : fcBrierT(f, f.status === "yes" ? 1 : 0), pz: fcPAt(f, e < z ? e : z)}; }};
+  fcRes: f => { const hm = fcHM(f); return {r: hm === FCT.hit ? "hit" : hm === FCT.miss ? "miss" : hm === FCT.half ? "half" : "void", b: f.status === "void" ? null : fcBrierT(f, f.status === "yes" ? 1 : 0), pz: fcAvgP(f)}; }};
 function markSet(m){
   S.mark = m || null; const b = document.getElementById("markbar");
   if (b) { b.hidden = !(m && m.label); if (m && m.label) document.getElementById("markname").textContent = m.label; }
@@ -3071,8 +3071,8 @@ const FCT = {
   late_h: "Forecasts awaiting their result", s30: "Resolving within 30 days", s30none: "No forecast reaches its resolution date in the next 30 days.", s90: "Resolving within 90 days",
   due: d => "Resolves by " + d, etc: "Other forecasts", back: "← All forecasts", eyebrow: (id, c) => "Forecast " + id + " · " + c,
   pNow: "Current probability", pThen: "Probability at the time", caseGo: c => c + " analysis →", dueAt: "Resolution date", made: "First published", madeV: (d, p) => d + " · started at " + p + "%", rs: "Resolution source",
-  resH: "Result", resD: d => " · confirmed " + d, voidL: "Voided", yes: "Happened", no: "Did not happen", resSub: (p, b) => "Probability at the time " + p + "% · Brier score " + b, hit: "Right call", miss: "Wrong call", half: "No verdict", resHalf: "Rated a realistic possibility (38–52 percent), so it is neither a right nor a wrong call.",
-  resMsg: (v, p, hi, miss, y) => "The forecast put the chance at " + (hi ? "" : "only ") + p + " percent, " + (miss ? "but" : "and") + " it " + (y ? "happened." : "did not happen."), resVerb: "",
+  resH: "Result", resD: d => " · confirmed " + d, voidL: "Voided", yes: "Happened", no: "Did not happen", resSub: (p, b) => "Probability at the time " + p + "% · Brier score " + b, hit: "Right call", miss: "Wrong call", half: "No verdict", resHalf: "The forecast's average probability was in the 38–52 percent range, so it counts as neither a right nor a wrong call.",
+  resMsg: (v, p, hi, miss, y) => "The forecast put the chance at " + (hi ? "" : "only ") + p + " percent on average, " + (miss ? "but" : "and") + " it " + (y ? "happened." : "did not happen."), resVerb: "",
   resExpl: b => "Brier score " + b + " (average of daily scores) · 0 is perfect; a forecast held at 50% throughout scores 0.25",
   chartH: "Probability over time", span: "Period", w30: "Last 30 days", wAll: "All time", aria: s => s + ": probability over time", ev: "Events",
   revT: (d, x) => d + " weekly review · " + x, keep: p => p + "%, unchanged", chg: (a, b) => a + "% → " + b + "%",
@@ -3081,23 +3081,23 @@ const FCT = {
   whyH: "Why it changed or held", week: "Weekly forecast review", first: p => "Started at " + p + "%", firstD: "Forecast made",
   evH: "Related events", evNote: "Events the daily briefing linked to this forecast. The arrows show whether an event makes the outcome more or less likely.", evGo: "That day's briefing →",
   E: {up: ["↑", "Raises the probability"], down: ["↓", "Lowers the probability"], none: ["–", "No change"]},
-  fzH: "Probability used for scoring", fzV: (d, p, k) => p + "%, as it stood on " + d + " (changes in the final " + (k === 1 ? "day do" : ["zero", "one", "two", "three", "four", "five", "six", "seven"][k] + " days do") + " not count toward the score)",
-  ocNoteF: (d, p, fd) => "Resolves " + d + ". Because changes in the final days do not count, those days are scored at the " + p + "% probability that stood on " + fd + "; on that basis, the scores for each outcome are shown below. Closer to 0 is better.",
+  fzH: "Average probability", fzV: (d, p, k) => p + "% (final " + k + (k === 1 ? " day" : " days") + " not scored)",
+  ocNoteF: (d, p, fd) => "Resolves " + d + ". The final days are left out of the score, so the scores below cover the days through " + fd + ". Closer to 0 is better.",
   ocH: "When the result comes in", ocNote: (d, p) => "Resolves by " + d + ". If the probability stays at " + p + " percent until then, its score for each outcome would be as shown below (the average of its daily Brier scores; closer to 0 is better).",
   ocY: "If it happens", ocN: "If it does not",
-  yLow: p => "At " + p + " percent, the forecast treats this as less likely than not, so it would count as a wrong call.", yHigh: p => "At " + p + " percent, the forecast treats this as more likely than not, so it would count as a right call.",
-  nLow: p => "At " + p + " percent, the forecast treats this as less likely than not, so it would count as a right call.", nHigh: p => "At " + p + " percent, the forecast treats this as more likely than not, so it would count as a wrong call.",
+  yLow: p => "At an average of " + p + " percent, the forecast treats this as less likely than not, so it would count as a wrong call.", yHigh: p => "At an average of " + p + " percent, the forecast treats this as more likely than not, so it would count as a right call.",
+  nLow: p => "At an average of " + p + " percent, the forecast treats this as less likely than not, so it would count as a right call.", nHigh: p => "At an average of " + p + " percent, the forecast treats this as more likely than not, so it would count as a wrong call.",
   ocFirst: (p, a, b) => "Scores had it stayed at its starting " + p + " percent: " + a + " if it happens, " + b + " if it does not",
   sibH: "Other forecasts on this issue", shareH: "Share", shareX: "Share on X", copy: "Copy link", sub: "Subscribe to Updates",
   mPick: "Pick a resolution month", mPrev: "Previous month", mNext: "Next month", issL: "Issue", calH: "What resolves when", calNote: "Each dot is one forecast. Darker dots are forecasts judged more likely; click one to open it.",
   calM: (y, m, first) => EN_MON[m - 1].slice(0, 3) + (first || m === 1 ? " " + y : ""), calRest: (y, m0) => (m0 === 7 ? "H2 " : EN_MON[m0 - 1].slice(0, 3) + "–Dec ") + y, calY: y => String(y),
   legP: "Probability", legB: ["20% or less", "21–40%", "41–60%", "61–80%", "81% or more"],
   hDays: (done, n) => (n === 1 ? "day" : "days") + (done ? " to the next result" : " to the first result"), hToday: "Resolves today", hK: (d, c) => "Resolves by " + d + " · " + c, hNote: "When the result is in, this card will show whether the forecast was right.", hStart: d => "Started " + d,
-  rcBig: ["Right call", "Wrong call", "No verdict"], rcFz: "Probability used for scoring", rcK: (d, c) => "Resolved " + d + " · " + c, rcNext: (n, x) => n + (n === 1 ? " day" : " days") + " to the next result · " + x, rcNextT: x => "Next result today · " + x,
+  rcBig: ["Right call", "Wrong call", "No verdict"], rcFz: "Average probability", rcK: (d, c) => "Resolved " + d + " · " + c, rcNext: (n, x) => n + (n === 1 ? " day" : " days") + " to the next result · " + x, rcNextT: x => "Next result today · " + x,
   stOpen: "open", stChg: "changed since first published", stDone: "resolved", stVoid: "voided",
   calNote2: "Each dot is one forecast. Tap a month to show only the forecasts due to resolve that month; tap again to show all.", calMT: (y, m) => EN_MON[m - 1] + " " + y, calMS: m => EN_MON[m - 1], calAria: (l, n) => l + ": " + pl(n, "forecast") + " due to resolve",
   listH: "Open forecasts, by resolution date", listHc: "open forecasts by scenario", fChg: "Only forecasts changed since first published", fM: l => "Only forecasts due to resolve in " + l, fX: "Show all", fNone: "No open forecasts match.",
-  recH: "Track record", recD: d => "Resolved " + d, recO: (o, p) => o + " · scored at " + p + "%", recB: b => "Brier score " + b,
+  recH: "Track record", recD: d => "Resolved " + d, recO: (o, p) => o + " · average probability " + p + "%", recB: b => "Brier score " + b,
   recSum: (n, h, m, k, b) => pl(n, "forecast") + " resolved · " + h + " right · " + m + " wrong · " + k + " without a verdict · average Brier score " + b,
   recBase: "A Brier score closer to 0 means a more accurate forecast. Answering 50 percent on every forecast would score 0.250.",
   recSmall: (n, m, d) => { const W = k => k >= 1 && k <= 9 ? ["one","two","three","four","five","six","seven","eight","nine"][k - 1] : String(k);
@@ -3105,7 +3105,7 @@ const FCT = {
   recNone: "No forecasts have resolved yet.",
   rel: n => pl(n, "related event"), later: n => pl(n, "later forecast") + " · see the full list ↓",
   accR: "A forecast is judged by whether the event it asks about actually happened, not by the letter of the question. When there is room to disagree about whether the event happened, Clisa Geopolitics says so, gives the reasons and does not count the forecast as a right call.",
-  accH: "How accuracy is calculated", accP: d => "For each resolved forecast, take (probability − outcome)² using the probability on each day from publication to the resolution date (or to the day the event occurs, if it comes true sooner), and average the results (the Brier score). Probabilities can be revised until the resolution date, but revisions made in the last seven days up to and including that date do not count; those days are scored at the probability that stood the day before (for forecasts open only briefly, the window never exceeds a quarter of the period from publication to the resolution date). An outcome that happened counts as 1; one that did not counts as 0. Closer to 0 is better; giving every forecast 50 percent scores 0.25." + (d ? " The score will appear here after the first result comes in on " + d + "." : ""), accGo: "See how results are checked in Methodology →",
+  accH: "How accuracy is calculated", accP: d => "For each resolved forecast, take (probability − outcome)² using the probability on each day from publication to the resolution date (or to the day the event occurs, if it comes true sooner), and average the results (the Brier score). The last seven days, up to and including the resolution date, are left out of the score so that near-certain probabilities in the closing days do not make it look better than it should. For forecasts open only briefly, this window never exceeds a quarter of the period from publication to the resolution date. Whether a forecast was right is judged on the same basis: its average probability over the scoring period. This rule was adopted on December 28, 2026. Before that, the last seven days were scored at the probability that stood the day before the window began. For the seven forecasts resolved by then, the average score was 0.099 under the old rule and 0.105 under the new one. An outcome that happened counts as 1; one that did not counts as 0. Closer to 0 is better; giving every forecast 50 percent scores 0.25." + (d ? " The score will appear here after the first result comes in on " + d + "." : ""), accGo: "See how results are checked in Methodology →",
   href: p => EN_P + p,
   tweet: (q, p, d) => "“" + q + "” Clisa Geopolitics puts this at " + p + "%. Resolves " + d + ".",
 };
@@ -3126,10 +3126,15 @@ const fcEnd = f => (f.resolved && f.resolved < f.due ? f.resolved : f.due);
 /* v4.34 마지막 k일 동결(2026-10-25 결재): k = min(7, 공개 일수의 4분의 1). 동결일(검증 시점 k일 전) 뒤에 고친 확률은 점수에 넣지 않는다 */
 const fcFzK = f => { const H = fcHistOf(f); return Math.max(0, Math.min(7, Math.floor((fcDays(H[0][0], f.due) + 1) / 4))); };
 const fcFz = f => fcAdd(f.due, -fcFzK(f));
-const fcHM = f => { if (f.status === "void") return FCT.voidL; const z = fcFz(f), ps = fcPAt(f, fcEnd(f) < z ? fcEnd(f) : z); return ydBand(ps) === 3 ? FCT.half : ((f.status === "yes") !== (ps > 50)) ? FCT.miss : FCT.hit; };  /* v4.43 적중·빗나감('가능성 있음' 38~52%는 판정하지 않음, 점수에 쓰인 확률 기준) */
+const fcHM = f => { if (f.status === "void") return FCT.voidL; const ps = fcAvgP(f); return ydBand(ps) === 3 ? FCT.half : ((f.status === "yes") !== (ps > 50)) ? FCT.miss : FCT.hit; };  /* v4.43 적중·빗나감('가능성 있음' 38~52%는 판정하지 않음, 점수에 쓰인 확률 기준) */
 const fcPAt = (f, d) => { const H = fcHistOf(f); let p = H[0][1]; H.forEach(h => { if (h[0] <= d) p = h[1]; }); return p; };
+/* 2026-12-28 대통령님 결정: 점수와 맞고 틀림을 한 기준으로 본다 = 마지막 7일(공개 기간의 4분의 1 이내)을 뺀 기간 전체의 평균 */
+const fcSpan = f => { const e = fcEnd(f), z = fcFz(f); return e < z ? e : z; };
+function fcAvgP(f){ const H = fcHistOf(f), end = fcSpan(f); let d = H[0][0], i = 0, s = 0, n = 0;
+  for (; d <= end && n < 5000; d = fcAdd(d, 1)) { while (i + 1 < H.length && H[i + 1][0] <= d) i++; s += H[i][1]; n++; }
+  return n ? Math.round(s / n) : f.p; }
 function fcBrierT(f, y){
-  const H = fcHistOf(f), end = fcEnd(f), fz = fcFz(f); let d = H[0][0], i = 0, cur = H[0][1], s = 0, n = 0;
+  const H = fcHistOf(f), end = fcSpan(f), fz = fcFz(f); let d = H[0][0], i = 0, cur = H[0][1], s = 0, n = 0;
   for (; d <= end && n < 5000; d = fcAdd(d, 1)) { const q = d <= fz ? d : fz; while (i + 1 < H.length && H[i + 1][0] <= q) { i++; cur = H[i][1]; } s += Math.pow(cur / 100 - y, 2); n++; }
   return n ? s / n : Math.pow(f.p / 100 - y, 2);
 }
@@ -3157,7 +3162,7 @@ function fcHeroHtml(op, done, t){
 /* v4.52 최근 결과 카드(2026-11-01 결재): 결과가 정해진 날부터 7일 동안 맨 위에 둔다 */
 function fcRecentHtml(op, done, t){
   const r = done.filter(f => f.resolved && fcDays(f.resolved, t) >= 0 && fcDays(f.resolved, t) <= 6).sort((a, b) => b.resolved.localeCompare(a.resolved))[0]; if (!r) return "";
-  const y = r.status === "yes", z = fcFz(r), ps = fcPAt(r, fcEnd(r) < z ? fcEnd(r) : z), hf = ydBand(ps) === 3, mi = !hf && (y !== (ps > 50)), k = hf ? 2 : mi ? 1 : 0;
+  const y = r.status === "yes", ps = fcAvgP(r), hf = ydBand(ps) === 3, mi = !hf && (y !== (ps > 50)), k = hf ? 2 : mi ? 1 : 0;
   const msg = hf ? FCT.resHalf : FCT.resMsg(r.rv || FCT.resVerb, ps, ps > 50, mi, y), nx = op[0], n = nx ? fcDays(t, nx.due) : 0;
   return '<button type="button" class="fh-card fh-rc" data-fcd="' + esc(r.id) + '"><div class="fh-cd"><b class="k' + k + '">' + FCT.rcBig[k] + "</b><span>" + FCT.resH + "</span></div>" +
     '<div class="fh-t"><small>' + esc(FCT.rcK(FCT.md(r.resolved), fcCaseName(r))) + "</small><div>" + esc(r.s || r.q) + "</div><p>" + esc(msg) + "</p></div>" +
@@ -3190,7 +3195,7 @@ function fcRecHtml(fs, op, done, brier, t){
   const vd = fs.filter(f => f.status === "void"), all = done.concat(vd).sort((a, b) => (b.resolved || b.due).localeCompare(a.resolved || a.due));
   const k = {h: 0, m: 0, n: 0}; done.forEach(f => { const x = fcHM(f); if (x === FCT.hit) k.h++; else if (x === FCT.miss) k.m++; else k.n++; });
   const ye = t.slice(0, 4) + "-12-31", soon = op.filter(f => f.due <= ye).length;
-  const row = f => { const v = f.status === "void", y = f.status === "yes", z = fcFz(f), ps = v ? null : fcPAt(f, fcEnd(f) < z ? fcEnd(f) : z), hm = fcHM(f), c = hm === FCT.hit ? "w" : hm === FCT.miss ? "m" : "h";
+  const row = f => { const v = f.status === "void", y = f.status === "yes", ps = v ? null : fcAvgP(f), hm = fcHM(f), c = hm === FCT.hit ? "w" : hm === FCT.miss ? "m" : "h";
     return '<li><button type="button" data-fcd="' + esc(f.id) + '"><span class="rq">' + esc(f.s || f.q) + "<small>" + esc(fcCaseName(f)) + " · " + FCT.recD(FCT.ymd(f.resolved || f.due)) + '</small></span><span class="rr">' + (v ? '<b class="fd-hm h">' + FCT.voidL + "</b>" :
       '<b class="fd-hm ' + c + '">' + hm + "</b><span>" + FCT.recO(y ? FCT.yes : FCT.no, ps) + '</span><span>' + FCT.recB(fcBrierT(f, y ? 1 : 0).toFixed(3)) + "</span>") + "</span></button></li>"; };
   return '<section class="sec" id="f-rec"><h3>' + FCT.recH + "</h3>" +
@@ -3271,20 +3276,20 @@ const FCGAME = {}; /* 2026-12-14 현실 게임 내림 */
 function fcGame(f){ const g = FCGAME[f.id]; if (!g) return ""; const t = g[2] ? "Make your own call: World of Intelligence, Case File " + g[1] + " →" : "Related case: World of Intelligence, Case File " + g[1] + " →";
   return '<p class="fd-game" style="margin:12px 0 0;font-weight:700"><a href="' + FCT.href("/game/c/" + g[0] + "/") + '">' + esc(t) + "</a></p>"; }
 function fcDetailHtml(f){
-  const t = fcToday(), H = fcHistOf(f), open = f.status === "open", n = fcDays(t, f.due), c = fcCaseOf(f), fz = fcFz(f), fzOn = fcFzK(f) > 0 && t > fz, pz = fcPAt(f, fz);
+  const t = fcToday(), H = fcHistOf(f), open = f.status === "open", n = fcDays(t, f.due), c = fcCaseOf(f), fz = fcFz(f), fzOn = fcFzK(f) > 0 && t > fz, pz = fcAvgP(f);
   const sib = D.forecasts.filter(x => x.fp && x.fp === f.fp && x.id !== f.id).sort((a, b) => a.due.localeCompare(b.due));
   const rv = []; FCR().forEach(r => r.items.forEach(it => { if (it.id === f.id) rv.push([r.date, it]); }));
-  const evs = fcEvents(f), br = (p, y) => Math.pow(p / 100 - (y ? 1 : 0), 2).toFixed(2), low = f.p < 50, res = f.status === "yes" || f.status === "no";
+  const evs = fcEvents(f), br = (p, y) => Math.pow(p / 100 - (y ? 1 : 0), 2).toFixed(2), low = fcAvgP(f) < 50, res = f.status === "yes" || f.status === "no";
   const url = location.origin + FCT.href("/forecast/" + f.id + "/");
   return '<div class="sec"><p style="margin:0 0 10px"><button type="button" class="chip back" data-fcd="">' + FCT.back + "</button></p>" +
     '<div class="fd-h"><div><p class="eyebrow">' + esc(FCT.eyebrow(f.id, fcCaseName(f))) + '</p><h2 class="fd-q">' + esc(f.q) + "</h2></div>" +
-    (() => { const pv = res ? fcPAt(f, fcEnd(f) < fz ? fcEnd(f) : fz) : f.p; return '<div class="fd-p"><b>' + pv + "%</b>" + ydWord(pv, "yw yd") + "<span>" + (open ? FCT.pNow : res ? FCT.fzH : FCT.pThen) + "</span></div></div>"; })() +
+    (() => { const pv = res ? fcAvgP(f) : f.p; return '<div class="fd-p"><b>' + pv + "%</b>" + ydWord(pv, "yw yd") + "<span>" + (open ? FCT.pNow : res ? FCT.fzH : FCT.pThen) + "</span></div></div>"; })() +
     '<div class="chips" style="margin-top:8px">' + (f.countries || []).map(chip).join("") + (c ? '<button type="button" class="chip" data-case="' + esc(c.id) + '">' + esc(FCT.caseGo(c.title.split(":")[0])) + "</button>" : "") + "</div>" +
     '<dl class="fd-meta"><dt>' + FCT.dueAt + "</dt><dd>" + FCT.ymd(f.due) + (open ? ' <span class="fd-dd">' + (n > 0 ? FCT.left(n) : n === 0 ? FCT.today : FCT.checking) + "</span>" : "") + "</dd>" +
     "<dt>" + FCT.made + "</dt><dd>" + FCT.madeV(FCT.ymd(H[0][0]), H[0][1]) + "</dd>" + (fzOn ? "<dt>" + FCT.fzH + "</dt><dd>" + FCT.fzV(FCT.ymd(fz), pz, fcFzK(f)) + "</dd>" : "") + (f.rs ? "<dt>" + FCT.rs + "</dt><dd>" + esc(f.rs) + "</dd>" : "") + "</dl>" + fcGame(f) + "</div>" +
     (res || f.status === "void" ? '<section class="sec fd-rc"><p class="eyebrow">' + FCT.resH + (f.resolved ? FCT.resD(FCT.ymd(f.resolved)) : "") + "</p>" +
       (f.status === "void" ? "<p><b>" + FCT.voidL + "</b></p><p>" + esc(f.void || "") + "</p>" :
-        (() => { const y = f.status === "yes", ps = fcPAt(f, fcEnd(f) < fz ? fcEnd(f) : fz), hf = ydBand(ps) === 3, mi = !hf && (y !== (ps > 50)); return '<p><b class="fd-hm ' + (hf ? "h" : mi ? "m" : "w") + '">' + (hf ? FCT.half : mi ? FCT.miss : FCT.hit) + "</b></p><p><b>" + esc(hf ? (f.ro ? f.ro + " " : "") + FCT.resHalf : f.ro && FCT.resYes ? f.ro + " " + (mi ? FCT.resNo : FCT.resYes) : FCT.resMsg(f.rv || FCT.resVerb, ps, ps > 50, mi, y)) + '</b></p><p class="note">' + FCT.resExpl(fcBrierT(f, y ? 1 : 0).toFixed(2)) + "</p>"; })() + (f.outcome ? "<p>" + esc(f.outcome) + "</p>" : "") +
+        (() => { const y = f.status === "yes", ps = fcAvgP(f), hf = ydBand(ps) === 3, mi = !hf && (y !== (ps > 50)); return '<p><b class="fd-hm ' + (hf ? "h" : mi ? "m" : "w") + '">' + (hf ? FCT.half : mi ? FCT.miss : FCT.hit) + "</b></p><p><b>" + esc(hf ? (f.ro ? f.ro + " " : "") + FCT.resHalf : f.ro && FCT.resYes ? f.ro + " " + (mi ? FCT.resNo : FCT.resYes) : FCT.resMsg(f.rv || FCT.resVerb, ps, ps > 50, mi, y)) + '</b></p><p class="note">' + FCT.resExpl(fcBrierT(f, y ? 1 : 0).toFixed(2)) + "</p>"; })() + (f.outcome ? "<p>" + esc(f.outcome) + "</p>" : "") +
         ((f.outcome_src || []).length ? '<p class="note">' + f.outcome_src.map(u => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]) + "</a>").join(" · ") + "</p>" : "")) + "</section>" : "") +
     '<section class="sec"><div class="fd-ht"><h3>' + FCT.chartH + '</h3><div class="fd-seg" role="group" aria-label="' + FCT.span + '"><button type="button" data-fcw="30" aria-pressed="' + (S.fcw !== "all") + '">' + FCT.w30 + '</button><button type="button" data-fcw="all" aria-pressed="' + (S.fcw === "all") + '">' + FCT.wAll + "</button></div></div>" +
       fcChart(f, t) +
@@ -3296,8 +3301,8 @@ function fcDetailHtml(f){
     (evs.length ? '<section class="sec"><h3>' + FCT.evH + '</h3><p class="note" style="margin-bottom:8px">' + FCT.evNote + '</p><ul class="fd-tl">' +
       evs.map(([dt, k, it]) => { const a = FCT.E[k] || FCT.E.none; return '<li><span class="d">' + FCT.md(dt) + '</span><div><span class="fd-ar ' + (FCT.E[k] ? k : "none") + '">' + a[0] + " " + a[1] + "</span> <b>" + esc(it.h) + "</b>" + (it.link ? "<p>" + esc(it.link) + "</p>" : "") + '<a class="fd-more" href="' + FCT.href("/brief/" + esc(dt) + "/") + '">' + FCT.evGo + "</a></div></li>"; }).join("") + "</ul></section>" : "") +
     (open ? '<section class="sec"><h3>' + FCT.ocH + '</h3><p class="note" style="margin-bottom:8px">' + (fzOn ? FCT.ocNoteF(FCT.ymd(f.due), pz, FCT.ymd(fz)) : FCT.ocNote(FCT.ymd(f.due), f.p)) + "</p>" +
-      '<div class="fd-oc"><div class="y"><h4>' + FCT.ocY + "</h4><b>" + fcBrierT(f, 1).toFixed(2) + "</b><p>" + (low ? FCT.yLow(f.p) : FCT.yHigh(f.p)) + "</p></div>" +
-      '<div class="n"><h4>' + FCT.ocN + "</h4><b>" + fcBrierT(f, 0).toFixed(2) + "</b><p>" + (low ? FCT.nLow(f.p) : FCT.nHigh(f.p)) + "</p></div></div>" +
+      '<div class="fd-oc"><div class="y"><h4>' + FCT.ocY + "</h4><b>" + fcBrierT(f, 1).toFixed(2) + "</b><p>" + (low ? FCT.yLow(fcAvgP(f)) : FCT.yHigh(fcAvgP(f))) + "</p></div>" +
+      '<div class="n"><h4>' + FCT.ocN + "</h4><b>" + fcBrierT(f, 0).toFixed(2) + "</b><p>" + (low ? FCT.nLow(fcAvgP(f)) : FCT.nHigh(fcAvgP(f))) + "</p></div></div>" +
       (H[0][1] !== f.p ? '<p class="note" style="margin-top:8px">' + FCT.ocFirst(H[0][1], br(H[0][1], true), br(H[0][1], false)) + "</p>" : "") + "</section>" : "") +
     (sib.length ? '<section class="sec"><h3>' + FCT.sibH + '</h3><ul class="fsoon">' + sib.map(x => '<li><button type="button" data-fcd="' + esc(x.id) + '"><span class="dl"></span><span class="sq">' + esc(x.s || x.q) + "<small>" + FCT.due(FCT.ymd(x.due)) + '</small></span><span class="pb"><i style="width:' + x.p + '%"></i></span><b>' + x.p + "%</b></button></li>").join("") + "</ul></section>" : "") +
     '<section class="sec"><h3>' + FCT.shareH + '</h3><div class="fd-share"><a class="chip" href="https://twitter.com/intent/tweet?text=' + encodeURIComponent(FCT.tweet(f.q, f.p, FCT.ymd(f.due))) + "&url=" + encodeURIComponent(url) + '" target="_blank" rel="noopener">' + FCT.shareX + '</a><button type="button" class="chip" data-fccopy="' + esc(url) + '">' + FCT.copy + '</button><a class="chip" href="' + FCT.href("/subscribe/") + '">' + FCT.sub + "</a></div></section>";
@@ -3306,7 +3311,7 @@ function renderForecasts(){
   if (S.ffc) { const F = D.forecasts.find(f => f.id === S.ffc); if (F) { $("#pane-forecast").innerHTML = fcDetailHtml(F); return; } S.ffc = null; }
   const fs = D.forecasts.slice().sort((a, b) => a.due.localeCompare(b.due) || b.p - a.p);
   const done = fs.filter(f => f.status === "yes" || f.status === "no");
-  const miss = done.filter(f => { const z = fcFz(f), ps = fcPAt(f, fcEnd(f) < z ? fcEnd(f) : z); return ydBand(ps) !== 3 && (f.status === "yes") !== (ps > 50); });  /* v4.43: 점수에 쓰인 확률 기준, '가능성 있음'(38~52%)은 적중·빗나감 어느 쪽도 아님(2026-10-29) */
+  const miss = done.filter(f => { const ps = fcAvgP(f); return ydBand(ps) !== 3 && (f.status === "yes") !== (ps > 50); });  /* v4.43: 점수에 쓰인 확률 기준, '가능성 있음'(38~52%)은 적중·빗나감 어느 쪽도 아님(2026-10-29) */
   const brier = done.length ? (done.reduce((s, f) => s + fcBrierT(f, f.status === "yes" ? 1 : 0), 0) / done.length).toFixed(3) : "—";  /* v4.24 기간 평균 */
   const t0 = fcToday(), op0 = fs.filter(f => f.status === "open").sort((a, b) => a.due.localeCompare(b.due) || b.p - a.p), nx = op0[0];
   $("#pane-forecast").innerHTML =

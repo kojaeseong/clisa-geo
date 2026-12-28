@@ -915,7 +915,7 @@ function caseView(id){
 window.CLISA = {markSet: m => markSet(m), recolor: () => { readColors(); requestDraw(true); }, state: () => S, data: () => D,
   /* v4.59 개편 ②: 전망으로 보기(front2.js)가 지구본을 옮기고, 결과가 나온 전망의 적중 여부와 점수를 화면 앱과 같은 계산으로 받는다 */
   focus: m => { if (!m) { markSet(null); return; } if (m.c) viewGo(m.c[0], m.c[1], m.k || 1, true); else { const v = isoView(m.isos || []); if (v) viewGo(v[0], v[1], v[2], true); } markSet({isos: m.isos || [], label: m.label || "", lon: m.lon, lat: m.lat, place: m.place}); },
-  fcRes: f => { const hm = fcHM(f), z = fcFz(f), e = fcEnd(f); return {r: hm === FCT.hit ? "hit" : hm === FCT.miss ? "miss" : hm === FCT.half ? "half" : "void", b: f.status === "void" ? null : fcBrierT(f, f.status === "yes" ? 1 : 0), pz: fcPAt(f, e < z ? e : z)}; }};
+  fcRes: f => { const hm = fcHM(f); return {r: hm === FCT.hit ? "hit" : hm === FCT.miss ? "miss" : hm === FCT.half ? "half" : "void", b: f.status === "void" ? null : fcBrierT(f, f.status === "yes" ? 1 : 0), pz: fcAvgP(f)}; }};
 function markSet(m){
   S.mark = m || null; const b = document.getElementById("markbar");
   if (b) { b.hidden = !(m && m.label); if (m && m.label) document.getElementById("markname").textContent = m.label; }
@@ -3047,8 +3047,8 @@ const FCT = {
   late_h: "결과를 확인하고 있는 전망", s30: "30일 내 판가름 날 전망", s30none: "30일 안에 검증 시점이 오는 전망은 없습니다.", s90: "90일 내 판가름 날 전망",
   due: d => "검증 " + d, etc: "그 밖의 전망", back: "← 전망 목록", eyebrow: (id, c) => "전망 " + id + " · " + c,
   pNow: "현재 확률", pThen: "당시 확률", caseGo: c => c + " 사안 →", dueAt: "검증 시점", made: "만든 날", madeV: (d, p) => d + " · 처음 확률 " + p + "%", rs: "결과 확인",
-  resH: "검증 결과", resD: d => " · " + d + " 확정", voidL: "무효", yes: "실현됨", no: "실현되지 않음", resSub: (p, b) => "당시 확률 " + p + "% · 브라이어 점수 " + b, hit: "예측 적중", miss: "예측 빗나감", half: "예측 중립", resHalf: "확률을 38~52%(가능성 있음)로 둔 전망이라 예측 적중과 예측 빗나감 어느 쪽에도 넣지 않습니다.", resYes: "예측대로 되었습니다.", resNo: "예측과 달랐습니다.",
-  resMsg: (v, p, hi, miss, y) => v + " 가능성을 " + p + "%로 " + (hi ? "높게" : "낮게") + " 예측했" + (miss ? "으나, " + v + (y ? "되었습니다." : "되지 않았습니다.") : "으며, 예측대로 되었습니다."), resVerb: "실현",
+  resH: "검증 결과", resD: d => " · " + d + " 확정", voidL: "무효", yes: "실현됨", no: "실현되지 않음", resSub: (p, b) => "당시 확률 " + p + "% · 브라이어 점수 " + b, hit: "예측 적중", miss: "예측 빗나감", half: "예측 중립", resHalf: "기간 평균 확률이 38~52%(가능성 있음)인 전망이라 예측 적중과 예측 빗나감 어느 쪽에도 넣지 않습니다.", resYes: "예측대로 되었습니다.", resNo: "예측과 달랐습니다.",
+  resMsg: (v, p, hi, miss, y) => v + " 가능성을 기간 평균 " + p + "%로 " + (hi ? "높게" : "낮게") + " 예측했" + (miss ? "으나, " + v + (y ? "되었습니다." : "되지 않았습니다.") : "으며, 예측대로 되었습니다."), resVerb: "실현",
   resExpl: b => "기간 평균 브라이어 점수 " + b + " · 0에 가까울수록 정확합니다(모두 50%로 예측하면 0.25)",
   chartH: "일자별 확률 변화", span: "기간", w30: "최근 30일", wAll: "전체 기간", aria: s => s + " 일자별 확률 변화", ev: "사건",
   revT: (d, x) => d + " 주간 전망 점검 · " + x, keep: p => p + "% 유지", chg: (a, b) => a + "% → " + b + "%",
@@ -3057,30 +3057,30 @@ const FCT = {
   whyH: "변동·유지 이유", week: "주간 전망 점검", first: p => "처음 확률 " + p + "%", firstD: "전망을 만든 날",
   evH: "관련 사건", evNote: "정세 브리핑에서 이 전망과 연결한 사건입니다. 화살표는 사건이 전망의 실현 가능성을 높이는지 낮추는지를 표시한 것입니다.", evGo: "그날의 정세 브리핑 →",
   E: {up: ["↑", "확률 상승 요인"], down: ["↓", "확률 하락 요인"], none: ["–", "변화 없음"]},
-  fzH: "점수에 쓰이는 확률", fzV: (d, p, k) => d + "의 " + p + "% (마지막 " + k + "일 동안 고친 확률은 점수에 넣지 않습니다)",
-  ocNoteF: (d, p, fd) => d + "에 결과를 확인합니다. 마지막 기간에 고친 확률은 점수에 넣지 않고 그 기간을 " + fd + "의 확률 " + p + "%로 계산하면, 결과마다 이 전망의 점수는 다음과 같습니다. 0에 가까울수록 정확합니다.",
+  fzH: "기간 평균 확률", fzV: (d, p, k) => p + "% (마지막 " + k + "일은 점수 계산에서 뺍니다)",
+  ocNoteF: (d, p, fd) => d + "에 결과를 확인합니다. 마지막 기간은 점수 계산에서 빼므로 " + fd + "까지의 확률로 계산하면, 결과마다 이 전망의 점수는 다음과 같습니다. 0에 가까울수록 정확합니다.",
   ocH: "결과가 나오면", ocNote: (d, p) => d + "에 결과를 확인합니다. 현재 확률 " + p + "%가 그날까지 이어진다고 보면, 결과마다 이 전망의 점수(날마다의 확률로 매긴 브라이어 점수의 평균)는 다음과 같습니다. 0에 가까울수록 정확합니다.",
   ocY: "실현되면", ocN: "실현되지 않으면",
-  yLow: p => p + "%로 낮게 본 일이 실현된 것이므로 「빗나간 전망」에 오릅니다.", yHigh: p => p + "%로 높게 본 대로 실현된 것입니다.",
-  nLow: p => p + "%로 낮게 본 대로 실현되지 않은 것입니다.", nHigh: p => p + "%로 높게 본 일이 실현되지 않은 것이므로 「빗나간 전망」에 오릅니다.",
+  yLow: p => "기간 평균 " + p + "%로 낮게 본 일이 실현된 것이므로 「빗나간 전망」에 오릅니다.", yHigh: p => "기간 평균 " + p + "%로 높게 본 대로 실현된 것입니다.",
+  nLow: p => "기간 평균 " + p + "%로 낮게 본 대로 실현되지 않은 것입니다.", nHigh: p => "기간 평균 " + p + "%로 높게 본 일이 실현되지 않은 것이므로 「빗나간 전망」에 오릅니다.",
   ocFirst: (p, a, b) => "처음 확률 " + p + "%를 그대로 뒀을 때의 점수 · 실현되면 " + a + ", 실현되지 않으면 " + b,
   sibH: "같은 사안의 전망", shareH: "공유", shareX: "X에 공유", copy: "주소 복사", sub: "새 글 구독",
   mPick: "판가름 날 달 고르기", mPrev: "이전 달", mNext: "다음 달", issL: "사안", calH: "언제 무엇이 판가름 나는가", calNote: "점 하나가 전망 하나입니다. 진할수록 실현될 확률이 높다고 본 전망이고, 누르면 그 전망으로 갑니다.",
   calM: (y, m, first) => (first ? y + "년<br>" : "") + m + "월", calRest: (y, m0) => y + "년 " + (m0 === 7 ? "하반기" : m0 + "~12월"), calY: y => y + "년",
   legP: "확률", legB: ["20% 이하", "21~40%", "41~60%", "61~80%", "81% 이상"],
   hDays: done => done ? "일 뒤 다음 결과" : "일 뒤 첫 결과", hToday: "오늘 판가름", hK: (d, c) => d + " 판가름 · " + c, hNote: "결과가 나오면 이 자리에 맞았는지 틀렸는지 표시합니다.", hStart: d => d + " 처음",
-  rcBig: ["적중", "빗나감", "중립"], rcFz: "점수에 쓰인 확률", rcK: (d, c) => d + " 결정 · " + c, rcNext: (n, x) => n + "일 뒤 다음 결과 · " + x, rcNextT: x => "오늘 다음 결과 · " + x,
+  rcBig: ["적중", "빗나감", "중립"], rcFz: "기간 평균 확률", rcK: (d, c) => d + " 결정 · " + c, rcNext: (n, x) => n + "일 뒤 다음 결과 · " + x, rcNextT: x => "오늘 다음 결과 · " + x,
   stOpen: "진행 중", stChg: "확률이 바뀐 전망",
   calNote2: "점 하나가 전망 하나입니다. 달을 누르면 아래 목록에 그달 판가름 날 전망만 남고, 한 번 더 누르면 모두 보입니다.", calMT: (y, m) => y + "년 " + m + "월", calMS: m => m + "월", calAria: (l, n) => l + " 판가름 " + n + "건",
   listH: "진행 중인 전망 · 판가름 날 순", listHc: "진행 중인 전망 · 전개별", fChg: "확률이 바뀐 전망만", fM: l => l + "에 판가름 날 전망만", fX: "모두 보기", fNone: "조건에 맞는 진행 중인 전망이 없습니다.",
-  recH: "검증 이력", recD: d => d + " 결과", recO: (o, p) => o + " · 점수에 쓰인 확률 " + p + "%", recB: b => "브라이어 점수 " + b,
+  recH: "검증 이력", recD: d => d + " 결과", recO: (o, p) => o + " · 기간 평균 확률 " + p + "%", recB: b => "브라이어 점수 " + b,
   recSum: (n, h, m, k, b) => "결과가 나온 전망 " + n + "건 · 예측 적중 " + h + "건 · 예측 빗나감 " + m + "건 · 예측 중립 " + k + "건 · 평균 브라이어 점수 " + b,
   recBase: "브라이어 점수는 0에 가까울수록 정확하며, 모든 전망에 50%라고 답하면 0.250입니다.",
   recSmall: (n, m, d) => "결과가 나온 전망이 아직 " + n + "건이라 이 점수만으로 정확도를 말하기는 이릅니다." + (m ? " " + d + "까지 결과가 나올 전망이 " + m + "건 있습니다." : ""),
   recNone: "아직 결과가 나온 전망이 없습니다.", stDone: "결과 확인", stVoid: "무효",
   rel: n => "관련 꼭지 " + n + "건", later: n => "그 뒤의 전망 " + n + "건 · 전체 목록에서 보기 ↓",
   accR: "전망의 실현 여부는 질문의 문구가 아니라, 그 전망이 묻는 사건이 실제로 발생했는지로 판단합니다. 전망의 실현 여부에 대해 판단이 다를 수 있는 경우에는 그 이유를 밝히고, 클리사의 적중으로 보지 않습니다.",
-  accH: "정확도는 어떻게 계산하나", accP: d => "결과가 나온 전망마다, 전망을 공개한 날부터 검증 시점까지(그 전에 실현이 확정되면 그날까지) 날마다의 확률로 (확률 − 실제 결과)²를 구해 평균합니다(브라이어 점수). 확률은 검증 시점 직전까지 고칠 수 있지만, 검증 시점까지의 마지막 7일 동안 고친 확률은 점수에 넣지 않고 그 기간은 바로 앞 날의 확률로 계산합니다(공개 기간이 짧은 전망은 이 기간이 공개일부터 검증 시점까지의 4분의 1을 넘지 않습니다). 실현된 일은 1, 실현되지 않은 일은 0으로 계산합니다. 0에 가까울수록 정확하고, 모든 전망에 50%를 붙이면 0.25가 됩니다." + (d ? " 첫 결과가 나오는 " + d + " 뒤에 이 자리에 점수를 공개합니다." : ""), accGo: "결과 확인 절차는 분석 방법에서 →",
+  accH: "정확도는 어떻게 계산하나", accP: d => "결과가 나온 전망마다, 전망을 공개한 날부터 검증 시점까지(그 전에 실현이 확정되면 그날까지) 날마다의 확률로 (확률 − 실제 결과)²를 구해 평균합니다(브라이어 점수). 검증 시점까지의 마지막 7일은 점수 계산에서 뺍니다. 결과가 거의 드러난 막바지의 확률로 점수가 좋아지는 것을 막기 위해서입니다(공개 기간이 짧은 전망은 이 기간이 공개일부터 검증 시점까지의 4분의 1을 넘지 않습니다). 맞았는지도 같은 기간의 평균 확률로 봅니다. 2026년 12월 28일에 바꾼 규칙이며, 그 전에는 마지막 7일을 직전 날의 확률로 채워 계산했습니다. 그때까지 결과가 나온 7건의 평균은 이전 규칙으로 0.099, 새 규칙으로 0.105입니다. 실현된 일은 1, 실현되지 않은 일은 0으로 계산합니다. 0에 가까울수록 정확하고, 모든 전망에 50%를 붙이면 0.25가 됩니다." + (d ? " 첫 결과가 나오는 " + d + " 뒤에 이 자리에 점수를 공개합니다." : ""), accGo: "결과 확인 절차는 분석 방법에서 →",
   href: p => p,
   tweet: (q, p, d) => "「" + q + "」 클리사 지오폴리틱스의 전망 " + p + "% · 검증 시점 " + d,
 };
@@ -3101,10 +3101,15 @@ const fcEnd = f => (f.resolved && f.resolved < f.due ? f.resolved : f.due);
 /* v4.34 마지막 k일 동결(2026-10-25 결재): k = min(7, 공개 일수의 4분의 1). 동결일(검증 시점 k일 전) 뒤에 고친 확률은 점수에 넣지 않는다 */
 const fcFzK = f => { const H = fcHistOf(f); return Math.max(0, Math.min(7, Math.floor((fcDays(H[0][0], f.due) + 1) / 4))); };
 const fcFz = f => fcAdd(f.due, -fcFzK(f));
-const fcHM = f => { if (f.status === "void") return FCT.voidL; const z = fcFz(f), ps = fcPAt(f, fcEnd(f) < z ? fcEnd(f) : z); return ydBand(ps) === 3 ? FCT.half : ((f.status === "yes") !== (ps > 50)) ? FCT.miss : FCT.hit; };  /* v4.43 적중·빗나감('가능성 있음' 38~52%는 판정하지 않음, 점수에 쓰인 확률 기준) */
+const fcHM = f => { if (f.status === "void") return FCT.voidL; const ps = fcAvgP(f); return ydBand(ps) === 3 ? FCT.half : ((f.status === "yes") !== (ps > 50)) ? FCT.miss : FCT.hit; };  /* v4.43 적중·빗나감('가능성 있음' 38~52%는 판정하지 않음, 점수에 쓰인 확률 기준) */
 const fcPAt = (f, d) => { const H = fcHistOf(f); let p = H[0][1]; H.forEach(h => { if (h[0] <= d) p = h[1]; }); return p; };
+/* 2026-12-28 대통령님 결정: 점수와 맞고 틀림을 한 기준으로 본다 = 마지막 7일(공개 기간의 4분의 1 이내)을 뺀 기간 전체의 평균 */
+const fcSpan = f => { const e = fcEnd(f), z = fcFz(f); return e < z ? e : z; };
+function fcAvgP(f){ const H = fcHistOf(f), end = fcSpan(f); let d = H[0][0], i = 0, s = 0, n = 0;
+  for (; d <= end && n < 5000; d = fcAdd(d, 1)) { while (i + 1 < H.length && H[i + 1][0] <= d) i++; s += H[i][1]; n++; }
+  return n ? Math.round(s / n) : f.p; }
 function fcBrierT(f, y){
-  const H = fcHistOf(f), end = fcEnd(f), fz = fcFz(f); let d = H[0][0], i = 0, cur = H[0][1], s = 0, n = 0;
+  const H = fcHistOf(f), end = fcSpan(f), fz = fcFz(f); let d = H[0][0], i = 0, cur = H[0][1], s = 0, n = 0;
   for (; d <= end && n < 5000; d = fcAdd(d, 1)) { const q = d <= fz ? d : fz; while (i + 1 < H.length && H[i + 1][0] <= q) { i++; cur = H[i][1]; } s += Math.pow(cur / 100 - y, 2); n++; }
   return n ? s / n : Math.pow(f.p / 100 - y, 2);
 }
@@ -3132,7 +3137,7 @@ function fcHeroHtml(op, done, t){
 /* v4.52 최근 결과 카드(2026-11-01 결재): 결과가 정해진 날부터 7일 동안 맨 위에 둔다 */
 function fcRecentHtml(op, done, t){
   const r = done.filter(f => f.resolved && fcDays(f.resolved, t) >= 0 && fcDays(f.resolved, t) <= 6).sort((a, b) => b.resolved.localeCompare(a.resolved))[0]; if (!r) return "";
-  const y = r.status === "yes", z = fcFz(r), ps = fcPAt(r, fcEnd(r) < z ? fcEnd(r) : z), hf = ydBand(ps) === 3, mi = !hf && (y !== (ps > 50)), k = hf ? 2 : mi ? 1 : 0;
+  const y = r.status === "yes", ps = fcAvgP(r), hf = ydBand(ps) === 3, mi = !hf && (y !== (ps > 50)), k = hf ? 2 : mi ? 1 : 0;
   const msg = hf ? FCT.resHalf : FCT.resMsg(r.rv || FCT.resVerb, ps, ps > 50, mi, y), nx = op[0], n = nx ? fcDays(t, nx.due) : 0;
   return '<button type="button" class="fh-card fh-rc" data-fcd="' + esc(r.id) + '"><div class="fh-cd"><b class="k' + k + '">' + FCT.rcBig[k] + "</b><span>" + FCT.resH + "</span></div>" +
     '<div class="fh-t"><small>' + esc(FCT.rcK(FCT.md(r.resolved), fcCaseName(r))) + "</small><div>" + esc(r.s || r.q) + "</div><p>" + esc(msg) + "</p></div>" +
@@ -3165,7 +3170,7 @@ function fcRecHtml(fs, op, done, brier, t){
   const vd = fs.filter(f => f.status === "void"), all = done.concat(vd).sort((a, b) => (b.resolved || b.due).localeCompare(a.resolved || a.due));
   const k = {h: 0, m: 0, n: 0}; done.forEach(f => { const x = fcHM(f); if (x === FCT.hit) k.h++; else if (x === FCT.miss) k.m++; else k.n++; });
   const ye = t.slice(0, 4) + "-12-31", soon = op.filter(f => f.due <= ye).length;
-  const row = f => { const v = f.status === "void", y = f.status === "yes", z = fcFz(f), ps = v ? null : fcPAt(f, fcEnd(f) < z ? fcEnd(f) : z), hm = fcHM(f), c = hm === FCT.hit ? "w" : hm === FCT.miss ? "m" : "h";
+  const row = f => { const v = f.status === "void", y = f.status === "yes", ps = v ? null : fcAvgP(f), hm = fcHM(f), c = hm === FCT.hit ? "w" : hm === FCT.miss ? "m" : "h";
     return '<li><button type="button" data-fcd="' + esc(f.id) + '"><span class="rq">' + esc(f.s || f.q) + "<small>" + esc(fcCaseName(f)) + " · " + FCT.recD(FCT.ymd(f.resolved || f.due)) + '</small></span><span class="rr">' + (v ? '<b class="fd-hm h">' + FCT.voidL + "</b>" :
       '<b class="fd-hm ' + c + '">' + hm + "</b><span>" + FCT.recO(y ? FCT.yes : FCT.no, ps) + '</span><span>' + FCT.recB(fcBrierT(f, y ? 1 : 0).toFixed(3)) + "</span>") + "</span></button></li>"; };
   return '<section class="sec" id="f-rec"><h3>' + FCT.recH + "</h3>" +
@@ -3246,20 +3251,20 @@ const FCGAME = {}; /* 2026-12-14 현실 게임 내림 */
 function fcGame(f){ const g = FCGAME[f.id]; if (!g) return ""; const t = g[2] ? "현실 게임 사건 파일 " + g[1] + "에서 직접 판단해 보기 →" : "관련 사건: 현실 게임 사건 파일 " + g[1] + " →";
   return '<p class="fd-game" style="margin:12px 0 0;font-weight:700"><a href="' + FCT.href("/game/c/" + g[0] + "/") + '">' + esc(t) + "</a></p>"; }
 function fcDetailHtml(f){
-  const t = fcToday(), H = fcHistOf(f), open = f.status === "open", n = fcDays(t, f.due), c = fcCaseOf(f), fz = fcFz(f), fzOn = fcFzK(f) > 0 && t > fz, pz = fcPAt(f, fz);
+  const t = fcToday(), H = fcHistOf(f), open = f.status === "open", n = fcDays(t, f.due), c = fcCaseOf(f), fz = fcFz(f), fzOn = fcFzK(f) > 0 && t > fz, pz = fcAvgP(f);
   const sib = D.forecasts.filter(x => x.fp && x.fp === f.fp && x.id !== f.id).sort((a, b) => a.due.localeCompare(b.due));
   const rv = []; FCR().forEach(r => r.items.forEach(it => { if (it.id === f.id) rv.push([r.date, it]); }));
-  const evs = fcEvents(f), br = (p, y) => Math.pow(p / 100 - (y ? 1 : 0), 2).toFixed(2), low = f.p < 50, res = f.status === "yes" || f.status === "no";
+  const evs = fcEvents(f), br = (p, y) => Math.pow(p / 100 - (y ? 1 : 0), 2).toFixed(2), low = fcAvgP(f) < 50, res = f.status === "yes" || f.status === "no";
   const url = location.origin + FCT.href("/forecast/" + f.id + "/");
   return '<div class="sec"><p style="margin:0 0 10px"><button type="button" class="chip back" data-fcd="">' + FCT.back + "</button></p>" +
     '<div class="fd-h"><div><p class="eyebrow">' + esc(FCT.eyebrow(f.id, fcCaseName(f))) + '</p><h2 class="fd-q">' + esc(f.q) + "</h2></div>" +
-    (() => { const pv = res ? fcPAt(f, fcEnd(f) < fz ? fcEnd(f) : fz) : f.p; return '<div class="fd-p"><b>' + pv + "%</b>" + ydWord(pv, "yw yd") + "<span>" + (open ? FCT.pNow : res ? FCT.fzH : FCT.pThen) + "</span></div></div>"; })() +
+    (() => { const pv = res ? fcAvgP(f) : f.p; return '<div class="fd-p"><b>' + pv + "%</b>" + ydWord(pv, "yw yd") + "<span>" + (open ? FCT.pNow : res ? FCT.fzH : FCT.pThen) + "</span></div></div>"; })() +
     '<div class="chips" style="margin-top:8px">' + (f.countries || []).map(chip).join("") + (c ? '<button type="button" class="chip" data-case="' + esc(c.id) + '">' + esc(FCT.caseGo(c.title.split(":")[0])) + "</button>" : "") + "</div>" +
     '<dl class="fd-meta"><dt>' + FCT.dueAt + "</dt><dd>" + FCT.ymd(f.due) + (open ? ' <span class="fd-dd">' + (n > 0 ? FCT.left(n) : n === 0 ? FCT.today : FCT.checking) + "</span>" : "") + "</dd>" +
     "<dt>" + FCT.made + "</dt><dd>" + FCT.madeV(FCT.ymd(H[0][0]), H[0][1]) + "</dd>" + (fzOn ? "<dt>" + FCT.fzH + "</dt><dd>" + FCT.fzV(FCT.ymd(fz), pz, fcFzK(f)) + "</dd>" : "") + (f.rs ? "<dt>" + FCT.rs + "</dt><dd>" + esc(f.rs) + "</dd>" : "") + "</dl>" + fcGame(f) + "</div>" +
     (res || f.status === "void" ? '<section class="sec fd-rc"><p class="eyebrow">' + FCT.resH + (f.resolved ? FCT.resD(FCT.ymd(f.resolved)) : "") + "</p>" +
       (f.status === "void" ? "<p><b>" + FCT.voidL + "</b></p><p>" + esc(f.void || "") + "</p>" :
-        (() => { const y = f.status === "yes", ps = fcPAt(f, fcEnd(f) < fz ? fcEnd(f) : fz), hf = ydBand(ps) === 3, mi = !hf && (y !== (ps > 50)); return '<p><b class="fd-hm ' + (hf ? "h" : mi ? "m" : "w") + '">' + (hf ? FCT.half : mi ? FCT.miss : FCT.hit) + "</b></p><p><b>" + esc(hf ? (f.ro ? f.ro + " " : "") + FCT.resHalf : f.ro && FCT.resYes ? f.ro + " " + (mi ? FCT.resNo : FCT.resYes) : FCT.resMsg(f.rv || FCT.resVerb, ps, ps > 50, mi, y)) + '</b></p><p class="note">' + FCT.resExpl(fcBrierT(f, y ? 1 : 0).toFixed(2)) + "</p>"; })() + (f.outcome ? "<p>" + esc(f.outcome) + "</p>" : "") +
+        (() => { const y = f.status === "yes", ps = fcAvgP(f), hf = ydBand(ps) === 3, mi = !hf && (y !== (ps > 50)); return '<p><b class="fd-hm ' + (hf ? "h" : mi ? "m" : "w") + '">' + (hf ? FCT.half : mi ? FCT.miss : FCT.hit) + "</b></p><p><b>" + esc(hf ? (f.ro ? f.ro + " " : "") + FCT.resHalf : f.ro && FCT.resYes ? f.ro + " " + (mi ? FCT.resNo : FCT.resYes) : FCT.resMsg(f.rv || FCT.resVerb, ps, ps > 50, mi, y)) + '</b></p><p class="note">' + FCT.resExpl(fcBrierT(f, y ? 1 : 0).toFixed(2)) + "</p>"; })() + (f.outcome ? "<p>" + esc(f.outcome) + "</p>" : "") +
         ((f.outcome_src || []).length ? '<p class="note">' + f.outcome_src.map(u => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]) + "</a>").join(" · ") + "</p>" : "")) + "</section>" : "") +
     '<section class="sec"><div class="fd-ht"><h3>' + FCT.chartH + '</h3><div class="fd-seg" role="group" aria-label="' + FCT.span + '"><button type="button" data-fcw="30" aria-pressed="' + (S.fcw !== "all") + '">' + FCT.w30 + '</button><button type="button" data-fcw="all" aria-pressed="' + (S.fcw === "all") + '">' + FCT.wAll + "</button></div></div>" +
       fcChart(f, t) +
@@ -3271,8 +3276,8 @@ function fcDetailHtml(f){
     (evs.length ? '<section class="sec"><h3>' + FCT.evH + '</h3><p class="note" style="margin-bottom:8px">' + FCT.evNote + '</p><ul class="fd-tl">' +
       evs.map(([dt, k, it]) => { const a = FCT.E[k] || FCT.E.none; return '<li><span class="d">' + FCT.md(dt) + '</span><div><span class="fd-ar ' + (FCT.E[k] ? k : "none") + '">' + a[0] + " " + a[1] + "</span> <b>" + esc(it.h) + "</b>" + (it.link ? "<p>" + esc(it.link) + "</p>" : "") + '<a class="fd-more" href="' + FCT.href("/brief/" + esc(dt) + "/") + '">' + FCT.evGo + "</a></div></li>"; }).join("") + "</ul></section>" : "") +
     (open ? '<section class="sec"><h3>' + FCT.ocH + '</h3><p class="note" style="margin-bottom:8px">' + (fzOn ? FCT.ocNoteF(FCT.ymd(f.due), pz, FCT.ymd(fz)) : FCT.ocNote(FCT.ymd(f.due), f.p)) + "</p>" +
-      '<div class="fd-oc"><div class="y"><h4>' + FCT.ocY + "</h4><b>" + fcBrierT(f, 1).toFixed(2) + "</b><p>" + (low ? FCT.yLow(f.p) : FCT.yHigh(f.p)) + "</p></div>" +
-      '<div class="n"><h4>' + FCT.ocN + "</h4><b>" + fcBrierT(f, 0).toFixed(2) + "</b><p>" + (low ? FCT.nLow(f.p) : FCT.nHigh(f.p)) + "</p></div></div>" +
+      '<div class="fd-oc"><div class="y"><h4>' + FCT.ocY + "</h4><b>" + fcBrierT(f, 1).toFixed(2) + "</b><p>" + (low ? FCT.yLow(fcAvgP(f)) : FCT.yHigh(fcAvgP(f))) + "</p></div>" +
+      '<div class="n"><h4>' + FCT.ocN + "</h4><b>" + fcBrierT(f, 0).toFixed(2) + "</b><p>" + (low ? FCT.nLow(fcAvgP(f)) : FCT.nHigh(fcAvgP(f))) + "</p></div></div>" +
       (H[0][1] !== f.p ? '<p class="note" style="margin-top:8px">' + FCT.ocFirst(H[0][1], br(H[0][1], true), br(H[0][1], false)) + "</p>" : "") + "</section>" : "") +
     (sib.length ? '<section class="sec"><h3>' + FCT.sibH + '</h3><ul class="fsoon">' + sib.map(x => '<li><button type="button" data-fcd="' + esc(x.id) + '"><span class="dl"></span><span class="sq">' + esc(x.s || x.q) + "<small>" + FCT.due(FCT.ymd(x.due)) + '</small></span><span class="pb"><i style="width:' + x.p + '%"></i></span><b>' + x.p + "%</b></button></li>").join("") + "</ul></section>" : "") +
     '<section class="sec"><h3>' + FCT.shareH + '</h3><div class="fd-share"><a class="chip" href="https://twitter.com/intent/tweet?text=' + encodeURIComponent(FCT.tweet(f.q, f.p, FCT.ymd(f.due))) + "&url=" + encodeURIComponent(url) + '" target="_blank" rel="noopener">' + FCT.shareX + '</a><button type="button" class="chip" data-fccopy="' + esc(url) + '">' + FCT.copy + '</button><a class="chip" href="' + FCT.href("/subscribe/") + '">' + FCT.sub + "</a></div></section>";
@@ -3281,7 +3286,7 @@ function renderForecasts(){
   if (S.ffc) { const F = D.forecasts.find(f => f.id === S.ffc); if (F) { $("#pane-forecast").innerHTML = fcDetailHtml(F); return; } S.ffc = null; }
   const fs = D.forecasts.slice().sort((a, b) => a.due.localeCompare(b.due) || b.p - a.p);
   const done = fs.filter(f => f.status === "yes" || f.status === "no");
-  const miss = done.filter(f => { const z = fcFz(f), ps = fcPAt(f, fcEnd(f) < z ? fcEnd(f) : z); return ydBand(ps) !== 3 && (f.status === "yes") !== (ps > 50); });  /* v4.43: 점수에 쓰인 확률 기준, '가능성 있음'(38~52%)은 적중·빗나감 어느 쪽도 아님(2026-10-29) */
+  const miss = done.filter(f => { const ps = fcAvgP(f); return ydBand(ps) !== 3 && (f.status === "yes") !== (ps > 50); });  /* v4.43: 점수에 쓰인 확률 기준, '가능성 있음'(38~52%)은 적중·빗나감 어느 쪽도 아님(2026-10-29) */
   const brier = done.length ? (done.reduce((s, f) => s + fcBrierT(f, f.status === "yes" ? 1 : 0), 0) / done.length).toFixed(3) : "—";  /* v4.24 기간 평균 */
   const t0 = fcToday(), op0 = fs.filter(f => f.status === "open").sort((a, b) => a.due.localeCompare(b.due) || b.p - a.p), nx = op0[0];
   $("#pane-forecast").innerHTML =
