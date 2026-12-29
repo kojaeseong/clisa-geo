@@ -311,9 +311,9 @@
   ]
  },
  "fleet": {
-  "asof": "2026-12-21",
+  "asof": "2026-12-28",
   "src": "USNI News Fleet Tracker (approximate positions based on Navy and public information)",
-  "url": "https://news.usni.org/2026/12/21/usni-news-fleet-and-marine-tracker-dec-21-2026",
+  "url": "https://news.usni.org/2026/12/28/usni-news-fleet-and-marine-tracker-dec-28-2026",
   "items": [
    {
     "name": "USS George Washington",
@@ -354,12 +354,12 @@
    },
    {
     "name": "USS Boxer amphibious ready group",
-    "g": "Sattahip (Thailand)",
+    "g": "Gulf of Thailand",
     "type": "ar",
     "home": "San Diego",
-    "lat": 12.7,
-    "lon": 100.9,
-    "where": "Map Ta Phut and Sattahip naval area (Thailand) · arrived December 21 for a port visit"
+    "lat": 9.5,
+    "lon": 101.5,
+    "where": "Gulf of Thailand · left Map Ta Phut and Sattahip (Thailand) on December 26 after a port visit"
    },
    {
     "name": "USS Tripoli amphibious ready group",

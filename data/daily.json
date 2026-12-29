@@ -6,7 +6,7 @@
     {
      "case": null,
      "h": "미국, 쿠바 아바나 군사시설 공습…트럼프 \"1단계가 끝이 아니다\"",
-     "fact": "트럼프 대통령은 미군이 아바나의 군사시설과 해군 조선소를 공습했다고 밝혔고, 로이터에 따르면 공습은 28일 새벽 3시께(쿠바 현지 시각) 이뤄졌습니다. 헤그세스 국방장관은 F-35 전투기가 공습했다며 쿠바가 공격용 드론을 몰래 들여와 시험해 왔다고 주장했고, 디아스카넬 쿠바 대통령은 1명이 다쳤다며 미국을 공격할 무기는 없다고 반박했습니다.",
+     "fact": "트럼프 대통령은 미군이 아바나의 군사시설과 해군 조선소를 공습했다고 밝혔고, 로이터에 따르면 공습은 28일 새벽 3시께(쿠바 현지 시각) 이뤄졌습니다. 헤그세스 국방장관은 F-35 전투기가 공습했다며 쿠바가 공격용 드론을 은밀히 조달하고 조립해 시험해 왔다고 주장했고, 디아스카넬 쿠바 대통령은 1명이 다쳤다며 미국을 공격할 무기는 없다고 반박했습니다.",
      "fc": [
       {
        "id": "f87",
@@ -20,7 +20,8 @@
      "src": [
       "https://www.internazionale.it/ultime-notizie-reuters/2026/12/28/trump-says-us-military-launched-precision-strike-against-cuba",
       "https://www.axios.com/2026/12/28/cuba-us-airstrikes-havana-president-response",
-      "https://www.nbcmiami.com/news/national-international/live-updates-us-launches-strike-against-cuba/3904700/"
+      "https://www.nbcmiami.com/news/national-international/live-updates-us-launches-strike-against-cuba/3904700/",
+      "https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba"
      ],
      "loc": {
       "lat": 23.14,
@@ -34,8 +35,8 @@
     },
     {
      "case": null,
-     "h": "쿠바, 미국과 단교 선언…러시아와 중국은 안보리 긴급회의 요청",
-     "fact": "로드리게스 쿠바 외교장관은 28일 미국과의 외교 관계를 끊고 미국 외교 인력에 출국 시한을 두겠다고 발표하며 유엔 총회와 안전보장이사회의 긴급 소집을 촉구했고, 러시아와 중국이 안보리 긴급회의를 요청했습니다. 디아스카넬 대통령은 공격에는 정당한 자위권으로 강력히 대응하겠다면서도 군사적 확전은 막겠다고 밝혔습니다.",
+     "h": "쿠바, 미국과 단교 선언…유엔 안보리는 29일 긴급회의 열기로",
+     "fact": "로드리게스 쿠바 외교장관은 28일 미국과의 외교 관계를 끊고 미국 외교 인력에 출국 시한을 두겠다고 발표했고, 디아스카넬 대통령은 공격에는 강력히 대응하겠다면서도 군사적 확전은 막겠다고 밝혔습니다. 유엔 안전보장이사회는 러시아와 중국의 요청으로 29일 오전 10시(뉴욕 시각, 한국 시각 30일 0시) 긴급회의를 열기로 했습니다.",
      "fc": [],
      "fp": [
       "us-cuba-blockade"
@@ -43,9 +44,9 @@
      "pull": [],
      "src": [
       "https://www.timesofisrael.com/cuba-breaks-off-diplomatic-ties-with-us-following-american-airstrikes",
-      "https://www.yahoo.com/news/world/articles/russia-china-demand-emergency-un-200336047.html",
       "https://www.axios.com/2026/12/28/cuba-us-airstrikes-havana-president-response",
-      "https://en.protothema.gr/2026/12/28/cuba-calls-for-emergency-meetings-of-un-general-assembly-and-security-council-following-us-strikes/"
+      "https://thediplomaticinsight.com/security-council-emergency-meeting-us-strikes-cuba/",
+      "https://en.tempo.co/read/2126559/un-meets-in-emergency-session-over-u-s-strikes-on-cuba"
      ],
      "loc": {
       "lat": 23.14,
@@ -58,9 +59,29 @@
      }
     },
     {
+     "case": null,
+     "h": "EU 26개국, 쿠바 공습에 \"우려\"…슬로바키아는 미국 책임 빠졌다며 불참",
+     "fact": "칼라스 EU 외교안보 고위대표는 28일 슬로바키아를 뺀 26개국이 지지한 성명에서 쿠바에 대한 군사행동에 우려를 표하고 모든 당사자에게 최대한의 자제를 촉구했습니다. 슬로바키아 외교부는 29일 성명이 미국을 국제법을 어긴 당사자로 밝히지 않아 서명하지 않았다고 로이터에 설명했습니다.",
+     "fc": [],
+     "fp": [
+      "us-cuba-blockade"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.eureporter.co/world/us/2026/12/29/eu-calls-for-restraint-after-us-strikes-on-cuba-as-slovakia-breaks-ranks/",
+      "https://wsau.com/2026/12/29/slovakia-says-eu-statement-on-cuba-not-strong-enough/"
+     ],
+     "loc": {
+      "isos": [
+       "CUB",
+       "USA"
+      ]
+     }
+    },
+    {
      "case": "ukraine",
-     "h": "러시아 공격으로 우크라이나 사망자 잇따라…젤렌스키 \"또다시 대규모 공격 준비\"",
-     "fact": "우크라이나 공군은 27일 저녁부터 28일 아침(현지 시각) 사이 러시아가 드론 197대를 날렸다고 밝혔고, 자포리자주에서 하루 동안 4명, 지토미르주에서 1명이 숨졌으며 키이우 일대에 정전이 발생했습니다. 젤렌스키 대통령은 정보당국 보고를 들어 러시아가 12월 31일부터 1월 2일까지의 새해 휴전을 앞두고 미사일 약 70기로 에너지와 상수도 시설을 공격할 준비를 하고 있다고 주장했습니다.",
+     "h": "러시아 공격으로 우크라이나서 하루 최소 14명 사망…\"48시간 안에 미사일 공격\" 경고",
+     "fact": "우크라이나 공영방송 수스필네는 28일 저녁까지 24시간 동안 5개 주에서 최소 14명이 숨졌다고 집계했고, 29일 아침(현지 시각)에는 자포리자에서 3명이 더 숨졌다고 경찰이 밝혔습니다. 우크라이나군 총참모부는 28일 러시아가 48시간 안에 미사일 약 70기로 주요 기반시설과 민간 시설을 공격할 준비를 하고 있다고 경고했습니다.",
      "fc": [
       {
        "id": "f01",
@@ -78,9 +99,8 @@
       ]
      ],
      "src": [
-      "https://www.euronews.com/2026/12/28/russian-overnight-strikes-kill-at-least-four-in-ukraine-and-trigger-blackout-in-kyiv",
-      "https://en.interfax.com.ua/news/general/1258473.html",
-      "https://duke.fm/2026/12/28/zelenskiy-says-russia-gearing-up-for-new-mass-attacks-on-infrastructure/"
+      "https://euromaidanpress.com/2026/12/29/russia-kills-at-least-14-in-a-day-by-one-count-then-sends-jet-drones-at-kyiv/",
+      "https://www.kyivpost.com/post/94155"
      ],
      "loc": {
       "isos": [
@@ -90,20 +110,138 @@
      }
     },
     {
+     "case": "ukraine",
+     "h": "러시아와 우크라이나, 새해 앞두고 포로 700명씩 교환하기로",
+     "fact": "메딘스키 러시아 대통령 보좌관은 29일 양국이 12월 30일과 31일 포로를 700명씩 교환한다고 밝혔고, 아라하미야 우크라이나 협상단원은 28일 30일 교환을 위한 명단에 합의했다고 밝혔습니다. 아부다비 합의에 따른 교환으로, 30일 밤 시작될 예정인 48시간 새해 휴전과 맞물려 이뤄집니다.",
+     "fc": [
+      {
+       "id": "f01",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [],
+     "src": [
+      "https://tass.com/politics/2242841",
+      "https://thedefensepost.com/2026/12/29/ukraine-russia-prisoner-swap/",
+      "https://euromaidanpress.com/2026/12/29/700-ukrainian-pows-expected-home-on-30-december-as-exchange-lists-are-agreed-on-negotiator-says/"
+     ],
+     "loc": {
+      "isos": [
+       "RUS",
+       "UKR"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "호르무즈서 유조선 2척 피격…미군, 기뢰 부설 의심 이란 무인정 파괴",
+     "fact": "영국해사무역기구(UKMTO)는 28일 호르무즈 해협을 지나던 유조선 2척이 오만 쿰자르 동쪽과 카사브 북쪽 해상에서 정체를 알 수 없는 발사체에 각각 맞아 선원 1명이 다쳤다고 밝혔습니다. 미 중부사령부는 28일 해협에 기뢰를 놓으려 한 것으로 의심되는 이란 무인정을 파괴했다고 밝혔고, 이란 혁명수비대는 이와 별도로 유조선 3척이 기뢰에 부딪혔다고 주장했으나 독립적으로 확인되지 않았습니다.",
+     "fc": [
+      {
+       "id": "f03",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [
+      [
+       "iran",
+       "R",
+       "이란의 호르무즈 카드"
+      ]
+     ],
+     "src": [
+      "https://www.jpost.com/middle-east/iran-news/article-919633",
+      "https://x.com/CENTCOM/status/2137692876062515306",
+      "https://gcaptain.com/u-s-destroys-another-iranian-mine-laying-drone-days-after-trump-administration-dismisses-hormuz-mine-threat/",
+      "https://www.trend.az/iran/4262440.html"
+     ],
+     "loc": {
+      "lat": 26.57,
+      "lon": 56.25,
+      "place": "호르무즈 해협",
+      "isos": [
+       "IRN",
+       "USA",
+       "OMN"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "트럼프 \"이란은 마지막 단계\"…이란, 제재와 봉쇄 풀기 전 협상 거부",
+     "fact": "트럼프 대통령은 28일 마러라고 기자회견에서 이란이 \"마지막 단계\"에 있다며 지하 시설 픽액스 마운틴을 다음 공격 대상으로 보고 있다고 시사하면서, 그곳의 활동은 아주 작은 수준이지만 \"작은 것도 좋지 않다\"고 말했습니다. 에스마일 바가이 이란 외교부 대변인은 같은 날 제재를 풀고 해상봉쇄를 끝내지 않으면 미국과 협상하지 않겠다고 밝혔습니다.",
+     "fc": [
+      {
+       "id": "f04",
+       "e": "none"
+      },
+      {
+       "id": "f38",
+       "e": "down"
+      },
+      {
+       "id": "f70",
+       "e": "down"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.rev.com/transcripts/trump-holds-press-conference-on-cuba-strikes",
+      "https://www.newarab.com/news/us-turns-its-sights-cuba-iran-rejects-terms-talks"
+     ],
+     "loc": {
+      "isos": [
+       "USA",
+       "IRN"
+      ]
+     }
+    },
+    {
+     "case": "poland",
+     "h": "푸틴, 핀란드서 격추된 미사일이 러시아 것이라고 인정…\"기술적 오작동\"",
+     "fact": "핀란드 대통령실은 푸틴 러시아 대통령이 28일 먼저 요청한 통화에서, 핀란드 공군이 23일 격추한 순항미사일이 러시아 것이며 기술적 오작동으로 핀란드 영공에 들어갔다고 스투브 대통령에게 인정했다고 밝혔습니다. 스투브 대통령은 경위를 모두 밝히라고 요구했고, 핀란드는 추가 조치를 자체적으로, 그리고 EU와 NATO 동맹국들과 함께 정할 것이라고 밝혔습니다.",
+     "fc": [],
+     "fp": [
+      "baltic-kaliningrad-suwalki",
+      "rus-ukr"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.presidentti.fi/en/president-stubb-in-telephone-conversation-with-president-putin/",
+      "https://kyivindependent.com/putin-tells-finnish-president-russian-missile-entered-its-airspace-by-mistake/"
+     ],
+     "loc": {
+      "isos": [
+       "RUS",
+       "FIN"
+      ]
+     }
+    },
+    {
      "case": null,
-     "h": "국제유가, 쿠바 공습에도 하락…브렌트유 배럴당 90.15달러",
-     "fact": "브렌트유 선물은 28일 미국의 쿠바 공습 직후 잠시 올랐다가 전날보다 0.65달러(0.7%) 내린 배럴당 90.15달러에 정산됐다고 로이터가 전했습니다. 분석가들은 쿠바가 주요 원유 공급국이 아니어서 공급에 주는 영향은 작다고 봤습니다.",
+     "h": "국제유가, 28일 하락 뒤 29일 반등…브렌트유 장중 배럴당 91달러 안팎",
+     "fact": "브렌트유 선물은 28일 미국의 쿠바 공습 직후 잠시 올랐다가 전날보다 0.7% 내린 배럴당 90.15달러에 정산됐다고 로이터가 전했습니다. 29일 장중에는 호르무즈 해협 부근의 선박 공격으로 공급 우려가 커지면서 약 1% 오른 91달러 안팎에 거래됐습니다.",
      "fc": [
       {
        "id": "f13",
-       "e": "none"
+       "e": "down"
       }
      ],
      "fp": [],
      "pull": [],
      "src": [
       "https://live.euronext.com/en/financial-news/oil-prices-settle-lower-shaking-us-strike-cuba",
-      "https://www.cnbc.com/2026/12/28/oil-futures-stabilize-after-spike-following-us-strike-on-cuba.html"
+      "https://hdfcsky.com/news/brent-crude-oil-price-today-december-29-2026-brent-rises-1percent-to-91-1-on-hormuz-attacks",
+      "https://invezz.com/news/2026/12/29/oil-price-today-brent-wti-hormuz-attacks-eia-preview/"
      ],
      "loc": {
       "isos": [
@@ -143,14 +281,27 @@
    ],
    "more": [
     {
-     "t": "러시아 크렘린의 우샤코프 외교 보좌관은 28일 미국의 쿠바 공습을 도발받지 않은 침략 행위라고 규탄했고, 이란 정부도 공습을 규탄했다고 로이터가 전했습니다.",
+     "t": "러시아 크렘린은 28일 미국의 쿠바 공습을 도발받지 않은 침략 행위라고 규탄했고, 중국 외교부는 29일 미국에 군사작전을 즉각 멈추라고 요구했으며, 구테흐스 유엔 사무총장도 국제법과 유엔 헌장 위반이라고 비판한 것으로 전해졌습니다.",
      "src": [
       "https://virginiabusiness.com/russia-condemns-us-strike-on-cuba-as-unprovoked-aggression",
-      "https://www.internazionale.it/ultime-notizie-reuters/2026/12/28/trump-says-us-military-launched-precision-strike-against-cuba"
+      "http://en.people.cn/n3/2026/1229/c90000-20534267.html",
+      "https://thediplomaticinsight.com/security-council-emergency-meeting-us-strikes-cuba/"
      ],
      "case": null,
      "fp": [
       "us-cuba-blockade"
+     ],
+     "pull": []
+    },
+    {
+     "t": "예멘 정부는 28일 제4군관구 사령관 함디 슈크리 소장이 후티의 타이즈 포위를 풀기 위한 작전을 지휘하다 숨졌다고 밝혔고, 후티는 자신들이 27일에 그를 살해했다고 주장했으나 독립적으로 확인되지 않았습니다.",
+     "src": [
+      "https://thedefensepost.com/2026/12/29/yemen-commander-killed-taiz/",
+      "https://www.yahoo.com/news/world/articles/yemeni-army-commander-leading-troops-202358136.html"
+     ],
+     "case": null,
+     "fp": [
+      "red-sea-bab-el-mandeb"
      ],
      "pull": []
     },
@@ -162,6 +313,17 @@
      "case": "ukraine",
      "fp": [
       "rus-ukr"
+     ],
+     "pull": []
+    },
+    {
+     "t": "코트디부아르가 29일 아이티의 갱단 소탕을 돕는 유엔 승인 다국적군에 병력 약 750명을 보내기 시작했으며, 코트디부아르군이 아프리카 밖 임무에 참여하는 것은 처음입니다(로이터).",
+     "src": [
+      "https://www.timeslive.co.za/news/africa/2026-12-29-ivory-coast-sends-750-troops-to-haiti-in-first-mission-outside-africa/"
+     ],
+     "case": null,
+     "fp": [
+      "haiti-gang-crisis"
      ],
      "pull": []
     },

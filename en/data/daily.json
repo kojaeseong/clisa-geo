@@ -6,7 +6,7 @@
     {
      "case": null,
      "h": "U.S. strikes military sites in Havana; Trump says “Phase 1 is not the end”",
-     "fact": "President Donald Trump said U.S. forces struck military facilities and a naval shipyard in Havana. The strikes were carried out at about 3 a.m. local time on December 28, Reuters reported. Defense Secretary Pete Hegseth said F-35 fighters carried out the strikes and claimed Cuba had been secretly bringing in and testing attack drones; Cuban President Miguel Díaz-Canel said one person was injured and that Cuba has no weapons capable of attacking the United States.",
+     "fact": "President Donald Trump said U.S. forces struck military facilities and a naval shipyard in Havana. The strikes were carried out at about 3 a.m. local time on December 28, Reuters reported. Defense Secretary Pete Hegseth said F-35 fighters carried out the strikes and claimed Cuba had been covertly procuring, assembling and testing attack drones; Cuban President Miguel Díaz-Canel said one person was injured and that Cuba has no weapons capable of attacking the United States.",
      "fc": [
       {
        "id": "f87",
@@ -20,7 +20,8 @@
      "src": [
       "https://www.internazionale.it/ultime-notizie-reuters/2026/12/28/trump-says-us-military-launched-precision-strike-against-cuba",
       "https://www.axios.com/2026/12/28/cuba-us-airstrikes-havana-president-response",
-      "https://www.nbcmiami.com/news/national-international/live-updates-us-launches-strike-against-cuba/3904700/"
+      "https://www.nbcmiami.com/news/national-international/live-updates-us-launches-strike-against-cuba/3904700/",
+      "https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba"
      ],
      "loc": {
       "lat": 23.14,
@@ -34,8 +35,8 @@
     },
     {
      "case": null,
-     "h": "Cuba breaks off diplomatic ties with U.S.; Russia and China seek emergency Security Council meeting",
-     "fact": "Cuban Foreign Minister Bruno Rodríguez announced on December 28 that Cuba was severing diplomatic relations with the United States, said U.S. diplomatic staff would be given a deadline to leave, and called for emergency sessions of the UN General Assembly and Security Council. Russia and China requested an emergency Security Council meeting. Díaz-Canel said Cuba would respond forcefully to any attack in legitimate self-defense but would prevent military escalation.",
+     "h": "Cuba breaks off diplomatic ties with U.S.; UN Security Council sets emergency meeting for December 29",
+     "fact": "Cuban Foreign Minister Bruno Rodríguez announced on December 28 that Cuba was severing diplomatic relations with the United States and would give U.S. diplomatic staff a deadline to leave. President Miguel Díaz-Canel said Cuba would respond forcefully to any attack but would prevent military escalation. At the request of Russia and China, the UN Security Council scheduled an emergency meeting for 10 a.m. in New York on December 29.",
      "fc": [],
      "fp": [
       "us-cuba-blockade"
@@ -43,9 +44,9 @@
      "pull": [],
      "src": [
       "https://www.timesofisrael.com/cuba-breaks-off-diplomatic-ties-with-us-following-american-airstrikes",
-      "https://www.yahoo.com/news/world/articles/russia-china-demand-emergency-un-200336047.html",
       "https://www.axios.com/2026/12/28/cuba-us-airstrikes-havana-president-response",
-      "https://en.protothema.gr/2026/12/28/cuba-calls-for-emergency-meetings-of-un-general-assembly-and-security-council-following-us-strikes/"
+      "https://thediplomaticinsight.com/security-council-emergency-meeting-us-strikes-cuba/",
+      "https://en.tempo.co/read/2126559/un-meets-in-emergency-session-over-u-s-strikes-on-cuba"
      ],
      "loc": {
       "lat": 23.14,
@@ -58,9 +59,29 @@
      }
     },
     {
+     "case": null,
+     "h": "26 EU countries voice “concern” over Cuba strikes; Slovakia refuses to sign, saying text spares U.S.",
+     "fact": "In a December 28 statement backed by every EU member except Slovakia, foreign policy chief Kaja Kallas expressed concern over the military action against Cuba and urged all parties to exercise maximum restraint. Slovakia’s Foreign Ministry told Reuters on December 29 that it did not sign because the text failed to identify the United States as the party that breached international law.",
+     "fc": [],
+     "fp": [
+      "us-cuba-blockade"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.eureporter.co/world/us/2026/12/29/eu-calls-for-restraint-after-us-strikes-on-cuba-as-slovakia-breaks-ranks/",
+      "https://wsau.com/2026/12/29/slovakia-says-eu-statement-on-cuba-not-strong-enough/"
+     ],
+     "loc": {
+      "isos": [
+       "CUB",
+       "USA"
+      ]
+     }
+    },
+    {
      "case": "ukraine",
-     "h": "Deadly Russian attacks hit Ukraine; Zelensky says Moscow is “once again planning a massive attack”",
-     "fact": "Ukraine’s air force said Russia launched 197 drones between the evening of December 27 and the morning of December 28 local time. Four people were killed in the Zaporizhzhia region over the past day and one in the Zhytomyr region, and power went out in and around Kyiv. Citing intelligence reports, President Volodymyr Zelensky claimed Russia was preparing to strike energy and water-supply facilities with about 70 missiles ahead of the New Year truce running from December 31 to January 2.",
+     "h": "Russian attacks kill at least 14 in a day in Ukraine; military warns of missile barrage within 48 hours",
+     "fact": "At least 14 people were killed across five Ukrainian regions in the 24 hours to the evening of December 28, according to a tally by public broadcaster Suspilne, and police said three more died in Zaporizhzhia on the morning of December 29. Ukraine’s General Staff warned on December 28 that Russia was preparing to fire about 70 missiles at critical and civilian infrastructure within 48 hours.",
      "fc": [
       {
        "id": "f01",
@@ -78,9 +99,8 @@
       ]
      ],
      "src": [
-      "https://www.euronews.com/2026/12/28/russian-overnight-strikes-kill-at-least-four-in-ukraine-and-trigger-blackout-in-kyiv",
-      "https://en.interfax.com.ua/news/general/1258473.html",
-      "https://duke.fm/2026/12/28/zelenskiy-says-russia-gearing-up-for-new-mass-attacks-on-infrastructure/"
+      "https://euromaidanpress.com/2026/12/29/russia-kills-at-least-14-in-a-day-by-one-count-then-sends-jet-drones-at-kyiv/",
+      "https://www.kyivpost.com/post/94155"
      ],
      "loc": {
       "isos": [
@@ -90,20 +110,138 @@
      }
     },
     {
+     "case": "ukraine",
+     "h": "Russia and Ukraine to swap 700 prisoners each before New Year",
+     "fact": "Russian presidential aide Vladimir Medinsky said on December 29 that each side will hand over 700 prisoners of war on December 30 and 31. Ukrainian negotiator David Arakhamia said on December 28 that lists had been agreed for a December 30 exchange. The swap stems from a deal reached in Abu Dhabi and coincides with a 48-hour New Year truce due to begin on the night of December 30.",
+     "fc": [
+      {
+       "id": "f01",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [],
+     "src": [
+      "https://tass.com/politics/2242841",
+      "https://thedefensepost.com/2026/12/29/ukraine-russia-prisoner-swap/",
+      "https://euromaidanpress.com/2026/12/29/700-ukrainian-pows-expected-home-on-30-december-as-exchange-lists-are-agreed-on-negotiator-says/"
+     ],
+     "loc": {
+      "isos": [
+       "RUS",
+       "UKR"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "Two tankers hit in Strait of Hormuz; U.S. destroys Iranian sea drone suspected of laying mines",
+     "fact": "The U.K. Maritime Trade Operations agency (UKMTO) said unknown projectiles hit two tankers in the Strait of Hormuz on December 28, one east of Kumzar and the other north of Khasab, Oman, injuring one crew member. U.S. Central Command said it destroyed an Iranian sea drone on December 28 that was suspected of trying to lay mines in the strait. Separately, Iran’s Islamic Revolutionary Guard Corps claimed that three tankers had struck mines, which has not been independently verified.",
+     "fc": [
+      {
+       "id": "f03",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [
+      [
+       "iran",
+       "R",
+       "이란의 호르무즈 카드"
+      ]
+     ],
+     "src": [
+      "https://www.jpost.com/middle-east/iran-news/article-919633",
+      "https://x.com/CENTCOM/status/2137692876062515306",
+      "https://gcaptain.com/u-s-destroys-another-iranian-mine-laying-drone-days-after-trump-administration-dismisses-hormuz-mine-threat/",
+      "https://www.trend.az/iran/4262440.html"
+     ],
+     "loc": {
+      "lat": 26.57,
+      "lon": 56.25,
+      "place": "Strait of Hormuz",
+      "isos": [
+       "IRN",
+       "USA",
+       "OMN"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "Trump says Iran is in its “final period”; Tehran rules out talks unless sanctions and blockade end",
+     "fact": "At a December 28 news conference at Mar-a-Lago, President Donald Trump said Iran was in its “final period” and suggested the underground Pickaxe Mountain site could be the next target, saying activity there was very small but that “small is no good too.” Iranian Foreign Ministry spokesperson Esmaeil Baghaei said the same day that Iran would not negotiate with the United States unless sanctions are lifted and the naval blockade ends.",
+     "fc": [
+      {
+       "id": "f04",
+       "e": "none"
+      },
+      {
+       "id": "f38",
+       "e": "down"
+      },
+      {
+       "id": "f70",
+       "e": "down"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.rev.com/transcripts/trump-holds-press-conference-on-cuba-strikes",
+      "https://www.newarab.com/news/us-turns-its-sights-cuba-iran-rejects-terms-talks"
+     ],
+     "loc": {
+      "isos": [
+       "USA",
+       "IRN"
+      ]
+     }
+    },
+    {
+     "case": "poland",
+     "h": "Putin admits missile shot down over Finland was Russian, blames “technical malfunction”",
+     "fact": "In a call he initiated on December 28, Russian President Vladimir Putin acknowledged to Finnish President Alexander Stubb that the cruise missile shot down by the Finnish Air Force on December 23 was Russian and had entered Finnish airspace because of a technical malfunction, Stubb’s office said. Stubb demanded a full account of what happened, and his office said Finland will decide on further measures both on its own and with its EU and NATO allies.",
+     "fc": [],
+     "fp": [
+      "baltic-kaliningrad-suwalki",
+      "rus-ukr"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.presidentti.fi/en/president-stubb-in-telephone-conversation-with-president-putin/",
+      "https://kyivindependent.com/putin-tells-finnish-president-russian-missile-entered-its-airspace-by-mistake/"
+     ],
+     "loc": {
+      "isos": [
+       "RUS",
+       "FIN"
+      ]
+     }
+    },
+    {
      "case": null,
-     "h": "Oil slips despite U.S. strike on Cuba as Brent settles at $90.15",
-     "fact": "Brent futures rose briefly right after the U.S. strike on Cuba but settled down 65 cents, or 0.7 percent, at $90.15 a barrel on December 28, Reuters reported. Analysts said the impact on supply would be small because Cuba is not a major oil supplier.",
+     "h": "Oil rebounds as Hormuz ship attacks stoke supply fears; Brent trades near $91",
+     "fact": "Brent futures rose briefly right after the U.S. strike on Cuba but settled down 0.7 percent at $90.15 a barrel on December 28, Reuters reported. Prices gained about 1 percent on December 29, trading near $91 as attacks on ships around the Strait of Hormuz raised supply concerns.",
      "fc": [
       {
        "id": "f13",
-       "e": "none"
+       "e": "down"
       }
      ],
      "fp": [],
      "pull": [],
      "src": [
       "https://live.euronext.com/en/financial-news/oil-prices-settle-lower-shaking-us-strike-cuba",
-      "https://www.cnbc.com/2026/12/28/oil-futures-stabilize-after-spike-following-us-strike-on-cuba.html"
+      "https://hdfcsky.com/news/brent-crude-oil-price-today-december-29-2026-brent-rises-1percent-to-91-1-on-hormuz-attacks",
+      "https://invezz.com/news/2026/12/29/oil-price-today-brent-wti-hormuz-attacks-eia-preview/"
      ],
      "loc": {
       "isos": [
@@ -143,14 +281,27 @@
    ],
    "more": [
     {
-     "t": "Kremlin foreign policy aide Yuri Ushakov condemned the U.S. strike on Cuba on December 28 as an act of unprovoked aggression, and Iran’s government also condemned it, Reuters reported.",
+     "t": "The Kremlin on December 28 condemned the U.S. strike on Cuba as unprovoked aggression, China’s Foreign Ministry on December 29 demanded that Washington immediately cease its military operations, and UN Secretary-General António Guterres reportedly called the strikes a violation of international law and the UN Charter.",
      "src": [
       "https://virginiabusiness.com/russia-condemns-us-strike-on-cuba-as-unprovoked-aggression",
-      "https://www.internazionale.it/ultime-notizie-reuters/2026/12/28/trump-says-us-military-launched-precision-strike-against-cuba"
+      "http://en.people.cn/n3/2026/1229/c90000-20534267.html",
+      "https://thediplomaticinsight.com/security-council-emergency-meeting-us-strikes-cuba/"
      ],
      "case": null,
      "fp": [
       "us-cuba-blockade"
+     ],
+     "pull": []
+    },
+    {
+     "t": "Yemen’s government said on December 28 that Major General Hamdi Shukri, commander of the Fourth Military Region, was killed leading an operation to break the Houthi siege of Taiz. The Houthis claimed they killed him in a targeted attack on December 27, a claim that has not been independently verified.",
+     "src": [
+      "https://thedefensepost.com/2026/12/29/yemen-commander-killed-taiz/",
+      "https://www.yahoo.com/news/world/articles/yemeni-army-commander-leading-troops-202358136.html"
+     ],
+     "case": null,
+     "fp": [
+      "red-sea-bab-el-mandeb"
      ],
      "pull": []
     },
@@ -162,6 +313,17 @@
      "case": "ukraine",
      "fp": [
       "rus-ukr"
+     ],
+     "pull": []
+    },
+    {
+     "t": "Ivory Coast on December 29 began sending about 750 troops to a UN-backed multinational force fighting gangs in Haiti, its military’s first mission outside Africa, Reuters reported.",
+     "src": [
+      "https://www.timeslive.co.za/news/africa/2026-12-29-ivory-coast-sends-750-troops-to-haiti-in-first-mission-outside-africa/"
+     ],
+     "case": null,
+     "fp": [
+      "haiti-gang-crisis"
      ],
      "pull": []
     },
