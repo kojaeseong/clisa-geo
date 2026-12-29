@@ -228,20 +228,20 @@
     },
     {
      "case": null,
-     "h": "국제유가, 28일 하락 뒤 29일 반등…브렌트유 장중 배럴당 91달러 안팎",
-     "fact": "브렌트유 선물은 28일 미국의 쿠바 공습 직후 잠시 올랐다가 전날보다 0.7% 내린 배럴당 90.15달러에 정산됐다고 로이터가 전했습니다. 29일 장중에는 호르무즈 해협 부근의 선박 공격으로 공급 우려가 커지면서 약 1% 오른 91달러 안팎에 거래됐습니다.",
+     "h": "국제유가, 28일 하락 뒤 29일 반등…브렌트유 2월물 91달러, 3월물 89달러 안팎",
+     "fact": "30일 거래가 끝나는 브렌트유 2월물은 28일 0.7% 내린 배럴당 90.15달러에 정산된 뒤, 29일 장중에는 호르무즈 해협 부근의 선박 공격으로 공급 우려가 커지면서 약 1% 오른 91달러 안팎에 거래됐습니다. 다음 근월물이 되는 3월물도 약 1% 올라 89달러 안팎에 거래됐습니다.",
      "fc": [
       {
        "id": "f13",
-       "e": "down"
+       "e": "none"
       }
      ],
      "fp": [],
      "pull": [],
      "src": [
       "https://live.euronext.com/en/financial-news/oil-prices-settle-lower-shaking-us-strike-cuba",
-      "https://hdfcsky.com/news/brent-crude-oil-price-today-december-29-2026-brent-rises-1percent-to-91-1-on-hormuz-attacks",
-      "https://invezz.com/news/2026/12/29/oil-price-today-brent-wti-hormuz-attacks-eia-preview/"
+      "https://invezz.com/news/2026/12/29/oil-price-today-brent-wti-hormuz-attacks-eia-preview/",
+      "https://edgeconsultancykw.com/oil-update-29-december-2026/"
      ],
      "loc": {
       "isos": [

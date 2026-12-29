@@ -228,20 +228,20 @@
     },
     {
      "case": null,
-     "h": "Oil rebounds as Hormuz ship attacks stoke supply fears; Brent trades near $91",
-     "fact": "Brent futures rose briefly right after the U.S. strike on Cuba but settled down 0.7 percent at $90.15 a barrel on December 28, Reuters reported. Prices gained about 1 percent on December 29, trading near $91 as attacks on ships around the Strait of Hormuz raised supply concerns.",
+     "h": "Oil rebounds on Hormuz ship attacks; Brent near $91 for February, $89 for March",
+     "fact": "Brent for February delivery, which expires on December 30, settled down 0.7 percent at $90.15 a barrel on December 28, then gained about 1 percent to trade near $91 on December 29 as attacks on ships around the Strait of Hormuz raised supply concerns. The March contract, soon to become the front month, also rose about 1 percent, to around $89.",
      "fc": [
       {
        "id": "f13",
-       "e": "down"
+       "e": "none"
       }
      ],
      "fp": [],
      "pull": [],
      "src": [
       "https://live.euronext.com/en/financial-news/oil-prices-settle-lower-shaking-us-strike-cuba",
-      "https://hdfcsky.com/news/brent-crude-oil-price-today-december-29-2026-brent-rises-1percent-to-91-1-on-hormuz-attacks",
-      "https://invezz.com/news/2026/12/29/oil-price-today-brent-wti-hormuz-attacks-eia-preview/"
+      "https://invezz.com/news/2026/12/29/oil-price-today-brent-wti-hormuz-attacks-eia-preview/",
+      "https://edgeconsultancykw.com/oil-update-29-december-2026/"
      ],
      "loc": {
       "isos": [
