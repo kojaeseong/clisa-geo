@@ -1,6 +1,182 @@
 {
  "issues": [
   {
+   "date": "2026-12-29",
+   "items": [
+    {
+     "case": null,
+     "h": "미국, 쿠바 아바나 군사시설 공습…트럼프 \"1단계가 끝이 아니다\"",
+     "fact": "트럼프 대통령은 미군이 아바나의 군사시설과 해군 조선소를 공습했다고 밝혔고, 로이터에 따르면 공습은 28일 새벽 3시께(쿠바 현지 시각) 이뤄졌습니다. 헤그세스 국방장관은 F-35 전투기가 공습했다며 쿠바가 공격용 드론을 몰래 들여와 시험해 왔다고 주장했고, 디아스카넬 쿠바 대통령은 1명이 다쳤다며 미국을 공격할 무기는 없다고 반박했습니다.",
+     "fc": [
+      {
+       "id": "f87",
+       "e": "up"
+      }
+     ],
+     "fp": [
+      "us-cuba-blockade"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.internazionale.it/ultime-notizie-reuters/2026/12/28/trump-says-us-military-launched-precision-strike-against-cuba",
+      "https://www.axios.com/2026/12/28/cuba-us-airstrikes-havana-president-response",
+      "https://www.nbcmiami.com/news/national-international/live-updates-us-launches-strike-against-cuba/3904700/"
+     ],
+     "loc": {
+      "lat": 23.14,
+      "lon": -82.34,
+      "place": "아바나(쿠바)",
+      "isos": [
+       "USA",
+       "CUB"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "쿠바, 미국과 단교 선언…러시아와 중국은 안보리 긴급회의 요청",
+     "fact": "로드리게스 쿠바 외교장관은 28일 미국과의 외교 관계를 끊고 미국 외교 인력에 출국 시한을 두겠다고 발표하며 유엔 총회와 안전보장이사회의 긴급 소집을 촉구했고, 러시아와 중국이 안보리 긴급회의를 요청했습니다. 디아스카넬 대통령은 공격에는 정당한 자위권으로 강력히 대응하겠다면서도 군사적 확전은 막겠다고 밝혔습니다.",
+     "fc": [],
+     "fp": [
+      "us-cuba-blockade"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.timesofisrael.com/cuba-breaks-off-diplomatic-ties-with-us-following-american-airstrikes",
+      "https://www.yahoo.com/news/world/articles/russia-china-demand-emergency-un-200336047.html",
+      "https://www.axios.com/2026/12/28/cuba-us-airstrikes-havana-president-response",
+      "https://en.protothema.gr/2026/12/28/cuba-calls-for-emergency-meetings-of-un-general-assembly-and-security-council-following-us-strikes/"
+     ],
+     "loc": {
+      "lat": 23.14,
+      "lon": -82.36,
+      "place": "아바나(쿠바)",
+      "isos": [
+       "CUB",
+       "USA"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "러시아 공격으로 우크라이나 사망자 잇따라…젤렌스키 \"또다시 대규모 공격 준비\"",
+     "fact": "우크라이나 공군은 27일 저녁부터 28일 아침(현지 시각) 사이 러시아가 드론 197대를 날렸다고 밝혔고, 자포리자주에서 하루 동안 4명, 지토미르주에서 1명이 숨졌으며 키이우 일대에 정전이 발생했습니다. 젤렌스키 대통령은 정보당국 보고를 들어 러시아가 12월 31일부터 1월 2일까지의 새해 휴전을 앞두고 미사일 약 70기로 에너지와 상수도 시설을 공격할 준비를 하고 있다고 주장했습니다.",
+     "fc": [
+      {
+       "id": "f01",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "ukraine",
+       "R",
+       "러시아의 공습 지속"
+      ]
+     ],
+     "src": [
+      "https://www.euronews.com/2026/12/28/russian-overnight-strikes-kill-at-least-four-in-ukraine-and-trigger-blackout-in-kyiv",
+      "https://en.interfax.com.ua/news/general/1258473.html",
+      "https://duke.fm/2026/12/28/zelenskiy-says-russia-gearing-up-for-new-mass-attacks-on-infrastructure/"
+     ],
+     "loc": {
+      "isos": [
+       "RUS",
+       "UKR"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "국제유가, 쿠바 공습에도 하락…브렌트유 배럴당 90.15달러",
+     "fact": "브렌트유 선물은 28일 미국의 쿠바 공습 직후 잠시 올랐다가 전날보다 0.65달러(0.7%) 내린 배럴당 90.15달러에 정산됐다고 로이터가 전했습니다. 분석가들은 쿠바가 주요 원유 공급국이 아니어서 공급에 주는 영향은 작다고 봤습니다.",
+     "fc": [
+      {
+       "id": "f13",
+       "e": "none"
+      }
+     ],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://live.euronext.com/en/financial-news/oil-prices-settle-lower-shaking-us-strike-cuba",
+      "https://www.cnbc.com/2026/12/28/oil-futures-stabilize-after-spike-following-us-strike-on-cuba.html"
+     ],
+     "loc": {
+      "isos": [
+       "GBR",
+       "USA"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "국회, 청해부대 임무 구역 오만 남방 외해까지 확대 동의안 가결",
+     "fact": "국회는 29일 본회의에서 청해부대의 파견 기간을 2027년 12월 31일까지 늘리고 임무 구역을 소말리아 아덴만 해역에서 오만 남방 외해까지 넓히는 수정 동의안을 재석 234명 가운데 찬성 215명, 반대 14명, 기권 5명으로 가결했습니다. 해상초계기와 폭발물처리반, 무인 소해장비를 더 보내 파견 인원도 395명 이내로 늘어납니다.",
+     "fc": [
+      {
+       "id": "f31",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.fnnews.com/news/202612291430041313",
+      "https://www.fnnews.com/news/202612291441217090",
+      "https://www.newspim.com/news/view/20261229000855"
+     ],
+     "loc": {
+      "lat": 37.53,
+      "lon": 126.91,
+      "place": "서울 여의도 국회(한국)",
+      "isos": [
+       "KOR"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "러시아 크렘린의 우샤코프 외교 보좌관은 28일 미국의 쿠바 공습을 도발받지 않은 침략 행위라고 규탄했고, 이란 정부도 공습을 규탄했다고 로이터가 전했습니다.",
+     "src": [
+      "https://virginiabusiness.com/russia-condemns-us-strike-on-cuba-as-unprovoked-aggression",
+      "https://www.internazionale.it/ultime-notizie-reuters/2026/12/28/trump-says-us-military-launched-precision-strike-against-cuba"
+     ],
+     "case": null,
+     "fp": [
+      "us-cuba-blockade"
+     ],
+     "pull": []
+    },
+    {
+     "t": "피초 슬로바키아 총리는 28일 크렘린에서 푸틴 대통령과 회담하며 EU와 러시아는 서로가 필요하다고 말했고, EU의 대러 제재와 러시아 가스 수입 중단 결정을 비판했습니다.",
+     "src": [
+      "https://www.euronews.com/2026/12/28/slovak-pm-fico-criticises-eu-sanctions-as-he-meets-putin-in-moscow"
+     ],
+     "case": "ukraine",
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": []
+    },
+    {
+     "t": "키르 남수단 대통령은 28일 수도 주바에서 2월로 예정된 독립 뒤 첫 전국 선거의 선거 운동을 시작했습니다(로이터).",
+     "src": [
+      "https://www.thestar.com.my/news/world/2026/12/29/president-kiir-launches-campaign-in-south-sudan039s-first-national-election"
+     ],
+     "case": null,
+     "fp": [],
+     "pull": []
+    }
+   ]
+  },
+  {
    "date": "2026-12-28",
    "items": [
     {
@@ -5969,352 +6145,6 @@
       "https://www.mt.co.kr/society/2026/11/24/2026112408132797694"
      ],
      "case": "korea",
-     "fp": [],
-     "pull": []
-    }
-   ]
-  },
-  {
-   "date": "2026-11-23",
-   "items": [
-    {
-     "case": "iran",
-     "h": "바레인 \"이란 공격으로 시트라 산업 시설 화재\"…혁명수비대 \"미군 레이더 2기 파괴\" 주장",
-     "fact": "바레인 내무부는 21일(현지 시각) 이란의 공격으로 시트라섬의 민간 산업 시설에 불이 났다고 밝혔고, 바레인 정부는 다른 공격 여러 건은 막았다고 했습니다(알자지라). 이란 혁명수비대는 헹감섬 레이더가 공격받은 데 대한 보복으로 바레인의 리파·아왈리 미군 기지에 미사일·드론 공격을 해 패트리엇 레이더 2기를 파괴했다고 주장했으나 확인되지 않았고, 이란 국영 매체는 시트라 화재가 미군 요격미사일 추락 때문이라고 주장했습니다(알자지라).",
-     "fc": [
-      {
-       "id": "f04",
-       "e": "up"
-      },
-      {
-       "id": "f03",
-       "e": "down"
-      }
-     ],
-     "fp": [
-      "iran-war"
-     ],
-     "pull": [],
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/22/whats-behind-irans-escalation-of-attacks-in-the-gulf",
-      "https://www.aljazeera.com/news/2026/11/21/bahrain-says-iranian-attack-caused-fire-at-industrial-facility"
-     ],
-     "loc": {
-      "lat": 26.15,
-      "lon": 50.62,
-      "place": "시트라섬(바레인)",
-      "isos": [
-       "IRN",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "h": "혁명수비대 \"항로 어긴 초대형 유조선 2척, 호르무즈서 기뢰에 폭발\" 주장",
-     "fact": "이란 혁명수비대 해군은 22일(현지 시각) 허가되지 않은 항로로 다니던 초대형 유조선 2척이 호르무즈 해협 동쪽, 오만 가남섬 북쪽에서 기뢰에 부딪혀 폭발했다고 주장하며 해운사들에 혁명수비대의 항행 지시를 따르라고 경고했습니다(신화통신·프레스TV). 선박 이름과 피해는 이란 밖에서 확인되지 않았습니다.",
-     "fc": [
-      {
-       "id": "f03",
-       "e": "down"
-      }
-     ],
-     "fp": [
-      "iran-war"
-     ],
-     "pull": [
-      [
-       "iran",
-       "R",
-       "이란의 호르무즈 카드"
-      ]
-     ],
-     "src": [
-      "https://english.news.cn/20261123/9e8ce320ddab45d5a7c3da4314634bcc/c.html",
-      "https://www.presstv.co.uk/Detail/2026/11/22/781364/two-oil-supertankers-explode-in-strait-of-hormuz-irgc-navy-warns-shipping-companies"
-     ],
-     "loc": {
-      "lat": 26.37,
-      "lon": 56.4,
-      "place": "호르무즈 해협 동쪽(오만 가남섬 북쪽)",
-      "isos": [
-       "IRN",
-       "OMN"
-      ]
-     }
-    },
-    {
-     "case": "poland",
-     "h": "러시아 화물선, 핀란드만서 드론 피격…핀란드군 \"우크라이나 소행 가능성\"",
-     "fact": "핀란드 국방부는 21일(현지 시각) 오전 핀란드만 고글란드섬 서쪽 공해에서 러시아 국적 화물선 스파르타 2호가 드론 공격을 받았다고 밝혔고(러시아 측은 칼리닌그라드행이라고 밝힘), 핀란드군은 우크라이나의 소행일 가능성이 크다고 했습니다(로이터·AFP). 선원 16명은 대피했으며, 그 뒤 러시아 헬기가 핀란드 영공을 4km 넘게 침범했고 안티 해캐넨 국방장관은 이 영공 침범 의심 사례가 구조·추적 활동과 관련됐을 수 있다고 말했습니다(알자지라).",
-     "fc": [],
-     "fp": [
-      "baltic-kaliningrad-suwalki",
-      "rus-ukr"
-     ],
-     "pull": [
-      [
-       "ukraine",
-       "L",
-       "우크라이나의 후방 타격"
-      ],
-      [
-       "poland",
-       "R",
-       "러시아의 문턱 아래 공격"
-      ]
-     ],
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/21/russia-says-kaliningrad-bound-ship-struck-by-drones-in-gulf-of-finland",
-      "https://www.aljazeera.com/news/2026/11/22/russian-cargo-ship-still-on-fire-off-finland-after-drone-attack"
-     ],
-     "loc": {
-      "lat": 60.06,
-      "lon": 26.8,
-      "place": "핀란드만 고글란드섬 서쪽",
-      "isos": [
-       "UKR",
-       "RUS",
-       "FIN"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "h": "이란 \"카타르 중재단과 회담\"…아락치 \"봉쇄는 해제돼야\"",
-     "fact": "카젬 가리바바디 이란 외무차관은 21일 카타르 대표단이 20일 밤 테헤란에서 이란 관리들과 2시간 동안 회담했으나 아직 공식 협상은 아니라고 밝혔고, 아바스 아락치 외무장관은 봉쇄가 합리적으로 해제돼야 하며 이란의 요구가 받아들여지지 않는 한 호르무즈 해협 재개방 논의는 의미가 없다고 말했습니다(AFP·로이터). 도널드 트럼프 대통령은 같은 날 폭스뉴스에 이란이 핵무기를 갖지 못하게 하는 '영구적' 합의를 원한다고 말했습니다(AFP·로이터).",
-     "fc": [
-      {
-       "id": "f03",
-       "e": "none"
-      }
-     ],
-     "fp": [
-      "iran-war"
-     ],
-     "pull": [
-      [
-       "iran",
-       "L",
-       "카타르의 가교안"
-      ]
-     ],
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/21/iran-says-held-talks-with-qatari-mediators-urges-us-to-accept-conditions"
-     ],
-     "loc": {
-      "lat": 35.69,
-      "lon": 51.39,
-      "place": "테헤란(이란)",
-      "isos": [
-       "IRN",
-       "QAT",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "h": "젤렌스키 \"한 주에 드론 2,700대·미사일 165발\"…미국에 패트리엇 인도 승인 촉구",
-     "fact": "볼로디미르 젤렌스키 대통령은 22일 러시아가 지난 한 주 동안 공격 드론 약 2,700대, 유도 폭탄 약 1,460발, 미사일 165발을 썼다며, 동맹국이 이미 대금을 낸 패트리엇 요격미사일의 인도를 미국이 승인해 달라고 촉구했습니다(알자지라). 같은 날 새벽 키이우 북쪽 디미르에서는 러시아의 공격으로 아파트 건물이 일부 무너져 2명의 시신이 수습됐습니다(알자지라).",
-     "fc": [],
-     "fp": [
-      "rus-ukr"
-     ],
-     "pull": [
-      [
-       "ukraine",
-       "R",
-       "러시아의 공습 지속"
-      ]
-     ],
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/22/zelenskyy-urges-us-to-release-patriot-missiles"
-     ],
-     "loc": {
-      "lat": 50.79,
-      "lon": 30.3,
-      "place": "디미르(우크라이나)",
-      "isos": [
-       "RUS",
-       "UKR"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "h": "리비아 벵가지 해군기지 러시아 선박, 무인 수상정 추정 공격에 폭발",
-     "fact": "리비아 동부 정부는 22일(현지 시각) 벵가지 해군기지에 급유와 보급을 위해 정박한 러시아 선박이 무인 수상정으로 추정되는 공격을 받아 폭발과 화재가 났고 러시아와 함께 조사에 나섰다고 밝혔습니다(로이터·알자지라). 부상자가 나왔으나 수는 알려지지 않았고, 공격 주체를 자처한 쪽은 없습니다.",
-     "fc": [],
-     "fp": [
-      "rus-ukr",
-      "libya-division"
-     ],
-     "pull": [],
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/22/suspected-drone-strike-hits-russian-vessel-in-libya"
-     ],
-     "loc": {
-      "lat": 32.12,
-      "lon": 20.07,
-      "place": "벵가지(리비아)",
-      "isos": [
-       "LBY",
-       "RUS"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "h": "멕시코, FBI 10대 수배자 '엘 차포 이시드로' 체포",
-     "fact": "멕시코 국방부와 미 법무부는 21일 시날로아 카르텔의 고위 지도자로 FBI 10대 수배자에 오른 '엘 차포 이시드로'로 불리는 파우스토 이시드로 메사 플로레스를 멕시코군이 20일 시날로아주 과사베에서 체포했다고 발표했습니다(미 법무부·알자지라). 멕시코 국방부는 미국 정보기관과 조율한 작전이었다고 밝혔고, 미 법무부는 미국 기관들이 작전을 지원했다고 밝혔습니다.",
-     "fc": [],
-     "fp": [
-      "us-mexico-cartels"
-     ],
-     "pull": [],
-     "src": [
-      "https://www.justice.gov/usao-sdca/pr/senior-leader-sinaloa-cartel-and-one-fbis-ten-most-wanted-fugitives-arrested-mexico",
-      "https://www.aljazeera.com/news/2026/11/22/how-el-chapo-isidro-alleged-mexican-cartel-leader-was-captured"
-     ],
-     "loc": {
-      "lat": 25.57,
-      "lon": -108.47,
-      "place": "과사베(멕시코)",
-      "isos": [
-       "MEX",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "h": "아시아 증시, 'AI 거품' 우려에 급락…코스피 장중 5.8% 하락",
-     "fact": "'AI 거품' 우려가 커지는 가운데 23일 아시아 증시에서 코스피는 장중 5.8%까지 떨어졌다가 그리니치 표준시 4시 30분 기준 3.2% 내렸고, 홍콩 항셍지수도 약 0.6% 하락했습니다(알자지라). 앞서 20일 미국 S&P500지수는 3.7%, 나스닥 종합지수는 5.3% 떨어졌습니다(알자지라).",
-     "fc": [],
-     "fp": [],
-     "pull": [],
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/23/south-koreas-stock-market-tumbles-as-ai-bubble-fears-mount"
-     ],
-     "loc": {
-      "lat": 37.57,
-      "lon": 126.98,
-      "place": "서울(한국)",
-      "isos": [
-       "KOR"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "h": "네타냐후·아이젠코트, 연정 협상 회동서 합의 못 해",
-     "fact": "베냐민 네타냐후 과도정부 총리와 정부 구성권을 받은 가디 아이젠코트 야샤르 대표는 22일 헤르츨리야에서 만났으나 합의 없이 후속 회담만 약속했습니다(채널12·AP). 아이젠코트의 정부 구성 시한은 12월 6일이며 14일 연장할 수 있습니다(알자지라).",
-     "fc": [
-      {
-       "id": "f59",
-       "e": "none"
-      }
-     ],
-     "fp": [],
-     "pull": [],
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/22/netanyahus-likud-eisenkots-yashar-end-coalition-talks-without-deal"
-     ],
-     "loc": {
-      "lat": 32.16,
-      "lon": 34.84,
-      "place": "헤르츨리야(이스라엘)",
-      "isos": [
-       "ISR"
-      ]
-     }
-    }
-   ],
-   "more": [
-    {
-     "t": "수단 하르툼과 옴두르만 일대에서 22일 새벽 신속지원군(RSF) 소행으로 지목된 드론 공격으로 최소 4명이 숨졌고(AFP), 데니스 브라운 유엔 수단 인도주의조정관은 직원들이 있던 유엔 건물 한 동이 파손됐다고 밝혔습니다.",
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/22/rsf-drones-kill-four-in-khartoum"
-     ],
-     "case": null,
-     "fp": [
-      "sudan-civil-war"
-     ],
-     "pull": []
-    },
-    {
-     "t": "조제프 아운 레바논 대통령은 독립 83주년(22일) 전날인 21일 연설에서 이스라엘에 레바논 영토 전체에서 철수하고 공격을 멈추라고 요구했고, 무장 세력에는 무기를 넘기라고 촉구했습니다(AFP).",
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/21/lebanese-president-demands-israel-withdrawal-decries-irans-interference"
-     ],
-     "case": null,
-     "fp": [
-      "levant"
-     ],
-     "pull": []
-    },
-    {
-     "t": "아누틴 찬위라꾼 태국 총리는 21일 훈 마넷 캄보디아 총리에게 캄보디아가 해양 경계 강제 조정 절차를 계속 밀고 나가면 다른 양자 협의를 모두 멈추겠다고 밝혔으며, 상설중재재판소 조정위원회는 24~27일 쿠알라룸푸르에서 열립니다(네이션).",
-     "src": [
-      "https://www.nationthailand.com/news/general/40073765"
-     ],
-     "case": null,
-     "fp": [
-      "thai_cambodia"
-     ],
-     "pull": []
-    },
-    {
-     "t": "덴마크 의회는 19일 미국·그린란드·덴마크 안보 협정을 찬성 109표, 반대 0표로 비준했으며, 협정은 미국이 그린란드에 기지 2곳을 짓도록 허용합니다(알자지라).",
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/19/denmark-parliament-approves-security-deal-with-greenland-and-us"
-     ],
-     "case": null,
-     "fp": [
-      "greenland-arctic"
-     ],
-     "pull": []
-    },
-    {
-     "t": "AFP는 19일 입수한 위성사진과 전문가 분석을 인용해 중국이 파라셀(시사)군도 앤털로프 암초에 3km 가까운 활주로를 짓고 있다고 보도했습니다.",
-     "src": [
-      "https://www.manilatimes.net/2026/11/19/news/national/beijing-bolsters-south-china-sea-push-with-new-island-runway/2472811"
-     ],
-     "case": null,
-     "fp": [
-      "paracels"
-     ],
-     "pull": []
-    },
-    {
-     "t": "아이티 경찰은 19일 수도 포르토프랭스 마르티상 지역 작전에서 갱단원으로 의심되는 사람을 최소 34명 사살했다고 밝혔습니다(로이터·AP).",
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/19/haiti-police-say-at-least-34-suspected-gang-members-killed-in-raid"
-     ],
-     "case": null,
-     "fp": [
-      "haiti-gang-crisis"
-     ],
-     "pull": []
-    },
-    {
-     "t": "무사디크 말리크 파키스탄 기후변화장관은 20일 상하이협력기구 문명대화포럼 참석차 뉴델리에 도착해 2025년 5월 무력 충돌 뒤 인도를 찾은 첫 파키스탄 연방 장관이 됐으나, 양자 회담 일정은 없었습니다(알자지라).",
-     "src": [
-      "https://www.aljazeera.com/news-analysis/2026/11/20/pakistan-minister-visits-india-for-first-time-since-2025-war"
-     ],
-     "case": null,
-     "fp": [
-      "india_pakistan"
-     ],
-     "pull": []
-    },
-    {
-     "t": "벨기에 항공관제 기관 스카이즈는 정부의 긴축안에 맞선 노조의 전국 행동의 날인 23일 7시부터 21시(현지 시각)까지 정상 업무를 하지 못한다고 밝혀 벨기에 공항의 항공편이 거의 모두 취소될 예정입니다(AFP·DPA).",
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/23/belgiums-airports-set-to-shut-down-due-to-anti-austerity-strike"
-     ],
-     "case": null,
      "fp": [],
      "pull": []
     }

@@ -1,6 +1,182 @@
 {
  "issues": [
   {
+   "date": "2026-12-29",
+   "items": [
+    {
+     "case": null,
+     "h": "U.S. strikes military sites in Havana; Trump says “Phase 1 is not the end”",
+     "fact": "President Donald Trump said U.S. forces struck military facilities and a naval shipyard in Havana. The strikes were carried out at about 3 a.m. local time on December 28, Reuters reported. Defense Secretary Pete Hegseth said F-35 fighters carried out the strikes and claimed Cuba had been secretly bringing in and testing attack drones; Cuban President Miguel Díaz-Canel said one person was injured and that Cuba has no weapons capable of attacking the United States.",
+     "fc": [
+      {
+       "id": "f87",
+       "e": "up"
+      }
+     ],
+     "fp": [
+      "us-cuba-blockade"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.internazionale.it/ultime-notizie-reuters/2026/12/28/trump-says-us-military-launched-precision-strike-against-cuba",
+      "https://www.axios.com/2026/12/28/cuba-us-airstrikes-havana-president-response",
+      "https://www.nbcmiami.com/news/national-international/live-updates-us-launches-strike-against-cuba/3904700/"
+     ],
+     "loc": {
+      "lat": 23.14,
+      "lon": -82.34,
+      "place": "Havana (Cuba)",
+      "isos": [
+       "USA",
+       "CUB"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "Cuba breaks off diplomatic ties with U.S.; Russia and China seek emergency Security Council meeting",
+     "fact": "Cuban Foreign Minister Bruno Rodríguez announced on December 28 that Cuba was severing diplomatic relations with the United States, said U.S. diplomatic staff would be given a deadline to leave, and called for emergency sessions of the UN General Assembly and Security Council. Russia and China requested an emergency Security Council meeting. Díaz-Canel said Cuba would respond forcefully to any attack in legitimate self-defense but would prevent military escalation.",
+     "fc": [],
+     "fp": [
+      "us-cuba-blockade"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.timesofisrael.com/cuba-breaks-off-diplomatic-ties-with-us-following-american-airstrikes",
+      "https://www.yahoo.com/news/world/articles/russia-china-demand-emergency-un-200336047.html",
+      "https://www.axios.com/2026/12/28/cuba-us-airstrikes-havana-president-response",
+      "https://en.protothema.gr/2026/12/28/cuba-calls-for-emergency-meetings-of-un-general-assembly-and-security-council-following-us-strikes/"
+     ],
+     "loc": {
+      "lat": 23.14,
+      "lon": -82.36,
+      "place": "Havana (Cuba)",
+      "isos": [
+       "CUB",
+       "USA"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "Deadly Russian attacks hit Ukraine; Zelensky says Moscow is “once again planning a massive attack”",
+     "fact": "Ukraine’s air force said Russia launched 197 drones between the evening of December 27 and the morning of December 28 local time. Four people were killed in the Zaporizhzhia region over the past day and one in the Zhytomyr region, and power went out in and around Kyiv. Citing intelligence reports, President Volodymyr Zelensky claimed Russia was preparing to strike energy and water-supply facilities with about 70 missiles ahead of the New Year truce running from December 31 to January 2.",
+     "fc": [
+      {
+       "id": "f01",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "ukraine",
+       "R",
+       "러시아의 공습 지속"
+      ]
+     ],
+     "src": [
+      "https://www.euronews.com/2026/12/28/russian-overnight-strikes-kill-at-least-four-in-ukraine-and-trigger-blackout-in-kyiv",
+      "https://en.interfax.com.ua/news/general/1258473.html",
+      "https://duke.fm/2026/12/28/zelenskiy-says-russia-gearing-up-for-new-mass-attacks-on-infrastructure/"
+     ],
+     "loc": {
+      "isos": [
+       "RUS",
+       "UKR"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "Oil slips despite U.S. strike on Cuba as Brent settles at $90.15",
+     "fact": "Brent futures rose briefly right after the U.S. strike on Cuba but settled down 65 cents, or 0.7 percent, at $90.15 a barrel on December 28, Reuters reported. Analysts said the impact on supply would be small because Cuba is not a major oil supplier.",
+     "fc": [
+      {
+       "id": "f13",
+       "e": "none"
+      }
+     ],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://live.euronext.com/en/financial-news/oil-prices-settle-lower-shaking-us-strike-cuba",
+      "https://www.cnbc.com/2026/12/28/oil-futures-stabilize-after-spike-following-us-strike-on-cuba.html"
+     ],
+     "loc": {
+      "isos": [
+       "GBR",
+       "USA"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "South Korea’s National Assembly approves widening Cheonghae Unit’s mission area to waters south of Oman",
+     "fact": "On December 29, the National Assembly voted 215–14, with five abstentions, to approve a revised motion extending the Cheonghae Unit’s deployment through December 31, 2027, and widening its mission area beyond the Gulf of Aden off Somalia to include the open waters south of Oman; 234 lawmakers were present. Maritime patrol aircraft, an explosive ordnance disposal team, and unmanned minesweeping equipment will be sent, raising the cap on personnel to 395.",
+     "fc": [
+      {
+       "id": "f31",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.fnnews.com/news/202612291430041313",
+      "https://www.fnnews.com/news/202612291441217090",
+      "https://www.newspim.com/news/view/20261229000855"
+     ],
+     "loc": {
+      "lat": 37.53,
+      "lon": 126.91,
+      "place": "National Assembly, Yeouido, Seoul (South Korea)",
+      "isos": [
+       "KOR"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "Kremlin foreign policy aide Yuri Ushakov condemned the U.S. strike on Cuba on December 28 as an act of unprovoked aggression, and Iran’s government also condemned it, Reuters reported.",
+     "src": [
+      "https://virginiabusiness.com/russia-condemns-us-strike-on-cuba-as-unprovoked-aggression",
+      "https://www.internazionale.it/ultime-notizie-reuters/2026/12/28/trump-says-us-military-launched-precision-strike-against-cuba"
+     ],
+     "case": null,
+     "fp": [
+      "us-cuba-blockade"
+     ],
+     "pull": []
+    },
+    {
+     "t": "Slovak Prime Minister Robert Fico met with Russian President Vladimir Putin at the Kremlin on December 28, said the EU and Russia need each other, and criticized EU sanctions on Russia and the EU’s decision to end Russian gas imports.",
+     "src": [
+      "https://www.euronews.com/2026/12/28/slovak-pm-fico-criticises-eu-sanctions-as-he-meets-putin-in-moscow"
+     ],
+     "case": "ukraine",
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": []
+    },
+    {
+     "t": "South Sudanese President Salva Kiir launched his campaign in the capital, Juba, on December 28 for the February vote, the country’s first national election since independence, Reuters reported.",
+     "src": [
+      "https://www.thestar.com.my/news/world/2026/12/29/president-kiir-launches-campaign-in-south-sudan039s-first-national-election"
+     ],
+     "case": null,
+     "fp": [],
+     "pull": []
+    }
+   ]
+  },
+  {
    "date": "2026-12-28",
    "items": [
     {
@@ -5969,352 +6145,6 @@
       "https://www.mt.co.kr/society/2026/11/24/2026112408132797694"
      ],
      "case": "korea",
-     "fp": [],
-     "pull": []
-    }
-   ]
-  },
-  {
-   "date": "2026-11-23",
-   "items": [
-    {
-     "case": "iran",
-     "h": "Bahrain says Iranian attack started fire at Sitra industrial site; IRGC claims it destroyed two U.S. radars",
-     "fact": "Bahrain's Interior Ministry said an Iranian attack on November 21 started a fire at a civilian industrial facility on Sitra Island, and the government said it had thwarted several other attacks (Al Jazeera). Iran's Revolutionary Guards claimed a missile and drone strike on U.S. bases at al-Riffa and Awali that destroyed two Patriot radars, in retaliation for an attack on a radar on Hengam Island; the claim has not been verified, and Iranian state media claimed the Sitra fire was caused by a falling U.S. interceptor missile (Al Jazeera).",
-     "fc": [
-      {
-       "id": "f04",
-       "e": "up"
-      },
-      {
-       "id": "f03",
-       "e": "down"
-      }
-     ],
-     "fp": [
-      "iran-war"
-     ],
-     "pull": [],
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/22/whats-behind-irans-escalation-of-attacks-in-the-gulf",
-      "https://www.aljazeera.com/news/2026/11/21/bahrain-says-iranian-attack-caused-fire-at-industrial-facility"
-     ],
-     "loc": {
-      "lat": 26.15,
-      "lon": 50.62,
-      "place": "Sitra Island (Bahrain)",
-      "isos": [
-       "IRN",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "h": "IRGC claims two supertankers sailing unauthorized routes hit mines in Strait of Hormuz",
-     "fact": "Iran's Revolutionary Guards navy claimed on November 22 that two supertankers sailing unauthorized routes struck naval mines and exploded east of the Strait of Hormuz, north of Oman's Ghanam Island, and warned shipping companies to follow its navigation instructions (Xinhua, Press TV). The vessels' names and the damage have not been confirmed outside Iran.",
-     "fc": [
-      {
-       "id": "f03",
-       "e": "down"
-      }
-     ],
-     "fp": [
-      "iran-war"
-     ],
-     "pull": [
-      [
-       "iran",
-       "R",
-       "이란의 호르무즈 카드"
-      ]
-     ],
-     "src": [
-      "https://english.news.cn/20261123/9e8ce320ddab45d5a7c3da4314634bcc/c.html",
-      "https://www.presstv.co.uk/Detail/2026/11/22/781364/two-oil-supertankers-explode-in-strait-of-hormuz-irgc-navy-warns-shipping-companies"
-     ],
-     "loc": {
-      "lat": 26.37,
-      "lon": 56.4,
-      "place": "East of the Strait of Hormuz (north of Ghanam Island, Oman)",
-      "isos": [
-       "IRN",
-       "OMN"
-      ]
-     }
-    },
-    {
-     "case": "poland",
-     "h": "Russian cargo ship hit in drone attack in Gulf of Finland; Finnish military says Ukraine likely responsible",
-     "fact": "Finland's Defense Ministry said a Russian-flagged cargo ship, the Sparta II, was hit by a drone attack on the morning of November 21 in international waters west of Gogland Island in the Gulf of Finland (Russian officials said it was bound for Kaliningrad), and the Finnish military said Ukraine was likely responsible (Reuters, AFP). The 16 crew members were evacuated; a Russian helicopter later intruded more than 4 kilometers into Finnish airspace, and Defense Minister Antti Häkkänen said the suspected violation may have been linked to rescue or tracking operations (Al Jazeera).",
-     "fc": [],
-     "fp": [
-      "baltic-kaliningrad-suwalki",
-      "rus-ukr"
-     ],
-     "pull": [
-      [
-       "ukraine",
-       "L",
-       "우크라이나의 후방 타격"
-      ],
-      [
-       "poland",
-       "R",
-       "러시아의 문턱 아래 공격"
-      ]
-     ],
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/21/russia-says-kaliningrad-bound-ship-struck-by-drones-in-gulf-of-finland",
-      "https://www.aljazeera.com/news/2026/11/22/russian-cargo-ship-still-on-fire-off-finland-after-drone-attack"
-     ],
-     "loc": {
-      "lat": 60.06,
-      "lon": 26.8,
-      "place": "Gulf of Finland (west of Gogland Island)",
-      "isos": [
-       "UKR",
-       "RUS",
-       "FIN"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "h": "Iran says it held talks with Qatari mediators; Araghchi says the blockade must be lifted",
-     "fact": "Deputy Foreign Minister Kazem Gharibabadi said on November 21 that a Qatari delegation held two hours of talks with Iranian officials in Tehran on the night of November 20 but said they were not yet formal negotiations, and Foreign Minister Abbas Araghchi said the blockade must be lifted “rationally” and that discussing the reopening of the Strait of Hormuz was pointless as long as Iran's demands went unmet (AFP, Reuters). President Donald Trump told Fox News the same day that he wants a “permanent” deal that keeps Iran from getting a nuclear weapon (AFP, Reuters).",
-     "fc": [
-      {
-       "id": "f03",
-       "e": "none"
-      }
-     ],
-     "fp": [
-      "iran-war"
-     ],
-     "pull": [
-      [
-       "iran",
-       "L",
-       "카타르의 가교안"
-      ]
-     ],
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/21/iran-says-held-talks-with-qatari-mediators-urges-us-to-accept-conditions"
-     ],
-     "loc": {
-      "lat": 35.69,
-      "lon": 51.39,
-      "place": "Tehran (Iran)",
-      "isos": [
-       "IRN",
-       "QAT",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "h": "Zelensky says Russia fired about 2,700 drones and 165 missiles in a week, urges U.S. to approve Patriot deliveries",
-     "fact": "President Volodymyr Zelensky said on November 22 that Russia had launched about 2,700 attack drones, about 1,460 guided bombs, and 165 missiles over the past week, and urged Washington to approve delivery of Patriot interceptors that allies had already paid for (Al Jazeera). Early that day, a Russian strike partly collapsed an apartment building in Dymer, north of Kyiv, and rescuers recovered two bodies (Al Jazeera).",
-     "fc": [],
-     "fp": [
-      "rus-ukr"
-     ],
-     "pull": [
-      [
-       "ukraine",
-       "R",
-       "러시아의 공습 지속"
-      ]
-     ],
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/22/zelenskyy-urges-us-to-release-patriot-missiles"
-     ],
-     "loc": {
-      "lat": 50.79,
-      "lon": 30.3,
-      "place": "Dymer (Ukraine)",
-      "isos": [
-       "RUS",
-       "UKR"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "h": "Russian vessel at Libya's Benghazi naval base explodes in suspected sea drone attack",
-     "fact": "Libya's eastern government said a Russian vessel docked at the Benghazi naval base to refuel and take on supplies was hit on November 22 by a suspected sea drone, causing an explosion and fire, and that it had opened a joint investigation with Russia (Reuters, Al Jazeera). An unknown number of people were injured, and no one has claimed responsibility.",
-     "fc": [],
-     "fp": [
-      "rus-ukr",
-      "libya-division"
-     ],
-     "pull": [],
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/22/suspected-drone-strike-hits-russian-vessel-in-libya"
-     ],
-     "loc": {
-      "lat": 32.12,
-      "lon": 20.07,
-      "place": "Benghazi (Libya)",
-      "isos": [
-       "LBY",
-       "RUS"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "h": "Mexico captures FBI Ten Most Wanted fugitive ‘El Chapo Isidro’",
-     "fact": "Mexico's Defense Ministry and the U.S. Justice Department announced on November 21 that Mexican troops had arrested Fausto Isidro Meza Flores, known as “El Chapo Isidro,” a senior Sinaloa Cartel leader on the FBI's Ten Most Wanted list, in Guasave, Sinaloa, on November 20 (U.S. Justice Department, Al Jazeera). Mexico's Defense Ministry said the operation was coordinated with U.S. intelligence agencies, and the Justice Department said U.S. agencies supported it.",
-     "fc": [],
-     "fp": [
-      "us-mexico-cartels"
-     ],
-     "pull": [],
-     "src": [
-      "https://www.justice.gov/usao-sdca/pr/senior-leader-sinaloa-cartel-and-one-fbis-ten-most-wanted-fugitives-arrested-mexico",
-      "https://www.aljazeera.com/news/2026/11/22/how-el-chapo-isidro-alleged-mexican-cartel-leader-was-captured"
-     ],
-     "loc": {
-      "lat": 25.57,
-      "lon": -108.47,
-      "place": "Guasave (Mexico)",
-      "isos": [
-       "MEX",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "h": "Asian stocks slide amid AI bubble fears; Kospi falls as much as 5.8%",
-     "fact": "Amid mounting fears of an AI bubble, South Korea's Kospi fell as much as 5.8 percent on November 23 and was down 3.2 percent as of 4:30 a.m. GMT, while Hong Kong's Hang Seng dropped about 0.6 percent (Al Jazeera). On November 20, the S&P 500 had fallen 3.7 percent and the Nasdaq Composite 5.3 percent (Al Jazeera).",
-     "fc": [],
-     "fp": [],
-     "pull": [],
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/23/south-koreas-stock-market-tumbles-as-ai-bubble-fears-mount"
-     ],
-     "loc": {
-      "lat": 37.57,
-      "lon": 126.98,
-      "place": "Seoul (South Korea)",
-      "isos": [
-       "KOR"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "h": "Netanyahu and Eisenkot meet on coalition but reach no deal",
-     "fact": "Caretaker Prime Minister Benjamin Netanyahu and Yashar leader Gadi Eisenkot, who holds the mandate to form a government, met in Herzliya on November 22 but reached no deal and agreed only to meet again (Channel 12, AP). Eisenkot has until December 6 to form a government, with a possible 14-day extension (Al Jazeera).",
-     "fc": [
-      {
-       "id": "f59",
-       "e": "none"
-      }
-     ],
-     "fp": [],
-     "pull": [],
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/22/netanyahus-likud-eisenkots-yashar-end-coalition-talks-without-deal"
-     ],
-     "loc": {
-      "lat": 32.16,
-      "lon": 34.84,
-      "place": "Herzliya (Israel)",
-      "isos": [
-       "ISR"
-      ]
-     }
-    }
-   ],
-   "more": [
-    {
-     "t": "Drone attacks blamed on the Rapid Support Forces killed at least four people in and around Khartoum and Omdurman early on November 22 (AFP), and Denise Brown, the UN humanitarian coordinator in Sudan, said a UN building was damaged while staff were inside.",
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/22/rsf-drones-kill-four-in-khartoum"
-     ],
-     "case": null,
-     "fp": [
-      "sudan-civil-war"
-     ],
-     "pull": []
-    },
-    {
-     "t": "Lebanese President Joseph Aoun, speaking on November 21, the eve of the country's 83rd independence anniversary, demanded that Israel withdraw from all Lebanese territory and stop its attacks, and called on armed groups to hand over their weapons (AFP).",
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/21/lebanese-president-demands-israel-withdrawal-decries-irans-interference"
-     ],
-     "case": null,
-     "fp": [
-      "levant"
-     ],
-     "pull": []
-    },
-    {
-     "t": "Thai Prime Minister Anutin Charnvirakul told Cambodian Prime Minister Hun Manet on November 21 that Thailand would halt all other bilateral talks if Cambodia kept pursuing compulsory conciliation over their maritime boundary; a Permanent Court of Arbitration conciliation commission meets in Kuala Lumpur November 24–27 (The Nation).",
-     "src": [
-      "https://www.nationthailand.com/news/general/40073765"
-     ],
-     "case": null,
-     "fp": [
-      "thai_cambodia"
-     ],
-     "pull": []
-    },
-    {
-     "t": "Denmark's parliament on November 19 ratified a U.S.-Greenland-Denmark security agreement 109–0; the deal lets the United States build two bases in Greenland (Al Jazeera).",
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/19/denmark-parliament-approves-security-deal-with-greenland-and-us"
-     ],
-     "case": null,
-     "fp": [
-      "greenland-arctic"
-     ],
-     "pull": []
-    },
-    {
-     "t": "AFP reported on November 19, citing satellite imagery and expert analysis, that China is building a runway nearly 3 kilometers long on Antelope Reef in the Paracel Islands.",
-     "src": [
-      "https://www.manilatimes.net/2026/11/19/news/national/beijing-bolsters-south-china-sea-push-with-new-island-runway/2472811"
-     ],
-     "case": null,
-     "fp": [
-      "paracels"
-     ],
-     "pull": []
-    },
-    {
-     "t": "Haitian police said they killed at least 34 suspected gang members in a November 19 operation in the Martissant area of Port-au-Prince (Reuters, AP).",
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/19/haiti-police-say-at-least-34-suspected-gang-members-killed-in-raid"
-     ],
-     "case": null,
-     "fp": [
-      "haiti-gang-crisis"
-     ],
-     "pull": []
-    },
-    {
-     "t": "Pakistani Climate Change Minister Musadik Malik arrived in New Delhi on November 20 for a Shanghai Cooperation Organization civilizational dialogue forum, becoming the first Pakistani federal minister to visit India since the May 2025 conflict, though no bilateral meeting was scheduled (Al Jazeera).",
-     "src": [
-      "https://www.aljazeera.com/news-analysis/2026/11/20/pakistan-minister-visits-india-for-first-time-since-2025-war"
-     ],
-     "case": null,
-     "fp": [
-      "india_pakistan"
-     ],
-     "pull": []
-    },
-    {
-     "t": "Belgian air traffic control agency Skeyes said it would be unable to provide normal service from 7 a.m. to 9 p.m. local time on November 23, a national day of union action against government austerity, and nearly all flights at Belgian airports were expected to be canceled (AFP, DPA).",
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/23/belgiums-airports-set-to-shut-down-due-to-anti-austerity-strike"
-     ],
-     "case": null,
      "fp": [],
      "pull": []
     }
