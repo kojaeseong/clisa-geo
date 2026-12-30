@@ -1,6 +1,261 @@
 {
  "issues": [
   {
+   "date": "2026-12-30",
+   "items": [
+    {
+     "case": null,
+     "h": "유엔 안보리, 쿠바 공습 긴급회의 조치 없이 끝나…구테흐스 \"국제법 위반\"",
+     "fact": "유엔 안전보장이사회는 29일(뉴욕 시각) 미국의 쿠바 공습을 다룬 긴급회의를 아무 조치 없이 마쳤습니다. 구테흐스 사무총장은 공습을 국제법 위반이라고 규탄했고, 월츠 미국 대사는 트럼프 대통령이 \"의무를 다했다\"고 옹호했으며, 영국은 증거를 보지 못해 지지할 수 없다고 밝혔습니다.",
+     "fc": [
+      {
+       "id": "f88",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "us-cuba-blockade"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/29/un-security-council-members-spar-over-us-strike-on-cuba-international-law",
+      "https://www.pbs.org/newshour/world/the-latest-on-u-s-strikes-on-cuba",
+      "https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/"
+     ],
+     "loc": {
+      "lat": 40.75,
+      "lon": -73.97,
+      "place": "뉴욕 유엔 본부(미국)",
+      "isos": [
+       "USA",
+       "CUB"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "트럼프 \"루비오, 쿠바와 아주 좋은 대화 중\"…상대와 조건은 안 밝혀",
+     "fact": "트럼프 대통령은 29일 마러라고의 '미주의 방패' 회의에서 루비오 국무장관이 미국의 조건을 전달하러 나서 쿠바 측과 매일, 매시간 대화하고 있다며 \"아주 좋은 대화\"라고 말했으나 상대와 조건은 밝히지 않았습니다. 소베론 쿠바 유엔대사는 같은 날 AP 인터뷰에서 공격 직전이나 이후 미국과의 대화는 없었다고 밝혔습니다.",
+     "fc": [
+      {
+       "id": "f88",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "us-cuba-blockade"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.koreatimes.co.kr/world/20261230/trump-hails-extremely-good-cuba-talks-as-world-warns-against-more-strikes",
+      "https://www.newsnationnow.com/politics/rubio-and-cuban-government-talking-trump/",
+      "https://www.hurriyetdailynews.com/trump-says-us-in-talks-with-cuba-as-allies-criticize-strikes-231171"
+     ],
+     "loc": {
+      "lat": 26.68,
+      "lon": -80.04,
+      "place": "팜비치(미국)",
+      "isos": [
+       "USA",
+       "CUB"
+      ]
+     }
+    },
+    {
+     "case": "korea",
+     "h": "김정은 \"아직도 트럼프에 대해 좋은 감정\"…한국은 \"무조건적으로 배척\"",
+     "fact": "조선중앙통신은 김정은 국무위원장이 29일 최고인민회의 시정연설에서 미국이 북한의 현 지위를 존중하고 적대시 정책을 철회하면 좋게 지내지 못할 이유가 없다고 말하고, 한국은 철저한 무시와 압도적 대응으로 다루겠다고 밝혔다고 30일 보도했습니다. 김 위원장은 올해 이동식과 지하 배치형 대륙간탄도미사일을 3개 방면에 전개했다고 주장했습니다.",
+     "fc": [
+      {
+       "id": "f05",
+       "e": "none"
+      },
+      {
+       "id": "f22",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "korea"
+     ],
+     "pull": [
+      [
+       "korea",
+       "R",
+       "북한의 핵 기정사실화"
+      ],
+      [
+       "korea",
+       "L",
+       "북한의 조건부 대화 문"
+      ]
+     ],
+     "src": [
+      "https://view.asiae.co.kr/article/2026123010413079599",
+      "https://www.dailynk.com/20261230-5/",
+      "https://www.euronews.com/2026/12/30/north-korean-leader-condemns-us-attack-on-cuba-pledging-bigger-nuclear-arsenal-to-protect-"
+     ],
+     "loc": {
+      "lat": 39.02,
+      "lon": 125.75,
+      "place": "평양(북한)",
+      "isos": [
+       "PRK",
+       "USA",
+       "KOR"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "러시아, 새해 휴전 앞두고 키이우 등 공격…크리비리흐 광원 223명 지하에 갇혀",
+     "fact": "30일 0시 15분께(키이우 시각) 키이우에서 러시아의 탄도미사일 폭발이 이어졌고, 트카첸코 키이우주 지사는 보리스필에서 1명이 숨졌다고 밝혔습니다. 빌쿨 크리비리흐 국방위원회 위원장은 정전으로 광원 223명이 지하에 남았고 오전 8시 19분까지 77명을 구조했다고 밝혔습니다. 미국이 중재한 48시간 새해 휴전은 30일 오후 11시 1분(키이우 시각)에 시작됩니다.",
+     "fc": [
+      {
+       "id": "f01",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "ukraine",
+       "R",
+       "러시아의 공습 지속"
+      ]
+     ],
+     "src": [
+      "https://thedefensepost.com/2026/12/30/russian-strikes-before-new-year-truce-leave-223-miners-underground-ukraine-says/",
+      "https://english.nv.ua/nation/kryvyi-rih-loses-power-after-strike-on-energy-grid-50671910.html",
+      "https://www.pravda.com.ua/eng/news/2026/12/30/8070006/",
+      "https://kyivindependent.com/russia-attacks-kyiv-with-ballistic-missiles-strikes-building/"
+     ],
+     "loc": {
+      "isos": [
+       "RUS",
+       "UKR"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "호르무즈서 유조선 또 피격…이란 혁명수비대 \"유조선 2척 폭발\" 주장",
+     "fact": "영국해사무역기구(UKMTO)는 호르무즈 해협으로 들어오던 유조선 1척이 30일 0시 30분께(걸프 시각) 정체불명의 발사체에 피격됐으나 선원은 무사하다고 밝혔습니다. 이란 혁명수비대 해군은 같은 날 규정을 어긴 유조선 2척이 무산담반도 부근과 해협 서쪽에서 폭발했다고 주장했으나 독립적으로 확인되지 않았습니다.",
+     "fc": [
+      {
+       "id": "f03",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [
+      [
+       "iran",
+       "R",
+       "이란의 호르무즈 카드"
+      ]
+     ],
+     "src": [
+      "https://gulfnews.com/world/mena/middle-east-war-iran-urges-cuba-to-resist-us-as-another-tanker-is-struck-in-strait-of-hormuz-1.500800076",
+      "https://en.mehrnews.com/news/250469/2-violating-oil-tankers-catch-fire-near-Hormuz-IRGC-Navy",
+      "https://report.az/en/region/explosions-occur-aboard-two-oil-tankers-in-strait-of-hormuz-irgc-navy-says"
+     ],
+     "loc": {
+      "lat": 26.57,
+      "lon": 56.25,
+      "place": "호르무즈 해협",
+      "isos": [
+       "IRN",
+       "OMN"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "방글라데시, 하시나 귀국 무산 뒤 소요로 최소 17명 사망",
+     "fact": "셰이크 하시나 전 총리가 28일 인도에서 육로로 귀국하려다 국경을 넘지 못한 뒤 충돌이 번져, 29일까지 고팔간지 부근에서 9명(병원 당국)과 다른 지역에서 8명(경찰)이 숨졌습니다(로이터). 활동이 금지된 아와미연맹은 29~30일 48시간 전국 휴업 시위에 들어갔습니다.",
+     "fc": [],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://kathmandupost.com/world/2026/12/29/deaths-from-bangladesh-unrest-over-hasina-rise-to-17-ex-cricketer-held",
+      "https://www.thedailystar.net/news/news/awami-league-shutdown-keeps-gopalganj-highways-deserted-first-day-4372651",
+      "https://www.aol.co.uk/articles/ousted-prime-minister-sheikh-hasina-082407000.html"
+     ],
+     "loc": {
+      "isos": [
+       "BGD",
+       "IND"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "국제유가 이틀째 하락…브렌트유 3월물 87.18달러",
+     "fact": "29일 브렌트유 3월물은 배럴당 87.18달러, 만기를 앞둔 2월물은 0.9% 내린 89.37달러에 거래를 마쳤습니다. 블룸버그는 호르무즈 해협 부근의 선박 공격에도 중동산 원유의 흐름이 유지된 것을 하락 요인으로 들었습니다.",
+     "fc": [
+      {
+       "id": "f13",
+       "e": "up"
+      }
+     ],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://rigzone.com/news/wire/oil_falls_as_middle_east_crude_flows_hold-29-dec-2026-185427-article",
+      "https://edgeconsultancykw.com/oil-update-29-december-2026/"
+     ],
+     "loc": {
+      "isos": [
+       "GBR",
+       "USA"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "푸틴 러시아 대통령은 29일 디아스카넬 쿠바 대통령과 통화하며 미국의 쿠바 공격이 국제법 위반이라는 러시아의 입장을 밝히고 쿠바 정부와 국민에 대한 확고한 연대를 표명했다고 크렘린이 밝혔습니다.",
+     "src": [
+      "https://www.themoscowtimes.com/2026/12/29/putin-voices-solidarity-with-cuba-in-call-with-president-diaz-canel-a812637",
+      "https://www.euronews.com/2026/12/29/putin-expresses-firm-solidarity-with-cuba-after-us-strikes-on-havana"
+     ],
+     "case": null,
+     "fp": [
+      "us-cuba-blockade"
+     ],
+     "pull": []
+    },
+    {
+     "t": "트럼프 대통령은 29일 쿠바에서 파괴한 무기 일부가 새 기술이라며 그 출처가 이란일 수도 있다고 말했으며, 로이터는 트럼프 대통령이 2025년 이란이 쿠바에 드론을 공급했다는 이스라엘 정보를 보고받았으나 미국 정보기관은 이를 확인하지 못했다고 보도했습니다.",
+     "src": [
+      "https://www.koreatimes.co.kr/world/20261230/trump-hails-extremely-good-cuba-talks-as-world-warns-against-more-strikes",
+      "https://gulfnews.com/world/mena/middle-east-war-iran-urges-cuba-to-resist-us-as-another-tanker-is-struck-in-strait-of-hormuz-1.500800076"
+     ],
+     "case": null,
+     "fp": [
+      "us-cuba-blockade"
+     ],
+     "pull": []
+    },
+    {
+     "t": "조선중앙통신에 따르면 김정은 위원장은 같은 연설에서 러시아와의 \"정치 군사동맹 관계를 계속 중시하고 변함없이 추동해나갈 것\"이라고 밝혔습니다.",
+     "src": [
+      "https://view.asiae.co.kr/article/2026123010413079599"
+     ],
+     "case": "ukraine",
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": []
+    }
+   ]
+  },
+  {
    "date": "2026-12-29",
    "items": [
     {
@@ -6090,223 +6345,6 @@
       "https://www.timesofisrael.com/liveblog-november-24-2026/"
      ],
      "case": null,
-     "fp": [],
-     "pull": []
-    }
-   ]
-  },
-  {
-   "date": "2026-11-24",
-   "items": [
-    {
-     "case": "ukraine",
-     "h": "젤렌스키 \"리비아 벵가지서 러시아 초계함 메르쿠리 격침\"",
-     "fact": "볼로디미르 젤렌스키 대통령은 23일 엑스(X)에 우크라이나 해상 드론이 22일 리비아 동부 벵가지 해군기지에서 러시아 초계함 메르쿠리를 격침하고 화물선 앙가라도 공격했다고 밝혔습니다(CBS·AP). 러시아는 초계함 손실에 공식 논평을 내지 않았고, 리비아 정부는 리비아를 국제 분쟁의 무대로 만들려는 시도를 거부한다고 밝혔습니다(모스크바타임스).",
-     "fc": [],
-     "fp": [
-      "rus-ukr",
-      "libya-division"
-     ],
-     "pull": [
-      [
-       "ukraine",
-       "L",
-       "우크라이나의 후방 타격"
-      ]
-     ],
-     "src": [
-      "https://www.cbsnews.com/news/ukraine-zelenskyy-2-russian-ships-libya/",
-      "https://www.themoscowtimes.com/2026/11/23/zelensky-confirms-attack-against-russian-warship-in-libya-a94346"
-     ],
-     "loc": {
-      "lat": 32.12,
-      "lon": 20.07,
-      "place": "벵가지(리비아)",
-      "isos": [
-       "UKR",
-       "RUS",
-       "LBY"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "h": "혁명수비대 \"유조선 3척, 호르무즈서 기뢰에 폭발·화재\" 주장",
-     "fact": "이란 혁명수비대는 유조선 3척이 호르무즈 해협에서 기뢰에 부딪혀 심한 폭발과 화재를 겪었다고 주장했습니다(알자지라 24일 보도). 선박 이름과 피해 규모는 밝혀지지 않았습니다.",
-     "fc": [
-      {
-       "id": "f03",
-       "e": "down"
-      }
-     ],
-     "fp": [
-      "iran-war"
-     ],
-     "pull": [
-      [
-       "iran",
-       "R",
-       "이란의 호르무즈 카드"
-      ]
-     ],
-     "src": [
-      "https://www.aljazeera.com/news/liveblog/2026/11/24/iran-war-live-iran-says-three-ships-catch-fire-after-hitting-hormuz-mines"
-     ],
-     "loc": {
-      "lat": 26.57,
-      "lon": 56.25,
-      "place": "호르무즈 해협",
-      "isos": [
-       "IRN"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "h": "이란 \"모든 수단으로 미국의 침략에 대응\"…카타르 총리, 워싱턴서 밴스·루비오와 회담",
-     "fact": "이스마일 바가이 이란 외무부 대변인은 23일 정례 브리핑에서 미국의 해상봉쇄를 '범죄 행위'라고 부르며 미국의 침략에 모든 수단을 써서 대응하겠다고 밝혔고(유로뉴스), 제재 해제와 봉쇄 종료, 양해각서의 이행을 해협 안정의 조건으로 들었습니다(ABC). 셰이크 무함마드 빈 압둘라흐만 알사니 카타르 총리 겸 외무장관은 같은 날 워싱턴에서 JD 밴스 부통령과 마코 루비오 국무장관을 따로 만났고(AP), 알자지라와의 인터뷰에서 중동은 미국과 이란 사이의 또 다른 확전을 견딜 수 없다고 말했습니다.",
-     "fc": [
-      {
-       "id": "f03",
-       "e": "none"
-      }
-     ],
-     "fp": [
-      "iran-war"
-     ],
-     "pull": [
-      [
-       "iran",
-       "L",
-       "카타르의 가교안"
-      ]
-     ],
-     "src": [
-      "https://www.euronews.com/2026/11/23/iran-vows-every-means-to-counter-us-blockade-of-hormuz-after-trump-threat",
-      "https://www.wsls.com/news/politics/2026/11/24/vance-and-rubio-meet-with-qatari-pm-as-uncertainty-mounts-over-trumps-intentions-with-iran/",
-      "https://www.aljazeera.com/news/liveblog/2026/11/24/iran-war-live-iran-says-three-ships-catch-fire-after-hitting-hormuz-mines",
-      "https://abcnews.com/International/live-updates/iran-live-updates-tehran-strait-hormuz-safe-demands/?id=138369648"
-     ],
-     "loc": {
-      "isos": [
-       "IRN",
-       "QAT",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "h": "러시아, 자포리자 아파트 공격…최소 2명 사망·22명 부상",
-     "fact": "미하일로 세미킨 자포리자주 군정청장은 23일 밤 러시아군의 공격으로 자포리자시 코스미치니 지구의 아파트 건물이 일부 파괴되어 최소 2명이 숨지고 6세·16세 아이를 포함해 22명이 다쳤다고 밝혔습니다(키이우인디펜던트).",
-     "fc": [],
-     "fp": [
-      "rus-ukr"
-     ],
-     "pull": [
-      [
-       "ukraine",
-       "R",
-       "러시아의 공습 지속"
-      ]
-     ],
-     "src": [
-      "https://kyivindependent.com/2-killed-22-injured-in-russian-attack-on-residential-building-in-zaporizhzhia/"
-     ],
-     "loc": {
-      "lat": 47.84,
-      "lon": 35.14,
-      "place": "자포리자(우크라이나)",
-      "isos": [
-       "RUS",
-       "UKR"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "h": "젤렌스키 \"우크라이나를 NATO에 받아들이는 게 더 효과적이지 않나\"…뤼터 \"모든 동맹국이 동의하진 않아\"",
-     "fact": "젤렌스키 대통령은 23일 베를린에서 열린 NATO 의회총회 제72차 연차총회에 영상으로 연설하며 우크라이나의 NATO 가입을 요구했고, 마르크 뤼터 NATO 사무총장은 현재로서는 모든 동맹국이 동의하지는 않는다고 말했습니다(키이우인디펜던트). 프리드리히 메르츠 독일 총리는 뤼터 사무총장과의 공동 기자회견에서 2008년 부쿠레슈티 정상회의에서 우크라이나 가입을 위한 미국의 제안을 지지하지 않은 것이 잘못이었다고 말했습니다.",
-     "fc": [],
-     "fp": [
-      "rus-ukr"
-     ],
-     "pull": [],
-     "src": [
-      "https://kyivindependent.com/zelensky-calls-for-nato-to-admit-ukraine-at-alliance-assembly/"
-     ],
-     "loc": {
-      "lat": 52.52,
-      "lon": 13.4,
-      "place": "베를린(독일)",
-      "isos": [
-       "UKR",
-       "DEU"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "h": "멕시코 \"엘 차포 이시드로, 국내서 재판\"…미국 송환 요청에도",
-     "fact": "에르네스티나 고도이 멕시코 검찰총장은 23일 미국이 송환을 요청한 파우스토 이시드로 메사 플로레스(미 법무부가 시날로아 카르텔 고위 지도자로 지목)를 멕시코에서 재판하겠다고 밝혔습니다(로이터·알자지라). 멕시코 국방부는 20일 밤사이 체포 작전에서 군인 4명과 카르텔 무장원 16명이 숨졌다고 밝혔습니다(알자지라).",
-     "fc": [],
-     "fp": [
-      "us-mexico-cartels"
-     ],
-     "pull": [],
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/24/mexico-to-try-el-chapo-isidro-despite-us-extradition-request"
-     ],
-     "loc": {
-      "lat": 19.43,
-      "lon": -99.13,
-      "place": "멕시코시티(멕시코)",
-      "isos": [
-       "MEX",
-       "USA"
-      ]
-     }
-    }
-   ],
-   "more": [
-    {
-     "t": "안토니우 구테흐스 유엔 사무총장은 23일 바베이도스에서 열린 브리지타운 AI 안전 특별 정상회의에서 앞으로 1년 안에 AI 위험 관리를 위한 전 지구적으로 포용적이고 원칙에 기반한 다자 틀을 만들자고 촉구했습니다(AFP·알자지라).",
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/24/un-chief-calls-for-world-to-agree-on-ai-oversight-within-a-year"
-     ],
-     "case": null,
-     "fp": [],
-     "pull": []
-    },
-    {
-     "t": "김여정 노동당 총무부장은 24일 담화에서 스위스가 러시아 제재 명단에 송도원국제소년단야영소를 올린 것을 비난하며, 평양 주재 스위스 외교 사무소의 철수 문제를 며칠 안에 엄격히 검토하도록 외무성에 건의하겠다고 밝혔습니다(조선중앙통신, SBS 보도).",
-     "src": [
-      "https://news.sbs.co.kr/english/article.do?news_id=N1008860068"
-     ],
-     "case": "korea",
-     "fp": [
-      "rus-ukr"
-     ],
-     "pull": []
-    },
-    {
-     "t": "몰도바 IPN 통신은 23일 오후 6시 45분께(현지 시각) 트란스니스트리아 드녜스트로브스크 부근에 드론이 떨어져 폭발하고 주유소 근처에서 화재가 발생했다고 목격자를 인용해 보도했으며, 드론의 기종과 출처는 알려지지 않았습니다(키이우인디펜던트).",
-     "src": [
-      "https://kyivindependent.com/explosion-fire-reported-after-drone-crashes-in-transnistria/"
-     ],
-     "case": null,
-     "fp": [
-      "transnistria"
-     ],
-     "pull": []
-    },
-    {
-     "t": "합동참모본부는 24일 오전 러시아 군용기 여러 대가 동해 한국방공식별구역(KADIZ)에 들어와 울릉도 인근까지 접근해 공군 전투기가 대응했으나 영공 침범은 없었다고 밝혔습니다. 이 과정에서 행정안전부가 7시 53분께 울릉군에 '러시아 항공기 영공침범' 경계경보 문자를 보냈고, 경상북도는 해제 문자에 북한 항공기라고 잘못 썼다가 정정했습니다(서울신문·머니투데이).",
-     "src": [
-      "https://seoul.co.kr/news/society/2026/11/24/20261124500033",
-      "https://www.mt.co.kr/society/2026/11/24/2026112408132797694"
-     ],
-     "case": "korea",
      "fp": [],
      "pull": []
     }

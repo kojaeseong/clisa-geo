@@ -1,6 +1,261 @@
 {
  "issues": [
   {
+   "date": "2026-12-30",
+   "items": [
+    {
+     "case": null,
+     "h": "UN Security Council ends emergency meeting on Cuba strikes without action; Guterres calls them a “violation of international law”",
+     "fact": "The UN Security Council ended an emergency meeting on the U.S. strikes on Cuba without taking action on December 29 in New York. Secretary-General António Guterres condemned the strikes as a violation of international law, U.S. Ambassador Mike Waltz defended President Trump, saying he “did his duty,” and Britain said it could not support the strikes because it had not seen the evidence.",
+     "fc": [
+      {
+       "id": "f88",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "us-cuba-blockade"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.aljazeera.com/news/2026/12/29/un-security-council-members-spar-over-us-strike-on-cuba-international-law",
+      "https://www.pbs.org/newshour/world/the-latest-on-u-s-strikes-on-cuba",
+      "https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/"
+     ],
+     "loc": {
+      "lat": 40.75,
+      "lon": -73.97,
+      "place": "UN headquarters, New York (U.S.)",
+      "isos": [
+       "USA",
+       "CUB"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "Trump says Rubio is having “extremely good talks” with Cuba but won’t say with whom or on what terms",
+     "fact": "Speaking at a Shield of the Americas meeting at Mar-a-Lago on December 29, President Trump said Secretary of State Marco Rubio had been dispatched to deliver U.S. terms and was talking with the Cuban side “on a daily basis, an hourly basis,” calling them “extremely good talks.” He did not say whom Rubio was speaking with or what the terms were. Cuba’s UN ambassador, Ernesto Soberón Guzmán, told AP the same day that there had been no talks with the United States just before or after the attack.",
+     "fc": [
+      {
+       "id": "f88",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "us-cuba-blockade"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.koreatimes.co.kr/world/20261230/trump-hails-extremely-good-cuba-talks-as-world-warns-against-more-strikes",
+      "https://www.newsnationnow.com/politics/rubio-and-cuban-government-talking-trump/",
+      "https://www.hurriyetdailynews.com/trump-says-us-in-talks-with-cuba-as-allies-criticize-strikes-231171"
+     ],
+     "loc": {
+      "lat": 26.68,
+      "lon": -80.04,
+      "place": "Palm Beach (U.S.)",
+      "isos": [
+       "USA",
+       "CUB"
+      ]
+     }
+    },
+    {
+     "case": "korea",
+     "h": "Kim Jong Un says he still has “good feelings” toward Trump, vows to reject South Korea “unconditionally”",
+     "fact": "North Korea’s state news agency KCNA reported on December 30 that leader Kim Jong Un, in a policy speech to the Supreme People’s Assembly on December 29, said there was no reason not to get along with the United States if it respected the North’s current status and dropped its hostile policy, and that South Korea would be met with thorough disregard and an overwhelming response. Kim claimed the North had deployed mobile and underground-based ICBMs on three fronts this year.",
+     "fc": [
+      {
+       "id": "f05",
+       "e": "none"
+      },
+      {
+       "id": "f22",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "korea"
+     ],
+     "pull": [
+      [
+       "korea",
+       "R",
+       "북한의 핵 기정사실화"
+      ],
+      [
+       "korea",
+       "L",
+       "북한의 조건부 대화 문"
+      ]
+     ],
+     "src": [
+      "https://view.asiae.co.kr/article/2026123010413079599",
+      "https://www.dailynk.com/20261230-5/",
+      "https://www.euronews.com/2026/12/30/north-korean-leader-condemns-us-attack-on-cuba-pledging-bigger-nuclear-arsenal-to-protect-"
+     ],
+     "loc": {
+      "lat": 39.02,
+      "lon": 125.75,
+      "place": "Pyongyang (North Korea)",
+      "isos": [
+       "PRK",
+       "USA",
+       "KOR"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "Russia strikes Kyiv and other cities before New Year truce; 223 miners trapped underground in Kryvyi Rih",
+     "fact": "Russian ballistic missiles exploded over Kyiv from about 12:15 a.m. Kyiv time on December 30, and Kyiv regional Governor Tymur Tkachenko said one person was killed in Boryspil. Oleksandr Vilkul, head of Kryvyi Rih’s defense council, said a blackout left 223 miners underground and that 77 had been rescued by 8:19 a.m. A U.S.-brokered 48-hour New Year truce begins at 11:01 p.m. Kyiv time on December 30.",
+     "fc": [
+      {
+       "id": "f01",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "ukraine",
+       "R",
+       "러시아의 공습 지속"
+      ]
+     ],
+     "src": [
+      "https://thedefensepost.com/2026/12/30/russian-strikes-before-new-year-truce-leave-223-miners-underground-ukraine-says/",
+      "https://english.nv.ua/nation/kryvyi-rih-loses-power-after-strike-on-energy-grid-50671910.html",
+      "https://www.pravda.com.ua/eng/news/2026/12/30/8070006/",
+      "https://kyivindependent.com/russia-attacks-kyiv-with-ballistic-missiles-strikes-building/"
+     ],
+     "loc": {
+      "isos": [
+       "RUS",
+       "UKR"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "Another tanker hit in Strait of Hormuz; IRGC claims two tankers exploded",
+     "fact": "The U.K. Maritime Trade Operations center (UKMTO) said a tanker entering the Strait of Hormuz was hit by an unknown projectile at about 12:30 a.m. Gulf time on December 30, and that all crew were safe. The navy of Iran’s Islamic Revolutionary Guard Corps claimed the same day that two tankers that had violated regulations exploded, one near the Musandam Peninsula and one in the western part of the strait; the claim has not been independently verified.",
+     "fc": [
+      {
+       "id": "f03",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [
+      [
+       "iran",
+       "R",
+       "이란의 호르무즈 카드"
+      ]
+     ],
+     "src": [
+      "https://gulfnews.com/world/mena/middle-east-war-iran-urges-cuba-to-resist-us-as-another-tanker-is-struck-in-strait-of-hormuz-1.500800076",
+      "https://en.mehrnews.com/news/250469/2-violating-oil-tankers-catch-fire-near-Hormuz-IRGC-Navy",
+      "https://report.az/en/region/explosions-occur-aboard-two-oil-tankers-in-strait-of-hormuz-irgc-navy-says"
+     ],
+     "loc": {
+      "lat": 26.57,
+      "lon": 56.25,
+      "place": "Strait of Hormuz",
+      "isos": [
+       "IRN",
+       "OMN"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "At least 17 killed in Bangladesh unrest after Hasina’s failed return",
+     "fact": "Clashes spread after former Prime Minister Sheikh Hasina tried to return overland from India on December 28 but failed to cross the border. By December 29, nine people had been killed near Gopalganj, according to hospital authorities, and eight elsewhere, according to police, Reuters reported. Hasina’s Awami League, which is barred from political activity, began a 48-hour nationwide shutdown covering December 29 and 30.",
+     "fc": [],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://kathmandupost.com/world/2026/12/29/deaths-from-bangladesh-unrest-over-hasina-rise-to-17-ex-cricketer-held",
+      "https://www.thedailystar.net/news/news/awami-league-shutdown-keeps-gopalganj-highways-deserted-first-day-4372651",
+      "https://www.aol.co.uk/articles/ousted-prime-minister-sheikh-hasina-082407000.html"
+     ],
+     "loc": {
+      "isos": [
+       "BGD",
+       "IND"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "Oil prices fall for second day; Brent March contract settles at $87.18",
+     "fact": "Brent for March delivery settled at $87.18 a barrel on December 29, while the expiring February contract fell 0.9 percent to $89.37. Bloomberg cited steady Middle Eastern crude flows, despite attacks on ships near the Strait of Hormuz, as a factor in the decline.",
+     "fc": [
+      {
+       "id": "f13",
+       "e": "up"
+      }
+     ],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://rigzone.com/news/wire/oil_falls_as_middle_east_crude_flows_hold-29-dec-2026-185427-article",
+      "https://edgeconsultancykw.com/oil-update-29-december-2026/"
+     ],
+     "loc": {
+      "isos": [
+       "GBR",
+       "USA"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "Russian President Vladimir Putin, in a December 29 phone call with Cuban President Miguel Díaz-Canel, conveyed Russia’s position that the U.S. attack on Cuba violated international law and expressed firm solidarity with Cuba’s government and people, the Kremlin said.",
+     "src": [
+      "https://www.themoscowtimes.com/2026/12/29/putin-voices-solidarity-with-cuba-in-call-with-president-diaz-canel-a812637",
+      "https://www.euronews.com/2026/12/29/putin-expresses-firm-solidarity-with-cuba-after-us-strikes-on-havana"
+     ],
+     "case": null,
+     "fp": [
+      "us-cuba-blockade"
+     ],
+     "pull": []
+    },
+    {
+     "t": "Trump said on December 29 that some of the weapons destroyed in Cuba were new technology and that their source “could have been Iran”; Reuters reported that Trump was briefed in 2025 on Israeli intelligence alleging Iran had supplied drones to Cuba, but that U.S. intelligence had not corroborated it.",
+     "src": [
+      "https://www.koreatimes.co.kr/world/20261230/trump-hails-extremely-good-cuba-talks-as-world-warns-against-more-strikes",
+      "https://gulfnews.com/world/mena/middle-east-war-iran-urges-cuba-to-resist-us-as-another-tanker-is-struck-in-strait-of-hormuz-1.500800076"
+     ],
+     "case": null,
+     "fp": [
+      "us-cuba-blockade"
+     ],
+     "pull": []
+    },
+    {
+     "t": "In the same speech, Kim said North Korea would “continue to value and unwaveringly advance” its political and military alliance with Russia, according to KCNA.",
+     "src": [
+      "https://view.asiae.co.kr/article/2026123010413079599"
+     ],
+     "case": "ukraine",
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": []
+    }
+   ]
+  },
+  {
    "date": "2026-12-29",
    "items": [
     {
@@ -6090,223 +6345,6 @@
       "https://www.timesofisrael.com/liveblog-november-24-2026/"
      ],
      "case": null,
-     "fp": [],
-     "pull": []
-    }
-   ]
-  },
-  {
-   "date": "2026-11-24",
-   "items": [
-    {
-     "case": "ukraine",
-     "h": "Zelensky says Ukraine sank Russian corvette Merkury in Benghazi, Libya",
-     "fact": "President Volodymyr Zelensky said on X on November 23 that Ukrainian naval drones had sunk the Russian corvette Merkury at the naval base in Benghazi, in eastern Libya, on November 22 and had also struck the cargo ship Angara (CBS, AP). Russia has not officially commented on the loss of the corvette, and Libya's government said it rejected attempts to turn the country into an arena for international conflicts (The Moscow Times).",
-     "fc": [],
-     "fp": [
-      "rus-ukr",
-      "libya-division"
-     ],
-     "pull": [
-      [
-       "ukraine",
-       "L",
-       "우크라이나의 후방 타격"
-      ]
-     ],
-     "src": [
-      "https://www.cbsnews.com/news/ukraine-zelenskyy-2-russian-ships-libya/",
-      "https://www.themoscowtimes.com/2026/11/23/zelensky-confirms-attack-against-russian-warship-in-libya-a94346"
-     ],
-     "loc": {
-      "lat": 32.12,
-      "lon": 20.07,
-      "place": "Benghazi (Libya)",
-      "isos": [
-       "UKR",
-       "RUS",
-       "LBY"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "h": "IRGC claims three tankers exploded and caught fire after hitting mines in Hormuz",
-     "fact": "Iran's Islamic Revolutionary Guard Corps claimed that three oil tankers were rocked by heavy explosions and fires after hitting naval mines in the Strait of Hormuz (Al Jazeera, November 24). The ships' names and the extent of the damage have not been disclosed.",
-     "fc": [
-      {
-       "id": "f03",
-       "e": "down"
-      }
-     ],
-     "fp": [
-      "iran-war"
-     ],
-     "pull": [
-      [
-       "iran",
-       "R",
-       "이란의 호르무즈 카드"
-      ]
-     ],
-     "src": [
-      "https://www.aljazeera.com/news/liveblog/2026/11/24/iran-war-live-iran-says-three-ships-catch-fire-after-hitting-hormuz-mines"
-     ],
-     "loc": {
-      "lat": 26.57,
-      "lon": 56.25,
-      "place": "Strait of Hormuz",
-      "isos": [
-       "IRN"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "h": "Iran vows to use “every means” against U.S. aggression; Qatar's prime minister meets Vance and Rubio",
-     "fact": "Iranian Foreign Ministry spokesman Esmaeil Baghaei called the U.S. naval blockade an “act of crime” at his weekly briefing on November 23 and said Iran would use every means to counter U.S. aggression (Euronews); he named the lifting of sanctions, an end to the blockade, and implementation of the memorandum of understanding as conditions for stability in the strait (ABC). The same day, Qatari Prime Minister and Foreign Minister Sheikh Mohammed bin Abdulrahman bin Jassim Al Thani met separately in Washington with Vice President JD Vance and Secretary of State Marco Rubio (AP), and told Al Jazeera the Middle East cannot withstand another escalation between the U.S. and Iran.",
-     "fc": [
-      {
-       "id": "f03",
-       "e": "none"
-      }
-     ],
-     "fp": [
-      "iran-war"
-     ],
-     "pull": [
-      [
-       "iran",
-       "L",
-       "카타르의 가교안"
-      ]
-     ],
-     "src": [
-      "https://www.euronews.com/2026/11/23/iran-vows-every-means-to-counter-us-blockade-of-hormuz-after-trump-threat",
-      "https://www.wsls.com/news/politics/2026/11/24/vance-and-rubio-meet-with-qatari-pm-as-uncertainty-mounts-over-trumps-intentions-with-iran/",
-      "https://www.aljazeera.com/news/liveblog/2026/11/24/iran-war-live-iran-says-three-ships-catch-fire-after-hitting-hormuz-mines",
-      "https://abcnews.com/International/live-updates/iran-live-updates-tehran-strait-hormuz-safe-demands/?id=138369648"
-     ],
-     "loc": {
-      "isos": [
-       "IRN",
-       "QAT",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "h": "Russian strike on Zaporizhzhia apartment building kills at least two, injures 22",
-     "fact": "Mykhailo Semikin, head of the Zaporizhzhia regional military administration, said a Russian attack late on November 23 partially destroyed an apartment building in the city's Kosmichnyi district, killing at least two people and injuring 22, including children ages 6 and 16 (Kyiv Independent).",
-     "fc": [],
-     "fp": [
-      "rus-ukr"
-     ],
-     "pull": [
-      [
-       "ukraine",
-       "R",
-       "러시아의 공습 지속"
-      ]
-     ],
-     "src": [
-      "https://kyivindependent.com/2-killed-22-injured-in-russian-attack-on-residential-building-in-zaporizhzhia/"
-     ],
-     "loc": {
-      "lat": 47.84,
-      "lon": 35.14,
-      "place": "Zaporizhzhia (Ukraine)",
-      "isos": [
-       "RUS",
-       "UKR"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "h": "Zelensky asks if it's “more effective to simply admit Ukraine into NATO”; Rutte says not all allies agree",
-     "fact": "Zelensky called for Ukraine's admission to NATO in a video address to the 72nd Annual Session of the NATO Parliamentary Assembly in Berlin on November 23, and NATO Secretary General Mark Rutte said not all allies agree for now (Kyiv Independent). At a joint press conference with Rutte, German Chancellor Friedrich Merz said it had been a mistake not to back the U.S. proposal at NATO's 2008 Bucharest summit to admit Ukraine.",
-     "fc": [],
-     "fp": [
-      "rus-ukr"
-     ],
-     "pull": [],
-     "src": [
-      "https://kyivindependent.com/zelensky-calls-for-nato-to-admit-ukraine-at-alliance-assembly/"
-     ],
-     "loc": {
-      "lat": 52.52,
-      "lon": 13.4,
-      "place": "Berlin (Germany)",
-      "isos": [
-       "UKR",
-       "DEU"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "h": "Mexico says it will try “El Chapo Isidro” at home despite U.S. extradition request",
-     "fact": "Mexican Attorney General Ernestina Godoy said on November 23 that Mexico will put Fausto Isidro Meza Flores, whom the U.S. Justice Department names as a senior Sinaloa Cartel leader, on trial in Mexico even though Washington has requested his extradition (Reuters, Al Jazeera). Mexico's Defense Ministry said four soldiers and 16 cartel gunmen were killed in the overnight operation on November 20 that led to his capture (Al Jazeera).",
-     "fc": [],
-     "fp": [
-      "us-mexico-cartels"
-     ],
-     "pull": [],
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/24/mexico-to-try-el-chapo-isidro-despite-us-extradition-request"
-     ],
-     "loc": {
-      "lat": 19.43,
-      "lon": -99.13,
-      "place": "Mexico City (Mexico)",
-      "isos": [
-       "MEX",
-       "USA"
-      ]
-     }
-    }
-   ],
-   "more": [
-    {
-     "t": "UN Secretary-General António Guterres, speaking on November 23 at the Bridgetown Special Summit on AI Safety in Barbados, called for a globally inclusive, principles-based multilateral framework for managing AI risks within the next year (AFP, Al Jazeera).",
-     "src": [
-      "https://www.aljazeera.com/news/2026/11/24/un-chief-calls-for-world-to-agree-on-ai-oversight-within-a-year"
-     ],
-     "case": null,
-     "fp": [],
-     "pull": []
-    },
-    {
-     "t": "Kim Yo Jong, director of the General Affairs Department of the Workers' Party of Korea, denounced Switzerland in a November 24 statement for adding the Songdowon International Children's Camp to its Russia sanctions list and said she would advise the Foreign Ministry to rigorously review, within days, the withdrawal of the Swiss diplomatic office in Pyongyang (KCNA, as reported by SBS).",
-     "src": [
-      "https://news.sbs.co.kr/english/article.do?news_id=N1008860068"
-     ],
-     "case": "korea",
-     "fp": [
-      "rus-ukr"
-     ],
-     "pull": []
-    },
-    {
-     "t": "Moldova's IPN news agency, citing eyewitnesses, reported that a drone crashed and exploded near Dnestrovsc in Transnistria at about 6:45 p.m. local time on November 23, starting a fire near a gas station; the type and origin of the drone were not known (Kyiv Independent).",
-     "src": [
-      "https://kyivindependent.com/explosion-fire-reported-after-drone-crashes-in-transnistria/"
-     ],
-     "case": null,
-     "fp": [
-      "transnistria"
-     ],
-     "pull": []
-    },
-    {
-     "t": "South Korea's Joint Chiefs of Staff said several Russian military aircraft entered the Korea Air Defense Identification Zone over the East Sea on the morning of November 24 and came close to Ulleung Island, prompting Air Force fighter jets to respond, but did not violate South Korean airspace. During the incident, the Ministry of the Interior and Safety sent Ulleung County a civil defense alert reading “Russian aircraft airspace violation” at about 7:53 a.m., and North Gyeongsang Province's all-clear message wrongly called it a North Korean aircraft before the province corrected it (Seoul Shinmun, Money Today).",
-     "src": [
-      "https://seoul.co.kr/news/society/2026/11/24/20261124500033",
-      "https://www.mt.co.kr/society/2026/11/24/2026112408132797694"
-     ],
-     "case": "korea",
      "fp": [],
      "pull": []
     }
