@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head><script>try{var t=localStorage.getItem("ep.theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measurement: can democracy be turned into a number? | Clisa Academy</title>
+<meta name="description" content="Why do rival indexes give the same country different democracy scores? How a concept becomes a number, and what validity, reliability, and uncertainty intervals tell you.">
+<link rel="canonical" href="https://clisa.ai/en/academy/pd101/02/">
+<link rel="alternate" hreflang="ko" href="https://clisa.ai/academy/pd101/02/">
+<link rel="alternate" hreflang="en" href="https://clisa.ai/en/academy/pd101/02/">
+<link rel="alternate" hreflang="x-default" href="https://clisa.ai/academy/pd101/02/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3CradialGradient id='f_s' cx='34%25' cy='30%25' r='78%25'%3E%3Cstop offset='0' stop-color='%235B8BFF'/%3E%3Cstop offset='.55' stop-color='%231F4FD8'/%3E%3Cstop offset='1' stop-color='%230B2A86'/%3E%3C/radialGradient%3E%3CradialGradient id='f_h' cx='32%25' cy='26%25' r='38%25'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='f_d' cx='38%25' cy='34%25' r='72%25'%3E%3Cstop offset='.45' stop-color='%23061a5c' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23061a5c' stop-opacity='.38'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='f_c'%3E%3Ccircle cx='16' cy='16' r='13.24'/%3E%3C/clipPath%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_s)'/%3E%3Cg clip-path='url(%23f_c)'%3E%3Cpath d='M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z' fill='%23C8102E'/%3E%3Cpath d='M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z' fill='%23F59E0B'/%3E%3Cpath d='M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z' fill='%230EA5A4'/%3E%3Cpath d='M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z' fill='%23D3D8DE'/%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_d)'/%3E%3Cpath d='M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29' fill='none' stroke='%23fff' stroke-width='1.00' opacity='.9' stroke-linecap='round'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_h)' opacity='.45'/%3E%3Ccircle cx='16' cy='16' r='13.44' fill='none' stroke='%230B2A86' stroke-opacity='.35' stroke-width='0.25'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Clisa Geopolitics">
+<meta property="og:title" content="Measurement: can democracy be turned into a number?">
+<meta property="og:description" content="Why do rival indexes give the same country different democracy scores? How a concept becomes a number, and what validity, reliability, and uncertainty intervals tell you.">
+<meta property="og:url" content="https://clisa.ai/en/academy/pd101/02/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://clisa.ai/en/academy/card.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://clisa.ai/en/academy/card.png?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>:root{--bg:#E9ECEF;--panel:#fff;--panel-2:#F2F4F6;--ink:#101418;--ink-2:#2F3842;--muted:#6B7580;--line:#D2D8DE;--accent:#1F4FD8;--accent-soft:rgba(31,79,216,.09);--coop:#0E8A6C;--conflict:#D63A1F;
+--sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent)}.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px 16px 0}.brand{display:flex;align-items:center;gap:10px 12px;text-decoration:none;color:var(--ink);margin-right:auto;min-height:36px}
+.brand svg{width:28px;height:28px;flex:none}.brand b{font:800 21px/1 "Archivo",var(--sans);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}.brand span{font:800 12.5px var(--sans);color:var(--ink);letter-spacing:.18em;margin-left:2px}
+@media(max-width:600px){.brand b{font-size:18px}.brand svg{width:24px;height:24px}.brand span{display:none}}
+@media(max-width:560px){.brand svg{order:1}.brand b{order:2;flex:1 1 calc(100% - 44px);min-width:0;font-size:min(18px,4.6vw)}}
+.top>nav:not(.gnav){display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;padding-bottom:10px}.top>nav:not(.gnav) a{text-decoration:none}
+main.wrap{background:var(--panel);margin:16px auto;border:1px solid var(--line);border-radius:6px;padding:20px 16px 8px}
+@media(min-width:600px){main.wrap{padding:28px 32px 12px}}
+.eyebrow{margin:0;font:500 13px var(--sans);color:var(--accent)}h1{font-size:25px;line-height:1.4;margin:4px 0 8px}h2{font-size:19px;line-height:1.45;margin:28px 0 8px}
+h3{font-size:16px;margin:20px 0 6px;color:var(--ink-2)}.meta,.note{color:var(--muted);font-size:14px}.lead{font-size:17px}
+.go{display:inline-block;margin:6px 0 14px;padding:8px 14px;border:1px solid var(--accent);border-radius:4px;text-decoration:none;font-size:15px;background:var(--accent-soft)}
+article.bi{border-top:1px solid var(--line);padding:6px 0 10px}article.bi:first-of-type{border-top:0}
+.bl{background:var(--panel-2);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 4px 4px 0}.bl b{display:block;font-size:13px;color:var(--accent)}
+dl.tw dt{font-weight:600;color:var(--ink-2);margin-top:14px}dl.tw dd{margin:2px 0 0}
+ul.fcs{list-style:none;padding:0;margin:6px 0}ul.fcs li{border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:8px 0}
+.fq{font-weight:500}.fp{font:500 15px var(--mono);color:var(--accent);white-space:nowrap}.fm{font-size:13px;color:var(--muted)}.fe-up{color:var(--conflict)}.fe-down{color:var(--coop)}
+.fb{font-size:15px;color:var(--ink-2);margin-top:4px}.chips a{display:inline-block;margin:2px 6px 2px 0;padding:2px 10px;border:1px solid var(--line);border-radius:14px;font-size:14px;text-decoration:none}
+details.src{font-size:14px;color:var(--muted);margin:6px 0}details.src ul{margin:4px 0;padding-left:20px}
+.gs3{display:grid;gap:10px}@media(min-width:600px){.gs3{grid-template-columns:1fr 1fr}.gs3 .wide{grid-column:1/-1}}.gs3 div{background:var(--panel-2);border-radius:4px;padding:8px 12px}.gs3 h4{margin:0;font-size:14px}.gs3 ul{margin:4px 0;padding-left:18px}
+ul.tl{list-style:none;padding:0}ul.tl li{display:grid;grid-template-columns:92px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--line)}ul.tl .d{font:13px var(--mono);color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:12px;font-size:15px}
+ul.idx{padding-left:0;list-style:none}ul.idx li{padding:8px 0;border-top:1px solid var(--line)}ul.idx .d{font:13px var(--mono);color:var(--muted);display:block}
+.bw{background:var(--panel-2);border-radius:4px;padding:8px 14px;margin:14px 0}.bw h2{margin-top:6px}.bw1{border-top:1px solid var(--line);padding-top:10px;margin-top:14px}.fch{color:var(--muted)}.fw{border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:8px 0}.fw summary{cursor:pointer}.fw ul{list-style:none;padding:0}.fw li{margin:8px 0}.fw .pp{font:600 13px var(--mono);color:var(--accent)}
+footer{max-width:760px;margin:0 auto 32px;padding:0 16px;font-size:13px;color:var(--muted)}footer p{margin:6px 0}
+.gnav{order:10; flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:flex-end; gap:0 2px; border-bottom:1px solid var(--line); margin-top:-6px}
+.gnav>a,.gmore>summary{display:block; padding:8px 10px 7px; font:500 14px/1.4 var(--sans); color:var(--ink-2); text-decoration:none; border-bottom:2px solid transparent; margin-bottom:-1px; white-space:nowrap; cursor:pointer; list-style:none}
+.gmore>summary::-webkit-details-marker{display:none} .gmore>summary::after{content:"\25BE"; font-size:10px; margin-left:4px; color:var(--muted)}
+.gnav>a:hover,.gmore>summary:hover{color:var(--accent)}
+.gnav>a[],.gmore.cur>summary{color:var(--ink); border-bottom-color:var(--accent); font-weight:600}
+.gmore{position:relative}
+.gmore-m{position:absolute; left:0; top:calc(100% + 2px); z-index:60; background:var(--panel); border:1px solid var(--line); border-radius:8px; box-shadow:0 8px 24px rgba(14,23,38,.12); padding:6px; min-width:168px; display:flex; flex-direction:column}
+.gmore-m a{padding:8px 10px; border-radius:6px; color:var(--ink-2); text-decoration:none; font-size:14px; white-space:nowrap}
+.gmore-m a:hover{background:var(--panel-2)} .gmore-m a[]{color:var(--accent); font-weight:600}
+.gnav .wide-btn{margin-left:auto; border:0; background:none; color:var(--muted); cursor:pointer; padding:8px 6px; font-size:15px; line-height:1}
+.gnav .wide-btn[aria-pressed="true"]{color:var(--accent); font-weight:600}
+@media (max-width:960px){ .gnav .wide-btn{display:none} .gnav>.gx{display:none} }
+@media (min-width:961px){ .gmore{display:none} }
+@media (max-width:600px){ .gnav{margin-top:-4px} .gnav>a,.gmore>summary{padding:8px 6px 7px; font-size:13px} .gmore-m{left:auto; right:0} .gmore{margin-left:auto} }
+/* v3.43e 좁은 화면(폭 375px 이하, 글자 크기를 키운 휴대전화): 메뉴가 한 줄을 넘으면 간격부터, 그다음 글자를 줄인다(gnavFit). 그래도 넘치면 '더 보기'는 오른쪽 끝에 두어 펼친 목록이 화면 안에 들어오게 한다 */
+.gnav.t1>a,.gnav.t1 .gmore>summary{padding-left:4px; padding-right:4px}
+.gnav.t2>a,.gnav.t2 .gmore>summary{padding-left:3px; padding-right:3px; font-size:12px; letter-spacing:-.2px}
+.gnav.t2 .gmore>summary::after{margin-left:2px}
+/* 머리글 윗줄(세계 시각·검색창·띠): 아래는 위쪽 규칙을 그대로 옮겨 둔 사본. 글 쪽도 같은 모양을 쓰도록(고칠 때는 양쪽을 함께) */
+.toggles{display:flex; gap:8px}
+.clocks{display:none; grid-template-columns:repeat(4, auto); grid-template-rows:repeat(2, auto); grid-auto-flow:column; gap:2px 10px; margin:0 6px 0 auto; align-self:center; flex:none}
+@supports (grid-template-columns: subgrid){ .clocks{grid-template-columns:repeat(4, auto auto auto); column-gap:6px} .clocks .clk{display:grid; grid-column:span 3; grid-template-columns:subgrid; align-items:baseline} .clocks .clk .d{min-width:6px} .top.snug .clocks{column-gap:5px} }  /* v3.43h 도시 이름·시각을 열에 맞춘다(한 칸 = 이름|시각|날짜차) */
+.toggles{flex:0 1 auto; min-width:0}
+.clk .t b{font-weight:inherit} .clk .t b.off{opacity:0} @media (prefers-reduced-motion: reduce){ .clk .t b.off{opacity:1} }
+@media (min-width: 1200px){ .clocks:not([hidden]){display:grid} } .clocks.tight{display:none !important}
+.top.snug .brand .ko{letter-spacing:.1em; font-size:12px} .top.snug .srch-open{flex-basis:240px; width:240px} .top.snug .clocks{gap:2px 8px} .top.snug .clk .t{font-size:13px} .top.snug .clk .c{font-size:10.5px}
+.clk{display:flex; align-items:baseline; gap:6px; white-space:nowrap} .clk .c{font:600 11px var(--sans); color:var(--muted)} .clk .t{font:500 14px var(--mono); color:var(--ink); font-variant-numeric:tabular-nums} .clk .d{font:500 10px var(--mono); color:var(--conflict)}
+@media (max-width: 960px){ #astrip{display:none !important} }
+.srch-open{display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--ink-2); font-size:13px; cursor:pointer}
+.srch-open:hover{border-color:var(--ink-2)}
+.srch-open svg{width:14px; height:14px}
+.srch-open kbd{font:11px var(--mono); color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:0 4px}
+@media (max-width: 560px){ .srch-open span, .srch-open kbd{display:none} .srch-open{padding:6px 9px} .srch{padding:calc(12px + env(safe-area-inset-top,0px)) 8px 8px} .srch-box{max-height:calc(100svh - 24px)} .srch-hint{display:none} }
+.srch-open{width:320px; min-width:240px; flex:0 1 320px; height:40px; font-size:14px; padding:0 10px 0 12px; border-radius:8px; justify-content:flex-start; color:var(--muted); box-shadow:inset 0 1px 2px rgba(0,0,0,.04)}
+.srch-open span{flex:1; text-align:left}
+.srch-open svg{width:15px; height:15px; color:var(--ink-2)}
+@media (max-width: 560px){
+  .toggles{width:100%}
+  .srch-open{flex:1; min-width:0; height:40px; padding:0 12px}
+  .srch-open span{display:inline!important}
+  .srch-open kbd{display:none}
+}
+@media (max-width: 560px){
+  .top{gap:8px 10px}
+  .brand{display:contents}
+  .brand .logo{order:1}
+  .brand h1{order:2; flex:1 1 calc(100% - 44px); min-width:0; font-size:min(18px, 4.6vw); white-space:nowrap}
+  .brand .edtag{order:3}
+  .brand .asof{order:4; flex:none; white-space:nowrap; font-size:11px}
+  .toggles{order:5; flex:1; width:auto; min-width:0}
+  .top:not(:has(.asof)) .toggles{flex:1 1 100%} /* v3.20d 공개판은 기준일이 없으므로 검색창이 한 줄을 다 쓴다 */
+}
+.bstrip{order:9; flex:1 1 100%; display:flex; align-items:center; gap:10px; min-width:0; text-align:left; cursor:pointer; background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:6px; padding:7px 12px; color:var(--ink); font:500 13px var(--sans)}
+.bstrip:hover{border-color:var(--accent)}
+.bstrip .bs-k{font-weight:700; color:var(--accent); white-space:nowrap}
+.bstrip .bs-d{font:500 12px var(--mono); color:var(--muted); white-space:nowrap}
+.bstrip .bs-t{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.bstrip .bs-go{color:var(--accent); font-weight:700}
+.bstrip .bs-t{transition:opacity .35s ease} .bstrip .bs-t.fade{opacity:0}
+.bstrip .bs-n{font:500 11.5px var(--mono); color:var(--muted); white-space:nowrap}
+@media (max-width: 560px){ .bstrip{order:9; font-size:12.5px; padding:6px 10px; gap:8px} .bstrip .bs-d{display:none} }
+.strips{order:9; flex:1 1 100%; display:flex; gap:12px; min-width:0} .strips .bstrip{order:0; flex:1 1 0; min-width:0} .astrip{border-left-color:var(--conflict)} .astrip .bs-k{color:var(--conflict)}
+@media (min-width: 961px){ .bstrip{font-size:14.5px} }
+a.bstrip,a.srch-open{text-decoration:none}
+
+.ac-sign{margin-top:28px;font-weight:600;text-align:right}.ac-h1 .ac-brand{margin:0}.ac-h1 .ac-brand b{font-size:26px}.ac-h1 .ac-brand svg{width:40px;height:40px}
+.ac-brand{display:flex;align-items:center;gap:10px;margin:0 0 14px;text-decoration:none;color:var(--ink)}
+.ac-brand svg{width:30px;height:30px}.ac-brand b{font:800 18px var(--sans);letter-spacing:.02em}.ac-brand span{font:600 12px var(--mono);color:var(--muted);letter-spacing:.08em}
+.note-art{font-size:17px;line-height:1.9}
+.note-art p,.note-art li{margin:0 0 1.05em}
+.note-art h1{font-size:26px;line-height:1.45;margin:6px 0 12px}
+.note-art h2{font-size:20.5px;line-height:1.5;margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line)}
+.note-art h2:first-of-type{border-top:0}
+.note-art h3{font-size:18px;line-height:1.5;margin:1.9em 0 .6em;color:#16307F}.note-art h4{font-size:16.5px;line-height:1.5;margin:1.6em 0 .5em;padding-top:.6em;border-top:1px dashed var(--line)}
+.note-art .byline{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 4px}
+.note-art blockquote{margin:1em 0;padding:4px 16px;border-left:3px solid var(--accent);background:var(--panel-2)}
+.note-art table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;margin:1em 0}
+.note-art th,.note-art td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+.note-art th{background:var(--panel-2);font-weight:600}
+.tbl-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ac-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 18px}
+.ac-btn{font:600 14px var(--sans);border:1px solid var(--accent);color:var(--accent);background:var(--accent-soft);border-radius:18px;padding:6px 14px;cursor:pointer}
+.ac-btn[aria-pressed=true]{background:var(--accent);color:#fff}
+details.ac-toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:0 0 18px;font-size:15px;line-height:1.7}
+details.ac-toc summary{cursor:pointer;font-weight:600}details.ac-toc ol{margin:6px 0 4px;padding-left:20px}
+figure.afig{margin:1.6em 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.afig-svg{width:100%;height:auto;display:block;font-family:var(--sans)}
+.afo{font:13.5px/1.5 var(--sans);color:#2F3842}.afo b{color:#101418}
+figure.afig figcaption{font-size:14px;line-height:1.65;color:var(--ink-2);margin-top:10px}figure.afig figcaption b{display:block;color:var(--ink);font-size:15px}figure.afig figcaption span{color:var(--muted)}
+.pays{display:grid;gap:14px}@media(min-width:620px){.pays{grid-template-columns:1fr 1fr}}
+.pay-t{font-weight:700;margin:0 0 6px!important}.pay table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0}
+.pay th,.pay td{border:1px solid var(--line);padding:8px;text-align:center}.pay td.eq{font-weight:800;background:rgba(31,79,216,.10);color:var(--accent)}
+table.jv{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5;margin:0}table.jv th,table.jv td{border:1px solid #fff;padding:12px 10px;vertical-align:middle}
+table.jv th{background:var(--panel-2);font-weight:600;font-size:13.5px}table.jv td{font-weight:600}.jn{display:block;font-size:18px;line-height:1.2}
+.ac-report{margin:28px 0 8px;padding:12px 14px;border-radius:6px;background:var(--panel-2);font-size:14.5px;line-height:1.7}
+details.ac-fold{margin:1.2em 0;border-top:1px solid var(--line);padding-top:8px}details.ac-fold>summary{cursor:pointer;font:700 19px/1.5 var(--sans);margin:.6em 0}
+details.ac-fold ul{font-size:15px;line-height:1.75}details.ac-sol{margin:1.2em 0;border:1px solid var(--line);border-radius:8px;padding:6px 14px;background:#FAFBFC}details.ac-sol>summary{cursor:pointer;font-weight:700;color:#16307F;padding:6px 0}details.ac-sol[open]>summary{margin-bottom:6px;border-bottom:1px dashed var(--line)}.ac-refs ul{font-size:15px;line-height:1.75}.ac-refs{margin-top:2.2em;border-top:1px solid var(--line)}.note-art .ac-refs h2{margin-top:.3em}
+.ac-pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:12px;font-size:15px}
+.ac-list{list-style:none;padding:0;margin:8px 0}.ac-list li{margin:0!important;display:grid;grid-template-columns:70px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:16px}
+.ac-list .n{font:500 13px var(--mono);color:var(--muted);padding-top:3px}.ac-list .soon{color:var(--muted)}.ac-list .soon em{font-style:normal;font-size:13px;margin-left:6px;border:1px solid var(--line);border-radius:10px;padding:0 8px}
+.ac-card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:14px 0}.ac-card h2{margin:0 0 4px;border:0;padding:0}
+.ac-dept{display:grid;gap:12px}@media(min-width:620px){.ac-dept{grid-template-columns:1fr 1fr}}.ac-dept div{background:var(--panel-2);border-radius:6px;padding:10px 14px}.ac-dept h3{margin:0 0 4px}
+.ac-dept ul{margin:4px 0;padding-left:18px;font-size:15px}
+.afl{display:flex;flex-direction:column;gap:6px;align-items:stretch}@media(min-width:720px){.afl{flex-direction:row;align-items:stretch}}.afl-b{flex:1;border:1px solid #9DB4F0;border-radius:8px;padding:10px 12px;background:#F4F7FE}.afl-b b{display:block;font-size:15.5px;color:#16307F}.afl-b p{margin:4px 0 0!important;font-size:13.5px;line-height:1.55;color:#2F3842}.afl-b i{color:#6B7580;font-style:normal}.afl-n{font-size:16px;color:#1F4FD8;margin-right:4px}.afl-a{align-self:center;color:#1F4FD8;font-size:20px;line-height:1}@media(max-width:719px){.afl-a{transform:rotate(90deg)}}.afl-back{margin:10px 0 0!important;font-size:13.5px;color:#2F3842;border-top:1px dashed #9DB4F0;padding-top:8px}.afig-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}table.atb{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;line-height:1.5;margin:0}table.atb th,table.atb td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}table.atb tr:first-child th{background:var(--panel-2);font-size:13px}table.atb tr th:first-child{white-space:nowrap;font-weight:700}table.atb-2x2 td{width:44%;line-height:1.6}table.atb-2x2 td i{color:#6B7580;font-style:normal;font-size:13px}@media(max-width:600px){table.atb{min-width:0}table.atb,table.atb tbody,table.atb tr,table.atb th,table.atb td{display:block}table.atb tr:first-child{display:none}table.atb tr{border-bottom:1px solid var(--line);padding:8px 0}table.atb th,table.atb td{border:0;padding:3px 0}table.atb td::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted)}}.afig-tl{min-width:640px}.afig-hint{display:none;margin:0 0 6px!important;font-size:12.5px;color:var(--muted);text-align:center}@media(max-width:699px){.afig-hint{display:block}}.amap-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#2F3842;margin-top:10px}.amap-leg i{display:inline-block;width:18px;height:11px;border-radius:2px;margin-right:6px;vertical-align:middle}.amap-l{columns:2;font-size:13.5px;margin:10px 0 0!important;padding-left:22px}.amap-l li{margin:0 0 2px!important}@media(min-width:620px){.amap-l{columns:4}}.afig-lvw{display:grid;gap:14px;align-items:center}@media(min-width:620px){.afig-lvw{grid-template-columns:260px 1fr}}.afig-lv{width:100%;max-width:260px;margin:0 auto;display:block;font-family:var(--sans)}
+.afig-lvl{margin:0!important;padding-left:0;list-style:none;font-size:15px;line-height:1.6}.afig-lvl li{margin:0 0 10px!important;padding-left:12px;border-left:3px solid #9DB4F0}.afig-lvl b{display:block}
+.ac-dept li{margin:2px 0!important;line-height:1.6}.ac-dept .core{grid-column:1/-1}
+.lang-sw{display:inline-flex;align-items:center;flex:none;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink-2);font-size:14px;text-decoration:none;white-space:nowrap}
+.toggles{display:flex;gap:8px;align-items:center}
+.ac-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+.ac-tbrand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.ac-tbrand svg{width:32px;height:32px}.ac-tbrand b{font:800 20px var(--sans)}.ac-tbrand span{font:600 11.5px var(--mono);color:var(--muted);letter-spacing:.08em}
+.ac-tnav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-right:auto}.ac-tnav a{color:var(--ink-2);text-decoration:none}.ac-tnav a:hover{color:var(--accent)}
+.ac-tside{display:flex;align-items:center;gap:10px}.ac-sw{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 14px 0 6px;border:1px solid #D2D8DE;border-radius:999px;background:#fff;color:#101418;text-decoration:none;white-space:nowrap;flex:none;transition:border-color .15s,box-shadow .15s}.ac-sw:hover{border-color:#1F4FD8;box-shadow:0 1px 6px rgba(31,79,216,.15)}.ac-sw-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#EAF0FD;color:#1F4FD8;flex:none}.ac-sw-tx{display:flex;flex-direction:column;line-height:1.15}.ac-sw b{font-size:13.5px;font-weight:700}.ac-sw small{font-size:11px;font-weight:500;color:#6B7580}@media(max-width:600px){.ac-sw small{display:none}.ac-sw{padding:0 12px 0 5px;gap:7px}}
+@media(max-width:600px){.ac-top{padding:12px 16px}.ac-tnav{order:3;flex:1 1 100%;font-size:14px}.ac-tside{margin-left:auto}.ac-tbrand b{font-size:18px}.ac-tbrand span{display:none}}
+.speaking{background:rgba(31,79,216,.10);box-shadow:0 0 0 5px rgba(31,79,216,.10);border-radius:4px;transition:background .3s,box-shadow .3s}
+.asw{display:inline-flex;align-items:center;height:40px;padding:4px;border-radius:999px;background:#E6E9EE;box-shadow:inset 0 1.5px 3px rgba(16,20,24,.14),inset 0 -1px 0 rgba(255,255,255,.7);flex:none;position:relative;white-space:nowrap}.asw a{position:relative;z-index:1;display:inline-flex;align-items:center;height:32px;padding:0 15px;border-radius:999px;font-size:13.5px;font-weight:700;color:#5B6572;text-decoration:none;letter-spacing:-.01em;transition:color .15s}.asw a:hover{color:#101418}.asw a.on{color:#fff}.asw .asw-k{position:absolute;top:4px;bottom:4px;border-radius:999px;background:linear-gradient(180deg,#3E6BF0 0%,#1F4FD8 100%);box-shadow:0 1px 2px rgba(11,42,134,.45),0 3px 8px rgba(31,79,216,.35),inset 0 1px 0 rgba(255,255,255,.28);z-index:0;transition:left .22s cubic-bezier(.4,0,.2,1),width .22s cubic-bezier(.4,0,.2,1)}@media(max-width:600px){.asw a{padding:0 10px;font-size:13px;flex:1;justify-content:center}.toggles{flex-wrap:wrap}.toggles .asw{order:3;width:100%;margin:0}}.srch-open span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media(max-width:600px){.ac-tside{display:contents}.ac-top .asw{order:5;width:100%}.ac-top .ac-tnav{order:6}}</style>
+<link rel="stylesheet" href="/theme_ac.css?v=09b917e9c0">
+</head>
+<body>
+<header class="ac-top"><a class="ac-tbrand" href="/en/academy/"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="ach_s" cx="34%" cy="30%" r="78%"><stop offset="0" stop-color="#5B8BFF"/><stop offset=".55" stop-color="#1F4FD8"/><stop offset="1" stop-color="#0B2A86"/></radialGradient><radialGradient id="ach_h" cx="32%" cy="26%" r="38%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="ach_d" cx="38%" cy="34%" r="72%"><stop offset=".45" stop-color="#061a5c" stop-opacity="0"/><stop offset="1" stop-color="#061a5c" stop-opacity=".38"/></radialGradient></defs><clipPath id="ach_c"><circle cx="16" cy="16" r="13.24"/></clipPath><circle cx="16" cy="16" r="13.44" fill="url(#ach_s)"/><g clip-path="url(#ach_c)"><path d="M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z" fill="#C8102E"/><path d="M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z" fill="#F59E0B"/><path d="M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z" fill="#0EA5A4"/><path d="M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z" fill="#D3D8DE"/><circle cx="16" cy="16" r="13.44" fill="url(#ach_d)"/><path d="M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29" fill="none" stroke="#fff" stroke-width="0.60" opacity=".9" stroke-linecap="round"/></g><circle cx="16" cy="16" r="13.44" fill="url(#ach_h)" opacity=".45"/><circle cx="16" cy="16" r="13.44" fill="none" stroke="#0B2A86" stroke-opacity=".35" stroke-width="0.25"/></svg><b>Clisa Academy</b></a><nav class="ac-tnav"><a href="/en/academy/">Departments and courses</a><a href="/en/academy/ir101/">Introduction to International Relations</a><a href="/en/academy/pp101/">Introduction to Political Philosophy</a><a href="/en/academy/cp101/">Introduction to Comparative Politics</a><a href="/en/academy/kp101/">Introduction to Korean Politics</a><a href="/en/academy/pd101/">Reading Political Data</a></nav><div class="ac-tside"><nav class="asw" aria-label="Clisa sections" lang="en"><a href="/en/">Geopolitics</a><a href="/en/academy/" class="on" aria-current="page">Academy</a><a href="/en/play/">Game</a><span class="asw-k"></span></nav><button type="button" class="ac-th" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg class="i-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg><svg class="i-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button><a class="lang-sw" id="langsw" href="/academy/pd101/02/" hreflang="ko" lang="ko" title="한국어판으로 보기">한국어</a></div></header>
+<main class="wrap">
+<article class="note-art"><a class="ac-brand" href="/en/academy/"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="acg_s" cx="34%" cy="30%" r="78%"><stop offset="0" stop-color="#5B8BFF"/><stop offset=".55" stop-color="#1F4FD8"/><stop offset="1" stop-color="#0B2A86"/></radialGradient><radialGradient id="acg_h" cx="32%" cy="26%" r="38%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="acg_d" cx="38%" cy="34%" r="72%"><stop offset=".45" stop-color="#061a5c" stop-opacity="0"/><stop offset="1" stop-color="#061a5c" stop-opacity=".38"/></radialGradient></defs><clipPath id="acg_c"><circle cx="16" cy="16" r="13.24"/></clipPath><circle cx="16" cy="16" r="13.44" fill="url(#acg_s)"/><g clip-path="url(#acg_c)"><path d="M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z" fill="#C8102E"/><path d="M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z" fill="#F59E0B"/><path d="M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z" fill="#0EA5A4"/><path d="M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z" fill="#D3D8DE"/><circle cx="16" cy="16" r="13.44" fill="url(#acg_d)"/><path d="M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29" fill="none" stroke="#fff" stroke-width="0.60" opacity=".9" stroke-linecap="round"/></g><circle cx="16" cy="16" r="13.44" fill="url(#acg_h)" opacity=".45"/><circle cx="16" cy="16" r="13.44" fill="none" stroke="#0B2A86" stroke-opacity=".35" stroke-width="0.25"/></svg><b>Clisa Academy</b></a><h1>Reading Political Data, session 2: Measurement: can democracy be turned into a number?</h1><p class="byline">By Clisa Academy (written by AI, reviewed by AI and the operator) · Publisher: Jae-Seong Ko · Draft, December 2026</p><p class="byline">Model courses: Kangwon National University, Research Methods in Political Science (Sanghoon Park, Spring 2026), week 4, scientific concepts, and week 7, measurement; MIT 17.801, Political Science Scope and Methods (Chappell Lawson, Fall 2017), session 4, “Observational Data and Its Challenges”</p><div class="ac-tools"><button type="button" class="ac-btn" id="acListen" aria-pressed="false" data-l="▶ Listen" data-s="■ Stop">▶ Listen</button></div><details class="ac-toc" open><summary>In this session</summary><ol><li><a href="#s1">The question for this session</a></li><li><a href="#s2">1. One country, one year, three scores</a></li><li><a href="#s3">2. From concept to score: a number in four steps</a></li><li><a href="#s4">3. Validity: is it measuring what it set out to measure?</a></li><li><a href="#s5">4. Reliability and the uncertainty interval: would a second measurement agree?</a></li><li><a href="#s6">5. Adding up and drawing lines: why a grade can fall when the score does not</a></li><li><a href="#s7">6. Classics and theory: the expert’s eye or the countable fact?</a></li><li><a href="#s8">7. Applying it to 2026: is democracy still in retreat worldwide, or has the retreat stopped?</a></li><li><a href="#s9">Check your understanding</a></li><li><a href="#s10">Discussion questions</a></li><li><a href="#s11">Going deeper</a></li><li><a href="#s12">Further reading</a></li><li><a href="#s13">Sources and revision history</a></li></ol></details><h2 id="s1">The question for this session</h2>
+<p>Was South Korea more democratic in 2025 than it had been a year earlier? The V-Dem (Varieties of Democracy) Institute, at the University of Gothenburg in Sweden, puts its best estimate for the country at 0.627 for 2024 and 0.739 for 2025, on a scale of 0 to 1. That is a large jump, though section 4 will ask how certain it is. Freedom House, in the United States, nudged its score from 81 to 83 points out of 100. The Economist Intelligence Unit (EIU), in Britain, left its score where it was, at 7.75 out of 10. One country, one year, and three answers: up a lot, up a little, and no change.</p>
+<p>This session does not pick a winner. It follows the steps by which something nobody can see, such as democracy, becomes a number, and finds in real data where scores and grades part ways. (For the indices themselves, see sessions 1 and 13 of Introduction to Korean Politics.)</p>
+<h2 id="s2">1. One country, one year, three scores</h2>
+<p><strong>South Korea over four years.</strong> Every year, something in the three records fails to line up. The V-Dem figures are from the Liberal Democracy Index (0 to 1) in version 16 of its data, released in March 2026, with uncertainty intervals, explained in section 4, in parentheses. Each year is the year assessed, not the year the report came out.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Year assessed</th>
+<th>V-Dem index</th>
+<th>V-Dem regime type</th>
+<th>Freedom House (out of 100)</th>
+<th>EIU (out of 10)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022</td>
+<td>0.718 (0.670–0.777)</td>
+<td>Liberal democracy</td>
+<td>83, Free</td>
+<td>8.03, full democracy</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>0.620 (0.566–0.678)</td>
+<td>Liberal democracy</td>
+<td>83, Free</td>
+<td>8.09, full democracy</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>0.627 (0.570–0.680)</td>
+<td>Electoral democracy</td>
+<td>81, Free</td>
+<td>7.75, flawed democracy</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>0.739 (0.685–0.794)</td>
+<td>Liberal democracy</td>
+<td>83, Free</td>
+<td>7.75, flawed democracy</td>
+</tr>
+</tbody>
+</table></div>
+<p>In 2023, V-Dem’s index fell sharply while Freedom House’s score held steady and the EIU’s edged up. In 2024, the other two fell while V-Dem’s index rose, by 0.007. Yet that was the very year in which V-Dem moved South Korea down a level in its regime types. The score went up and the grade went down. Section 5 solves the puzzle.</p>
+<p><strong>Five countries in 2025.</strong> Other countries make the differences stand out more clearly. (EIU ranks and categories are those that press reports confirm.)</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Country</th>
+<th>V-Dem index</th>
+<th>V-Dem regime type</th>
+<th>Freedom House</th>
+<th>EIU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>South Korea</td>
+<td>0.739</td>
+<td>Liberal democracy</td>
+<td>83</td>
+<td>32nd, flawed democracy</td>
+</tr>
+<tr>
+<td>Japan</td>
+<td>0.734</td>
+<td>Liberal democracy</td>
+<td>96</td>
+<td>13th, full democracy</td>
+</tr>
+<tr>
+<td>Taiwan</td>
+<td>0.704</td>
+<td>Liberal democracy</td>
+<td>93</td>
+<td>15th, full democracy</td>
+</tr>
+<tr>
+<td>United Kingdom</td>
+<td>0.689</td>
+<td>Electoral democracy</td>
+<td>92</td>
+<td>Not confirmed</td>
+</tr>
+<tr>
+<td>United States</td>
+<td>0.571</td>
+<td>Electoral democracy</td>
+<td>81</td>
+<td>34th, flawed democracy</td>
+</tr>
+</tbody>
+</table></div>
+<p>By V-Dem’s reckoning, South Korea is almost level with Japan; by Freedom House’s, it is 13 points behind. The United Kingdom earned the EIU’s top category in 2024, with a score of 8.34, but not V-Dem’s, even in that year. The EIU and Freedom House put South Korea and the United States close together; V-Dem puts them far apart. Is somebody measuring badly, or are they measuring different things?</p>
+<h2 id="s3">2. From concept to score: a number in four steps</h2>
+<p>Robert Adcock and David Collier offered a way to find out. In a 2001 article, they divided the work of measurement into four levels.</p>
+<ol>
+<li><strong>The background concept.</strong> Everything people mean by a word. “Democracy” takes in elections, liberty, equality, participation, and good government.</li>
+<li><strong>The systematized concept.</strong> The meaning a researcher selects from that range and defines explicitly.</li>
+<li><strong>Indicators.</strong> The questions and rules that make the chosen meaning observable. Replace “health” with “What is the blood pressure reading?” and you have written an operational definition.</li>
+<li><strong>Scores.</strong> What comes out when the questions and rules are applied to an actual case, such as South Korea in 2025.</li>
+</ol>
+<p>If two organizations chose different meanings at the second level, their scores can differ without either having measured badly. If they chose the same meaning and the scores still differ, look for the trouble at the third level or the fourth.</p>
+<p>A year later, Gerardo L. Munck and Jay Verkuilen set out a sequence for evaluating data on democracy: conceptualization, measurement, and aggregation, the last being the rule for combining many answers into a single score and, in their view, a step to be examined in its own right. Put the three indices through both frameworks, and they part company at the very first choice.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>V-Dem Liberal Democracy Index</th>
+<th>Freedom House, <em>Freedom in the World</em></th>
+<th>EIU Democracy Index</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Meaning chosen</td>
+<td>Free and fair elections, plus checks on the executive and equality before the law</td>
+<td>The political rights and civil liberties that individuals actually enjoy</td>
+<td>Five categories: elections, civil liberties, the functioning of government, political participation, and political culture</td>
+</tr>
+<tr>
+<td>Indicators</td>
+<td>Dozens of detailed questions, each with its own graded set of answers</td>
+<td>25 questions, scored 0–4</td>
+<td>60 questions, each with two or three possible answers</td>
+</tr>
+<tr>
+<td>Who answers</td>
+<td>Outside experts for each country and subject, with a target of at least five per question</td>
+<td>134 analysts and 28 advisers (2026 edition), who reach consensus in meetings</td>
+<td>Mainly in-house experts, with some use of opinion surveys</td>
+</tr>
+<tr>
+<td>Aggregation</td>
+<td>The two components are added together, and then their product is added as well</td>
+<td>All 25 scores are added up</td>
+<td>The five category scores are averaged</td>
+</tr>
+<tr>
+<td>Uncertainty</td>
+<td>Every score is published with an interval</td>
+<td>Scores carry no interval</td>
+<td>Scores carry no interval</td>
+</tr>
+</tbody>
+</table></div>
+<p>Freedom House never set out to produce a democracy index; its subject is freedom. The EIU scores “political culture” and the “functioning of government,” neither of which is a separate item in V-Dem’s Liberal Democracy Index. Some of the gaps in section 1, then, are nobody’s mistake. The organizations were measuring different things from the start.</p>
+<h2 id="s4">3. Validity: is it measuring what it set out to measure?</h2>
+<p>However finely a bathroom scale is graduated, it cannot tell you your height. <strong>Validity</strong> is the degree to which a score captures the concept it is supposed to capture, and Adcock and Collier described three main ways of checking for it.</p>
+<p><strong>First, look at the content.</strong> Do the indicators cover everything in the chosen meaning, and has anything slipped in that does not belong? An index that asks “Does the government perform well?” will take points from a country that is free but badly run. An index that does not ask will miss a country whose elected government in reality decides nothing. Which choice is right depends on the concept, not on the data.</p>
+<p><strong>Second, compare it with another yardstick.</strong> Other indicators of the same thing ought to give similar results. Do V-Dem and Freedom House? A check made for this session takes the 176 countries and territories that both of them score and asks two questions: Which of two countries is higher, and which way did a country’s score move from one year to the next? It leaves out cases in which either organization recorded a tie or no change. A tossed coin would agree half the time, so 50 percent is the baseline.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>How often the two organizations agree</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Which country was higher in 2025: all pairs</td>
+<td>91.4%</td>
+</tr>
+<tr>
+<td>Pairs 21 or more points apart at Freedom House</td>
+<td>99.1%</td>
+</tr>
+<tr>
+<td>Pairs five or fewer points apart at Freedom House</td>
+<td>59.3%</td>
+</tr>
+<tr>
+<td>Which way a country moved from 2023 to 2024</td>
+<td>74.4% (61 of 82)</td>
+</tr>
+<tr>
+<td>Which way a country moved from 2024 to 2025</td>
+<td>63.3% (50 of 79)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The practical lesson is one that this lecture draws from these data alone. <strong>The two indices agree well on large differences, such as which of two countries is more democratic. They often disagree on small ones, such as how two countries with similar scores compare or whether things are better than they were last year.</strong></p>
+<p><strong>Third, check it against what is already known.</strong> A relationship well established in other research should show up with the new indicator too. The method has a trap. Anyone who sets out to prove that democracy helps growth, and defends a democracy indicator on the grounds that it is related to growth, is arguing in a circle.</p>
+<h2 id="s5">4. Reliability and the uncertainty interval: would a second measurement agree?</h2>
+<p>A scale that always reads three kilograms too heavy is consistent, and consistently wrong. It has high <strong>reliability</strong>, the degree to which measuring the same thing again, or having someone else measure it, gives a similar result, and low validity. Errors that scatter from one reading to the next, known as random error, shrink when many readings are averaged. An error that always leans the same way, known as systematic error, will survive a hundred readings.</p>
+<p><strong>Why ask several experts?</strong> No thermometer can tell whether laws are enforced predictably. Someone has to judge. V-Dem tries to find at least five experts per country for each question; for version 16 it reports an average of 5.1 for each survey in each country. A statistical model adjusts for the fact that some are stricter than others, and ratings of the same hypothetical countries help show who grades generously and who grades harshly.</p>
+<p><strong>What the interval means.</strong> The more the experts disagree, the less certain the score, and V-Dem publishes the extent of that uncertainty as an interval. South Korea’s for 2025 runs from 0.685 to 0.794. According to the model, there is about a 68 percent probability that the true value lies inside it, and so roughly a one-in-three chance that it lies outside. That is a looser standard than the 95 percent used in opinion polls.</p>
+<p><strong>Rankings with intervals attached.</strong> South Korea ranked 22nd in 2025, which sounds exact. But its interval overlaps those of 34 other countries, from Ireland, in 6th place, to Vanuatu, in 42nd. Only five of the 179 countries V-Dem covers have intervals entirely above it: Denmark, Sweden, Norway, Switzerland, and Estonia. Another 139 lie entirely below. Overlap does not prove that two countries are at the same level, and Ireland is more likely than not to stand above South Korea. But these data alone cannot put the two in order with confidence. “Below the top five and above three-quarters of the world” is clumsier than “22nd in the world,” and closer to what the data support.</p>
+<p><strong>Changes with intervals attached.</strong> The same check applies from one year to the next. The intervals for 2023 and 2024 almost coincide, so a rise of 0.007 can hardly be called a change. Those for 2024 and 2025 do not overlap, so a real increase is likely. Likely, not certain, because 68 percent is a loose standard. A rigorous answer would require an interval for the difference between the two years, which the public data used here do not provide. A rough one can be worked out, however, by treating the errors in the two years as independent. The 95 percent interval for the difference of 0.112 then runs from about −0.04 to 0.26. Zero lies inside it, so by that standard the possibility of no change cannot be ruled out.</p>
+<p>South Korea also fell just short of V-Dem’s own bar. To count as democratizing, a country must accumulate gains of more than 0.1 on V-Dem’s Electoral Democracy Index, and the country’s gain in 2025 was 0.095. <em>Democracy Report 2026</em> accordingly placed it not among the democratizers but on its Watchlist, as the case closest to the threshold.</p>
+<p><strong>What the interval leaves out.</strong> Freedom House and the EIU publish no intervals, which does not make their scores any more certain; Freedom House says in its methodology that “an element of subjectivity is unavoidable” in such work. Nor does an interval disclose every kind of doubt. V-Dem’s mainly reflects the number of experts and how far their answers diverge, and its own researchers acknowledge that when most of a country’s experts become stricter at the same time, the model has difficulty correcting for it. If all the experts lean the same way, the interval can be narrow and wrong.</p>
+<h2 id="s6">5. Adding up and drawing lines: why a grade can fall when the score does not</h2>
+<p><strong>V-Dem: one missed condition.</strong> In 2024, South Korea’s index edged up and its grade went down. Both could happen at once because V-Dem does not assign regime types by the size of the Liberal Democracy Index. A country that already meets the conditions for an electoral democracy must clear four more bars to count as a liberal one: above 0.8 on the liberal component, which combines checks on power with civil liberties, and above 3 out of 4 on access to justice for men, access to justice for women, and “transparent laws with predictable enforcement.”</p>
+<p>Our World in Data has recalculated the classification condition by condition. South Korea cleared the first three bars in 2024, with 0.875 on the liberal component, and missed only the last. In 2025 it cleared that one too. The distance between the years was smaller than the labels suggest: the same data mark 2023 as “Liberal democracy, maybe electoral” and 2024 as “Electoral democracy, maybe liberal.” The research for this session turned up no explanation of the downgrade from V-Dem itself; the account here works backward from the published rules.</p>
+<p><strong>Why the index did not fall in the year of martial law.</strong> Emergency martial law was declared in 2024, yet V-Dem’s index did not go down that year. Its components point in different directions.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Component index (0 to 1)</th>
+<th>2023</th>
+<th>2024</th>
+<th>2025</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Legislative constraints on the executive</td>
+<td>0.872</td>
+<td>0.954</td>
+<td>0.942</td>
+</tr>
+<tr>
+<td>Judicial constraints on the executive</td>
+<td>0.822</td>
+<td>0.808</td>
+<td>0.872</td>
+</tr>
+<tr>
+<td>Equality before the law and individual liberty</td>
+<td>0.933</td>
+<td>0.883</td>
+<td>0.942</td>
+</tr>
+<tr>
+<td>Freedom of expression</td>
+<td>0.782</td>
+<td>0.782</td>
+<td>0.933</td>
+</tr>
+<tr>
+<td>Clean elections</td>
+<td>0.942</td>
+<td>0.932</td>
+<td>0.935</td>
+</tr>
+</tbody>
+</table></div>
+<p>Individual liberty and judicial constraints declined in 2024, but legislative constraints rose by more, and in a single number such movements cancel out. All of the 2024 movements, though, are small enough that the intervals overlap with those of the year before. In 2025, only freedom of expression rose by enough to leave no overlap. Timing may also have played a part. When an assessment changes during a year, V-Dem averages the scores weighted by the number of days each applied, so an event in December may count for little; that is an inference drawn here, not V-Dem’s explanation.</p>
+<p>The steep fall in V-Dem’s index came earlier, between 2022 and 2023, before martial law, although those two intervals overlap slightly. The report likewise dates the end of South Korea’s period of decline to 2023, and goes on to say that the country “defended its democracy in 2025, following the failed 2024 martial law attempt.” All this records what the experts judged. Whether they judged correctly, the table alone cannot show.</p>
+<p><strong>Freedom House: a staircase of single points.</strong> For six years running, from 2018 to 2023, Freedom House’s score for South Korea sat at 83 while V-Dem’s index slid from 0.794 to 0.620. With only 25 questions, each scored in whole points from 0 to 4, small changes rarely register. The score climbs and falls by the step, not the slope.</p>
+<p>When the score did move, in 2024, two questions accounted for the two lost points: whether elected officials determine policy (C1) and whether there is freedom of assembly (E1). Each went from 4 to 3. Freedom House attributed the first to the declaration of martial law in December and the second to cases in which the authorities obstructed or clashed with protesters. It restored both to 4 for 2025, saying that the government and the legislature had functioned normally and protests had taken place without undue restrictions.</p>
+<p><strong>The EIU: an average and a line at 8.</strong> The EIU averages five categories and calls a country a “full democracy” if the result is above 8. In 2024, South Korea’s scores for the functioning of government and political culture fell, and the other three did not move. The overall score dropped by 0.34 points, and the country crossed the line. The EIU, according to press reports, cited martial law and the political deadlock that followed.</p>
+<p><strong>Adding versus multiplying.</strong> Aggregation rules have concepts built into them as well. In an average, a perfect score in one category can make up for a zero in another: under the EIU’s method, four 10s and a zero still average 8. V-Dem also includes the product of its electoral and liberal components, so that a high score on one cannot fully make up for a low score on the other. One way to read the formula is as a judgment written in algebra: elections without the rule of law do not amount to full democracy.</p>
+<h2 id="s7">6. Classics and theory: the expert’s eye or the countable fact?</h2>
+<p><strong>Little and Meng’s challenge.</strong> What happens if democracy is measured only by facts that require almost no judgment? Andrew T. Little and Anne Meng tried it in a 2024 article. Such indicators as how often ruling parties lose elections, the winners’ shares of votes and seats, term limits, and the number of journalists jailed or killed yielded little evidence that democracy had declined worldwide over the past decade. The rate at which ruling parties and leaders are replaced has been broadly constant since the late 1990s.</p>
+<p>Why, then, does the decline appear only in expert ratings? The authors raised two possibilities. Raters may have grown stricter amid news coverage and a general mood of democratic crisis, or leaders may have turned to subtler methods that objective indicators do not pick up. They thought the first was probably at least part of the story, but they did not rule out the second, nor did they claim that no country had seen its democracy decline.</p>
+<p><strong>The V-Dem team’s reply.</strong> Carl Henrik Knutsen and colleagues answered in the same issue with three points. First, objective indicators involve judgment too. William Ruto won Kenya’s 2022 presidential election as the sitting deputy president, but against the candidate endorsed by the outgoing president. Was that an electoral turnover? Even in a data set that codes objective facts about elections, two coders working separately agreed anywhere from 58 to 98 percent of the time, depending on the item, and 83 percent on average. Second, objective indicators are often missing for less democratic countries, so they can easily overlook decline. Third, if the general mood were to blame, scores should have fallen evenly across countries and items. They did not. Between 2012 and 2022, the Electoral Democracy Index showed a clear decline, by a 95 percent standard, in 32 countries and a clear rise in 13. In more than 100 others, it showed no clear change.</p>
+<p><strong>What the debate leaves behind.</strong> In the terms of sections 3 and 4, each kind of evidence tends to be strong where the other is weak.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Objective indicators: strengths and weaknesses</th>
+<th>Expert ratings: strengths and weaknesses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reliability: would a second measurement agree?</td>
+<td>Generally high, though borderline cases call for judgment</td>
+<td>Varies from expert to expert; handled by asking several and publishing an interval</td>
+</tr>
+<tr>
+<td>Validity: does it capture what it set out to?</td>
+<td>Weighted toward electoral institutions; captures civil liberties poorly</td>
+<td>Captures things that are hard to count, such as law enforcement and self-censorship in the media</td>
+</tr>
+<tr>
+<td>The dangerous error</td>
+<td>Misses subtle decline</td>
+<td>If many experts lean the same way, the interval does not show it</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The same question for South Korea.</strong> V-Dem’s index for South Korea has moved sharply around the times when power changed hands. It fell from 0.759 in 2007 to 0.661 in 2008; rose from 0.620 in 2016 to 0.791 in 2017; and fell from 0.775 in 2021 to 0.620 in 2023, before climbing back to 0.739 in 2025. Conditions may really have changed from one government to the next. Or the experts’ views may have shifted together. These data alone cannot tell the two apart.</p>
+<h2 id="s8">7. Applying it to 2026: is democracy still in retreat worldwide, or has the retreat stopped?</h2>
+<p>In the spring of 2026, all three organizations published their assessments of the world in 2025. Read as headlines, the three clash. Read for what each one rests on, they turn out to be answering different questions.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Organization</th>
+<th>Published</th>
+<th>Central claim about 2025</th>
+<th>What the claim rests on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V-Dem</td>
+<td>March</td>
+<td>“For the average global citizen, democracy is now back to 1978 levels.”</td>
+<td>An average of country scores weighted by population</td>
+</tr>
+<tr>
+<td>Freedom House</td>
+<td>March</td>
+<td>“Global freedom declined for the 20th consecutive year in 2025.”</td>
+<td>Scores fell in 54 countries and rose in 35</td>
+</tr>
+<tr>
+<td>EIU</td>
+<td>April</td>
+<td>“Democracy stabilises after eight years of decline”</td>
+<td>The average country score rose from 5.17 to 5.19</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What was averaged?</strong> V-Dem’s “1978” comes from an average that gives more weight to countries with more people. A check against the same data puts it about 30 percent below its peak in 2003. With every country weighted equally, the average is about 10 percent below its peak in 2012; the report itself notes that by this method the world is back to 1995. The first average describes the regimes under which the world’s people live; the second, the condition of the world’s countries.</p>
+<p><strong>What was counted?</strong> Freedom House’s claim is not about an average at all. It compares the number of countries that went down with the number that went up. The EIU’s claim is about an average, but a rise of 0.02 points, published with no interval, is too small to count as evidence of recovery on its own. The EIU’s figures show that the decline did not continue in 2025. It is too early to say that it has ended or reversed.</p>
+<p><strong>A test for objective indicators.</strong> In Hungary’s parliamentary election of April 12, 2026, the opposition Tisza party won 141 of 199 seats, bringing the first change of government in 16 years. V-Dem had classified Hungary in 2025 as an “electoral autocracy” (0.315), and Freedom House had rated it “Partly Free” (65 points). In an objective indicator that records defeats of ruling parties, the result adds one more piece of evidence that competition is alive. It does not follow that the expert ratings for 2025 were wrong. In an electoral autocracy, several parties contest elections but conditions such as freedom of the press or of association fall short. Oppositions can win even on unfavorable terms, and a win is not in itself evidence that the terms were fair.</p>
+<p><strong>What can be said, then?</strong> For South Korea, the possible claims sort into three groups.</p>
+<ul>
+<li>What can be said: All three organizations classified South Korea in 2025 as a democracy or as a free country. For 2024, all three had lowered either its score or its grade, and none scored it lower in 2025 than in 2024.</li>
+<li>What must be said with care: The 2025 rise in V-Dem’s index was large enough that the 68 percent intervals do not overlap. By a 95 percent standard it is not certain, and it fell slightly short of the institute’s own threshold for democratization.</li>
+<li>What these data cannot say: That South Korea is more democratic than Japan, that a rise of so many places in the rankings means an equal amount of improvement, or that the raters are biased because scores moved when governments changed.</li>
+</ul>
+<p>Clisa Geopolitics faces the same problem. The freedom score it uses rests on the ratings of Freedom House alone, and the site has said that adding other measures remains to be done. Section 3 shows why that matters: anyone describing a change over a single year needs a second yardstick.</p>
+<p><strong>What to check in the spring of 2027.</strong> First, how far does version 17 of V-Dem’s data revise South Korea’s scores for 2024 and 2025? Second, has the country’s gain on the Electoral Democracy Index passed 0.1, so that it is classified as a democratizer? Third, have the EIU’s scores for the functioning of government and political culture moved? No forecast on the Forecasts and Track Record tab of Clisa Geopolitics bears directly on the subject of this session, so there is no forecast table.</p>
+<h2 id="s9">Check your understanding</h2>
+<ol>
+<li>What are Adcock and Collier’s four levels, and why are they useful when two indices give different scores?</li>
+<li>Give one example of a measurement with high reliability but low validity.</li>
+<li>Which of the conditions for a liberal democracy in V-Dem’s regime typology did South Korea fail to meet in 2024? How did its index move that year?</li>
+<li>What kind of error does V-Dem’s uncertainty interval reveal, and what kind does it fail to reveal?</li>
+</ol>
+<h2 id="s10">Discussion questions</h2>
+<ol>
+<li>Does “Does the government perform well?” belong in a democracy index? Which countries’ scores would change if it were included or left out?</li>
+<li>If the media reported on democracy indices without using rankings, what could they use instead that would help readers?</li>
+<li>When the expert’s eye and the countable fact give different answers, which should carry more weight with policymakers?</li>
+</ol>
+<h2 id="s11">Going deeper</h2>
+<p>Both passages below are quoted in the original English.</p>
+<h3>Reading the original</h3>
+<p><strong>Passage 1. A question the experts actually answer (V-Dem <em>Codebook</em>, version 15, p. 185, variable v2cltrnslw)</strong></p>
+<blockquote>
+<p>Are the laws of the land clear, well publicized, coherent (consistent with each other), relatively stable from year to year, and enforced in a predictable manner?</p>
+</blockquote>
+<p><em>How to read it.</em> This is the question that changed South Korea’s grade in 2024. The five possible answers run from 0 (transparency and predictability are “almost non-existent”) to 4 (“very strong”); 3 is “fairly strong.” Five questions are packed into the one sentence. How should an expert score a country whose laws are clear but change every year? Different experts might well give different answers.</p>
+<p><strong>Passage 2. When a score changes (Freedom House, <em>Freedom in the World 2025</em>, methodology)</strong></p>
+<blockquote>
+<p>A score is typically changed only if there has been a real-world development during the year that warrants a decline or improvement ... though gradual changes in conditions – in the absence of a signal event – are occasionally registered in the scores.</p>
+</blockquote>
+<p><em>How to read it.</em> The rule suggests why Freedom House’s score for South Korea did not move for six years. A score that is not easily shaken has its price: slow-moving change shows up late.</p>
+<h3>Working it out</h3>
+<p><strong>Problem 1. Checking the arithmetic in the news (real data).</strong> The EIU’s scores for South Korea in 2023 were 9.58 for electoral process, 8.57 for the functioning of government, 7.22 for political participation, 6.25 for political culture, and 8.82 for civil liberties. In 2024, only the functioning of government and political culture changed; political culture fell to 5.63, and the overall score was 7.75. But one news report gave the 2024 score for the functioning of government as 7.50, and another gave it as 7.22. (1) Find the overall score for 2023. (2) Which of the two reports is right? (3) If the other categories stayed the same, by how many points would a single category have to rise to bring the overall score to 8, the boundary for a “full democracy”? (4) What does this calculation tell you about the label “full democracy”?</p>
+<p><strong>Problem 2. Experts who all turned stricter (an invented example).</strong> Five experts rate a country’s press freedom on a scale of 0 to 4. In the first year, their scores are 2, 3, 3, 3, and 4. In the second year, consider two scenarios. In scenario A, only the last expert changes, from 4 to 1, giving 2, 3, 3, 3, and 1. In scenario B, all five lower their scores by one point, giving 1, 2, 2, 2, and 3. (1) For the first year and for each scenario, find the average and the difference between the highest and lowest scores. (2) What happens to the median, the middle score when they are put in order? (3) Does scenario B reflect a real decline in press freedom or a change in the experts’ standards? What more would you need to know?</p>
+<details class="ac-sol"><summary>Show solutions</summary>
+<p><strong>Problem 1.</strong></p>
+<ol>
+<li>The scores add up to 40.44. Divided by five, that is 8.088, or 8.09.</li>
+<li>With 7.50, the sum is 38.75 and the average 7.75, which matches the overall score. With 7.22, the sum is 38.47 and the average 7.69, which does not. The figure 7.22 is the same as the score for political participation. The table in the EIU report also gives 7.50 for the functioning of government.</li>
+<li>The sum would have to reach 40, so 1.25 points.</li>
+<li>A rise in political culture from 5.63 to 6.88 would bring the overall score to 8, and so would a rise in the functioning of government from 7.50 to 8.75. (Because a “full democracy” must score above 8, either would have to rise at least a little further.) The label does not tell you by which route a country got there.</li>
+</ol>
+<p><strong>Problem 2.</strong></p>
+<ol>
+<li>In the first year, the average is 3.0 and the difference is 2 points. In scenario A, the average is 2.4 and the difference 2 points; in scenario B, the average is 2.0 and the difference 2 points.</li>
+<li>The median is 3 in the first year, 3 in scenario A, and 2 in scenario B. One person’s large change, as in scenario A, does not move the median. V-Dem’s model likewise reduces the weight of an expert who moves in a different direction from the rest, so scenario A would affect its score less than it affects a simple average.</li>
+<li>These numbers alone cannot tell you. The spread is 2 points in all three cases, so it gives no clue to why everyone moved together. You would need factual records, such as the number of newspapers closed or journalists prosecuted, and the scores the same experts gave to other countries, earlier years, and hypothetical countries. If their standards had changed, their scores for countries where nothing had happened would have fallen too.</li>
+</ol>
+</details><h3>Evidence and counterarguments</h3>
+<p><strong>Small differences need a test of their own.</strong> Freedom House scores move in whole points, V-Dem’s at the third decimal place, so when the two point in different directions in section 3, it does not follow that they reached opposite judgments. Among the 42 countries and territories where V-Dem’s score changed by more than 0.01 from 2024 to 2025, agreement on the direction rises to 73.8 percent (31 of them). In these data, at least, whether the comparison concerns levels or changes matters less than how large the difference is.</p>
+<p><strong>A new version changes the past.</strong> Each year, V-Dem adds experts and data and recalculates every past year. South Korea’s score for 2023 was 0.60 in the report published in 2024; in version 16, released in 2026, it is 0.620. String together numbers from different versions, and a change appears that never happened. Compare trends within a single version.</p>
+<section class="ac-refs"><h2 id="s12">Further reading</h2>
+<ul>
+<li>Robert Adcock and David Collier, “Measurement Validity: A Shared Standard for Qualitative and Quantitative Research,” <em>American Political Science Review</em> 95, no. 3 (2001): 529–546</li>
+<li>Gerardo L. Munck and Jay Verkuilen, “Conceptualizing and Measuring Democracy: Evaluating Alternative Indices,” <em>Comparative Political Studies</em> 35, no. 1 (2002): 5–34</li>
+<li>Andrew T. Little and Anne Meng, “Measuring Democratic Backsliding,” <em>PS: Political Science &amp; Politics</em> 57, no. 2 (2024): 149–161</li>
+<li>Carl Henrik Knutsen et al., “Conceptual and Measurement Issues in Assessing Democratic Backsliding,” <em>PS: Political Science &amp; Politics</em> 57, no. 2 (2024): 162–177</li>
+<li>Anna Lührmann, Marcus Tannenberg, and Staffan I. Lindberg, “Regimes of the World (RoW): Opening New Avenues for the Comparative Study of Political Regimes,” <em>Politics and Governance</em> 6, no. 1 (2018): 60–77</li>
+<li>V-Dem Institute, <em>Democracy Report 2026: Unraveling the Democratic Era?</em> (University of Gothenburg, 2026)</li>
+<li>Freedom House, <em>Freedom in the World 2026</em>, South Korea report and methodology</li>
+<li>National Assembly Research Service, [“South Korean Democracy: Achievements and Limits as Read through Indices; A Multidimensional Diagnosis Comparing the Major Democracy Indices”] (2026) (in Korean)</li>
+</ul>
+</section><section class="ac-refs"><h2 id="s13">Sources and revision history</h2>
+<ul>
+<li>V-Dem: version 16 (March 2026), downloaded from Our World in Data (ourworldindata.org) on December 31, 2026: medians and lower and upper bounds of the Liberal Democracy Index (v2x_libdem), the Electoral Democracy Index (v2x_polyarchy), and the liberal component (v2x_liberal) and its subindices, along with regime types and whether each condition was met. Our World in Data recalculated the regime types from V-Dem’s rules, and they may differ from V-Dem’s own for some countries. The 2025 types for the five countries in the table and for Hungary match table 1 of <em>Democracy Report 2026</em>, and South Korea’s rank of 22nd matches table A2.</li>
+<li>Rules and methods, checked against the original texts: the conditions for regime types and the aggregation formula are from V-Dem’s <em>Codebook</em>, version 15 (pp. 295 ff.; version 16 could not be consulted); the meaning of the interval (68 percent) and the number of experts, from its <em>Methodology</em>, version 16; the democratization threshold of 0.1 and the Watchlist, from <em>Democracy Report 2026</em>, pp. 16, 22, and 41. The report notes that the regime types come from a separately published article and that V-Dem’s Steering Committee has officially endorsed only the main indices. No statement by V-Dem explaining South Korea’s 2024 downgrade was found. In the aggregation formula, the Electoral Democracy Index is raised to the power of 1.585 before it is entered. The 95 percent intervals are approximations found by multiplying the width of the 68 percent interval by 1.96 (0.515–0.731 for 2024 and 0.633–0.847 for 2025); the interval for the difference between the two years combines those widths on the assumption that the errors are independent. The year in which South Korea’s period of decline ended is from table 3 on p. 22 of the same report, and the day-weighted average from the <em>Codebook</em>’s entries for the relevant variables.</li>
+<li>Freedom House: total scores are from Our World in Data (through the 2026 edition). Scores by question and the reasons for changes are from its 2025 and 2026 reports on South Korea, and passage 2 is from the 2025 methodology (the quotation omits an example in parentheses, and its dashes follow this site’s style). The numbers of analysts and advisers are from the 2026 methodology page; the numbers of countries (54 and 35) and the sentence quoted in section 7, from the press release of March 19, 2026. The 176 cases in section 3 include territories such as Hong Kong; continental averages were excluded.</li>
+<li>EIU: South Korea’s category scores for 2024 and the United Kingdom’s score are from table 2 of <em>Democracy Index 2024</em>. The 2023 category scores and the thresholds for the categories were confirmed in the <em>Kyunghyang Shinmun</em> and the <em>Korea Times</em> (February 28, 2025), and South Korea’s 2022 score in press reports from February 2023. The full texts of the EIU’s 2025 report and of the National Assembly Research Service report could not be opened. South Korea’s 2025 score comes from an article on the latter in Daehak Jiseong In&amp;Out, a Korean academic news outlet (August 15, 2026); the ranks and categories of South Korea, Japan, Taiwan, and the United States, from an April 2026 report in Taiwan’s <em>Liberty Times</em>; and the world average, from the EIU press release of April 7, 2026, whose headline is quoted in section 7. The United Kingdom’s 2025 figures could not be confirmed and are not included.</li>
+<li>Scholarly literature: Adcock and Collier (2001) is paraphrased from its abstract and from excerpts of the chapter of the same title in the authors’ 2026 book (<em>Working with Concepts</em>, Cambridge University Press). For Munck and Verkuilen (2002), only the abstract was checked. Little and Meng (2024) was read in excerpts from the journal’s open-access version, and Knutsen et al. (2024) in the relevant parts of the public 2023 manuscript (V-Dem Working Paper 140), the source of the numbers in the text. The bracketed English title in Further reading is this lecture’s translation.</li>
+<li>Hungary: the seat count was confirmed in a bne IntelliNews report of April 18, 2026, on the election authority’s final tally. The figure of 0.60 for South Korea in 2023 is from V-Dem’s 2024 edition, as given in session 13 of Introduction to Korean Politics. The freedom score used by Clisa was checked in the public data of Clisa Geopolitics (December 2026).</li>
+<li>Revision history: draft, December 31, 2026.</li>
+<li>December 31, 2026: 16 corrections from independent review (a calculation that had mixed in continental averages corrected; the meaning of overlapping intervals; unconfirmed EIU scores deleted; the final seat count in Hungary).</li>
+</ul></section><p class="ac-report">If you find an error, please write to <a href="mailto:academy@clisa.ai">academy@clisa.ai</a>. Corrections are recorded in the revision history.</p></article><nav class="ac-pn"><span><a href="/en/academy/pd101/01/">← Previous session</a></span><a href="/en/academy/pd101/">Course page</a><span><a href="/en/academy/pd101/03/">Next session →</a></span></nav><script>(function(){var b=document.getElementById('acListen');if(!b)return;var S=window.speechSynthesis;if(!S){b.hidden=true;return}
+var L=document.documentElement.lang==='en'?'en-US':'ko-KR',SEL='.note-art h1,.note-art h2,.note-art h3,.note-art h4,.note-art>p,.note-art>blockquote,.note-art>ul>li,.note-art>ol>li,.note-art figcaption,.ac-sol>p,.ac-sol>ol>li,.ac-sol>ul>li',
+SKIP='a,button,summary,input,select,textarea,label',RM=matchMedia('(prefers-reduced-motion: reduce)').matches,q=null,pos=0,on=false,used=false,cur=null,gen=0,hold=0;
+var EN_=/^\s*(?:[\uac00-\ud7a3]|\d{1,2}|[A-Za-z]|[ivxIVX]{1,4}|[①-⑳])\s*$/;function cl(x){x=x.replace(/\s+/g,' ');for(var k=0;k<3;k++)x=x.replace(/\(([^()]*)\)|（[^（）]*）|\[[^\[\]]*\]/g,function(m,y){return y!==undefined&&EN_.test(y)?y.trim()+',':''});x=x.replace(/\b((?:[A-Z]\.){2,})/g,function(m){return m.replace(/\./g,'')}).replace(/\b(e\.g|i\.e|etc|vs|Mr|Mrs|Ms|Dr|St|No|pp?|vol|eds?|Jr|Sr)\./g,'$1').replace(/\b([A-Z])\.\s(?=[A-Z])/g,'$1 ');return x.replace(/\s+([,.;:!?。、])/g,'$1').replace(/\s+/g,' ').trim()}
+var wl=null,wp=false;function wake(x){try{if(x){if(!wl&&!wp&&navigator.wakeLock){wp=true;navigator.wakeLock.request('screen').then(function(w){wp=false;if(!on){w.release();return}wl=w;w.addEventListener('release',function(){wl=null})}).catch(function(){wp=false})}}else if(wl){wl.release();wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&on)wake(true)});
+var SPL=null;try{SPL=new RegExp('(?<=[.!?。])\\s+')}catch(e){}
+function build(){q=[];document.querySelectorAll(SEL).forEach(function(el){if(el.closest('.ac-refs')||el.classList.contains('byline')||el.classList.contains('ac-report'))return;
+var t=cl(el.closest('.ac-sol')?el.textContent:el.innerText);if(!t)return;(SPL?t.split(SPL):(t.match(/[^.!?。]+[.!?。]?/g)||[t])).forEach(function(x){x=x.trim();if(x)q.push({t:x,el:el})})})}
+function mark(el,f){if(cur===el&&!f)return;if(cur&&cur!==el)cur.classList.remove('speaking');cur=el;if(!el)return;el.classList.add('speaking');
+if(Date.now()<hold||!el.offsetParent)return;var big=el.getBoundingClientRect().height>innerHeight*.6;el.scrollIntoView({block:big?'start':'center',behavior:RM?'auto':'smooth'})}
+function ui(x){b.setAttribute('aria-pressed',x?'true':'false');b.textContent=x?b.dataset.s:b.dataset.l}
+function stop(keep){gen++;on=false;wake(false);S.cancel();ui(false);if(!keep){mark(null);}}
+function play(i){if(!q)build();while(i<q.length&&q[i].el.closest('details:not([open])'))i++;if(i>=q.length){stop();pos=0;return}var g=++gen,f=!on;on=true;used=true;ui(true);wake(true);pos=i;mark(q[i].el,f);
+var u=new SpeechSynthesisUtterance(q[i].t);u.lang=L;u.rate=1;u.onend=u.onerror=function(){if(g===gen&&on)play(i+1)};S.cancel();S.speak(u)}
+b.addEventListener('click',function(){if(on){stop(true);return}play(pos)});
+document.addEventListener('click',function(e){if(!used||e.target.closest(SKIP)||String(getSelection?getSelection():'').length)return;
+var el=e.target.closest(SEL);if(!el)return;if(!q)build();for(var i=0;i<q.length;i++)if(q[i].el===el){hold=0;play(i);return}});
+var h=function(){if(on)hold=Date.now()+10000};addEventListener('wheel',h,{passive:true});addEventListener('touchmove',h,{passive:true});
+addEventListener('keydown',function(e){if(/^(PageUp|PageDown|ArrowUp|ArrowDown|Home|End| )$/.test(e.key))h()});
+addEventListener('pagehide',function(){stop()})})();</script>
+</main>
+<footer><p>Clisa Academy lecture notes are written by AI (Anthropic's Claude), and their facts and citations are independently checked by a separate AI and by the operator. This review is not exhaustive, and errors may remain.</p><p>The lecture notes are educational material, not investment, legal, or policy advice. Probabilistic forecasts cited where a session applies theory to 2026 are estimates that Clisa Geopolitics presents together with its reasoning.</p><p>© 2026 Jae-Seong Ko · <a href="/en/academy/about/">A Note from the Founder</a> · <a href="/en/">Clisa Geopolitics</a></p><p>The design, lecture notes, and figures of Clisa Academy are protected by copyright. Sharing links and quoting parts are permitted; when quoting, please cite “Clisa Academy” and the page address as the source (copying 40 or more characters of text adds the source automatically). To reproduce or redistribute all or a substantial part, please ask for permission first at <a href="mailto:academy@clisa.ai">academy@clisa.ai</a>.</p><p><a href="mailto:academy@clisa.ai">academy@clisa.ai</a></p></footer>
+<script defer src="/en/shell.js?v=db5eaa7835"></script>
+<script>(function(){try{var m=location.search.match(/[?&]nostat=([01])/);if(m){if(m[1]==='1')localStorage.setItem('clisa_nostat','1');else localStorage.removeItem('clisa_nostat');}if(localStorage.getItem('clisa_nostat'))return;}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "58e343ace23448bcb4d24c4bde3a2dd9"}');document.head.appendChild(s);})();</script>
+<script>document.addEventListener("copy",function(e){var s=window.getSelection&&getSelection();if(!s||s.isCollapsed||!e.clipboardData)return;
+var a=document.activeElement;if(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.isContentEditable))return;var t=s.toString();if(t.replace(/\s+/g,"").length<40)return;
+var u=location.origin+location.pathname+location.hash,b=document.createElement("div"),q=function(x){return x.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+for(var i=0;i<s.rangeCount;i++)b.appendChild(s.getRangeAt(i).cloneContents());
+e.clipboardData.setData("text/plain",t.replace(/\s+$/,"")+"\n\nSource: Clisa Academy ("+u+")");e.clipboardData.setData("text/html",b.innerHTML+'<p>Source: <a href="'+q(u)+'">Clisa Academy</a> ('+q(u)+")</p>");e.preventDefault()});</script>
+<script>(function(){var n=document.querySelector(".asw");if(!n)return;var o=n.querySelector("a.on"),k=n.querySelector(".asw-k");function f(){k.style.left=o.offsetLeft+"px";k.style.width=o.offsetWidth+"px"}f();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventListener("resize",f);addEventListener("load",f);if(window.ResizeObserver)new ResizeObserver(f).observe(n)})();</script>
+<script defer src="/theme_ac.js?v=09b917e9c0"></script>
+</body>
+</html>

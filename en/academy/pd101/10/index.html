@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head><script>try{var t=localStorage.getItem("ep.theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to read a regression table: looking past the stars | Clisa Academy</title>
+<meta name="description" content="Build a regression table from Florida&#x27;s 2000 election returns and learn to read it without algebra: coefficients, standard errors, controls, and what the stars do not say.">
+<link rel="canonical" href="https://clisa.ai/en/academy/pd101/10/">
+<link rel="alternate" hreflang="ko" href="https://clisa.ai/academy/pd101/10/">
+<link rel="alternate" hreflang="en" href="https://clisa.ai/en/academy/pd101/10/">
+<link rel="alternate" hreflang="x-default" href="https://clisa.ai/academy/pd101/10/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3CradialGradient id='f_s' cx='34%25' cy='30%25' r='78%25'%3E%3Cstop offset='0' stop-color='%235B8BFF'/%3E%3Cstop offset='.55' stop-color='%231F4FD8'/%3E%3Cstop offset='1' stop-color='%230B2A86'/%3E%3C/radialGradient%3E%3CradialGradient id='f_h' cx='32%25' cy='26%25' r='38%25'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='f_d' cx='38%25' cy='34%25' r='72%25'%3E%3Cstop offset='.45' stop-color='%23061a5c' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23061a5c' stop-opacity='.38'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='f_c'%3E%3Ccircle cx='16' cy='16' r='13.24'/%3E%3C/clipPath%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_s)'/%3E%3Cg clip-path='url(%23f_c)'%3E%3Cpath d='M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z' fill='%23C8102E'/%3E%3Cpath d='M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z' fill='%23F59E0B'/%3E%3Cpath d='M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z' fill='%230EA5A4'/%3E%3Cpath d='M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z' fill='%23D3D8DE'/%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_d)'/%3E%3Cpath d='M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29' fill='none' stroke='%23fff' stroke-width='1.00' opacity='.9' stroke-linecap='round'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_h)' opacity='.45'/%3E%3Ccircle cx='16' cy='16' r='13.44' fill='none' stroke='%230B2A86' stroke-opacity='.35' stroke-width='0.25'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Clisa Geopolitics">
+<meta property="og:title" content="How to read a regression table: looking past the stars">
+<meta property="og:description" content="Build a regression table from Florida&#x27;s 2000 election returns and learn to read it without algebra: coefficients, standard errors, controls, and what the stars do not say.">
+<meta property="og:url" content="https://clisa.ai/en/academy/pd101/10/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://clisa.ai/en/academy/card.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://clisa.ai/en/academy/card.png?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>:root{--bg:#E9ECEF;--panel:#fff;--panel-2:#F2F4F6;--ink:#101418;--ink-2:#2F3842;--muted:#6B7580;--line:#D2D8DE;--accent:#1F4FD8;--accent-soft:rgba(31,79,216,.09);--coop:#0E8A6C;--conflict:#D63A1F;
+--sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent)}.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px 16px 0}.brand{display:flex;align-items:center;gap:10px 12px;text-decoration:none;color:var(--ink);margin-right:auto;min-height:36px}
+.brand svg{width:28px;height:28px;flex:none}.brand b{font:800 21px/1 "Archivo",var(--sans);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}.brand span{font:800 12.5px var(--sans);color:var(--ink);letter-spacing:.18em;margin-left:2px}
+@media(max-width:600px){.brand b{font-size:18px}.brand svg{width:24px;height:24px}.brand span{display:none}}
+@media(max-width:560px){.brand svg{order:1}.brand b{order:2;flex:1 1 calc(100% - 44px);min-width:0;font-size:min(18px,4.6vw)}}
+.top>nav:not(.gnav){display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;padding-bottom:10px}.top>nav:not(.gnav) a{text-decoration:none}
+main.wrap{background:var(--panel);margin:16px auto;border:1px solid var(--line);border-radius:6px;padding:20px 16px 8px}
+@media(min-width:600px){main.wrap{padding:28px 32px 12px}}
+.eyebrow{margin:0;font:500 13px var(--sans);color:var(--accent)}h1{font-size:25px;line-height:1.4;margin:4px 0 8px}h2{font-size:19px;line-height:1.45;margin:28px 0 8px}
+h3{font-size:16px;margin:20px 0 6px;color:var(--ink-2)}.meta,.note{color:var(--muted);font-size:14px}.lead{font-size:17px}
+.go{display:inline-block;margin:6px 0 14px;padding:8px 14px;border:1px solid var(--accent);border-radius:4px;text-decoration:none;font-size:15px;background:var(--accent-soft)}
+article.bi{border-top:1px solid var(--line);padding:6px 0 10px}article.bi:first-of-type{border-top:0}
+.bl{background:var(--panel-2);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 4px 4px 0}.bl b{display:block;font-size:13px;color:var(--accent)}
+dl.tw dt{font-weight:600;color:var(--ink-2);margin-top:14px}dl.tw dd{margin:2px 0 0}
+ul.fcs{list-style:none;padding:0;margin:6px 0}ul.fcs li{border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:8px 0}
+.fq{font-weight:500}.fp{font:500 15px var(--mono);color:var(--accent);white-space:nowrap}.fm{font-size:13px;color:var(--muted)}.fe-up{color:var(--conflict)}.fe-down{color:var(--coop)}
+.fb{font-size:15px;color:var(--ink-2);margin-top:4px}.chips a{display:inline-block;margin:2px 6px 2px 0;padding:2px 10px;border:1px solid var(--line);border-radius:14px;font-size:14px;text-decoration:none}
+details.src{font-size:14px;color:var(--muted);margin:6px 0}details.src ul{margin:4px 0;padding-left:20px}
+.gs3{display:grid;gap:10px}@media(min-width:600px){.gs3{grid-template-columns:1fr 1fr}.gs3 .wide{grid-column:1/-1}}.gs3 div{background:var(--panel-2);border-radius:4px;padding:8px 12px}.gs3 h4{margin:0;font-size:14px}.gs3 ul{margin:4px 0;padding-left:18px}
+ul.tl{list-style:none;padding:0}ul.tl li{display:grid;grid-template-columns:92px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--line)}ul.tl .d{font:13px var(--mono);color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:12px;font-size:15px}
+ul.idx{padding-left:0;list-style:none}ul.idx li{padding:8px 0;border-top:1px solid var(--line)}ul.idx .d{font:13px var(--mono);color:var(--muted);display:block}
+.bw{background:var(--panel-2);border-radius:4px;padding:8px 14px;margin:14px 0}.bw h2{margin-top:6px}.bw1{border-top:1px solid var(--line);padding-top:10px;margin-top:14px}.fch{color:var(--muted)}.fw{border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:8px 0}.fw summary{cursor:pointer}.fw ul{list-style:none;padding:0}.fw li{margin:8px 0}.fw .pp{font:600 13px var(--mono);color:var(--accent)}
+footer{max-width:760px;margin:0 auto 32px;padding:0 16px;font-size:13px;color:var(--muted)}footer p{margin:6px 0}
+.gnav{order:10; flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:flex-end; gap:0 2px; border-bottom:1px solid var(--line); margin-top:-6px}
+.gnav>a,.gmore>summary{display:block; padding:8px 10px 7px; font:500 14px/1.4 var(--sans); color:var(--ink-2); text-decoration:none; border-bottom:2px solid transparent; margin-bottom:-1px; white-space:nowrap; cursor:pointer; list-style:none}
+.gmore>summary::-webkit-details-marker{display:none} .gmore>summary::after{content:"\25BE"; font-size:10px; margin-left:4px; color:var(--muted)}
+.gnav>a:hover,.gmore>summary:hover{color:var(--accent)}
+.gnav>a[],.gmore.cur>summary{color:var(--ink); border-bottom-color:var(--accent); font-weight:600}
+.gmore{position:relative}
+.gmore-m{position:absolute; left:0; top:calc(100% + 2px); z-index:60; background:var(--panel); border:1px solid var(--line); border-radius:8px; box-shadow:0 8px 24px rgba(14,23,38,.12); padding:6px; min-width:168px; display:flex; flex-direction:column}
+.gmore-m a{padding:8px 10px; border-radius:6px; color:var(--ink-2); text-decoration:none; font-size:14px; white-space:nowrap}
+.gmore-m a:hover{background:var(--panel-2)} .gmore-m a[]{color:var(--accent); font-weight:600}
+.gnav .wide-btn{margin-left:auto; border:0; background:none; color:var(--muted); cursor:pointer; padding:8px 6px; font-size:15px; line-height:1}
+.gnav .wide-btn[aria-pressed="true"]{color:var(--accent); font-weight:600}
+@media (max-width:960px){ .gnav .wide-btn{display:none} .gnav>.gx{display:none} }
+@media (min-width:961px){ .gmore{display:none} }
+@media (max-width:600px){ .gnav{margin-top:-4px} .gnav>a,.gmore>summary{padding:8px 6px 7px; font-size:13px} .gmore-m{left:auto; right:0} .gmore{margin-left:auto} }
+/* v3.43e 좁은 화면(폭 375px 이하, 글자 크기를 키운 휴대전화): 메뉴가 한 줄을 넘으면 간격부터, 그다음 글자를 줄인다(gnavFit). 그래도 넘치면 '더 보기'는 오른쪽 끝에 두어 펼친 목록이 화면 안에 들어오게 한다 */
+.gnav.t1>a,.gnav.t1 .gmore>summary{padding-left:4px; padding-right:4px}
+.gnav.t2>a,.gnav.t2 .gmore>summary{padding-left:3px; padding-right:3px; font-size:12px; letter-spacing:-.2px}
+.gnav.t2 .gmore>summary::after{margin-left:2px}
+/* 머리글 윗줄(세계 시각·검색창·띠): 아래는 위쪽 규칙을 그대로 옮겨 둔 사본. 글 쪽도 같은 모양을 쓰도록(고칠 때는 양쪽을 함께) */
+.toggles{display:flex; gap:8px}
+.clocks{display:none; grid-template-columns:repeat(4, auto); grid-template-rows:repeat(2, auto); grid-auto-flow:column; gap:2px 10px; margin:0 6px 0 auto; align-self:center; flex:none}
+@supports (grid-template-columns: subgrid){ .clocks{grid-template-columns:repeat(4, auto auto auto); column-gap:6px} .clocks .clk{display:grid; grid-column:span 3; grid-template-columns:subgrid; align-items:baseline} .clocks .clk .d{min-width:6px} .top.snug .clocks{column-gap:5px} }  /* v3.43h 도시 이름·시각을 열에 맞춘다(한 칸 = 이름|시각|날짜차) */
+.toggles{flex:0 1 auto; min-width:0}
+.clk .t b{font-weight:inherit} .clk .t b.off{opacity:0} @media (prefers-reduced-motion: reduce){ .clk .t b.off{opacity:1} }
+@media (min-width: 1200px){ .clocks:not([hidden]){display:grid} } .clocks.tight{display:none !important}
+.top.snug .brand .ko{letter-spacing:.1em; font-size:12px} .top.snug .srch-open{flex-basis:240px; width:240px} .top.snug .clocks{gap:2px 8px} .top.snug .clk .t{font-size:13px} .top.snug .clk .c{font-size:10.5px}
+.clk{display:flex; align-items:baseline; gap:6px; white-space:nowrap} .clk .c{font:600 11px var(--sans); color:var(--muted)} .clk .t{font:500 14px var(--mono); color:var(--ink); font-variant-numeric:tabular-nums} .clk .d{font:500 10px var(--mono); color:var(--conflict)}
+@media (max-width: 960px){ #astrip{display:none !important} }
+.srch-open{display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--ink-2); font-size:13px; cursor:pointer}
+.srch-open:hover{border-color:var(--ink-2)}
+.srch-open svg{width:14px; height:14px}
+.srch-open kbd{font:11px var(--mono); color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:0 4px}
+@media (max-width: 560px){ .srch-open span, .srch-open kbd{display:none} .srch-open{padding:6px 9px} .srch{padding:calc(12px + env(safe-area-inset-top,0px)) 8px 8px} .srch-box{max-height:calc(100svh - 24px)} .srch-hint{display:none} }
+.srch-open{width:320px; min-width:240px; flex:0 1 320px; height:40px; font-size:14px; padding:0 10px 0 12px; border-radius:8px; justify-content:flex-start; color:var(--muted); box-shadow:inset 0 1px 2px rgba(0,0,0,.04)}
+.srch-open span{flex:1; text-align:left}
+.srch-open svg{width:15px; height:15px; color:var(--ink-2)}
+@media (max-width: 560px){
+  .toggles{width:100%}
+  .srch-open{flex:1; min-width:0; height:40px; padding:0 12px}
+  .srch-open span{display:inline!important}
+  .srch-open kbd{display:none}
+}
+@media (max-width: 560px){
+  .top{gap:8px 10px}
+  .brand{display:contents}
+  .brand .logo{order:1}
+  .brand h1{order:2; flex:1 1 calc(100% - 44px); min-width:0; font-size:min(18px, 4.6vw); white-space:nowrap}
+  .brand .edtag{order:3}
+  .brand .asof{order:4; flex:none; white-space:nowrap; font-size:11px}
+  .toggles{order:5; flex:1; width:auto; min-width:0}
+  .top:not(:has(.asof)) .toggles{flex:1 1 100%} /* v3.20d 공개판은 기준일이 없으므로 검색창이 한 줄을 다 쓴다 */
+}
+.bstrip{order:9; flex:1 1 100%; display:flex; align-items:center; gap:10px; min-width:0; text-align:left; cursor:pointer; background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:6px; padding:7px 12px; color:var(--ink); font:500 13px var(--sans)}
+.bstrip:hover{border-color:var(--accent)}
+.bstrip .bs-k{font-weight:700; color:var(--accent); white-space:nowrap}
+.bstrip .bs-d{font:500 12px var(--mono); color:var(--muted); white-space:nowrap}
+.bstrip .bs-t{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.bstrip .bs-go{color:var(--accent); font-weight:700}
+.bstrip .bs-t{transition:opacity .35s ease} .bstrip .bs-t.fade{opacity:0}
+.bstrip .bs-n{font:500 11.5px var(--mono); color:var(--muted); white-space:nowrap}
+@media (max-width: 560px){ .bstrip{order:9; font-size:12.5px; padding:6px 10px; gap:8px} .bstrip .bs-d{display:none} }
+.strips{order:9; flex:1 1 100%; display:flex; gap:12px; min-width:0} .strips .bstrip{order:0; flex:1 1 0; min-width:0} .astrip{border-left-color:var(--conflict)} .astrip .bs-k{color:var(--conflict)}
+@media (min-width: 961px){ .bstrip{font-size:14.5px} }
+a.bstrip,a.srch-open{text-decoration:none}
+
+.ac-sign{margin-top:28px;font-weight:600;text-align:right}.ac-h1 .ac-brand{margin:0}.ac-h1 .ac-brand b{font-size:26px}.ac-h1 .ac-brand svg{width:40px;height:40px}
+.ac-brand{display:flex;align-items:center;gap:10px;margin:0 0 14px;text-decoration:none;color:var(--ink)}
+.ac-brand svg{width:30px;height:30px}.ac-brand b{font:800 18px var(--sans);letter-spacing:.02em}.ac-brand span{font:600 12px var(--mono);color:var(--muted);letter-spacing:.08em}
+.note-art{font-size:17px;line-height:1.9}
+.note-art p,.note-art li{margin:0 0 1.05em}
+.note-art h1{font-size:26px;line-height:1.45;margin:6px 0 12px}
+.note-art h2{font-size:20.5px;line-height:1.5;margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line)}
+.note-art h2:first-of-type{border-top:0}
+.note-art h3{font-size:18px;line-height:1.5;margin:1.9em 0 .6em;color:#16307F}.note-art h4{font-size:16.5px;line-height:1.5;margin:1.6em 0 .5em;padding-top:.6em;border-top:1px dashed var(--line)}
+.note-art .byline{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 4px}
+.note-art blockquote{margin:1em 0;padding:4px 16px;border-left:3px solid var(--accent);background:var(--panel-2)}
+.note-art table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;margin:1em 0}
+.note-art th,.note-art td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+.note-art th{background:var(--panel-2);font-weight:600}
+.tbl-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ac-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 18px}
+.ac-btn{font:600 14px var(--sans);border:1px solid var(--accent);color:var(--accent);background:var(--accent-soft);border-radius:18px;padding:6px 14px;cursor:pointer}
+.ac-btn[aria-pressed=true]{background:var(--accent);color:#fff}
+details.ac-toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:0 0 18px;font-size:15px;line-height:1.7}
+details.ac-toc summary{cursor:pointer;font-weight:600}details.ac-toc ol{margin:6px 0 4px;padding-left:20px}
+figure.afig{margin:1.6em 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.afig-svg{width:100%;height:auto;display:block;font-family:var(--sans)}
+.afo{font:13.5px/1.5 var(--sans);color:#2F3842}.afo b{color:#101418}
+figure.afig figcaption{font-size:14px;line-height:1.65;color:var(--ink-2);margin-top:10px}figure.afig figcaption b{display:block;color:var(--ink);font-size:15px}figure.afig figcaption span{color:var(--muted)}
+.pays{display:grid;gap:14px}@media(min-width:620px){.pays{grid-template-columns:1fr 1fr}}
+.pay-t{font-weight:700;margin:0 0 6px!important}.pay table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0}
+.pay th,.pay td{border:1px solid var(--line);padding:8px;text-align:center}.pay td.eq{font-weight:800;background:rgba(31,79,216,.10);color:var(--accent)}
+table.jv{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5;margin:0}table.jv th,table.jv td{border:1px solid #fff;padding:12px 10px;vertical-align:middle}
+table.jv th{background:var(--panel-2);font-weight:600;font-size:13.5px}table.jv td{font-weight:600}.jn{display:block;font-size:18px;line-height:1.2}
+.ac-report{margin:28px 0 8px;padding:12px 14px;border-radius:6px;background:var(--panel-2);font-size:14.5px;line-height:1.7}
+details.ac-fold{margin:1.2em 0;border-top:1px solid var(--line);padding-top:8px}details.ac-fold>summary{cursor:pointer;font:700 19px/1.5 var(--sans);margin:.6em 0}
+details.ac-fold ul{font-size:15px;line-height:1.75}details.ac-sol{margin:1.2em 0;border:1px solid var(--line);border-radius:8px;padding:6px 14px;background:#FAFBFC}details.ac-sol>summary{cursor:pointer;font-weight:700;color:#16307F;padding:6px 0}details.ac-sol[open]>summary{margin-bottom:6px;border-bottom:1px dashed var(--line)}.ac-refs ul{font-size:15px;line-height:1.75}.ac-refs{margin-top:2.2em;border-top:1px solid var(--line)}.note-art .ac-refs h2{margin-top:.3em}
+.ac-pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:12px;font-size:15px}
+.ac-list{list-style:none;padding:0;margin:8px 0}.ac-list li{margin:0!important;display:grid;grid-template-columns:70px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:16px}
+.ac-list .n{font:500 13px var(--mono);color:var(--muted);padding-top:3px}.ac-list .soon{color:var(--muted)}.ac-list .soon em{font-style:normal;font-size:13px;margin-left:6px;border:1px solid var(--line);border-radius:10px;padding:0 8px}
+.ac-card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:14px 0}.ac-card h2{margin:0 0 4px;border:0;padding:0}
+.ac-dept{display:grid;gap:12px}@media(min-width:620px){.ac-dept{grid-template-columns:1fr 1fr}}.ac-dept div{background:var(--panel-2);border-radius:6px;padding:10px 14px}.ac-dept h3{margin:0 0 4px}
+.ac-dept ul{margin:4px 0;padding-left:18px;font-size:15px}
+.afl{display:flex;flex-direction:column;gap:6px;align-items:stretch}@media(min-width:720px){.afl{flex-direction:row;align-items:stretch}}.afl-b{flex:1;border:1px solid #9DB4F0;border-radius:8px;padding:10px 12px;background:#F4F7FE}.afl-b b{display:block;font-size:15.5px;color:#16307F}.afl-b p{margin:4px 0 0!important;font-size:13.5px;line-height:1.55;color:#2F3842}.afl-b i{color:#6B7580;font-style:normal}.afl-n{font-size:16px;color:#1F4FD8;margin-right:4px}.afl-a{align-self:center;color:#1F4FD8;font-size:20px;line-height:1}@media(max-width:719px){.afl-a{transform:rotate(90deg)}}.afl-back{margin:10px 0 0!important;font-size:13.5px;color:#2F3842;border-top:1px dashed #9DB4F0;padding-top:8px}.afig-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}table.atb{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;line-height:1.5;margin:0}table.atb th,table.atb td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}table.atb tr:first-child th{background:var(--panel-2);font-size:13px}table.atb tr th:first-child{white-space:nowrap;font-weight:700}table.atb-2x2 td{width:44%;line-height:1.6}table.atb-2x2 td i{color:#6B7580;font-style:normal;font-size:13px}@media(max-width:600px){table.atb{min-width:0}table.atb,table.atb tbody,table.atb tr,table.atb th,table.atb td{display:block}table.atb tr:first-child{display:none}table.atb tr{border-bottom:1px solid var(--line);padding:8px 0}table.atb th,table.atb td{border:0;padding:3px 0}table.atb td::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted)}}.afig-tl{min-width:640px}.afig-hint{display:none;margin:0 0 6px!important;font-size:12.5px;color:var(--muted);text-align:center}@media(max-width:699px){.afig-hint{display:block}}.amap-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#2F3842;margin-top:10px}.amap-leg i{display:inline-block;width:18px;height:11px;border-radius:2px;margin-right:6px;vertical-align:middle}.amap-l{columns:2;font-size:13.5px;margin:10px 0 0!important;padding-left:22px}.amap-l li{margin:0 0 2px!important}@media(min-width:620px){.amap-l{columns:4}}.afig-lvw{display:grid;gap:14px;align-items:center}@media(min-width:620px){.afig-lvw{grid-template-columns:260px 1fr}}.afig-lv{width:100%;max-width:260px;margin:0 auto;display:block;font-family:var(--sans)}
+.afig-lvl{margin:0!important;padding-left:0;list-style:none;font-size:15px;line-height:1.6}.afig-lvl li{margin:0 0 10px!important;padding-left:12px;border-left:3px solid #9DB4F0}.afig-lvl b{display:block}
+.ac-dept li{margin:2px 0!important;line-height:1.6}.ac-dept .core{grid-column:1/-1}
+.lang-sw{display:inline-flex;align-items:center;flex:none;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink-2);font-size:14px;text-decoration:none;white-space:nowrap}
+.toggles{display:flex;gap:8px;align-items:center}
+.ac-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+.ac-tbrand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.ac-tbrand svg{width:32px;height:32px}.ac-tbrand b{font:800 20px var(--sans)}.ac-tbrand span{font:600 11.5px var(--mono);color:var(--muted);letter-spacing:.08em}
+.ac-tnav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-right:auto}.ac-tnav a{color:var(--ink-2);text-decoration:none}.ac-tnav a:hover{color:var(--accent)}
+.ac-tside{display:flex;align-items:center;gap:10px}.ac-sw{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 14px 0 6px;border:1px solid #D2D8DE;border-radius:999px;background:#fff;color:#101418;text-decoration:none;white-space:nowrap;flex:none;transition:border-color .15s,box-shadow .15s}.ac-sw:hover{border-color:#1F4FD8;box-shadow:0 1px 6px rgba(31,79,216,.15)}.ac-sw-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#EAF0FD;color:#1F4FD8;flex:none}.ac-sw-tx{display:flex;flex-direction:column;line-height:1.15}.ac-sw b{font-size:13.5px;font-weight:700}.ac-sw small{font-size:11px;font-weight:500;color:#6B7580}@media(max-width:600px){.ac-sw small{display:none}.ac-sw{padding:0 12px 0 5px;gap:7px}}
+@media(max-width:600px){.ac-top{padding:12px 16px}.ac-tnav{order:3;flex:1 1 100%;font-size:14px}.ac-tside{margin-left:auto}.ac-tbrand b{font-size:18px}.ac-tbrand span{display:none}}
+.speaking{background:rgba(31,79,216,.10);box-shadow:0 0 0 5px rgba(31,79,216,.10);border-radius:4px;transition:background .3s,box-shadow .3s}
+.asw{display:inline-flex;align-items:center;height:40px;padding:4px;border-radius:999px;background:#E6E9EE;box-shadow:inset 0 1.5px 3px rgba(16,20,24,.14),inset 0 -1px 0 rgba(255,255,255,.7);flex:none;position:relative;white-space:nowrap}.asw a{position:relative;z-index:1;display:inline-flex;align-items:center;height:32px;padding:0 15px;border-radius:999px;font-size:13.5px;font-weight:700;color:#5B6572;text-decoration:none;letter-spacing:-.01em;transition:color .15s}.asw a:hover{color:#101418}.asw a.on{color:#fff}.asw .asw-k{position:absolute;top:4px;bottom:4px;border-radius:999px;background:linear-gradient(180deg,#3E6BF0 0%,#1F4FD8 100%);box-shadow:0 1px 2px rgba(11,42,134,.45),0 3px 8px rgba(31,79,216,.35),inset 0 1px 0 rgba(255,255,255,.28);z-index:0;transition:left .22s cubic-bezier(.4,0,.2,1),width .22s cubic-bezier(.4,0,.2,1)}@media(max-width:600px){.asw a{padding:0 10px;font-size:13px;flex:1;justify-content:center}.toggles{flex-wrap:wrap}.toggles .asw{order:3;width:100%;margin:0}}.srch-open span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media(max-width:600px){.ac-tside{display:contents}.ac-top .asw{order:5;width:100%}.ac-top .ac-tnav{order:6}}</style>
+<link rel="stylesheet" href="/theme_ac.css?v=09b917e9c0">
+</head>
+<body>
+<header class="ac-top"><a class="ac-tbrand" href="/en/academy/"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="ach_s" cx="34%" cy="30%" r="78%"><stop offset="0" stop-color="#5B8BFF"/><stop offset=".55" stop-color="#1F4FD8"/><stop offset="1" stop-color="#0B2A86"/></radialGradient><radialGradient id="ach_h" cx="32%" cy="26%" r="38%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="ach_d" cx="38%" cy="34%" r="72%"><stop offset=".45" stop-color="#061a5c" stop-opacity="0"/><stop offset="1" stop-color="#061a5c" stop-opacity=".38"/></radialGradient></defs><clipPath id="ach_c"><circle cx="16" cy="16" r="13.24"/></clipPath><circle cx="16" cy="16" r="13.44" fill="url(#ach_s)"/><g clip-path="url(#ach_c)"><path d="M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z" fill="#C8102E"/><path d="M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z" fill="#F59E0B"/><path d="M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z" fill="#0EA5A4"/><path d="M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z" fill="#D3D8DE"/><circle cx="16" cy="16" r="13.44" fill="url(#ach_d)"/><path d="M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29" fill="none" stroke="#fff" stroke-width="0.60" opacity=".9" stroke-linecap="round"/></g><circle cx="16" cy="16" r="13.44" fill="url(#ach_h)" opacity=".45"/><circle cx="16" cy="16" r="13.44" fill="none" stroke="#0B2A86" stroke-opacity=".35" stroke-width="0.25"/></svg><b>Clisa Academy</b></a><nav class="ac-tnav"><a href="/en/academy/">Departments and courses</a><a href="/en/academy/ir101/">Introduction to International Relations</a><a href="/en/academy/pp101/">Introduction to Political Philosophy</a><a href="/en/academy/cp101/">Introduction to Comparative Politics</a><a href="/en/academy/kp101/">Introduction to Korean Politics</a><a href="/en/academy/pd101/">Reading Political Data</a></nav><div class="ac-tside"><nav class="asw" aria-label="Clisa sections" lang="en"><a href="/en/">Geopolitics</a><a href="/en/academy/" class="on" aria-current="page">Academy</a><a href="/en/play/">Game</a><span class="asw-k"></span></nav><button type="button" class="ac-th" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg class="i-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg><svg class="i-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button><a class="lang-sw" id="langsw" href="/academy/pd101/10/" hreflang="ko" lang="ko" title="한국어판으로 보기">한국어</a></div></header>
+<main class="wrap">
+<article class="note-art"><a class="ac-brand" href="/en/academy/"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="acg_s" cx="34%" cy="30%" r="78%"><stop offset="0" stop-color="#5B8BFF"/><stop offset=".55" stop-color="#1F4FD8"/><stop offset="1" stop-color="#0B2A86"/></radialGradient><radialGradient id="acg_h" cx="32%" cy="26%" r="38%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="acg_d" cx="38%" cy="34%" r="72%"><stop offset=".45" stop-color="#061a5c" stop-opacity="0"/><stop offset="1" stop-color="#061a5c" stop-opacity=".38"/></radialGradient></defs><clipPath id="acg_c"><circle cx="16" cy="16" r="13.24"/></clipPath><circle cx="16" cy="16" r="13.44" fill="url(#acg_s)"/><g clip-path="url(#acg_c)"><path d="M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z" fill="#C8102E"/><path d="M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z" fill="#F59E0B"/><path d="M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z" fill="#0EA5A4"/><path d="M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z" fill="#D3D8DE"/><circle cx="16" cy="16" r="13.44" fill="url(#acg_d)"/><path d="M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29" fill="none" stroke="#fff" stroke-width="0.60" opacity=".9" stroke-linecap="round"/></g><circle cx="16" cy="16" r="13.44" fill="url(#acg_h)" opacity=".45"/><circle cx="16" cy="16" r="13.44" fill="none" stroke="#0B2A86" stroke-opacity=".35" stroke-width="0.25"/></svg><b>Clisa Academy</b></a><h1>Reading Political Data, session 10: How to read a regression table: looking past the stars</h1><p class="byline">By Clisa Academy (written by AI, reviewed by AI and the operator) · Publisher: Jae-Seong Ko · Draft, December 2026</p><p class="byline">Model courses: Harvard Gov 50, Data Science for the Social Sciences (Matthew Blackwell, Fall 2023), week 7, prediction and regression, week 8, regression, model fit, and multiple regression, and week 14, uncertainty in regression; MIT 17.871, Political Science Laboratory (Charles Stewart, Spring 2012), sessions 8–9, “Multiple regression”</p><div class="ac-tools"><button type="button" class="ac-btn" id="acListen" aria-pressed="false" data-l="▶ Listen" data-s="■ Stop">▶ Listen</button></div><details class="ac-toc" open><summary>In this session</summary><ol><li><a href="#s1">The question for this session</a></li><li><a href="#s2">1. Anatomy of a table: what is being explained?</a></li><li><a href="#s3">2. How much, and how sure?</a></li><li><a href="#s4">3. What changes from column to column</a></li><li><a href="#s5">4. Large is not the same as certain</a></li><li><a href="#s6">5. Palm Beach’s 3,407 votes: one dot off the line</a></li><li><a href="#s7">6. Classics and theory: is more control always better?</a></li><li><a href="#s8">7. Applying it to 2026: do students whose parents spent twice as much on tutoring earn more at 29?</a></li><li><a href="#s9">Check your understanding</a></li><li><a href="#s10">Discussion questions</a></li><li><a href="#s11">Going deeper</a></li><li><a href="#s12">Further reading</a></li><li><a href="#s13">Sources and revision history</a></li></ol></details><h2 id="s1">The question for this session</h2>
+<p>In the U.S. presidential election of November 7, 2000, the count in Palm Beach County, Florida, gave 3,407 votes to Pat Buchanan of the Reform Party. Is that a lot? The number alone cannot say. What matters is how many votes Buchanan could have been expected to win there in the first place. Regression supplies that benchmark, and scholarly papers and policy reports usually boil its results down to a single table.</p>
+<p>Such tables are dense with figures and sprinkled with asterisks, and many readers skip them or look only for the stars. The cure is to build one. This session does so from Florida’s actual returns and reads it in six steps, without algebra. What is the table trying to explain? What units are the coefficients in? How certain are they? What has been controlled for? How much does the model explain? And is an effect with a star next to it actually large?</p>
+<h2 id="s2">1. Anatomy of a table: what is being explained?</h2>
+<p>Picture Florida’s 67 counties as dots. The horizontal axis is the number of votes won in 1996 by Ross Perot, the Reform Party’s presidential candidate that year; the vertical axis is the number won four years later by Buchanan, running for the same party. Counties that gave Perot more votes generally gave Buchanan more as well. <strong>Regression</strong> draws the one straight line that runs closest to the dots (strictly, the line that minimizes the sum of the squared vertical distances). From the line, anyone can read off roughly how many votes Buchanan could have been expected to win in a given county.</p>
+<p>The table below, calculated from the public data that accompany Kosuke Imai’s textbook <em>Quantitative Social Science</em>, reports four such regressions. Column 3 replaces Perot’s vote with the size of the county’s total vote, and column 4 uses both.</p>
+<p><strong>Table. Regressions explaining Buchanan’s vote total in 2000 (Florida counties)</strong></p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th></th>
+<th>(1)</th>
+<th>(2)</th>
+<th>(3)</th>
+<th>(4)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Perot’s vote in 1996 (thousands)</td>
+<td>35.9* (4.3)</td>
+<td>24.4* (1.3)</td>
+<td></td>
+<td>25.2* (3.3)</td>
+</tr>
+<tr>
+<td>Total vote in 2000 (thousands)</td>
+<td></td>
+<td></td>
+<td>1.54* (0.12)</td>
+<td>−0.07 (0.23)</td>
+</tr>
+<tr>
+<td>Constant</td>
+<td>1.3 (49.8)</td>
+<td>45.8* (13.9)</td>
+<td>86.4* (18.0)</td>
+<td>45.2* (14.2)</td>
+</tr>
+<tr>
+<td>Palm Beach County</td>
+<td>Included</td>
+<td>Excluded</td>
+<td>Excluded</td>
+<td>Excluded</td>
+</tr>
+<tr>
+<td>Number of counties</td>
+<td>67</td>
+<td>66</td>
+<td>66</td>
+<td>66</td>
+</tr>
+<tr>
+<td>R²</td>
+<td>0.51</td>
+<td>0.85</td>
+<td>0.71</td>
+<td>0.85</td>
+</tr>
+</tbody>
+</table></div>
+<p>Note: Standard errors are in parentheses. * means that the 95% interval does not include zero. The total vote is the sum of the votes for Bush, Gore, and Buchanan.</p>
+<p>Read cold, it is a wall of digits. Six steps turn it into sentences.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What to ask</th>
+<th>Where to look</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. What is being explained?</td>
+<td>The outcome, the unit of observation, the number of cases</td>
+<td>The title, the notes, and the counts at the bottom</td>
+</tr>
+<tr>
+<td>2. What are the units?</td>
+<td>How much does the outcome differ for each one-unit difference in the explanatory variable, and what is one unit?</td>
+<td>The row label and any description in parentheses</td>
+</tr>
+<tr>
+<td>3. How certain is it?</td>
+<td>What range runs from two standard errors below the coefficient to two above?</td>
+<td>The parentheses beside or beneath the coefficient</td>
+</tr>
+<tr>
+<td>4. What is controlled for?</td>
+<td>What enters from one column to the next, and how does the coefficient change?</td>
+<td>A comparison across columns; the “Yes/No” rows near the bottom</td>
+</tr>
+<tr>
+<td>5. How much does the model explain?</td>
+<td>How close does the line come to the actual values?</td>
+<td>R², the coefficient of determination</td>
+</tr>
+<tr>
+<td>6. Is the effect large?</td>
+<td>Is a starred coefficient big enough to matter in practice?</td>
+<td>The coefficient multiplied by a realistic change</td>
+</tr>
+</tbody>
+</table></div>
+<p>Take the first step here. What the table explains is the <strong>number</strong> of votes Buchanan received, not his share of the vote, and the unit of observation is the county, not the voter. It therefore cannot support the sentence “people who voted for Perot went on to vote for Buchanan.” That would be to draw conclusions about individuals from figures for groups, the error discussed in session 7. The table knows counties. It has never met a voter.</p>
+<h2 id="s3">2. How much, and how sure?</h2>
+<p><strong>A coefficient means nothing without its units.</strong> The 24.4 in column 2 says that in counties where Perot won 1,000 more votes, Buchanan won 24.4 more on average. With Perot’s vote measured in single votes rather than thousands, the coefficient becomes 0.0244. The line has not moved. That is why no one can call an effect large or small from the number alone, and why the two coefficients in column 4 cannot be compared directly with each other: one refers to Perot’s votes, the other to the combined vote for Bush, Gore, and Buchanan.</p>
+<p><strong>The constant</strong> is the height of the line where Perot’s vote is zero. Florida has no such county, so the figure means nothing by itself; it is simply added in when calculating a prediction.</p>
+<p><strong>“Had more” does not mean “produced more.”</strong> Perot’s votes did not create Buchanan’s. Both numbers simply ran higher where more voters leaned toward the Reform Party, and where there were more voters of every kind. Reading a coefficient as the size of a causal effect takes evidence from outside the table (session 8).</p>
+<p><strong>The number in parentheses says how much the coefficient could wobble.</strong> Had the data been slightly different, the coefficient would have been different too, and the <strong>standard error</strong> estimates the typical size of that wobble. The margin of error in an opinion poll (session 5) is roughly twice this same quantity. A range of two standard errors either side of the coefficient is approximately the 95 percent confidence interval. For column 2, 24.4 ± 2 × 1.3 gives about 21.8 to 27.0.</p>
+<p>But the 67 counties are not a sample; they are all of Florida. Where does the error come from? Not from the risk of drawing an unrepresentative sample. Even under the same conditions, each county’s vote could have come out somewhat differently, and the error allows for that.</p>
+<p><strong>There is more than one kind of standard error.</strong> The 1.3 in column 2 assumes that counties stray from the line by about the same amount everywhere. They do not. The more votes Perot won in a county, the further it tends to lie from the line. Allowing for this leaves the coefficient where it was, but the standard error grows from 1.3 to 2.3 and the 95 percent interval widens to about 19.8 to 29.0. A note that mentions “robust standard errors” means that the authors have dealt with this problem. “Standard errors clustered by province” go a step further and allow for the tendency of observations from the same province to move together.</p>
+<p><strong>A single case can move the line.</strong> Columns 1 and 2 differ only in whether Palm Beach is included, yet the coefficient falls from 35.9 to 24.4. One distant dot is enough to drag a line toward it. Drop any other county instead, one at a time, and the coefficient in column 1 stays between 35.7 and 40.5. So ask of any table whether the result would survive the loss of a case or two.</p>
+<h2 id="s4">3. What changes from column to column</h2>
+<p><strong>To control for something is to compare like with like.</strong> Column 3 announces, with a star, that the bigger the county, the more votes Buchanan won. Nobody will be surprised. Add Perot’s vote in column 4, and the coefficient on the total vote goes from 1.54 to −0.07, smaller in size than its own standard error. <strong>Among counties with the same Perot vote</strong>, in other words, these data offer no evidence that size has a separate relationship with Buchanan’s vote. That is not proof that it has none: bigger counties also gave Perot more votes, which makes it hard to tell the two apart. This is what papers mean by “other things being equal” or “controlling for.”</p>
+<p>But the “other things” are only those that were put in the table. Column 4 matches counties on Perot’s vote and total vote. It does not match them on age, income, religion, or the design of the ballot. When a news story claims that a study “controlled for everything,” find the list in the table and count what is on it.</p>
+<p>Control also has a price. The standard error on Perot’s coefficient rose from 1.3 to 3.3. Perot’s vote and county size move almost in lockstep (their correlation is 0.92), and the closer the step, the harder it is to divide the credit.</p>
+<p>And there are <strong>things that should not be controlled for</strong>. Suppose the question is whether private tutoring raises grades and those grades in turn raise wages. Controlling for grades blocks the very path under study. To estimate a total effect, leave out whatever lies between the cause and the outcome.</p>
+<p><strong>Fixed effects are the kind of control readers meet most often.</strong> In session 8, the relationship between income and democracy all but vanished once each country’s own average was subtracted, along with the changes common to all countries in each period. A regression table records those subtractions in two “Yes/No” rows near the bottom. Here are the first two columns of table 2 in the 2008 article by Daron Acemoglu and coauthors discussed there. The outcome is a democracy score between 0 and 1, built from Freedom House data.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th></th>
+<th>(1)</th>
+<th>(2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Log of income per capita (five years earlier)</td>
+<td>0.072 (0.010)</td>
+<td>0.010 (0.035)</td>
+</tr>
+<tr>
+<td>Democracy score (five years earlier)</td>
+<td>0.706 (0.035)</td>
+<td>0.379 (0.051)</td>
+</tr>
+<tr>
+<td>Year fixed effects</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Country fixed effects</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Observations (countries)</td>
+<td>945 (150)</td>
+<td>945 (150)</td>
+</tr>
+<tr>
+<td>R²</td>
+<td>0.73</td>
+<td>0.80</td>
+</tr>
+</tbody>
+</table></div>
+<p>Column 1 compares different countries with one another; column 2 compares each country with its own past. The coefficient on income shrinks to 0.010, and its 95 percent interval, from roughly −0.06 to 0.08, includes zero. The relationship, the authors wrote, disappears once country fixed effects are included. Yet the same interval also contains the 0.072 of column 1, so this column by itself does not prove that the effect is zero. The authors, for their part, went on to other indexes and methods in several more tables.</p>
+<p><strong>R² is not the share of answers the model got right.</strong> It is the share of the variation in the outcome that the line manages to track, expressed as a number between 0 and 1. Three warnings go with it.</p>
+<ul>
+<li><strong>A high R² does not mean the cause has been found.</strong> Column 2 above has a higher R² than column 1, but the relationship of interest, the one with income, has vanished. What raised R² was the set of fixed effects, one for every country.</li>
+<li><strong>Adding explanatory variables never lowers it.</strong> Column 4 of the Florida table carries an extra row that contributes nothing, and its R² is still 0.85, the same as in column 2.</li>
+<li><strong>One case can change it drastically.</strong> Removing Palm Beach alone turned 0.51 into 0.85.</li>
+</ul>
+<p>More useful than R² is the typical distance from the line. In column 2 it is about 88 votes (the standard deviation of the residuals), much less than that in small counties and more in large ones. “The predictions are off by something like 88 votes” tells the reader more than “R² is 0.85.”</p>
+<h2 id="s5">4. Large is not the same as certain</h2>
+<p>Stars indicate how strong the grounds are for thinking that a coefficient is not zero. The standard varies: some tables use up to three stars, and some mark a 90 percent threshold with a different symbol, so read the notes first. The probabilities behind the stars, and their misuse, can wait for session 11. One lesson is enough for now: a star does not mean that an effect is <strong>large</strong>.</p>
+<p>The democracy table has no stars, but the 0.072 in its column 1 is seven times its standard error, more than enough to earn one. What does it amount to? A 10 percent increase in income per capita, by the authors’ own translation, goes with a rise of less than 0.007 in the democracy score, very small next to the gap between the United States and Colombia at the time, 0.5. The evidence for a relationship is clear. The relationship itself, over five years, is small.</p>
+<p>The reverse also happens. With few cases, standard errors are large, and even an effect that matters in practice may go without a star. Kept apart, the two questions yield four possibilities.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th></th>
+<th>Narrow interval (certain)</th>
+<th>Wide interval (uncertain)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Large effect in practice</td>
+<td>Can support a conclusion</td>
+<td>More data needed; to write “no effect” would be wrong</td>
+</tr>
+<tr>
+<td>Small effect in practice</td>
+<td>May be a weak basis for policy, even with a star</td>
+<td>This table can say almost nothing</td>
+</tr>
+</tbody>
+</table></div>
+<p>Statistics cannot decide whether an effect is large. That takes a yardstick the reader already knows, such as the authors’ comparison of the United States and Colombia.</p>
+<h2 id="s6">5. Palm Beach’s 3,407 votes: one dot off the line</h2>
+<p><strong>Predict Palm Beach from a line drawn without it.</strong> How many votes would Buchanan have won in Palm Beach had the pattern of the other counties applied there too? That calls for column 2, where Palm Beach has not pulled the line toward itself. Leaving it out for this purpose is not the same as deleting an inconvenient case. In 1996 Perot won 30,739 votes in the county.</p>
+<p>45.8 + 24.35 × 30.739 ≈ 794 votes</p>
+<p>The actual count was 2,613 votes higher. That is about 30 times the typical miss of 88 votes, and close to 10 times the miss in Duval County (269 votes), the furthest from the line among the other 66. Set beside the other counties where Perot did best, Palm Beach hardly seems to belong on the same chart.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>County</th>
+<th>Perot, 1996</th>
+<th>Buchanan, 2000</th>
+<th>Predicted by column 2</th>
+<th>Actual minus predicted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Broward</td>
+<td>38,964</td>
+<td>788</td>
+<td>995</td>
+<td>−207</td>
+</tr>
+<tr>
+<td>Pinellas</td>
+<td>36,990</td>
+<td>1,013</td>
+<td>947</td>
+<td>+66</td>
+</tr>
+<tr>
+<td><strong>Palm Beach</strong></td>
+<td><strong>30,739</strong></td>
+<td><strong>3,407</strong></td>
+<td><strong>794</strong></td>
+<td><strong>+2,613</strong></td>
+</tr>
+<tr>
+<td>Brevard</td>
+<td>25,249</td>
+<td>570</td>
+<td>661</td>
+<td>−91</td>
+</tr>
+<tr>
+<td>Hillsborough</td>
+<td>25,154</td>
+<td>847</td>
+<td>658</td>
+<td>+189</td>
+</tr>
+<tr>
+<td>Miami-Dade</td>
+<td>24,722</td>
+<td>560</td>
+<td>648</td>
+<td>−88</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Change the units and the ranking changes too.</strong> By share of the vote, Buchanan’s 0.80 percent in Palm Beach ranks only ninth among the 67 counties. Was there nothing unusual after all? The eight counties ahead of it are all small, with fewer than 13,000 votes each; Palm Beach had more than 420,000. In a small county, a few dozen votes can move the percentage a long way.</p>
+<p>The method matters as well. The table compares three, each with a <strong>prediction interval</strong>, the range in which the actual vote of a single county following the same pattern would be expected to fall.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Prediction for Palm Beach</th>
+<th>95% prediction interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Line fitted to vote counts (column 2 above)</td>
+<td>794 votes</td>
+<td>608–981 votes</td>
+</tr>
+<tr>
+<td>Line fitted to square roots of vote counts</td>
+<td>797 votes</td>
+<td>526–1,123 votes</td>
+</tr>
+<tr>
+<td>Line fitted to vote shares</td>
+<td>1,055 votes</td>
+<td>0–3,426 votes</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first interval may be too narrow, because it takes no account of the wider misses in larger counties. The third just barely accommodates 3,407 votes. Working in shares, it gives tiny Liberty County, with some 2,000 votes, the same single dot as Miami-Dade, with more than 600,000. Shares swing widely in small places, and this method allows them to swing just as widely in big ones. One method makes the result look impossible and another makes it just about possible, so a reader should also ask why an author chose the method on the page.</p>
+<p><strong>The line does not say why.</strong> The reason has to come from other evidence, beginning with the ballot itself. On election day, Palm Beach County used what became known as the butterfly ballot, which listed the candidates on two facing pages with a column of punch holes down the middle. The Democratic candidate, Al Gore, was second on the left-hand page, but his was the third hole from the top. The second hole belonged to Buchanan, who was listed on the right. Many voters complained that they had punched the wrong hole. Republicans argued that the county was an area of strong support for Buchanan.</p>
+<p>In a 2001 article in the <em>American Political Science Review</em>, six political scientists led by Jonathan N. Wand tested these claims with several different comparisons, using methods designed to keep differences in county size, and one or two unusual places, from skewing the results. Three routes led to much the same place.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Comparison</th>
+<th>Result</th>
+<th>Estimated misdirected votes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Across counties (predicting from past votes and demographics)</td>
+<td>438 votes predicted; 3,411 in the certified count</td>
+<td>2,973</td>
+</tr>
+<tr>
+<td>Within Palm Beach: election-day versus absentee ballots (which did not use the butterfly format)</td>
+<td>Buchanan’s share: 0.85% versus 0.22%</td>
+<td>2,456</td>
+</tr>
+<tr>
+<td>Among ballots cast for the Democratic candidate for U.S. Senate</td>
+<td>1.02% on election day; 0.17% absentee</td>
+<td>About 2,300</td>
+</tr>
+</tbody>
+</table></div>
+<p>In no other Florida county did Buchanan’s share differ significantly between election-day and absentee ballots. Nor had Palm Beach stood out in Perot’s vote in 1996. The authors concluded that the butterfly ballot led more than 2,000 Democratic voters to vote for Buchanan by mistake. The strength of their case, arguably, lies not in any single line but in the similar answers reached by methods with different weaknesses.</p>
+<p><strong>What can be said, then?</strong></p>
+<ul>
+<li>What the data say directly: Buchanan’s vote in Palm Beach was about 2,600 higher than Perot’s 1996 vote would predict, and none of the other 66 counties was this far off the line.</li>
+<li>What can be said once other evidence is added: most of the excess probably came from mistakes caused by the design of the ballot.</li>
+<li>What this table cannot say: which voters made the mistake, or how the election would have turned out with a different ballot.</li>
+</ul>
+<p>The authors did offer an answer to that last question. In Florida’s certified count, George W. Bush led by 537 votes. With a different ballot, they wrote, Gore would have won the state, “other things equal.” That claim rests on estimates. No count of votes established it.</p>
+<h2 id="s7">6. Classics and theory: is more control always better?</h2>
+<p><strong>Achen’s warning.</strong> Christopher H. Achen had a name for analyses that string together long lists of explanatory variables: “garbage-can regressions.” The belief that piling in variables automatically “controls” for other influences is wrong, he argued in a 2005 article. Regression assumes that relationships are straight lines. Using made-up data, he showed that when a true relationship is even slightly curved, throwing in the wrong extra variable can flip the sign of a coefficient. His remedy was to group similar cases together, to use as a rule no more than three explanatory variables, and to examine the data directly in graphs and tables.</p>
+<p><strong>The case for more.</strong> The same issue of the same journal carried an article by John R. Oneal and Bruce Russett subtitled “When More Really Is Better.” Its direct target was not Achen but James Lee Ray, who had issued guidelines calling for fewer variables. Rigid insistence on cutting the number, the two argued, has costs of its own. Achen, too, said that a mechanical rule of three was no answer, and he endorsed the direction that their research had taken.</p>
+<p>The two warnings guard against different errors. A regression that leaves out something important can mislead, as column 3 of the Florida table does if it is taken to show that county size generates votes. One that takes in whatever is at hand leaves even its authors unable to say what has been compared with what. A reader should care less about the number of variables than about two questions: <strong>whether the paper gives a reason for each one</strong>, and <strong>whether the coefficient of interest holds up when variables are added or removed</strong>.</p>
+<p><strong>The case against R².</strong> In a 1986 article, Gary King criticized the habit of reading R² as a measure of how large an influence is or how correct a theory is. King granted, though, that it is a convenient summary when comparing two analyses of the same outcome. Columns 2 and 4 of the Florida table explain the same outcome, so their R² figures can be compared. Neither can be compared with the R² figures in the democracy table, which explains a different outcome.</p>
+<h2 id="s8">7. Applying it to 2026: do students whose parents spent twice as much on tutoring earn more at 29?</h2>
+<p>In South Korea, private tutoring includes classes at the after-school academies known as hagwons as well as lessons with individual tutors. Does it pay off? “The Race for Elite Destinations: Education Competition and Low Fertility in Korea,” a paper by Dongwoo Kim of Simon Fraser University in Canada and Korea University, offers some evidence. It was posted on the preprint site arXiv in August 2026; whether it has been through a journal’s peer review is unclear. Table A.2 in its appendix uses the Korean Education and Employment Panel, which followed students who were seniors in general (academic) high schools in 2004, to relate what parents spent on tutoring in the second semester of 11th grade to how the students later fared.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Students and controls</th>
+<th>College entrance exam (percentile points)</th>
+<th>Monthly pay (approx. %)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. All students with data; family background controlled</td>
+<td>0.53 (0.39)</td>
+<td>0.24 (0.69)</td>
+</tr>
+<tr>
+<td>B. Students with teacher assessments; no controls</td>
+<td>1.57 (0.48)</td>
+<td>1.19 (0.65)</td>
+</tr>
+<tr>
+<td>B. Same students; family background controlled</td>
+<td>0.40 (0.50)</td>
+<td>0.56 (0.73)</td>
+</tr>
+<tr>
+<td>B. Same students; teacher’s assessment of achievement also controlled</td>
+<td>0.25 (0.36)</td>
+<td>0.48 (0.78)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The same six steps apply here. <strong>What is being explained</strong> is a pair of outcomes: the student’s percentile on the national college entrance exam, and monthly pay at age 29. The unit of observation is the student; the pay figure in row A draws on 830 people. <strong>The units</strong> are easy to misread. According to the notes, each entry is the difference associated with a doubling of tutoring expenditure. The 0.24 in row A, then, does not describe what happens when parents spend another 10,000 won. It means that pay was 0.24 percent higher <strong>where spending was twice as high</strong>.</p>
+<p><strong>How certain is it?</strong> The interval around that 0.24 runs from about −1.1 to 1.6 percent. It includes zero, and the author accordingly describes the result as not statistically significant. Even so, it says something. If the analysis is sound, that range is hard to square with the idea that children of families that spent twice as much go on to earn 5 or 10 percent more. “<strong>If there is a difference, it is not a large one</strong>” is closer to the table than “there is no effect.”</p>
+<p><strong>What has been controlled for</strong> shows most clearly in the exam column. Within group B, the coefficient starts at 1.57 and falls to 0.40 once parental income, number of siblings, and gender are held equal, so differences in family background were mixed into the first figure. (The figures for A and B differ because B includes only students for whom a teacher’s assessment was available.) <strong>Fit and size</strong> can be dealt with quickly: the table reports no R², which does not affect the conclusion, and the differences are small.</p>
+<p><strong>Is tutoring useless, then?</strong> This table alone cannot say, and in this lecture’s judgment its gaps could mislead in either direction. It matches students only on parental income, number of siblings, gender, and the teacher’s assessment. If parents spent more on children whose grades were slipping, the coefficient would understate the true effect; if they spent more on children who were highly motivated, it would overstate it. The teacher’s assessment, moreover, dates from the very semester of the tutoring, so the last row may have subtracted whatever tutoring did to raise grades, just the kind of thing that section 3 said not to control for. The survey asked about only one semester’s spending, the pay comparison covers wage earners alone, and the record is that of a generation that attended high school more than 20 years ago.</p>
+<p>Do students whose parents spent twice as much earn more at 29? Among those from similar family backgrounds, the table offers no clear evidence that they do. Nor does it prove that tutoring has no effect.</p>
+<p><strong>A second table, read the same way.</strong> Does the cost of tutoring bear on how many children are born? In 2025, Taehoon Kim presented an analysis of data by city and province at a South Korean population forum. The outcome was the following year’s total fertility rate, and the units are percentages on both sides: when spending is 1 percent higher, by what <strong>percentage</strong> does fertility differ? The coefficient on tutoring expenditure was −0.187 (0.056) without fixed effects and −0.129 (0.044) with fixed effects for both province and year.</p>
+<p>To judge the size, take −0.129 at face value as a causal effect. A 10 percent cut in tutoring expenditure would then raise the fertility rate by about 1.4 percent, turning a rate of 0.90 into roughly 0.91.</p>
+<p>The presentation gave pride of place to a different method, <strong>instrumental variables</strong>. The idea is to find factors that can plausibly be assumed to affect fertility only by way of tutoring expenditure, and to see how fertility moves with the part of that expenditure they account for. The factors chosen were regional income, two-earner households, and parental education. Measured this way the effect was larger, and tutoring expenditure was said to account for 15.5–22.3 percent of the decline in fertility between 2007 and 2023. Everything rests on the word “only,” and the discussant, Bongoh Kye, pressed the point: might such factors not also affect fertility without passing through tutoring expenditure?</p>
+<p>The two studies do not contradict each other, because they ask different questions. One asks whether children whose parents spent more on tutoring grow up to earn more. The other asks whether fertility fell further in regions where tutoring expenditure rose more. Even if tutoring does little for pay, parents who feel that they cannot avoid the cost may hesitate to have children.</p>
+<p><strong>Forecast table.</strong> The forecasts below appear on the Forecasts and Track Record tab of Clisa Geopolitics. The probabilities shown are those of December 31, 2026, when this lecture was written; current probabilities are on that tab.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Forecast</th>
+<th>Deadline</th>
+<th>Probability</th>
+<th>What it means in this framework</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monthly private-tutoring spending per tutored primary and secondary pupil in South Korea in 2026 exceeds the 2025 level (604,000 won, about $425) (f85)</td>
+<td>March 31, 2027</td>
+<td>85%</td>
+<td>This is an average for pupils who receive tutoring, so it can rise among those who remain even as more pupils drop out. Its denominator differs from that of the average per student used in Taehoon Kim’s table (this lecture’s interpretation)</td>
+</tr>
+<tr>
+<td>South Korea’s total fertility rate for 2026 is 0.90 or higher (f86)</td>
+<td>February 28, 2027</td>
+<td>50%</td>
+<td>The coefficients above cannot answer this. A coefficient is a difference with other things equal, and in 2026 other things, such as a rise in marriages, changed as well (this lecture’s interpretation)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s9">Check your understanding</h2>
+<ol>
+<li>How can coefficients of 24.4 and 0.0244 describe the same line? What must always be stated along with a coefficient?</li>
+<li>In the table in section 1, how does the coefficient on the total vote differ between columns 3 and 4, and what does the difference mean?</li>
+<li>Why is the prediction for Palm Beach based on column 2 rather than column 1?</li>
+<li>“It has a star, so the effect is important.” “It has no star, so there is no effect.” Why is each of these wrong?</li>
+</ol>
+<h2 id="s10">Discussion questions</h2>
+<ol>
+<li>If newspapers were required to report the units and the interval along with every coefficient, would readers benefit?</li>
+<li>When a single case changes the results substantially, as Palm Beach does, which should a paper put first: the results with that case or the results without it?</li>
+<li>If statistics establish that voters made mistakes because of a ballot’s design, should it be possible to change the outcome of the election?</li>
+</ol>
+<h2 id="s11">Going deeper</h2>
+<p>One sentence each from Achen and King, in the original English; then calculation, and other research on Palm Beach.</p>
+<h3>Reading the original</h3>
+<p><strong>Passage 1. Dropping in variables accomplishes nothing (Achen, 2005, p. 336)</strong></p>
+<blockquote>
+<p>Just dropping variables into SPSS, STATA, S, or R programs accomplishes nothing, no matter how high-powered or novel the estimators.</p>
+</blockquote>
+<p><em>How to read it.</em> Results without careful supporting argument, Achen goes on to say, belong in the rubbish bin of statistics. Two kinds of support will do: an equation derived from theory, or a record of having combed through the data in graphs and tables.</p>
+<p><strong>Passage 2. If R² is the goal (King, “How Not to Lie with Statistics,” 1986, p. 677)</strong></p>
+<blockquote>
+<p>If your goal is to get a big R², then your goal is not the same as that for which regression analysis was designed.</p>
+</blockquote>
+<p><em>How to read it.</em> Just before this, King gives the floor to an imaginary researcher, proud of an R² higher than any friend’s, who asks whether it really has to go. King’s reply is that the purpose of regression is to estimate the coefficients of interest.</p>
+<h3>Working it out</h3>
+<p><strong>Problem 1. Predictions for three counties (real data).</strong> Use column 2 of the table in section 1. The prediction is 45.8 + 24.4 × (Perot’s vote ÷ 1,000), and the typical distance from the line is 88 votes.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>County</th>
+<th>Perot, 1996</th>
+<th>Buchanan, 2000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Broward</td>
+<td>38,964</td>
+<td>788</td>
+</tr>
+<tr>
+<td>Pinellas</td>
+<td>36,990</td>
+<td>1,013</td>
+</tr>
+<tr>
+<td>Duval</td>
+<td>13,844</td>
+<td>652</td>
+</tr>
+</tbody>
+</table></div>
+<p>(1) For each county, find the prediction and the difference between it and the actual vote. (2) How many times 88 votes is each difference? (3) Does the difference alone show that Duval, too, had a problem with its ballot? (4) How does the prediction for Broward change if it is made with column 1, which includes Palm Beach (1.3 + 35.9 × Perot’s vote ÷ 1,000)?</p>
+<p><strong>Problem 2. Text message or home visit? (an invented example)</strong> A country’s election authority tests two ways of encouraging people to vote, assigning them at random, and publishes the table below. The outcome is the change in turnout; * means that the 95% interval does not include zero.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th></th>
+<th>Text message</th>
+<th>Home visit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Change in turnout (percentage points)</td>
+<td>0.3* (0.05)</td>
+<td>4.0 (2.5)</td>
+</tr>
+<tr>
+<td>Number of voters</td>
+<td>4,000,000</td>
+<td>1,600</td>
+</tr>
+</tbody>
+</table></div>
+<p>The authority’s report sums up: “Text messages worked; home visits had no effect.” (1) Find the 95% interval for each method. (2) If each were used on one million people, how many more would vote? (3) Rewrite the summary. (4) What else is needed before setting a budget?</p>
+<details class="ac-sol"><summary>Show solutions</summary>
+<p><strong>Problem 1.</strong></p>
+<ol>
+<li>The predictions are 997 votes for Broward, 948 for Pinellas, and 384 for Duval. The actual votes differ from them by −209, +65, and +268. The slight discrepancies with the table in section 5 come from rounding the coefficients.</li>
+<li>Broward 2.4 times, Pinellas 0.7 times, Duval 3.0 times.</li>
+<li>No. With any line drawn through 66 counties, a few are bound to fall well away from it. Duval’s ballot did spread the list of candidates over two pages, and many voters spoiled theirs by marking two names. But the record of spoiled ballots revealed that, not this line, and spoiled ballots do not add to Buchanan’s total.</li>
+<li>It rises to 1,400 votes, and the difference becomes −612. Palm Beach alone pulls the line up far enough to throw off the predictions for other counties.</li>
+</ol>
+<p><strong>Problem 2.</strong></p>
+<ol>
+<li>Text messages: 0.2 to 0.4 percentage points. Home visits: −1.0 to 9.0 percentage points.</li>
+<li>Text messages: about 3,000 people (2,000–4,000). Home visits: an estimated 40,000, but with an interval that runs from 10,000 fewer to 90,000 more.</li>
+<li>“Text messages raised turnout slightly, and this result is fairly certain. Home visits may have had a larger effect, but too few people were tested to be sure.” “Not established” must not be turned into “none.”</li>
+<li>The results of testing home visits on more people, and the cost per person. Even with a small effect, text messages may be the better choice if they are cheap enough.</li>
+</ol>
+</details><h3>Evidence and counterarguments</h3>
+<p><strong>Another statistician’s calculation.</strong> The statistician Richard L. Smith also used the 66 other counties to predict Palm Beach, trying a range of equations with race, age, education, and income among the candidate variables. According to lecture slides posted online, every equation predicted fewer than 400 votes, and the upper end of the 95 percent prediction interval was always below 800. The number is not the 794 calculated here, but the conclusion is the same: Palm Beach is far out of line. The numbers change with the equation. The conclusion does not, and a reader should keep the two apart.</p>
+<p><strong>What remains open in the article by Wand and coauthors.</strong> First, absentee voters were not chosen at random, a limitation that the authors acknowledge and offset by showing that the two shares were similar in the other 66 counties. Second, the ballot-level data exist only for Palm Beach, so no comparison with other places is possible, and 25 precincts are missing. Third, the authors disclose that they served as unpaid expert witnesses in litigation over this ballot. That bears on one of the questions from session 1: who made it and why.</p>
+<section class="ac-refs"><h2 id="s12">Further reading</h2>
+<ul>
+<li>Kosuke Imai, <em>Quantitative Social Science: An Introduction</em> (Princeton University Press, 2017), chapter 4</li>
+<li>Jonathan N. Wand, Kenneth W. Shotts, Jasjeet S. Sekhon, Walter R. Mebane Jr., Michael C. Herron, and Henry E. Brady, “The Butterfly Did It: The Aberrant Vote for Buchanan in Palm Beach County, Florida,” <em>American Political Science Review</em> 95, no. 4 (2001): 793–810</li>
+<li>Christopher H. Achen, “Let’s Put Garbage-Can Regressions and Garbage-Can Probits Where They Belong,” <em>Conflict Management and Peace Science</em> 22, no. 4 (2005): 327–339</li>
+<li>John R. Oneal and Bruce Russett, “Rule of Three, Let It Be? When More Really Is Better,” <em>Conflict Management and Peace Science</em> 22, no. 4 (2005): 293–310</li>
+<li>Daron Acemoglu, Simon Johnson, James A. Robinson, and Pierre Yared, “Income and Democracy,” <em>American Economic Review</em> 98, no. 3 (2008): 808–842</li>
+<li>Taehoon Kim, [“The Effect of Rising Private Tutoring Expenditure on the Fertility Rate”], in [37th Population Forum: Exploring the Root Causes of Entrenched Low Fertility] (Korea Institute for Health and Social Affairs and Institute for Future Strategy, Seoul National University, 2025) (in Korean)</li>
+<li>Dongwoo Kim, “The Race for Elite Destinations: Education Competition and Low Fertility in Korea,” arXiv:2608.27980v2 (2026)</li>
+<li>Gary King, “How Not to Lie with Statistics: Avoiding Common Mistakes in Quantitative Political Science,” <em>American Journal of Political Science</em> 30, no. 3 (1986): 666–687 (Going deeper)</li>
+</ul>
+</section><section class="ac-refs"><h2 id="s13">Sources and revision history</h2>
+<ul>
+<li>Florida returns: the public data for Imai’s textbook (github.com/kosukeimai/qss, PREDICTION/florida.csv) were downloaded on December 31, 2026. The variables include Perot96, Buchanan00, Bush00, and Gore00. The figure of 3,407 votes for Palm Beach is the initial count, before the recount; the certified count used by Wand and coauthors is 3,411. The total vote, and the denominator for vote shares, is the sum of the three candidates in the data.</li>
+<li>Calculations: done for this lecture by least-squares regression. The standard error of 2.3 is of the HC3 type, and the prediction intervals assume normally distributed errors. The lower end of the interval for the vote-share line was negative and is shown as 0.</li>
+<li>Wand et al. (2001): read in the published version made available by the authors. Of the “about 2,300” votes in the table, the authors judged that at least 2,000 would have been Gore’s. The claim about the election result is on page 803.</li>
+<li>Scholarly literature: the relevant passages and tables in Achen (2005), King (1986), and Acemoglu et al. (2008) were checked against the originals. For Oneal and Russett (2005), only the abstract was checked. Smith’s calculations come from lecture slides posted at the University of North Carolina. For Imai’s textbook, only the data and the code were checked. The account of Duval’s spoiled ballots comes from the publicly available manuscript of a 2004 article by Walter R. Mebane Jr. in <em>Perspectives on Politics</em>. Passages 1 and 2 and the phrases quoted from Wand et al., Achen, and Oneal and Russett are in the original English; titles in square brackets are this lecture’s own translations from Korean.</li>
+<li>Tutoring data: the version of Dongwoo Kim’s paper used here is the second (v2), dated December 9, 2026. The column “Monthly pay (approx. %)” renders what the original gives as log points × 100, and the row with school fixed effects is omitted. Taehoon Kim’s presentation (February 5; data for 2009–2023) is taken from pages 50–51 of the proceedings published by the Korea Institute for Health and Social Affairs, and Bongoh Kye’s comments from page 64.</li>
+<li>Forecasts f85 and f86: reproduced verbatim from the public Forecasts and Track Record data of Clisa Geopolitics.</li>
+<li>Revision history: draft, December 31, 2026.</li>
+<li>December 31, 2026: 18 corrections from independent review (the meaning of the prediction interval and the typical error; the conclusions of Wand et al.; whom Oneal and Russett were answering; Duval’s ballot; and, in section 7, the limits of the controls and the instrumental variables).</li>
+</ul></section><p class="ac-report">If you find an error, please write to <a href="mailto:academy@clisa.ai">academy@clisa.ai</a>. Corrections are recorded in the revision history.</p></article><nav class="ac-pn"><span><a href="/en/academy/pd101/09/">← Previous session</a></span><a href="/en/academy/pd101/">Course page</a><span><a href="/en/academy/pd101/11/">Next session →</a></span></nav><script>(function(){var b=document.getElementById('acListen');if(!b)return;var S=window.speechSynthesis;if(!S){b.hidden=true;return}
+var L=document.documentElement.lang==='en'?'en-US':'ko-KR',SEL='.note-art h1,.note-art h2,.note-art h3,.note-art h4,.note-art>p,.note-art>blockquote,.note-art>ul>li,.note-art>ol>li,.note-art figcaption,.ac-sol>p,.ac-sol>ol>li,.ac-sol>ul>li',
+SKIP='a,button,summary,input,select,textarea,label',RM=matchMedia('(prefers-reduced-motion: reduce)').matches,q=null,pos=0,on=false,used=false,cur=null,gen=0,hold=0;
+var EN_=/^\s*(?:[\uac00-\ud7a3]|\d{1,2}|[A-Za-z]|[ivxIVX]{1,4}|[①-⑳])\s*$/;function cl(x){x=x.replace(/\s+/g,' ');for(var k=0;k<3;k++)x=x.replace(/\(([^()]*)\)|（[^（）]*）|\[[^\[\]]*\]/g,function(m,y){return y!==undefined&&EN_.test(y)?y.trim()+',':''});x=x.replace(/\b((?:[A-Z]\.){2,})/g,function(m){return m.replace(/\./g,'')}).replace(/\b(e\.g|i\.e|etc|vs|Mr|Mrs|Ms|Dr|St|No|pp?|vol|eds?|Jr|Sr)\./g,'$1').replace(/\b([A-Z])\.\s(?=[A-Z])/g,'$1 ');return x.replace(/\s+([,.;:!?。、])/g,'$1').replace(/\s+/g,' ').trim()}
+var wl=null,wp=false;function wake(x){try{if(x){if(!wl&&!wp&&navigator.wakeLock){wp=true;navigator.wakeLock.request('screen').then(function(w){wp=false;if(!on){w.release();return}wl=w;w.addEventListener('release',function(){wl=null})}).catch(function(){wp=false})}}else if(wl){wl.release();wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&on)wake(true)});
+var SPL=null;try{SPL=new RegExp('(?<=[.!?。])\\s+')}catch(e){}
+function build(){q=[];document.querySelectorAll(SEL).forEach(function(el){if(el.closest('.ac-refs')||el.classList.contains('byline')||el.classList.contains('ac-report'))return;
+var t=cl(el.closest('.ac-sol')?el.textContent:el.innerText);if(!t)return;(SPL?t.split(SPL):(t.match(/[^.!?。]+[.!?。]?/g)||[t])).forEach(function(x){x=x.trim();if(x)q.push({t:x,el:el})})})}
+function mark(el,f){if(cur===el&&!f)return;if(cur&&cur!==el)cur.classList.remove('speaking');cur=el;if(!el)return;el.classList.add('speaking');
+if(Date.now()<hold||!el.offsetParent)return;var big=el.getBoundingClientRect().height>innerHeight*.6;el.scrollIntoView({block:big?'start':'center',behavior:RM?'auto':'smooth'})}
+function ui(x){b.setAttribute('aria-pressed',x?'true':'false');b.textContent=x?b.dataset.s:b.dataset.l}
+function stop(keep){gen++;on=false;wake(false);S.cancel();ui(false);if(!keep){mark(null);}}
+function play(i){if(!q)build();while(i<q.length&&q[i].el.closest('details:not([open])'))i++;if(i>=q.length){stop();pos=0;return}var g=++gen,f=!on;on=true;used=true;ui(true);wake(true);pos=i;mark(q[i].el,f);
+var u=new SpeechSynthesisUtterance(q[i].t);u.lang=L;u.rate=1;u.onend=u.onerror=function(){if(g===gen&&on)play(i+1)};S.cancel();S.speak(u)}
+b.addEventListener('click',function(){if(on){stop(true);return}play(pos)});
+document.addEventListener('click',function(e){if(!used||e.target.closest(SKIP)||String(getSelection?getSelection():'').length)return;
+var el=e.target.closest(SEL);if(!el)return;if(!q)build();for(var i=0;i<q.length;i++)if(q[i].el===el){hold=0;play(i);return}});
+var h=function(){if(on)hold=Date.now()+10000};addEventListener('wheel',h,{passive:true});addEventListener('touchmove',h,{passive:true});
+addEventListener('keydown',function(e){if(/^(PageUp|PageDown|ArrowUp|ArrowDown|Home|End| )$/.test(e.key))h()});
+addEventListener('pagehide',function(){stop()})})();</script>
+</main>
+<footer><p>Clisa Academy lecture notes are written by AI (Anthropic's Claude), and their facts and citations are independently checked by a separate AI and by the operator. This review is not exhaustive, and errors may remain.</p><p>The lecture notes are educational material, not investment, legal, or policy advice. Probabilistic forecasts cited where a session applies theory to 2026 are estimates that Clisa Geopolitics presents together with its reasoning.</p><p>© 2026 Jae-Seong Ko · <a href="/en/academy/about/">A Note from the Founder</a> · <a href="/en/">Clisa Geopolitics</a></p><p>The design, lecture notes, and figures of Clisa Academy are protected by copyright. Sharing links and quoting parts are permitted; when quoting, please cite “Clisa Academy” and the page address as the source (copying 40 or more characters of text adds the source automatically). To reproduce or redistribute all or a substantial part, please ask for permission first at <a href="mailto:academy@clisa.ai">academy@clisa.ai</a>.</p><p><a href="mailto:academy@clisa.ai">academy@clisa.ai</a></p></footer>
+<script defer src="/en/shell.js?v=db5eaa7835"></script>
+<script>(function(){try{var m=location.search.match(/[?&]nostat=([01])/);if(m){if(m[1]==='1')localStorage.setItem('clisa_nostat','1');else localStorage.removeItem('clisa_nostat');}if(localStorage.getItem('clisa_nostat'))return;}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "58e343ace23448bcb4d24c4bde3a2dd9"}');document.head.appendChild(s);})();</script>
+<script>document.addEventListener("copy",function(e){var s=window.getSelection&&getSelection();if(!s||s.isCollapsed||!e.clipboardData)return;
+var a=document.activeElement;if(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.isContentEditable))return;var t=s.toString();if(t.replace(/\s+/g,"").length<40)return;
+var u=location.origin+location.pathname+location.hash,b=document.createElement("div"),q=function(x){return x.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+for(var i=0;i<s.rangeCount;i++)b.appendChild(s.getRangeAt(i).cloneContents());
+e.clipboardData.setData("text/plain",t.replace(/\s+$/,"")+"\n\nSource: Clisa Academy ("+u+")");e.clipboardData.setData("text/html",b.innerHTML+'<p>Source: <a href="'+q(u)+'">Clisa Academy</a> ('+q(u)+")</p>");e.preventDefault()});</script>
+<script>(function(){var n=document.querySelector(".asw");if(!n)return;var o=n.querySelector("a.on"),k=n.querySelector(".asw-k");function f(){k.style.left=o.offsetLeft+"px";k.style.width=o.offsetWidth+"px"}f();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventListener("resize",f);addEventListener("load",f);if(window.ResizeObserver)new ResizeObserver(f).observe(n)})();</script>
+<script defer src="/theme_ac.js?v=09b917e9c0"></script>
+</body>
+</html>

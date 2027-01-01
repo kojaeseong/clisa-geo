@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="en">
+<head><script>try{var t=localStorage.getItem("ep.theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Election data: votes, seats, turnout, and the leap from groups to individuals | Clisa Academy</title>
+<meta name="description" content="Turnout denominators, votes versus seats, the weak points of exit polls, and why what is true of places may not be true of the people who live in them.">
+<link rel="canonical" href="https://clisa.ai/en/academy/pd101/07/">
+<link rel="alternate" hreflang="ko" href="https://clisa.ai/academy/pd101/07/">
+<link rel="alternate" hreflang="en" href="https://clisa.ai/en/academy/pd101/07/">
+<link rel="alternate" hreflang="x-default" href="https://clisa.ai/academy/pd101/07/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3CradialGradient id='f_s' cx='34%25' cy='30%25' r='78%25'%3E%3Cstop offset='0' stop-color='%235B8BFF'/%3E%3Cstop offset='.55' stop-color='%231F4FD8'/%3E%3Cstop offset='1' stop-color='%230B2A86'/%3E%3C/radialGradient%3E%3CradialGradient id='f_h' cx='32%25' cy='26%25' r='38%25'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='f_d' cx='38%25' cy='34%25' r='72%25'%3E%3Cstop offset='.45' stop-color='%23061a5c' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23061a5c' stop-opacity='.38'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='f_c'%3E%3Ccircle cx='16' cy='16' r='13.24'/%3E%3C/clipPath%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_s)'/%3E%3Cg clip-path='url(%23f_c)'%3E%3Cpath d='M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z' fill='%23C8102E'/%3E%3Cpath d='M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z' fill='%23F59E0B'/%3E%3Cpath d='M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z' fill='%230EA5A4'/%3E%3Cpath d='M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z' fill='%23D3D8DE'/%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_d)'/%3E%3Cpath d='M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29' fill='none' stroke='%23fff' stroke-width='1.00' opacity='.9' stroke-linecap='round'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_h)' opacity='.45'/%3E%3Ccircle cx='16' cy='16' r='13.44' fill='none' stroke='%230B2A86' stroke-opacity='.35' stroke-width='0.25'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Clisa Geopolitics">
+<meta property="og:title" content="Election data: votes, seats, turnout, and the leap from groups to individuals">
+<meta property="og:description" content="Turnout denominators, votes versus seats, the weak points of exit polls, and why what is true of places may not be true of the people who live in them.">
+<meta property="og:url" content="https://clisa.ai/en/academy/pd101/07/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://clisa.ai/en/academy/card.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://clisa.ai/en/academy/card.png?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>:root{--bg:#E9ECEF;--panel:#fff;--panel-2:#F2F4F6;--ink:#101418;--ink-2:#2F3842;--muted:#6B7580;--line:#D2D8DE;--accent:#1F4FD8;--accent-soft:rgba(31,79,216,.09);--coop:#0E8A6C;--conflict:#D63A1F;
+--sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent)}.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px 16px 0}.brand{display:flex;align-items:center;gap:10px 12px;text-decoration:none;color:var(--ink);margin-right:auto;min-height:36px}
+.brand svg{width:28px;height:28px;flex:none}.brand b{font:800 21px/1 "Archivo",var(--sans);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}.brand span{font:800 12.5px var(--sans);color:var(--ink);letter-spacing:.18em;margin-left:2px}
+@media(max-width:600px){.brand b{font-size:18px}.brand svg{width:24px;height:24px}.brand span{display:none}}
+@media(max-width:560px){.brand svg{order:1}.brand b{order:2;flex:1 1 calc(100% - 44px);min-width:0;font-size:min(18px,4.6vw)}}
+.top>nav:not(.gnav){display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;padding-bottom:10px}.top>nav:not(.gnav) a{text-decoration:none}
+main.wrap{background:var(--panel);margin:16px auto;border:1px solid var(--line);border-radius:6px;padding:20px 16px 8px}
+@media(min-width:600px){main.wrap{padding:28px 32px 12px}}
+.eyebrow{margin:0;font:500 13px var(--sans);color:var(--accent)}h1{font-size:25px;line-height:1.4;margin:4px 0 8px}h2{font-size:19px;line-height:1.45;margin:28px 0 8px}
+h3{font-size:16px;margin:20px 0 6px;color:var(--ink-2)}.meta,.note{color:var(--muted);font-size:14px}.lead{font-size:17px}
+.go{display:inline-block;margin:6px 0 14px;padding:8px 14px;border:1px solid var(--accent);border-radius:4px;text-decoration:none;font-size:15px;background:var(--accent-soft)}
+article.bi{border-top:1px solid var(--line);padding:6px 0 10px}article.bi:first-of-type{border-top:0}
+.bl{background:var(--panel-2);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 4px 4px 0}.bl b{display:block;font-size:13px;color:var(--accent)}
+dl.tw dt{font-weight:600;color:var(--ink-2);margin-top:14px}dl.tw dd{margin:2px 0 0}
+ul.fcs{list-style:none;padding:0;margin:6px 0}ul.fcs li{border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:8px 0}
+.fq{font-weight:500}.fp{font:500 15px var(--mono);color:var(--accent);white-space:nowrap}.fm{font-size:13px;color:var(--muted)}.fe-up{color:var(--conflict)}.fe-down{color:var(--coop)}
+.fb{font-size:15px;color:var(--ink-2);margin-top:4px}.chips a{display:inline-block;margin:2px 6px 2px 0;padding:2px 10px;border:1px solid var(--line);border-radius:14px;font-size:14px;text-decoration:none}
+details.src{font-size:14px;color:var(--muted);margin:6px 0}details.src ul{margin:4px 0;padding-left:20px}
+.gs3{display:grid;gap:10px}@media(min-width:600px){.gs3{grid-template-columns:1fr 1fr}.gs3 .wide{grid-column:1/-1}}.gs3 div{background:var(--panel-2);border-radius:4px;padding:8px 12px}.gs3 h4{margin:0;font-size:14px}.gs3 ul{margin:4px 0;padding-left:18px}
+ul.tl{list-style:none;padding:0}ul.tl li{display:grid;grid-template-columns:92px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--line)}ul.tl .d{font:13px var(--mono);color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:12px;font-size:15px}
+ul.idx{padding-left:0;list-style:none}ul.idx li{padding:8px 0;border-top:1px solid var(--line)}ul.idx .d{font:13px var(--mono);color:var(--muted);display:block}
+.bw{background:var(--panel-2);border-radius:4px;padding:8px 14px;margin:14px 0}.bw h2{margin-top:6px}.bw1{border-top:1px solid var(--line);padding-top:10px;margin-top:14px}.fch{color:var(--muted)}.fw{border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:8px 0}.fw summary{cursor:pointer}.fw ul{list-style:none;padding:0}.fw li{margin:8px 0}.fw .pp{font:600 13px var(--mono);color:var(--accent)}
+footer{max-width:760px;margin:0 auto 32px;padding:0 16px;font-size:13px;color:var(--muted)}footer p{margin:6px 0}
+.gnav{order:10; flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:flex-end; gap:0 2px; border-bottom:1px solid var(--line); margin-top:-6px}
+.gnav>a,.gmore>summary{display:block; padding:8px 10px 7px; font:500 14px/1.4 var(--sans); color:var(--ink-2); text-decoration:none; border-bottom:2px solid transparent; margin-bottom:-1px; white-space:nowrap; cursor:pointer; list-style:none}
+.gmore>summary::-webkit-details-marker{display:none} .gmore>summary::after{content:"\25BE"; font-size:10px; margin-left:4px; color:var(--muted)}
+.gnav>a:hover,.gmore>summary:hover{color:var(--accent)}
+.gnav>a[],.gmore.cur>summary{color:var(--ink); border-bottom-color:var(--accent); font-weight:600}
+.gmore{position:relative}
+.gmore-m{position:absolute; left:0; top:calc(100% + 2px); z-index:60; background:var(--panel); border:1px solid var(--line); border-radius:8px; box-shadow:0 8px 24px rgba(14,23,38,.12); padding:6px; min-width:168px; display:flex; flex-direction:column}
+.gmore-m a{padding:8px 10px; border-radius:6px; color:var(--ink-2); text-decoration:none; font-size:14px; white-space:nowrap}
+.gmore-m a:hover{background:var(--panel-2)} .gmore-m a[]{color:var(--accent); font-weight:600}
+.gnav .wide-btn{margin-left:auto; border:0; background:none; color:var(--muted); cursor:pointer; padding:8px 6px; font-size:15px; line-height:1}
+.gnav .wide-btn[aria-pressed="true"]{color:var(--accent); font-weight:600}
+@media (max-width:960px){ .gnav .wide-btn{display:none} .gnav>.gx{display:none} }
+@media (min-width:961px){ .gmore{display:none} }
+@media (max-width:600px){ .gnav{margin-top:-4px} .gnav>a,.gmore>summary{padding:8px 6px 7px; font-size:13px} .gmore-m{left:auto; right:0} .gmore{margin-left:auto} }
+/* v3.43e 좁은 화면(폭 375px 이하, 글자 크기를 키운 휴대전화): 메뉴가 한 줄을 넘으면 간격부터, 그다음 글자를 줄인다(gnavFit). 그래도 넘치면 '더 보기'는 오른쪽 끝에 두어 펼친 목록이 화면 안에 들어오게 한다 */
+.gnav.t1>a,.gnav.t1 .gmore>summary{padding-left:4px; padding-right:4px}
+.gnav.t2>a,.gnav.t2 .gmore>summary{padding-left:3px; padding-right:3px; font-size:12px; letter-spacing:-.2px}
+.gnav.t2 .gmore>summary::after{margin-left:2px}
+/* 머리글 윗줄(세계 시각·검색창·띠): 아래는 위쪽 규칙을 그대로 옮겨 둔 사본. 글 쪽도 같은 모양을 쓰도록(고칠 때는 양쪽을 함께) */
+.toggles{display:flex; gap:8px}
+.clocks{display:none; grid-template-columns:repeat(4, auto); grid-template-rows:repeat(2, auto); grid-auto-flow:column; gap:2px 10px; margin:0 6px 0 auto; align-self:center; flex:none}
+@supports (grid-template-columns: subgrid){ .clocks{grid-template-columns:repeat(4, auto auto auto); column-gap:6px} .clocks .clk{display:grid; grid-column:span 3; grid-template-columns:subgrid; align-items:baseline} .clocks .clk .d{min-width:6px} .top.snug .clocks{column-gap:5px} }  /* v3.43h 도시 이름·시각을 열에 맞춘다(한 칸 = 이름|시각|날짜차) */
+.toggles{flex:0 1 auto; min-width:0}
+.clk .t b{font-weight:inherit} .clk .t b.off{opacity:0} @media (prefers-reduced-motion: reduce){ .clk .t b.off{opacity:1} }
+@media (min-width: 1200px){ .clocks:not([hidden]){display:grid} } .clocks.tight{display:none !important}
+.top.snug .brand .ko{letter-spacing:.1em; font-size:12px} .top.snug .srch-open{flex-basis:240px; width:240px} .top.snug .clocks{gap:2px 8px} .top.snug .clk .t{font-size:13px} .top.snug .clk .c{font-size:10.5px}
+.clk{display:flex; align-items:baseline; gap:6px; white-space:nowrap} .clk .c{font:600 11px var(--sans); color:var(--muted)} .clk .t{font:500 14px var(--mono); color:var(--ink); font-variant-numeric:tabular-nums} .clk .d{font:500 10px var(--mono); color:var(--conflict)}
+@media (max-width: 960px){ #astrip{display:none !important} }
+.srch-open{display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--ink-2); font-size:13px; cursor:pointer}
+.srch-open:hover{border-color:var(--ink-2)}
+.srch-open svg{width:14px; height:14px}
+.srch-open kbd{font:11px var(--mono); color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:0 4px}
+@media (max-width: 560px){ .srch-open span, .srch-open kbd{display:none} .srch-open{padding:6px 9px} .srch{padding:calc(12px + env(safe-area-inset-top,0px)) 8px 8px} .srch-box{max-height:calc(100svh - 24px)} .srch-hint{display:none} }
+.srch-open{width:320px; min-width:240px; flex:0 1 320px; height:40px; font-size:14px; padding:0 10px 0 12px; border-radius:8px; justify-content:flex-start; color:var(--muted); box-shadow:inset 0 1px 2px rgba(0,0,0,.04)}
+.srch-open span{flex:1; text-align:left}
+.srch-open svg{width:15px; height:15px; color:var(--ink-2)}
+@media (max-width: 560px){
+  .toggles{width:100%}
+  .srch-open{flex:1; min-width:0; height:40px; padding:0 12px}
+  .srch-open span{display:inline!important}
+  .srch-open kbd{display:none}
+}
+@media (max-width: 560px){
+  .top{gap:8px 10px}
+  .brand{display:contents}
+  .brand .logo{order:1}
+  .brand h1{order:2; flex:1 1 calc(100% - 44px); min-width:0; font-size:min(18px, 4.6vw); white-space:nowrap}
+  .brand .edtag{order:3}
+  .brand .asof{order:4; flex:none; white-space:nowrap; font-size:11px}
+  .toggles{order:5; flex:1; width:auto; min-width:0}
+  .top:not(:has(.asof)) .toggles{flex:1 1 100%} /* v3.20d 공개판은 기준일이 없으므로 검색창이 한 줄을 다 쓴다 */
+}
+.bstrip{order:9; flex:1 1 100%; display:flex; align-items:center; gap:10px; min-width:0; text-align:left; cursor:pointer; background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:6px; padding:7px 12px; color:var(--ink); font:500 13px var(--sans)}
+.bstrip:hover{border-color:var(--accent)}
+.bstrip .bs-k{font-weight:700; color:var(--accent); white-space:nowrap}
+.bstrip .bs-d{font:500 12px var(--mono); color:var(--muted); white-space:nowrap}
+.bstrip .bs-t{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.bstrip .bs-go{color:var(--accent); font-weight:700}
+.bstrip .bs-t{transition:opacity .35s ease} .bstrip .bs-t.fade{opacity:0}
+.bstrip .bs-n{font:500 11.5px var(--mono); color:var(--muted); white-space:nowrap}
+@media (max-width: 560px){ .bstrip{order:9; font-size:12.5px; padding:6px 10px; gap:8px} .bstrip .bs-d{display:none} }
+.strips{order:9; flex:1 1 100%; display:flex; gap:12px; min-width:0} .strips .bstrip{order:0; flex:1 1 0; min-width:0} .astrip{border-left-color:var(--conflict)} .astrip .bs-k{color:var(--conflict)}
+@media (min-width: 961px){ .bstrip{font-size:14.5px} }
+a.bstrip,a.srch-open{text-decoration:none}
+
+.ac-sign{margin-top:28px;font-weight:600;text-align:right}.ac-h1 .ac-brand{margin:0}.ac-h1 .ac-brand b{font-size:26px}.ac-h1 .ac-brand svg{width:40px;height:40px}
+.ac-brand{display:flex;align-items:center;gap:10px;margin:0 0 14px;text-decoration:none;color:var(--ink)}
+.ac-brand svg{width:30px;height:30px}.ac-brand b{font:800 18px var(--sans);letter-spacing:.02em}.ac-brand span{font:600 12px var(--mono);color:var(--muted);letter-spacing:.08em}
+.note-art{font-size:17px;line-height:1.9}
+.note-art p,.note-art li{margin:0 0 1.05em}
+.note-art h1{font-size:26px;line-height:1.45;margin:6px 0 12px}
+.note-art h2{font-size:20.5px;line-height:1.5;margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line)}
+.note-art h2:first-of-type{border-top:0}
+.note-art h3{font-size:18px;line-height:1.5;margin:1.9em 0 .6em;color:#16307F}.note-art h4{font-size:16.5px;line-height:1.5;margin:1.6em 0 .5em;padding-top:.6em;border-top:1px dashed var(--line)}
+.note-art .byline{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 4px}
+.note-art blockquote{margin:1em 0;padding:4px 16px;border-left:3px solid var(--accent);background:var(--panel-2)}
+.note-art table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;margin:1em 0}
+.note-art th,.note-art td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+.note-art th{background:var(--panel-2);font-weight:600}
+.tbl-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ac-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 18px}
+.ac-btn{font:600 14px var(--sans);border:1px solid var(--accent);color:var(--accent);background:var(--accent-soft);border-radius:18px;padding:6px 14px;cursor:pointer}
+.ac-btn[aria-pressed=true]{background:var(--accent);color:#fff}
+details.ac-toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:0 0 18px;font-size:15px;line-height:1.7}
+details.ac-toc summary{cursor:pointer;font-weight:600}details.ac-toc ol{margin:6px 0 4px;padding-left:20px}
+figure.afig{margin:1.6em 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.afig-svg{width:100%;height:auto;display:block;font-family:var(--sans)}
+.afo{font:13.5px/1.5 var(--sans);color:#2F3842}.afo b{color:#101418}
+figure.afig figcaption{font-size:14px;line-height:1.65;color:var(--ink-2);margin-top:10px}figure.afig figcaption b{display:block;color:var(--ink);font-size:15px}figure.afig figcaption span{color:var(--muted)}
+.pays{display:grid;gap:14px}@media(min-width:620px){.pays{grid-template-columns:1fr 1fr}}
+.pay-t{font-weight:700;margin:0 0 6px!important}.pay table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0}
+.pay th,.pay td{border:1px solid var(--line);padding:8px;text-align:center}.pay td.eq{font-weight:800;background:rgba(31,79,216,.10);color:var(--accent)}
+table.jv{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5;margin:0}table.jv th,table.jv td{border:1px solid #fff;padding:12px 10px;vertical-align:middle}
+table.jv th{background:var(--panel-2);font-weight:600;font-size:13.5px}table.jv td{font-weight:600}.jn{display:block;font-size:18px;line-height:1.2}
+.ac-report{margin:28px 0 8px;padding:12px 14px;border-radius:6px;background:var(--panel-2);font-size:14.5px;line-height:1.7}
+details.ac-fold{margin:1.2em 0;border-top:1px solid var(--line);padding-top:8px}details.ac-fold>summary{cursor:pointer;font:700 19px/1.5 var(--sans);margin:.6em 0}
+details.ac-fold ul{font-size:15px;line-height:1.75}details.ac-sol{margin:1.2em 0;border:1px solid var(--line);border-radius:8px;padding:6px 14px;background:#FAFBFC}details.ac-sol>summary{cursor:pointer;font-weight:700;color:#16307F;padding:6px 0}details.ac-sol[open]>summary{margin-bottom:6px;border-bottom:1px dashed var(--line)}.ac-refs ul{font-size:15px;line-height:1.75}.ac-refs{margin-top:2.2em;border-top:1px solid var(--line)}.note-art .ac-refs h2{margin-top:.3em}
+.ac-pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:12px;font-size:15px}
+.ac-list{list-style:none;padding:0;margin:8px 0}.ac-list li{margin:0!important;display:grid;grid-template-columns:70px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:16px}
+.ac-list .n{font:500 13px var(--mono);color:var(--muted);padding-top:3px}.ac-list .soon{color:var(--muted)}.ac-list .soon em{font-style:normal;font-size:13px;margin-left:6px;border:1px solid var(--line);border-radius:10px;padding:0 8px}
+.ac-card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:14px 0}.ac-card h2{margin:0 0 4px;border:0;padding:0}
+.ac-dept{display:grid;gap:12px}@media(min-width:620px){.ac-dept{grid-template-columns:1fr 1fr}}.ac-dept div{background:var(--panel-2);border-radius:6px;padding:10px 14px}.ac-dept h3{margin:0 0 4px}
+.ac-dept ul{margin:4px 0;padding-left:18px;font-size:15px}
+.afl{display:flex;flex-direction:column;gap:6px;align-items:stretch}@media(min-width:720px){.afl{flex-direction:row;align-items:stretch}}.afl-b{flex:1;border:1px solid #9DB4F0;border-radius:8px;padding:10px 12px;background:#F4F7FE}.afl-b b{display:block;font-size:15.5px;color:#16307F}.afl-b p{margin:4px 0 0!important;font-size:13.5px;line-height:1.55;color:#2F3842}.afl-b i{color:#6B7580;font-style:normal}.afl-n{font-size:16px;color:#1F4FD8;margin-right:4px}.afl-a{align-self:center;color:#1F4FD8;font-size:20px;line-height:1}@media(max-width:719px){.afl-a{transform:rotate(90deg)}}.afl-back{margin:10px 0 0!important;font-size:13.5px;color:#2F3842;border-top:1px dashed #9DB4F0;padding-top:8px}.afig-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}table.atb{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;line-height:1.5;margin:0}table.atb th,table.atb td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}table.atb tr:first-child th{background:var(--panel-2);font-size:13px}table.atb tr th:first-child{white-space:nowrap;font-weight:700}table.atb-2x2 td{width:44%;line-height:1.6}table.atb-2x2 td i{color:#6B7580;font-style:normal;font-size:13px}@media(max-width:600px){table.atb{min-width:0}table.atb,table.atb tbody,table.atb tr,table.atb th,table.atb td{display:block}table.atb tr:first-child{display:none}table.atb tr{border-bottom:1px solid var(--line);padding:8px 0}table.atb th,table.atb td{border:0;padding:3px 0}table.atb td::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted)}}.afig-tl{min-width:640px}.afig-hint{display:none;margin:0 0 6px!important;font-size:12.5px;color:var(--muted);text-align:center}@media(max-width:699px){.afig-hint{display:block}}.amap-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#2F3842;margin-top:10px}.amap-leg i{display:inline-block;width:18px;height:11px;border-radius:2px;margin-right:6px;vertical-align:middle}.amap-l{columns:2;font-size:13.5px;margin:10px 0 0!important;padding-left:22px}.amap-l li{margin:0 0 2px!important}@media(min-width:620px){.amap-l{columns:4}}.afig-lvw{display:grid;gap:14px;align-items:center}@media(min-width:620px){.afig-lvw{grid-template-columns:260px 1fr}}.afig-lv{width:100%;max-width:260px;margin:0 auto;display:block;font-family:var(--sans)}
+.afig-lvl{margin:0!important;padding-left:0;list-style:none;font-size:15px;line-height:1.6}.afig-lvl li{margin:0 0 10px!important;padding-left:12px;border-left:3px solid #9DB4F0}.afig-lvl b{display:block}
+.ac-dept li{margin:2px 0!important;line-height:1.6}.ac-dept .core{grid-column:1/-1}
+.lang-sw{display:inline-flex;align-items:center;flex:none;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink-2);font-size:14px;text-decoration:none;white-space:nowrap}
+.toggles{display:flex;gap:8px;align-items:center}
+.ac-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+.ac-tbrand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.ac-tbrand svg{width:32px;height:32px}.ac-tbrand b{font:800 20px var(--sans)}.ac-tbrand span{font:600 11.5px var(--mono);color:var(--muted);letter-spacing:.08em}
+.ac-tnav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-right:auto}.ac-tnav a{color:var(--ink-2);text-decoration:none}.ac-tnav a:hover{color:var(--accent)}
+.ac-tside{display:flex;align-items:center;gap:10px}.ac-sw{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 14px 0 6px;border:1px solid #D2D8DE;border-radius:999px;background:#fff;color:#101418;text-decoration:none;white-space:nowrap;flex:none;transition:border-color .15s,box-shadow .15s}.ac-sw:hover{border-color:#1F4FD8;box-shadow:0 1px 6px rgba(31,79,216,.15)}.ac-sw-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#EAF0FD;color:#1F4FD8;flex:none}.ac-sw-tx{display:flex;flex-direction:column;line-height:1.15}.ac-sw b{font-size:13.5px;font-weight:700}.ac-sw small{font-size:11px;font-weight:500;color:#6B7580}@media(max-width:600px){.ac-sw small{display:none}.ac-sw{padding:0 12px 0 5px;gap:7px}}
+@media(max-width:600px){.ac-top{padding:12px 16px}.ac-tnav{order:3;flex:1 1 100%;font-size:14px}.ac-tside{margin-left:auto}.ac-tbrand b{font-size:18px}.ac-tbrand span{display:none}}
+.speaking{background:rgba(31,79,216,.10);box-shadow:0 0 0 5px rgba(31,79,216,.10);border-radius:4px;transition:background .3s,box-shadow .3s}
+.asw{display:inline-flex;align-items:center;height:40px;padding:4px;border-radius:999px;background:#E6E9EE;box-shadow:inset 0 1.5px 3px rgba(16,20,24,.14),inset 0 -1px 0 rgba(255,255,255,.7);flex:none;position:relative;white-space:nowrap}.asw a{position:relative;z-index:1;display:inline-flex;align-items:center;height:32px;padding:0 15px;border-radius:999px;font-size:13.5px;font-weight:700;color:#5B6572;text-decoration:none;letter-spacing:-.01em;transition:color .15s}.asw a:hover{color:#101418}.asw a.on{color:#fff}.asw .asw-k{position:absolute;top:4px;bottom:4px;border-radius:999px;background:linear-gradient(180deg,#3E6BF0 0%,#1F4FD8 100%);box-shadow:0 1px 2px rgba(11,42,134,.45),0 3px 8px rgba(31,79,216,.35),inset 0 1px 0 rgba(255,255,255,.28);z-index:0;transition:left .22s cubic-bezier(.4,0,.2,1),width .22s cubic-bezier(.4,0,.2,1)}@media(max-width:600px){.asw a{padding:0 10px;font-size:13px;flex:1;justify-content:center}.toggles{flex-wrap:wrap}.toggles .asw{order:3;width:100%;margin:0}}.srch-open span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media(max-width:600px){.ac-tside{display:contents}.ac-top .asw{order:5;width:100%}.ac-top .ac-tnav{order:6}}</style>
+<link rel="stylesheet" href="/theme_ac.css?v=09b917e9c0">
+</head>
+<body>
+<header class="ac-top"><a class="ac-tbrand" href="/en/academy/"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="ach_s" cx="34%" cy="30%" r="78%"><stop offset="0" stop-color="#5B8BFF"/><stop offset=".55" stop-color="#1F4FD8"/><stop offset="1" stop-color="#0B2A86"/></radialGradient><radialGradient id="ach_h" cx="32%" cy="26%" r="38%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="ach_d" cx="38%" cy="34%" r="72%"><stop offset=".45" stop-color="#061a5c" stop-opacity="0"/><stop offset="1" stop-color="#061a5c" stop-opacity=".38"/></radialGradient></defs><clipPath id="ach_c"><circle cx="16" cy="16" r="13.24"/></clipPath><circle cx="16" cy="16" r="13.44" fill="url(#ach_s)"/><g clip-path="url(#ach_c)"><path d="M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z" fill="#C8102E"/><path d="M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z" fill="#F59E0B"/><path d="M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z" fill="#0EA5A4"/><path d="M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z" fill="#D3D8DE"/><circle cx="16" cy="16" r="13.44" fill="url(#ach_d)"/><path d="M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29" fill="none" stroke="#fff" stroke-width="0.60" opacity=".9" stroke-linecap="round"/></g><circle cx="16" cy="16" r="13.44" fill="url(#ach_h)" opacity=".45"/><circle cx="16" cy="16" r="13.44" fill="none" stroke="#0B2A86" stroke-opacity=".35" stroke-width="0.25"/></svg><b>Clisa Academy</b></a><nav class="ac-tnav"><a href="/en/academy/">Departments and courses</a><a href="/en/academy/ir101/">Introduction to International Relations</a><a href="/en/academy/pp101/">Introduction to Political Philosophy</a><a href="/en/academy/cp101/">Introduction to Comparative Politics</a><a href="/en/academy/kp101/">Introduction to Korean Politics</a><a href="/en/academy/pd101/">Reading Political Data</a></nav><div class="ac-tside"><nav class="asw" aria-label="Clisa sections" lang="en"><a href="/en/">Geopolitics</a><a href="/en/academy/" class="on" aria-current="page">Academy</a><a href="/en/play/">Game</a><span class="asw-k"></span></nav><button type="button" class="ac-th" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg class="i-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg><svg class="i-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button><a class="lang-sw" id="langsw" href="/academy/pd101/07/" hreflang="ko" lang="ko" title="한국어판으로 보기">한국어</a></div></header>
+<main class="wrap">
+<article class="note-art"><a class="ac-brand" href="/en/academy/"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="acg_s" cx="34%" cy="30%" r="78%"><stop offset="0" stop-color="#5B8BFF"/><stop offset=".55" stop-color="#1F4FD8"/><stop offset="1" stop-color="#0B2A86"/></radialGradient><radialGradient id="acg_h" cx="32%" cy="26%" r="38%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="acg_d" cx="38%" cy="34%" r="72%"><stop offset=".45" stop-color="#061a5c" stop-opacity="0"/><stop offset="1" stop-color="#061a5c" stop-opacity=".38"/></radialGradient></defs><clipPath id="acg_c"><circle cx="16" cy="16" r="13.24"/></clipPath><circle cx="16" cy="16" r="13.44" fill="url(#acg_s)"/><g clip-path="url(#acg_c)"><path d="M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z" fill="#C8102E"/><path d="M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z" fill="#F59E0B"/><path d="M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z" fill="#0EA5A4"/><path d="M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z" fill="#D3D8DE"/><circle cx="16" cy="16" r="13.44" fill="url(#acg_d)"/><path d="M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29" fill="none" stroke="#fff" stroke-width="0.60" opacity=".9" stroke-linecap="round"/></g><circle cx="16" cy="16" r="13.44" fill="url(#acg_h)" opacity=".45"/><circle cx="16" cy="16" r="13.44" fill="none" stroke="#0B2A86" stroke-opacity=".35" stroke-width="0.25"/></svg><b>Clisa Academy</b></a><h1>Reading Political Data, session 7: Election data: votes, seats, turnout, and the leap from groups to individuals</h1><p class="byline">By Clisa Academy (written by AI, reviewed by AI and the operator) · Publisher: Jae-Seong Ko · Draft, December 2026</p><p class="byline">Model courses: Harvard Gov 50, Data Science for the Social Sciences (Matthew Blackwell, Fall 2023), week 6, summarizing relationships; MIT 17.801, Political Science Scope and Methods (Chappell Lawson, Fall 2017), session 4, “Observational Data and Its Challenges”; MIT 17.871, Political Science Laboratory (Charles Stewart, Spring 2012), session 4, “Data resources and library research,” and sessions 6–7, “Bivariate relationships”</p><div class="ac-tools"><button type="button" class="ac-btn" id="acListen" aria-pressed="false" data-l="▶ Listen" data-s="■ Stop">▶ Listen</button></div><details class="ac-toc" open><summary>In this session</summary><ol><li><a href="#s1">The question for this session</a></li><li><a href="#s2">1. Turnout is a fraction: same ballots, different rates</a></li><li><a href="#s3">2. Votes and seats: a majority without a majority</a></li><li><a href="#s4">3. Exit polls: asking what the ballot does not say</a></li><li><a href="#s5">4. Robinson, 1950: the immigrants and their neighbors</a></li><li><a href="#s6">5. Trying it in South Korea: age and turnout</a></li><li><a href="#s7">6. Classics and theory: is there a bridge from groups to individuals?</a></li><li><a href="#s8">7. Applying it to 2026: what to check first in the numbers from France’s 2027 election</a></li><li><a href="#s9">Check your understanding</a></li><li><a href="#s10">Discussion questions</a></li><li><a href="#s11">Going deeper</a></li><li><a href="#s12">Further reading</a></li><li><a href="#s13">Sources and revision history</a></li></ol></details><h2 id="s1">The question for this session</h2>
+<p>Sejong, South Korea’s planned administrative city, has the lowest share of voters aged 60 and over among the country’s 17 provinces and major cities: 22.5 percent. In Busan, the second-largest city, the share is 37.1 percent. In the presidential election of June 2025, according to a sample survey by the National Election Commission, turnout was 82.8 percent in Sejong and 78.4 percent in Busan. The younger city voted at a higher rate. Does it follow that younger people did?</p>
+<p>It does not. In the same survey, turnout among people 60 and over was 8.3 percentage points higher than among those under 60 in Busan, and 1.5 points higher in Sejong. The same was true in all 17 provinces and cities. Compare the cities, and the younger one comes out ahead. Compare people, and the older ones do.</p>
+<p>Votes are counted one by one, which makes election data among the most accurate numbers in politics. False sentences get written about them all the same. Three mistakes, the subject here, arise not in the number but in putting it into words: citing turnout without saying what it was divided by, speaking of seats as if they were votes, and using figures for a place to draw conclusions about the people who live there.</p>
+<h2 id="s2">1. Turnout is a fraction: same ballots, different rates</h2>
+<p>Turnout is the number of people who voted divided by the number who could have. The first number is a count. The second is a choice among four.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Denominator</th>
+<th>Who is counted</th>
+<th>What to watch for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Voting-age population (VAP)</td>
+<td>All residents old enough to vote</td>
+<td>Includes foreign nationals who have no right to vote</td>
+</tr>
+<tr>
+<td>Voting-eligible population (VEP)</td>
+<td>People entitled by law to vote (including citizens abroad)</td>
+<td>An estimate by a statistical agency or a scholar</td>
+</tr>
+<tr>
+<td>Registered voters</td>
+<td>People who registered themselves or were registered automatically</td>
+<td>Leaves out anyone who is not registered</td>
+</tr>
+<tr>
+<td>Voters on the roll</td>
+<td>People listed on the finalized electoral roll</td>
+<td>The denominator of South Korea’s official turnout rate</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Two American elections.</strong> The University of Florida Election Lab, run by Michael McDonald, publishes turnout as a share of both the voting-age and the voting-eligible population. Its figures for the midterm elections of November 3, 2026, are provisional.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Election</th>
+<th>Ballots counted</th>
+<th>÷ VAP</th>
+<th>÷ VEP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024 presidential</td>
+<td>156.77 million</td>
+<td>59.2%</td>
+<td>64.3%</td>
+</tr>
+<tr>
+<td>2026 midterm (provisional)</td>
+<td>122.82 million</td>
+<td>45.0%</td>
+<td>48.8%</td>
+</tr>
+</tbody>
+</table></div>
+<p>About 21 million people separate the two denominators. To get from the first to the second, subtract residents who are not citizens and people who have lost the right to vote because of a felony conviction, then add citizens living abroad. With registered voters as the denominator, the rate climbs again. For 2024, the U.S. Election Assistance Commission (EAC) counted more than 158 million voters and 211 million active registered voters, which works out to about 75 percent. That makes one election and three turnouts, all of them correct.</p>
+<p><strong>South Korea.</strong> Because South Korea draws up its electoral roll from resident registration records, hardly anyone is left off for failure to register. Turnout in the 2025 presidential election was 79.4 percent. Is the gap with the United States 20 percentage points, then, or 15? Against the voting-age figure of 59.2 percent, it is 20; against the voting-eligible figure of 64.3 percent, 15. The second comparison is arguably the fairer one.</p>
+<p>Even within South Korea, the denominator shifts slightly from one election to the next. The 2025 presidential roll included voters living overseas; the 2026 local roll included about 150,000 foreign nationals. At 0.34 percent of the roll, they do not noticeably change the turnout rate of 61.0 percent (provisional). But “61.0 percent of citizens voted” is still not an accurate sentence.</p>
+<p><strong>When the denominator makes the trend.</strong> That American turnout had been falling steadily since 1972 was long treated as common knowledge. In “The Myth of the Vanishing Voter” (2001), in the <em>American Political Science Review</em>, McDonald and Samuel Popkin argued that what had grown was not the number of people who chose not to vote but the number who were not eligible to. Take McDonald’s published data on the votes cast for president in two elections, and divide them both ways.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Presidential election</th>
+<th>÷ VAP</th>
+<th>÷ VEP</th>
+<th>Noncitizen share of VAP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1980</td>
+<td>52.6%</td>
+<td>54.2%</td>
+<td>3.5%</td>
+</tr>
+<tr>
+<td>2000</td>
+<td>50.0%</td>
+<td>54.2%</td>
+<td>7.7%</td>
+</tr>
+</tbody>
+</table></div>
+<p>By the first measure, turnout fell 2.6 percentage points in 20 years. By the second, it did not move. The two part ways because the noncitizen share of the voting-age population more than doubled. (The table compares only two elections, and the same article found that turnout outside the South did fall in the 1960s.) Between these two years, at least, the vanishing was the denominator’s doing.</p>
+<p><strong>Provisional and final.</strong> The final count of voters in South Korea’s 2025 presidential election is 3,919 lower than the election-night tally. Turnout is 79.4 percent either way, but anyone citing it should say which count it comes from.</p>
+<h2 id="s3">2. Votes and seats: a majority without a majority</h2>
+<p>In 2024 Britain’s Labour Party took about two-thirds of the seats in the House of Commons with about one-third of the vote. Nothing had gone wrong with the count. Where each district elects only its first-place finisher, a party’s share of the seats does not match its share of the vote. In all five elections below, the party that came first in seats had a larger share of them than of the vote, and in three it won a majority of the seats without a majority of the votes. (For South Korea, only district seats are counted.)</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Election</th>
+<th>Party with the most seats</th>
+<th>Vote share</th>
+<th>Seat share</th>
+<th>Seat share ÷ vote share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>South Korea, National Assembly, 2012</td>
+<td>Saenuri Party</td>
+<td>43.3%</td>
+<td>51.6% (127/246)</td>
+<td>1.19</td>
+</tr>
+<tr>
+<td>South Korea, National Assembly, 2024</td>
+<td>Democratic Party of Korea</td>
+<td>50.5%</td>
+<td>63.4% (161/254)</td>
+<td>1.26</td>
+</tr>
+<tr>
+<td>United Kingdom, House of Commons, 2024</td>
+<td>Labour Party</td>
+<td>33.7%</td>
+<td>63.2% (411/650)</td>
+<td>1.88</td>
+</tr>
+<tr>
+<td>United States, House of Representatives, 2012</td>
+<td>Republican Party</td>
+<td>47.7%</td>
+<td>53.8% (234/435)</td>
+<td>1.13</td>
+</tr>
+<tr>
+<td>United States, House of Representatives, 2026 (votes provisional)</td>
+<td>Democratic Party</td>
+<td>About 56%</td>
+<td>59.8% (260/435)</td>
+<td>About 1.1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Sometimes the order flips.</strong> In the 2012 elections for the U.S. House, Democrats won about 1.44 million more votes than Republicans across the 50 states, 48.9 percent to 47.7 percent. Republicans won 234 seats, and Democrats 201. Was it how the district lines were drawn, or where each party’s supporters lived? These numbers alone cannot say.</p>
+<p><strong>Second place wins nothing.</strong> In South Korea’s 2024 general election, the Democratic Party won 42.0 percent of the vote in Busan and just one of the city’s 18 seats. The People Power Party won 42.8 percent in Daejeon, in the center of the country, and none of its seven. More than four voters in ten can support a party, but if it finishes second in every district, it goes home with nothing.</p>
+<p>So “The party won 63 percent of the seats” is true, and “Sixty-three percent of the public supported the party” is false. The reverse mistake is no better. “The parties were only 5.4 percentage points apart in the vote” explains nothing about how the National Assembly votes, because it takes seats to pass a law. (Session 8 of Introduction to Comparative Politics and session 9 of Introduction to Korean Politics discuss how electoral systems shape parties.) If the question is what voters wanted, look at votes. If the question is who decides, look at seats.</p>
+<h2 id="s4">3. Exit polls: asking what the ballot does not say</h2>
+<p>Election returns do not show who cast which ballot, and the electoral roll does not show whom anyone chose. An exit poll connects the two by interviewing people as they leave the polling place on election day. In the last four presidential and general elections, the exit polls of South Korea’s three broadcast networks (KBS, MBC, and SBS) got the order right every time. The numbers are another matter. (Seat totals for the general elections include the satellite parties set up to win proportional representation seats.)</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Election</th>
+<th>Projection</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2020 general</td>
+<td>Democratic Party 153–178 seats, United Future Party 107–133</td>
+<td>180 seats, 103 seats</td>
+</tr>
+<tr>
+<td>2022 presidential</td>
+<td>Yoon Suk Yeol 48.4%, Lee Jae-myung 47.8%</td>
+<td>48.56%, 47.83%</td>
+</tr>
+<tr>
+<td>2024 general</td>
+<td>Democratic Party 178–197 seats, People Power Party 85–105</td>
+<td>175 seats, 108 seats</td>
+</tr>
+<tr>
+<td>2025 presidential</td>
+<td>Lee Jae-myung 51.7%, Kim Moon-soo 39.3%</td>
+<td>49.42%, 41.15%</td>
+</tr>
+</tbody>
+</table></div>
+<p>In 2022 the vote shares were almost exact. In both general elections, however, both parties’ seat totals fell outside the ranges the three networks had given, and in 2025 a projected margin of 12.4 percentage points between the two candidates turned out to be 8.3. Nor is the order always safe. In the local elections of June 2026, exit polls projected Democratic Party candidates ahead by 5.4 percentage points for mayor of Seoul and by 8.6 for governor of South Gyeongsang, in the southeast. The People Power Party’s candidates won both.</p>
+<p><strong>The errors have no fixed direction.</strong> The projections for the Democratic Party were too low in 2020, almost exact in 2022, and too high in 2024 and 2025. No one can say, then, that exit polls always lean one way, or correct the next one by subtracting the last one’s error.</p>
+<p><strong>Weakness 1: Voters who never pass the exit.</strong> The law does not allow exit polling on early voting days, and early voters, by the National Election Commission’s analysis, made up 43.8 percent of everyone who voted in the 2025 presidential election. The networks fill the gap with telephone polls. With the telephone come the problems described in session 5.</p>
+<p><strong>Weakness 2: People who refuse to answer.</strong> If those who refused voted differently from those who answered, the resulting error will not shrink, however large the sample. The 2025 poll reported a margin of sampling error of ±0.8 percentage points; its actual errors were around 2 points. Sampling error covers only the error that comes from drawing people at random.</p>
+<p><strong>Weakness 3: Converting votes into seats.</strong> In a general election, the more close districts there are, the more a small error in votes becomes a large error in seats.</p>
+<p><strong>What an exit poll can establish</strong> is the direction of a large difference. If two age groups are 30 percentage points apart on a candidate, errors of the size seen above will not reverse the finding. A sentence such as “support among men in their 20s rose 2 percentage points from the last election” is better left unwritten: the fewer the respondents in a group, the larger the sampling error. And where a figure has been checked against the electoral roll, as turnout by age has, that figure should come first.</p>
+<h2 id="s5">4. Robinson, 1950: the immigrants and their neighbors</h2>
+<p>In the United States of 1930, the states with larger shares of immigrants tended to have lower rates of illiteracy. On the map, immigrants would seem to have been better readers than the native-born. Among the people themselves, the opposite was true.</p>
+<p>W. S. Robinson of the University of California, Los Angeles, made that trap widely known in 1950, in a seven-page article in the <em>American Sociological Review</em>, “Ecological Correlations and the Behavior of Individuals.” (“Ecological” here has nothing to do with the natural environment. It means “measured by area.”) Most election data are published by area, too, so the temptation has not gone away.</p>
+<p>Robinson looked at people aged 10 and over in the 1930 census. Counted one by one, the foreign-born were more than three times as likely to be illiterate. (The counts are in thousands.)</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Illiterate</th>
+<th>Total</th>
+<th>Illiteracy rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Foreign-born</td>
+<td>1,304</td>
+<td>13,217</td>
+<td>9.9%</td>
+</tr>
+<tr>
+<td>Native-born</td>
+<td>2,614</td>
+<td>84,055</td>
+<td>3.1%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Now take the same data by area. For each one, find the percentage of residents who were foreign-born and the percentage who were illiterate, then calculate how closely the two move together. The answer is a correlation coefficient, which runs from −1 to 1: positive when one figure tends to be high where the other is high, negative when one tends to be high where the other is low, and close to 0 when there is no clear relationship (session 8 has the details).</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Unit compared</th>
+<th>Foreign birth and illiteracy</th>
+<th>Being Black and illiteracy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Individuals</td>
+<td>0.118</td>
+<td>0.203</td>
+</tr>
+<tr>
+<td>48 states</td>
+<td>−0.526</td>
+<td>0.773</td>
+</tr>
+<tr>
+<td>9 census divisions</td>
+<td>−0.619</td>
+<td>0.946</td>
+</tr>
+</tbody>
+</table></div>
+<p>For foreign birth, the sign flips on the way from people to places. The statistician David A. Freedman explained why. Immigrants tended to settle in states where illiteracy among native-born residents was low. It was the immigrants’ neighbors, not the immigrants, who brought those states’ illiteracy rates down.</p>
+<p>For Black Americans, the sign does not change: illiteracy at the time stood at 16.3 percent among them and 2.7 percent among whites. (Section 6 returns to what lay behind the gap.) Here too, though, the correlation is far larger among places than among people, and it grows with the size of the areas, because combining people erases the differences among people in the same area.</p>
+<p>Reading a relationship among individuals straight off a relationship among groups is called the <strong>ecological fallacy</strong>. The conclusion may happen to be right. The reasoning is wrong all the same.</p>
+<h2 id="s6">5. Trying it in South Korea: age and turnout</h2>
+<p>South Korea’s presidential election of 2025, the country’s 21st, allows the same check. In a study released on December 8, 2025, the National Election Commission selected 1,507 precincts and looked up on the electoral roll whether each of their 4,506,881 voters had actually voted. No one had to remember anything or agree to answer. And because the study reports turnout by age as well as by place, a guess about places can be tested on people.</p>
+<p><strong>Step 1: Look only at places.</strong> Six of the 17 are listed here from the lowest share of people aged 60 and over to the highest. Ignore the last row for a moment: by and large, the older the place, the lower the turnout.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Province or city</th>
+<th>Share aged 60 and over</th>
+<th>Turnout</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sejong</td>
+<td>22.5%</td>
+<td>82.8%</td>
+</tr>
+<tr>
+<td>Gwangju</td>
+<td>28.9%</td>
+<td>83.7%</td>
+</tr>
+<tr>
+<td>Seoul</td>
+<td>30.3%</td>
+<td>80.2%</td>
+</tr>
+<tr>
+<td>Busan</td>
+<td>37.1%</td>
+<td>78.4%</td>
+</tr>
+<tr>
+<td>Gangwon</td>
+<td>39.6%</td>
+<td>77.8%</td>
+</tr>
+<tr>
+<td>South Jeolla</td>
+<td>45.5%</td>
+<td>83.4%</td>
+</tr>
+</tbody>
+</table></div>
+<p>South Jeolla breaks the pattern. Across all 17 provinces and cities, the correlation coefficient is −0.10, which amounts to no clear relationship. Without Sejong it becomes 0.11, and the sign reverses. Anyone with only these data could easily write that age has nothing to do with voting.</p>
+<p><strong>Step 2: Look at people.</strong> Now divide turnout in the same places by age.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Province or city</th>
+<th>60 and over</th>
+<th>Under 60</th>
+<th>Difference (percentage points, from unrounded figures)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sejong</td>
+<td>83.9%</td>
+<td>82.5%</td>
+<td>1.5</td>
+</tr>
+<tr>
+<td>Gwangju</td>
+<td>87.4%</td>
+<td>82.2%</td>
+<td>5.2</td>
+</tr>
+<tr>
+<td>Seoul</td>
+<td>83.9%</td>
+<td>78.6%</td>
+<td>5.4</td>
+</tr>
+<tr>
+<td>Busan</td>
+<td>83.6%</td>
+<td>75.3%</td>
+<td>8.3</td>
+</tr>
+<tr>
+<td>Gangwon</td>
+<td>82.6%</td>
+<td>74.6%</td>
+<td>8.1</td>
+</tr>
+<tr>
+<td>South Jeolla</td>
+<td>86.4%</td>
+<td>80.9%</td>
+<td>5.5</td>
+</tr>
+<tr>
+<td>Nationwide</td>
+<td>83.7%</td>
+<td>77.3%</td>
+<td>6.4</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 11 provinces and cities not shown here point the same way. A relationship that was invisible among places appears among people without a single exception.</p>
+<p><strong>Step 3: Find out why the two differ.</strong> A place’s turnout is the average of its two age groups’ turnout, weighted by their size.</p>
+<ul>
+<li>Busan: 0.371 × 83.6 + 0.629 × 75.3 = 78.4</li>
+<li>Sejong: 0.225 × 83.9 + 0.775 × 82.5 = 82.8</li>
+</ul>
+<p>Older residents of the two cities voted at almost the same rate. The difference came from those under 60, whose turnout was 7.2 percentage points higher in Sejong than in Busan. Something that varied from place to place was masking the difference by age. Was it occupation, education, the issues in the campaign? These data cannot say.</p>
+<p><strong>Step 4: Split the groups again.</strong> Nationwide, turnout was 87.3 percent among people in their 60s and 87.8 percent among those in their 70s, but 65.8 percent among those 80 and over. “The older people are, the more they vote” is not accurate either.</p>
+<p><strong>What can be said, then?</strong> Sorted by the grades from session 1:</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Strength of support</th>
+<th>Example from these data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What the data say directly</td>
+<td>Turnout was higher in Sejong than in Busan</td>
+</tr>
+<tr>
+<td>What can be said once the basis is stated</td>
+<td>In the 2025 presidential election, people 60 and over voted at a higher rate than people under 60 (sample survey of the electoral roll)</td>
+</tr>
+<tr>
+<td>What these data cannot say</td>
+<td>People vote more as they grow older; a particular candidate did better where there were more older residents</td>
+</tr>
+</tbody>
+</table></div>
+<p>None of this makes data on places useless. Where turnout rose, where it fell, and where to add polling places are questions that only figures for places can answer.</p>
+<h2 id="s7">6. Classics and theory: is there a bridge from groups to individuals?</h2>
+<p>Robinson was categorical. Area correlations could not stand in for individual ones, he wrote, and the article would have served its purpose if it prevented the computation of meaningless correlations. Scholars of elections could hardly walk away from area data, however. The ballot is secret.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Scholar</th>
+<th>Argument</th>
+<th>Where it comes up in this session</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Robinson (1950)</td>
+<td>An area correlation cannot stand in for an individual one</td>
+<td>Section 4</td>
+</tr>
+<tr>
+<td>Otis Dudley Duncan and Beverly Davis (1953)</td>
+<td>The exact value may be unknowable, but arithmetic can fix the upper and lower limits of what is possible</td>
+<td>Problem 2 in Going deeper</td>
+</tr>
+<tr>
+<td>Leo Goodman (1953)</td>
+<td>If a group behaves much the same way in every area, individual behavior can be estimated from area data</td>
+<td>Section 5: turnout among people under 60 varies from place to place, so the assumption does not hold</td>
+</tr>
+<tr>
+<td>Gary King (1997)</td>
+<td>Estimation is possible if the range of possible values is combined with a statistical model</td>
+<td>The debate in Going deeper</td>
+</tr>
+<tr>
+<td>S. V. Subramanian et al. (2009)</td>
+<td>Looking only at individuals is a fallacy too; individuals and places must be studied together</td>
+<td>The rebuttal below</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The rebuttal to Robinson.</strong> In 2009, Subramanian, Kelvyn Jones, and two coauthors went back to the 1930 data in the <em>International Journal of Epidemiology</em>. They accepted that area correlations cannot settle anything about individuals. What they criticized was the conclusion that only individual correlations are meaningful. Their measure was the odds ratio. A group’s odds of illiteracy are the number who were illiterate divided by the number who were not; the table divides each group’s odds by those of native-born whites.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Black Americans</th>
+<th>Foreign-born whites</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ignoring states</td>
+<td>11.66</td>
+<td>7.31</td>
+</tr>
+<tr>
+<td>Comparing people within the same state</td>
+<td>5.86</td>
+<td>13.63</td>
+</tr>
+<tr>
+<td>Allowing the gap to differ from state to state</td>
+<td>5.95</td>
+<td>5.71</td>
+</tr>
+</tbody>
+</table></div>
+<p>Once states entered the calculation, the figure for Black Americans fell by half, and the figure for foreign-born whites went up or down depending on the method. (Values from the last method, the authors cautioned, cannot be compared directly with the earlier ones.) They also reported that the odds of being illiterate were markedly higher in states whose laws required racially segregated schools, and that the relationship was strongest among Black Americans. A study that looks only at individuals loses sight of which state they lived in, and under which laws. The authors called this mistake the “individualistic fallacy” and set it beside the ecological one.</p>
+<p>One reading of the South Korean data is that they bear out both sides. Only a comparison of people brings the relationship between age and voting into view. Only a comparison of places raises the question of why people under 60 voted at such different rates in Sejong and Busan.</p>
+<h2 id="s8">7. Applying it to 2026: what to check first in the numbers from France’s 2027 election</h2>
+<p>France will hold the first round of its presidential election on April 11, 2027, and the runoff on April 25. The dates, a week earlier than planned, were set on December 23, 2026. Who will win, and who would be the better choice, are not questions for this section. Its subject is five kinds of numbers, roughly in the order in which readers will meet them.</p>
+<p><strong>Before the vote come the polls,</strong> and the closest results say the least. Of four hypothetical runoffs tested by the polling firm Ifop on December 14–16, 2026, three produced gaps of 10 percentage points or more. The fourth came out 51 percent to 49. Ifop had surveyed 1,605 registered voters online, and for samples of about that size it gives a margin of error of ±2.5 percentage points. On the fourth matchup, then, the poll cannot say who is ahead.</p>
+<p><strong>At 8 p.m. on election night comes a projection that is not an exit poll.</strong> The <em>estimations</em> that French broadcasters announce do not come from asking people how they voted. As the polling firm Ipsos described the method in 2012, they are calculated from ballots actually counted at a selected set of polling stations. Because the stations that count first are used to estimate the rest, the projection in a close race can still change overnight.</p>
+<p><strong>After the first round comes a front-runner who has not yet won.</strong> If no candidate has a majority, the top two meet in a runoff, and it turns on the people who first voted for someone else: whom they choose the second time, and whether they vote at all. In the first round of 2022, 49.0 percent of valid votes went to candidates who did not advance.</p>
+<p><strong>After the runoff comes a winning percentage, and with it the question of the denominator.</strong> France’s official percentages are shares of the <em>suffrages exprimés</em>, the valid votes left after blank and spoiled ballots are set aside. Here are the votes from the 2022 runoff, divided three ways.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>2022 runoff</th>
+<th>Votes</th>
+<th>÷ valid votes</th>
+<th>÷ voters who turned out</th>
+<th>÷ registered voters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Emmanuel Macron</td>
+<td>18,768,639</td>
+<td>58.5%</td>
+<td>53.5%</td>
+<td>38.5%</td>
+</tr>
+<tr>
+<td>Marine Le Pen</td>
+<td>13,288,686</td>
+<td>41.5%</td>
+<td>37.9%</td>
+<td>27.3%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The columns differ because 28.0 percent of registered voters did not vote and another 6.2 percent cast blank or spoiled ballots. After the 2027 runoff, whichever side wins, one account may say that “a majority of the French” chose the winner, and another that “only a little over a third” did. The first divides by valid votes, the second by registered voters. Neither will have miscounted.</p>
+<p><strong>The next day come the maps,</strong> with each area colored by its leading candidate, and with them the trap described in section 4. When someone writes that a candidate “ran strong in areas with many immigrants,” ask whether immigrants cast those votes or their neighbors did. The map does not show it.</p>
+<p><strong>Forecast table.</strong> The forecasts below appear on the Forecasts and Track Record tab of Clisa Geopolitics. The probabilities shown are those of December 31, 2026, when this lecture was written; current probabilities are on that tab.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Forecast</th>
+<th>Deadline</th>
+<th>Probability</th>
+<th>What it means in this framework</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The National Rally’s candidate wins France’s 2027 presidential election (f92)</td>
+<td>April 25, 2027</td>
+<td>55%</td>
+<td>The 55% is the probability of winning, not an expected vote share. A win with 50.1% of the vote resolves the forecast yes; finishing first in the first round and losing the runoff does not. The outcome will be confirmed by the Constitutional Council’s proclamation of the winner</td>
+</tr>
+<tr>
+<td>The KMT candidate wins Taiwan’s presidential election in January 2028 (f25)</td>
+<td>January 31, 2028</td>
+<td>45%</td>
+<td>By law, Taiwan elects whichever candidate receives the most votes, without a runoff; a new vote is held only if there is a tie for first place. The winner in 2024 took 40.05% of the vote. One way to see it: the number of candidates may matter more to the result than party support does</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s9">Check your understanding</h2>
+<ol>
+<li>Who is counted in the voting-age population, the voting-eligible population, registered voters, and voters on the roll? Why is turnout in the 2026 U.S. midterm elections given both as 45.0 percent and as 48.8 percent?</li>
+<li>What happened in the 2012 elections for the U.S. House, and why is it wrong to report a party’s share of seats as its share of public support?</li>
+<li>How do South Korean exit polls cover people who voted early? What kind of error does not shrink even when the sample is large?</li>
+<li>Sejong is younger than Busan and had higher turnout. What evidence rules out the conclusion that younger people voted at a higher rate than older people?</li>
+</ol>
+<h2 id="s10">Discussion questions</h2>
+<ol>
+<li>Does publishing turnout with several denominators side by side help readers or confuse them?</li>
+<li>Systems that produce a large gap between vote share and seat share are sometimes defended on the ground that they make for stable governments. How large a gap is acceptable?</li>
+<li>What data should news organizations publish alongside vote shares by region to discourage the idea that “people from that region are all like that”?</li>
+</ol>
+<h2 id="s11">Going deeper</h2>
+<p>Two short passages from Robinson’s article come first, then calculations that move between places and people.</p>
+<h3>Reading the original</h3>
+<p><strong>Passage 1. What is being compared (Robinson, “Ecological Correlations and the Behavior of Individuals,” 1950, p. 351)</strong></p>
+<blockquote>
+<p>In an <em>ecological correlation</em> the statistical object is a <em>group</em> of persons.</p>
+</blockquote>
+<p><em>How to read it.</em> The object of an individual correlation, by contrast, is a single person. No resident of Sejong has a turnout of 82.8 percent. The city does.</p>
+<p><strong>Passage 2. The conclusion (same article, p. 357)</strong></p>
+<blockquote>
+<p>The relation between ecological and individual correlations which is discussed in this paper provides a definite answer as to whether ecological correlations can validly be used as substitutes for individual correlations. They cannot.</p>
+</blockquote>
+<p><em>How to read it.</em> Robinson added that the two could in theory be equal, but that this seldom happens in real data.</p>
+<h3>Working it out</h3>
+<p><strong>Problem 1. Seoul and Gangwon (real data).</strong> These are counts from the National Election Commission’s sample survey of the 2025 presidential election.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Province or city</th>
+<th>On the roll, 60 and over</th>
+<th>Voted, 60 and over</th>
+<th>On the roll, under 60</th>
+<th>Voted, under 60</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seoul</td>
+<td>244,103</td>
+<td>204,866</td>
+<td>562,490</td>
+<td>441,860</td>
+</tr>
+<tr>
+<td>Gangwon</td>
+<td>59,554</td>
+<td>49,213</td>
+<td>90,750</td>
+<td>67,667</td>
+</tr>
+</tbody>
+</table></div>
+<p>(1) Find the overall turnout and the share of people aged 60 and over in each place. What conclusion do these numbers alone invite? (2) Find turnout by age group and test that conclusion. (3) If the share of people 60 and over in Gangwon had been 30.3 percent, as in Seoul, what would its turnout have been? Assume that turnout within each age group stays the same. (4) Is the difference in turnout between the two places due to their age makeup?</p>
+<p><strong>Problem 2. The limits of the possible (an invented example).</strong> Below are the results in two districts. How each age group voted is not known.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>District</th>
+<th>Voters 60 and over</th>
+<th>Voters under 60</th>
+<th>Votes for Candidate A</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First</td>
+<td>6,000</td>
+<td>4,000</td>
+<td>7,000</td>
+</tr>
+<tr>
+<td>Second</td>
+<td>9,000</td>
+<td>1,000</td>
+<td>8,500</td>
+</tr>
+</tbody>
+</table></div>
+<p>(1) In the first district, what are the smallest and largest numbers of votes Candidate A could have received from people 60 and over? Give the answers as percentages too. (2) Do the same for the second district. (3) Is there a district for which one could write, “Candidate A won 70 percent of voters 60 and over”?</p>
+<details class="ac-sol"><summary>Show solutions</summary>
+<p><strong>Problem 1.</strong></p>
+<ol>
+<li>Turnout is 80.2 percent in Seoul and 77.8 percent in Gangwon; the share aged 60 and over is 30.3 percent in Seoul and 39.6 percent in Gangwon. It is easy to slide toward the conclusion that, because the older place votes less, older people must vote less.</li>
+<li>Among people 60 and over, turnout is 83.9 percent in Seoul and 82.6 percent in Gangwon; among those under 60, it is 78.6 percent in Seoul and 74.6 percent in Gangwon. The older group voted at a higher rate in both places, so the conclusion in (1) is wrong.</li>
+<li>0.303 × 82.6 + 0.697 × 74.6 = 77.0 percent, lower than the actual 77.8 percent.</li>
+<li>No. With the same age makeup in both places, the gap widens from 2.4 to 3.2 percentage points. The difference comes from turnout within the same age groups.</li>
+</ol>
+<p><strong>Problem 2.</strong></p>
+<ol>
+<li>If all 4,000 voters under 60 chose Candidate A, the votes from people 60 and over are at their minimum: 7,000 − 4,000 = 3,000. If all 6,000 voters 60 and over chose Candidate A, they are at their maximum: 6,000. As a percentage, the answer lies between 50 and 100 percent.</li>
+<li>The minimum is 8,500 − 1,000 = 7,500 votes and the maximum 8,500, or between 83.3 and 94.4 percent. The more a single group dominates a district, the narrower the range.</li>
+<li>No. In the first district, 70 percent is only one of many possible values. In the second, it is impossible.</li>
+</ol>
+</details><h3>Evidence and counterarguments</h3>
+<p><strong>Is the “solution” a solution?</strong> In the 1997 book <em>A Solution to the Ecological Inference Problem</em>, Gary King proposed estimating how groups voted by combining the range of possible values in each area, worked out as in Problem 2, with a statistical model. In the United States, estimates of this kind have been used in voting rights litigation as well.</p>
+<p>In 1998, David Freedman, Stephen P. Klein, and two coauthors tested the method on data for which the true answer was known: an exit poll of 1,867 voters at 39 polling places in Stockton, California, taken during the 1988 presidential primary. From the totals for each polling place, they estimated what share of Hispanic voters had supported Jesse Jackson.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Estimated support</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ecological regression, using Goodman’s assumption</td>
+<td>109%</td>
+</tr>
+<tr>
+<td>King’s method</td>
+<td>61% (standard error 18 percentage points)</td>
+</tr>
+<tr>
+<td>Figure confirmed from individual responses</td>
+<td>35%</td>
+</tr>
+</tbody>
+</table></div>
+<p>An answer above 100 percent is impossible. King’s method was also far from the truth, but its large standard error at least signaled the uncertainty. With data from Los Angeles, however, the critics objected, it reported errors far smaller than the real ones, and they concluded that it was not a solution. In a 1999 reply, King countered that the critics had misinterpreted the existing research, the method itself, and even their own analyses.</p>
+<p>Whoever had the better of it, the exchange suggests what to ask when an article or report estimates how groups voted from area data: What was assumed, and how much would the answer change if the assumption were wrong?</p>
+<section class="ac-refs"><h2 id="s12">Further reading</h2>
+<ul>
+<li>W. S. Robinson, “Ecological Correlations and the Behavior of Individuals,” <em>American Sociological Review</em> 15, no. 3 (1950): 351–357</li>
+<li>S. V. Subramanian, Kelvyn Jones, Afamia Kaddour, and Nancy Krieger, “Revisiting Robinson: The Perils of Individualistic and Ecologic Fallacy,” <em>International Journal of Epidemiology</em> 38, no. 2 (2009): 342–360</li>
+<li>Michael P. McDonald and Samuel L. Popkin, “The Myth of the Vanishing Voter,” <em>American Political Science Review</em> 95, no. 4 (2001): 963–974</li>
+<li>National Election Commission, [Report on the Analysis of Turnout in the 21st Presidential Election] (December 8, 2025) (in Korean)</li>
+<li>David A. Freedman, “Ecological Inference and the Ecological Fallacy,” <em>International Encyclopedia of the Social &amp; Behavioral Sciences</em> 6: 4027–4030 (Going deeper)</li>
+<li>Otis Dudley Duncan and Beverly Davis, “An Alternative to Ecological Correlation,” <em>American Sociological Review</em> 18 (1953): 665–666 (Going deeper)</li>
+<li>Leo A. Goodman, “Ecological Regressions and Behavior of Individuals,” <em>American Sociological Review</em> 18 (1953): 663–664 (Going deeper)</li>
+<li>Gary King, <em>A Solution to the Ecological Inference Problem: Reconstructing Individual Behavior from Aggregate Data</em> (Princeton University Press, 1997) (Going deeper)</li>
+<li>D. A. Freedman, S. P. Klein, M. Ostland, and M. Roberts, “On ‘Solutions’ to the Ecological Inference Problem,” Technical Report No. 515, Department of Statistics, University of California, Berkeley (1998) (Going deeper)</li>
+<li>Gary King, “The Future of Ecological Inference Research: A Reply to Freedman et al.,” <em>Journal of the American Statistical Association</em> 94 (1999): 352–355 (Going deeper)</li>
+</ul>
+</section><section class="ac-refs"><h2 id="s13">Sources and revision history</h2>
+<ul>
+<li>Calculations: all percentages, ratios, correlation coefficients, and answers to the problems were calculated for this lecture. The data were downloaded on December 31, 2026.</li>
+<li>South Korean turnout: the 2025 figures are taken from the full report attached to the National Election Commission’s press release of December 8, 2025, on its website. Section 5 and Problem 1 combine, on either side of age 60, the numbers of voters on the roll and of people who voted in the report’s table of turnout by province or city, sex, and age group. Because this is a sample survey, its figures differ slightly from actual turnout (which was 82.9 percent in Sejong). The provisional number of voters on election night is from the <em>Weekly Kyunghyang</em> (June 3, 2025). Turnout in the 2026 local elections is from Kukinews (June 4, 2026) and the number of foreign nationals on the roll from the U.S. edition of the <em>Herald Business</em> (May 22), both reporting National Election Commission announcements; the final figures were not checked.</li>
+<li>U.S. turnout: University of Florida Election Lab data for 2024 (version 0.4), 2026 (version 0.3, December 6, when 19 states were not yet marked as having reported official results), and 1980–2022 (version 1.2). The variables used are TOTAL_BALLOTS_COUNTED, VOTE_FOR_HIGHEST_OFFICE (for 1980 and 2000), VAP, and VEP. The numbers of registered voters and of people who voted are rounded figures from the summary of the Election Assistance Commission’s 2024 Election Administration and Voting Survey.</li>
+<li>Votes and seats: for South Korea in 2012, the votes are National Election Commission totals as reported by the <em>Weekly Kyunghyang</em> (April 18, 2012), and district seats are the total seats reported by the <em>Seoul Shinmun</em> (April 12) minus proportional representation seats. The 2024 figures were calculated by the <em>Kyunghyang Shinmun</em> (April 23, 2024) from commission data. The British figures are from a summary by Full Fact. The 2012 U.S. figures are totals for the 50 states, without the territories and Washington, D.C., from the Federal Election Commission’s <em>Federal Elections 2012</em>. For the United States in 2026, seats are from the Cook Political Report (December 14, 2026), and the vote share is an approximate figure reported by NPR on November 19, when counting was nearly complete.</li>
+<li>Exit polls: 2020 figures are from MTN and YTN (April 16); 2022 figures are from the newspaper of the Journalists Association of Korea; figures for the 2026 local elections are from the same newspaper (June 4, with 99.54 percent of the vote counted); 2024 figures are from the <em>Seoul Shinmun</em> (April 11, 2024); 2025 figures and the final seat totals for 2024 are those confirmed in sessions 9 and 10 of Introduction to Korean Politics. The polls’ original data were not seen.</li>
+<li>Robinson (1950): checked against the full text. Recalculated from the table’s counts in thousands, the individual correlation between being Black and being illiterate is 0.202, slightly different from the article’s 0.203. The racial terms used in the article have been replaced with current ones.</li>
+<li>France: the 2022 figures were confirmed in the Constitutional Council’s declarations of the results (the runoff from the full text posted on a law firm’s blog, the first round from the decision posted on a prefecture’s website). The 2027 schedule is from the French government’s website (December 23, 2026), the runoff rule from Toute l’Europe, the poll (whose results are shares of valid votes) from the full text of Ifop’s report of December 16, 2026, and the method behind the 8 p.m. projections from a 2012 statement by Ipsos. Taiwan’s rule for deciding the winner is Article 63 of the Presidential and Vice Presidential Election and Recall Act, in the law database of Taiwan’s Ministry of Justice; the 2024 vote share is from the Central Election Commission.</li>
+<li>Scholarly literature: Freedman’s encyclopedia entry and Freedman et al. (1998) were read as technical reports of the Berkeley statistics department. For Subramanian et al. (2009), only a summary of the openly available text and the abstract were checked; for McDonald and Popkin (2001) and King’s reply (1999), only the abstracts; for King’s book (1997), only the author’s own description. The accounts of Duncan and Davis and of Goodman (1953) follow Freedman’s summary. The two passages from Robinson are quoted from the original; the English title in square brackets is this lecture’s own translation.</li>
+<li>Forecasts f92 and f25: reproduced verbatim from the public Forecasts and Track Record data of Clisa Geopolitics.</li>
+<li>Revision history: draft, December 2026.</li>
+<li>December 31, 2026: 12 corrections from independent review (including exit polls for the 2020 general election and the 2026 local elections added; figures from the reanalysis of the 1930 data added; candidates’ names removed from the hypothetical French runoff; and Taiwan’s rule for deciding the winner confirmed).</li>
+</ul></section><p class="ac-report">If you find an error, please write to <a href="mailto:academy@clisa.ai">academy@clisa.ai</a>. Corrections are recorded in the revision history.</p></article><nav class="ac-pn"><span><a href="/en/academy/pd101/06/">← Previous session</a></span><a href="/en/academy/pd101/">Course page</a><span><a href="/en/academy/pd101/08/">Next session →</a></span></nav><script>(function(){var b=document.getElementById('acListen');if(!b)return;var S=window.speechSynthesis;if(!S){b.hidden=true;return}
+var L=document.documentElement.lang==='en'?'en-US':'ko-KR',SEL='.note-art h1,.note-art h2,.note-art h3,.note-art h4,.note-art>p,.note-art>blockquote,.note-art>ul>li,.note-art>ol>li,.note-art figcaption,.ac-sol>p,.ac-sol>ol>li,.ac-sol>ul>li',
+SKIP='a,button,summary,input,select,textarea,label',RM=matchMedia('(prefers-reduced-motion: reduce)').matches,q=null,pos=0,on=false,used=false,cur=null,gen=0,hold=0;
+var EN_=/^\s*(?:[\uac00-\ud7a3]|\d{1,2}|[A-Za-z]|[ivxIVX]{1,4}|[①-⑳])\s*$/;function cl(x){x=x.replace(/\s+/g,' ');for(var k=0;k<3;k++)x=x.replace(/\(([^()]*)\)|（[^（）]*）|\[[^\[\]]*\]/g,function(m,y){return y!==undefined&&EN_.test(y)?y.trim()+',':''});x=x.replace(/\b((?:[A-Z]\.){2,})/g,function(m){return m.replace(/\./g,'')}).replace(/\b(e\.g|i\.e|etc|vs|Mr|Mrs|Ms|Dr|St|No|pp?|vol|eds?|Jr|Sr)\./g,'$1').replace(/\b([A-Z])\.\s(?=[A-Z])/g,'$1 ');return x.replace(/\s+([,.;:!?。、])/g,'$1').replace(/\s+/g,' ').trim()}
+var wl=null,wp=false;function wake(x){try{if(x){if(!wl&&!wp&&navigator.wakeLock){wp=true;navigator.wakeLock.request('screen').then(function(w){wp=false;if(!on){w.release();return}wl=w;w.addEventListener('release',function(){wl=null})}).catch(function(){wp=false})}}else if(wl){wl.release();wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&on)wake(true)});
+var SPL=null;try{SPL=new RegExp('(?<=[.!?。])\\s+')}catch(e){}
+function build(){q=[];document.querySelectorAll(SEL).forEach(function(el){if(el.closest('.ac-refs')||el.classList.contains('byline')||el.classList.contains('ac-report'))return;
+var t=cl(el.closest('.ac-sol')?el.textContent:el.innerText);if(!t)return;(SPL?t.split(SPL):(t.match(/[^.!?。]+[.!?。]?/g)||[t])).forEach(function(x){x=x.trim();if(x)q.push({t:x,el:el})})})}
+function mark(el,f){if(cur===el&&!f)return;if(cur&&cur!==el)cur.classList.remove('speaking');cur=el;if(!el)return;el.classList.add('speaking');
+if(Date.now()<hold||!el.offsetParent)return;var big=el.getBoundingClientRect().height>innerHeight*.6;el.scrollIntoView({block:big?'start':'center',behavior:RM?'auto':'smooth'})}
+function ui(x){b.setAttribute('aria-pressed',x?'true':'false');b.textContent=x?b.dataset.s:b.dataset.l}
+function stop(keep){gen++;on=false;wake(false);S.cancel();ui(false);if(!keep){mark(null);}}
+function play(i){if(!q)build();while(i<q.length&&q[i].el.closest('details:not([open])'))i++;if(i>=q.length){stop();pos=0;return}var g=++gen,f=!on;on=true;used=true;ui(true);wake(true);pos=i;mark(q[i].el,f);
+var u=new SpeechSynthesisUtterance(q[i].t);u.lang=L;u.rate=1;u.onend=u.onerror=function(){if(g===gen&&on)play(i+1)};S.cancel();S.speak(u)}
+b.addEventListener('click',function(){if(on){stop(true);return}play(pos)});
+document.addEventListener('click',function(e){if(!used||e.target.closest(SKIP)||String(getSelection?getSelection():'').length)return;
+var el=e.target.closest(SEL);if(!el)return;if(!q)build();for(var i=0;i<q.length;i++)if(q[i].el===el){hold=0;play(i);return}});
+var h=function(){if(on)hold=Date.now()+10000};addEventListener('wheel',h,{passive:true});addEventListener('touchmove',h,{passive:true});
+addEventListener('keydown',function(e){if(/^(PageUp|PageDown|ArrowUp|ArrowDown|Home|End| )$/.test(e.key))h()});
+addEventListener('pagehide',function(){stop()})})();</script>
+</main>
+<footer><p>Clisa Academy lecture notes are written by AI (Anthropic's Claude), and their facts and citations are independently checked by a separate AI and by the operator. This review is not exhaustive, and errors may remain.</p><p>The lecture notes are educational material, not investment, legal, or policy advice. Probabilistic forecasts cited where a session applies theory to 2026 are estimates that Clisa Geopolitics presents together with its reasoning.</p><p>© 2026 Jae-Seong Ko · <a href="/en/academy/about/">A Note from the Founder</a> · <a href="/en/">Clisa Geopolitics</a></p><p>The design, lecture notes, and figures of Clisa Academy are protected by copyright. Sharing links and quoting parts are permitted; when quoting, please cite “Clisa Academy” and the page address as the source (copying 40 or more characters of text adds the source automatically). To reproduce or redistribute all or a substantial part, please ask for permission first at <a href="mailto:academy@clisa.ai">academy@clisa.ai</a>.</p><p><a href="mailto:academy@clisa.ai">academy@clisa.ai</a></p></footer>
+<script defer src="/en/shell.js?v=db5eaa7835"></script>
+<script>(function(){try{var m=location.search.match(/[?&]nostat=([01])/);if(m){if(m[1]==='1')localStorage.setItem('clisa_nostat','1');else localStorage.removeItem('clisa_nostat');}if(localStorage.getItem('clisa_nostat'))return;}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "58e343ace23448bcb4d24c4bde3a2dd9"}');document.head.appendChild(s);})();</script>
+<script>document.addEventListener("copy",function(e){var s=window.getSelection&&getSelection();if(!s||s.isCollapsed||!e.clipboardData)return;
+var a=document.activeElement;if(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.isContentEditable))return;var t=s.toString();if(t.replace(/\s+/g,"").length<40)return;
+var u=location.origin+location.pathname+location.hash,b=document.createElement("div"),q=function(x){return x.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+for(var i=0;i<s.rangeCount;i++)b.appendChild(s.getRangeAt(i).cloneContents());
+e.clipboardData.setData("text/plain",t.replace(/\s+$/,"")+"\n\nSource: Clisa Academy ("+u+")");e.clipboardData.setData("text/html",b.innerHTML+'<p>Source: <a href="'+q(u)+'">Clisa Academy</a> ('+q(u)+")</p>");e.preventDefault()});</script>
+<script>(function(){var n=document.querySelector(".asw");if(!n)return;var o=n.querySelector("a.on"),k=n.querySelector(".asw-k");function f(){k.style.left=o.offsetLeft+"px";k.style.width=o.offsetWidth+"px"}f();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventListener("resize",f);addEventListener("load",f);if(window.ResizeObserver)new ResizeObserver(f).observe(n)})();</script>
+<script defer src="/theme_ac.js?v=09b917e9c0"></script>
+</body>
+</html>

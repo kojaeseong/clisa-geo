@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="ko">
+<head><script>try{var t=localStorage.getItem("ep.theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>숫자가 주장이 되기까지: 정치 자료를 보는 순서 | 클리사 아카데미</title>
+<meta name="description" content="국회 표결 하나로 서로 다른 세 문장을 만들 수 있는 까닭을 살피고, 누가 왜 만들었는지부터 무엇이 빠졌는지까지 정치 자료에 던질 4개의 물음을 배웁니다.">
+<link rel="canonical" href="https://clisa.ai/academy/pd101/01/">
+<link rel="alternate" hreflang="ko" href="https://clisa.ai/academy/pd101/01/">
+<link rel="alternate" hreflang="en" href="https://clisa.ai/en/academy/pd101/01/">
+<link rel="alternate" hreflang="x-default" href="https://clisa.ai/academy/pd101/01/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3CradialGradient id='f_s' cx='34%25' cy='30%25' r='78%25'%3E%3Cstop offset='0' stop-color='%235B8BFF'/%3E%3Cstop offset='.55' stop-color='%231F4FD8'/%3E%3Cstop offset='1' stop-color='%230B2A86'/%3E%3C/radialGradient%3E%3CradialGradient id='f_h' cx='32%25' cy='26%25' r='38%25'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='f_d' cx='38%25' cy='34%25' r='72%25'%3E%3Cstop offset='.45' stop-color='%23061a5c' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23061a5c' stop-opacity='.38'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='f_c'%3E%3Ccircle cx='16' cy='16' r='13.24'/%3E%3C/clipPath%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_s)'/%3E%3Cg clip-path='url(%23f_c)'%3E%3Cpath d='M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z' fill='%23C8102E'/%3E%3Cpath d='M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z' fill='%23F59E0B'/%3E%3Cpath d='M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z' fill='%230EA5A4'/%3E%3Cpath d='M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z' fill='%23D3D8DE'/%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_d)'/%3E%3Cpath d='M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29' fill='none' stroke='%23fff' stroke-width='1.00' opacity='.9' stroke-linecap='round'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_h)' opacity='.45'/%3E%3Ccircle cx='16' cy='16' r='13.44' fill='none' stroke='%230B2A86' stroke-opacity='.35' stroke-width='0.25'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="클리사 지오폴리틱스">
+<meta property="og:title" content="숫자가 주장이 되기까지: 정치 자료를 보는 순서">
+<meta property="og:description" content="국회 표결 하나로 서로 다른 세 문장을 만들 수 있는 까닭을 살피고, 누가 왜 만들었는지부터 무엇이 빠졌는지까지 정치 자료에 던질 4개의 물음을 배웁니다.">
+<meta property="og:url" content="https://clisa.ai/academy/pd101/01/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://clisa.ai/academy/card.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://clisa.ai/academy/card.png?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>:root{--bg:#E9ECEF;--panel:#fff;--panel-2:#F2F4F6;--ink:#101418;--ink-2:#2F3842;--muted:#6B7580;--line:#D2D8DE;--accent:#1F4FD8;--accent-soft:rgba(31,79,216,.09);--coop:#0E8A6C;--conflict:#D63A1F;
+--sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent)}.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px 16px 0}.brand{display:flex;align-items:center;gap:10px 12px;text-decoration:none;color:var(--ink);margin-right:auto;min-height:36px}
+.brand svg{width:28px;height:28px;flex:none}.brand b{font:800 21px/1 "Archivo",var(--sans);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}.brand span{font:800 12.5px var(--sans);color:var(--ink);letter-spacing:.18em;margin-left:2px}
+@media(max-width:600px){.brand b{font-size:18px}.brand svg{width:24px;height:24px}.brand span{display:none}}
+@media(max-width:560px){.brand svg{order:1}.brand b{order:2;flex:1 1 calc(100% - 44px);min-width:0;font-size:min(18px,4.6vw)}}
+.top>nav:not(.gnav){display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;padding-bottom:10px}.top>nav:not(.gnav) a{text-decoration:none}
+main.wrap{background:var(--panel);margin:16px auto;border:1px solid var(--line);border-radius:6px;padding:20px 16px 8px}
+@media(min-width:600px){main.wrap{padding:28px 32px 12px}}
+.eyebrow{margin:0;font:500 13px var(--sans);color:var(--accent)}h1{font-size:25px;line-height:1.4;margin:4px 0 8px}h2{font-size:19px;line-height:1.45;margin:28px 0 8px}
+h3{font-size:16px;margin:20px 0 6px;color:var(--ink-2)}.meta,.note{color:var(--muted);font-size:14px}.lead{font-size:17px}
+.go{display:inline-block;margin:6px 0 14px;padding:8px 14px;border:1px solid var(--accent);border-radius:4px;text-decoration:none;font-size:15px;background:var(--accent-soft)}
+article.bi{border-top:1px solid var(--line);padding:6px 0 10px}article.bi:first-of-type{border-top:0}
+.bl{background:var(--panel-2);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 4px 4px 0}.bl b{display:block;font-size:13px;color:var(--accent)}
+dl.tw dt{font-weight:600;color:var(--ink-2);margin-top:14px}dl.tw dd{margin:2px 0 0}
+ul.fcs{list-style:none;padding:0;margin:6px 0}ul.fcs li{border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:8px 0}
+.fq{font-weight:500}.fp{font:500 15px var(--mono);color:var(--accent);white-space:nowrap}.fm{font-size:13px;color:var(--muted)}.fe-up{color:var(--conflict)}.fe-down{color:var(--coop)}
+.fb{font-size:15px;color:var(--ink-2);margin-top:4px}.chips a{display:inline-block;margin:2px 6px 2px 0;padding:2px 10px;border:1px solid var(--line);border-radius:14px;font-size:14px;text-decoration:none}
+details.src{font-size:14px;color:var(--muted);margin:6px 0}details.src ul{margin:4px 0;padding-left:20px}
+.gs3{display:grid;gap:10px}@media(min-width:600px){.gs3{grid-template-columns:1fr 1fr}.gs3 .wide{grid-column:1/-1}}.gs3 div{background:var(--panel-2);border-radius:4px;padding:8px 12px}.gs3 h4{margin:0;font-size:14px}.gs3 ul{margin:4px 0;padding-left:18px}
+ul.tl{list-style:none;padding:0}ul.tl li{display:grid;grid-template-columns:92px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--line)}ul.tl .d{font:13px var(--mono);color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:12px;font-size:15px}
+ul.idx{padding-left:0;list-style:none}ul.idx li{padding:8px 0;border-top:1px solid var(--line)}ul.idx .d{font:13px var(--mono);color:var(--muted);display:block}
+.bw{background:var(--panel-2);border-radius:4px;padding:8px 14px;margin:14px 0}.bw h2{margin-top:6px}.bw1{border-top:1px solid var(--line);padding-top:10px;margin-top:14px}.fch{color:var(--muted)}.fw{border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:8px 0}.fw summary{cursor:pointer}.fw ul{list-style:none;padding:0}.fw li{margin:8px 0}.fw .pp{font:600 13px var(--mono);color:var(--accent)}
+footer{max-width:760px;margin:0 auto 32px;padding:0 16px;font-size:13px;color:var(--muted)}footer p{margin:6px 0}
+.gnav{order:10; flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:flex-end; gap:0 2px; border-bottom:1px solid var(--line); margin-top:-6px}
+.gnav>a,.gmore>summary{display:block; padding:8px 10px 7px; font:500 14px/1.4 var(--sans); color:var(--ink-2); text-decoration:none; border-bottom:2px solid transparent; margin-bottom:-1px; white-space:nowrap; cursor:pointer; list-style:none}
+.gmore>summary::-webkit-details-marker{display:none} .gmore>summary::after{content:"\25BE"; font-size:10px; margin-left:4px; color:var(--muted)}
+.gnav>a:hover,.gmore>summary:hover{color:var(--accent)}
+.gnav>a[],.gmore.cur>summary{color:var(--ink); border-bottom-color:var(--accent); font-weight:600}
+.gmore{position:relative}
+.gmore-m{position:absolute; left:0; top:calc(100% + 2px); z-index:60; background:var(--panel); border:1px solid var(--line); border-radius:8px; box-shadow:0 8px 24px rgba(14,23,38,.12); padding:6px; min-width:168px; display:flex; flex-direction:column}
+.gmore-m a{padding:8px 10px; border-radius:6px; color:var(--ink-2); text-decoration:none; font-size:14px; white-space:nowrap}
+.gmore-m a:hover{background:var(--panel-2)} .gmore-m a[]{color:var(--accent); font-weight:600}
+.gnav .wide-btn{margin-left:auto; border:0; background:none; color:var(--muted); cursor:pointer; padding:8px 6px; font-size:15px; line-height:1}
+.gnav .wide-btn[aria-pressed="true"]{color:var(--accent); font-weight:600}
+@media (max-width:960px){ .gnav .wide-btn{display:none} .gnav>.gx{display:none} }
+@media (min-width:961px){ .gmore{display:none} }
+@media (max-width:600px){ .gnav{margin-top:-4px} .gnav>a,.gmore>summary{padding:8px 6px 7px; font-size:13px} .gmore-m{left:auto; right:0} .gmore{margin-left:auto} }
+/* v3.43e 좁은 화면(폭 375px 이하, 글자 크기를 키운 휴대전화): 메뉴가 한 줄을 넘으면 간격부터, 그다음 글자를 줄인다(gnavFit). 그래도 넘치면 '더 보기'는 오른쪽 끝에 두어 펼친 목록이 화면 안에 들어오게 한다 */
+.gnav.t1>a,.gnav.t1 .gmore>summary{padding-left:4px; padding-right:4px}
+.gnav.t2>a,.gnav.t2 .gmore>summary{padding-left:3px; padding-right:3px; font-size:12px; letter-spacing:-.2px}
+.gnav.t2 .gmore>summary::after{margin-left:2px}
+/* 머리글 윗줄(세계 시각·검색창·띠): 아래는 위쪽 규칙을 그대로 옮겨 둔 사본. 글 쪽도 같은 모양을 쓰도록(고칠 때는 양쪽을 함께) */
+.toggles{display:flex; gap:8px}
+.clocks{display:none; grid-template-columns:repeat(4, auto); grid-template-rows:repeat(2, auto); grid-auto-flow:column; gap:2px 10px; margin:0 6px 0 auto; align-self:center; flex:none}
+@supports (grid-template-columns: subgrid){ .clocks{grid-template-columns:repeat(4, auto auto auto); column-gap:6px} .clocks .clk{display:grid; grid-column:span 3; grid-template-columns:subgrid; align-items:baseline} .clocks .clk .d{min-width:6px} .top.snug .clocks{column-gap:5px} }  /* v3.43h 도시 이름·시각을 열에 맞춘다(한 칸 = 이름|시각|날짜차) */
+.toggles{flex:0 1 auto; min-width:0}
+.clk .t b{font-weight:inherit} .clk .t b.off{opacity:0} @media (prefers-reduced-motion: reduce){ .clk .t b.off{opacity:1} }
+@media (min-width: 1200px){ .clocks:not([hidden]){display:grid} } .clocks.tight{display:none !important}
+.top.snug .brand .ko{letter-spacing:.1em; font-size:12px} .top.snug .srch-open{flex-basis:240px; width:240px} .top.snug .clocks{gap:2px 8px} .top.snug .clk .t{font-size:13px} .top.snug .clk .c{font-size:10.5px}
+.clk{display:flex; align-items:baseline; gap:6px; white-space:nowrap} .clk .c{font:600 11px var(--sans); color:var(--muted)} .clk .t{font:500 14px var(--mono); color:var(--ink); font-variant-numeric:tabular-nums} .clk .d{font:500 10px var(--mono); color:var(--conflict)}
+@media (max-width: 960px){ #astrip{display:none !important} }
+.srch-open{display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--ink-2); font-size:13px; cursor:pointer}
+.srch-open:hover{border-color:var(--ink-2)}
+.srch-open svg{width:14px; height:14px}
+.srch-open kbd{font:11px var(--mono); color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:0 4px}
+@media (max-width: 560px){ .srch-open span, .srch-open kbd{display:none} .srch-open{padding:6px 9px} .srch{padding:calc(12px + env(safe-area-inset-top,0px)) 8px 8px} .srch-box{max-height:calc(100svh - 24px)} .srch-hint{display:none} }
+.srch-open{width:320px; min-width:240px; flex:0 1 320px; height:40px; font-size:14px; padding:0 10px 0 12px; border-radius:8px; justify-content:flex-start; color:var(--muted); box-shadow:inset 0 1px 2px rgba(0,0,0,.04)}
+.srch-open span{flex:1; text-align:left}
+.srch-open svg{width:15px; height:15px; color:var(--ink-2)}
+@media (max-width: 560px){
+  .toggles{width:100%}
+  .srch-open{flex:1; min-width:0; height:40px; padding:0 12px}
+  .srch-open span{display:inline!important}
+  .srch-open kbd{display:none}
+}
+@media (max-width: 560px){
+  .top{gap:8px 10px}
+  .brand{display:contents}
+  .brand .logo{order:1}
+  .brand h1{order:2; flex:1 1 calc(100% - 44px); min-width:0; font-size:min(18px, 4.6vw); white-space:nowrap}
+  .brand .edtag{order:3}
+  .brand .asof{order:4; flex:none; white-space:nowrap; font-size:11px}
+  .toggles{order:5; flex:1; width:auto; min-width:0}
+  .top:not(:has(.asof)) .toggles{flex:1 1 100%} /* v3.20d 공개판은 기준일이 없으므로 검색창이 한 줄을 다 쓴다 */
+}
+.bstrip{order:9; flex:1 1 100%; display:flex; align-items:center; gap:10px; min-width:0; text-align:left; cursor:pointer; background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:6px; padding:7px 12px; color:var(--ink); font:500 13px var(--sans)}
+.bstrip:hover{border-color:var(--accent)}
+.bstrip .bs-k{font-weight:700; color:var(--accent); white-space:nowrap}
+.bstrip .bs-d{font:500 12px var(--mono); color:var(--muted); white-space:nowrap}
+.bstrip .bs-t{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.bstrip .bs-go{color:var(--accent); font-weight:700}
+.bstrip .bs-t{transition:opacity .35s ease} .bstrip .bs-t.fade{opacity:0}
+.bstrip .bs-n{font:500 11.5px var(--mono); color:var(--muted); white-space:nowrap}
+@media (max-width: 560px){ .bstrip{order:9; font-size:12.5px; padding:6px 10px; gap:8px} .bstrip .bs-d{display:none} }
+.strips{order:9; flex:1 1 100%; display:flex; gap:12px; min-width:0} .strips .bstrip{order:0; flex:1 1 0; min-width:0} .astrip{border-left-color:var(--conflict)} .astrip .bs-k{color:var(--conflict)}
+@media (min-width: 961px){ .bstrip{font-size:14.5px} }
+a.bstrip,a.srch-open{text-decoration:none}
+
+.ac-sign{margin-top:28px;font-weight:600;text-align:right}.ac-h1 .ac-brand{margin:0}.ac-h1 .ac-brand b{font-size:26px}.ac-h1 .ac-brand svg{width:40px;height:40px}
+.ac-brand{display:flex;align-items:center;gap:10px;margin:0 0 14px;text-decoration:none;color:var(--ink)}
+.ac-brand svg{width:30px;height:30px}.ac-brand b{font:800 18px var(--sans);letter-spacing:.02em}.ac-brand span{font:600 12px var(--mono);color:var(--muted);letter-spacing:.08em}
+.note-art{font-size:17px;line-height:1.9}
+.note-art p,.note-art li{margin:0 0 1.05em}
+.note-art h1{font-size:26px;line-height:1.45;margin:6px 0 12px}
+.note-art h2{font-size:20.5px;line-height:1.5;margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line)}
+.note-art h2:first-of-type{border-top:0}
+.note-art h3{font-size:18px;line-height:1.5;margin:1.9em 0 .6em;color:#16307F}.note-art h4{font-size:16.5px;line-height:1.5;margin:1.6em 0 .5em;padding-top:.6em;border-top:1px dashed var(--line)}
+.note-art .byline{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 4px}
+.note-art blockquote{margin:1em 0;padding:4px 16px;border-left:3px solid var(--accent);background:var(--panel-2)}
+.note-art table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;margin:1em 0}
+.note-art th,.note-art td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+.note-art th{background:var(--panel-2);font-weight:600}
+.tbl-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ac-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 18px}
+.ac-btn{font:600 14px var(--sans);border:1px solid var(--accent);color:var(--accent);background:var(--accent-soft);border-radius:18px;padding:6px 14px;cursor:pointer}
+.ac-btn[aria-pressed=true]{background:var(--accent);color:#fff}
+details.ac-toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:0 0 18px;font-size:15px;line-height:1.7}
+details.ac-toc summary{cursor:pointer;font-weight:600}details.ac-toc ol{margin:6px 0 4px;padding-left:20px}
+figure.afig{margin:1.6em 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.afig-svg{width:100%;height:auto;display:block;font-family:var(--sans)}
+.afo{font:13.5px/1.5 var(--sans);color:#2F3842}.afo b{color:#101418}
+figure.afig figcaption{font-size:14px;line-height:1.65;color:var(--ink-2);margin-top:10px}figure.afig figcaption b{display:block;color:var(--ink);font-size:15px}figure.afig figcaption span{color:var(--muted)}
+.pays{display:grid;gap:14px}@media(min-width:620px){.pays{grid-template-columns:1fr 1fr}}
+.pay-t{font-weight:700;margin:0 0 6px!important}.pay table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0}
+.pay th,.pay td{border:1px solid var(--line);padding:8px;text-align:center}.pay td.eq{font-weight:800;background:rgba(31,79,216,.10);color:var(--accent)}
+table.jv{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5;margin:0}table.jv th,table.jv td{border:1px solid #fff;padding:12px 10px;vertical-align:middle}
+table.jv th{background:var(--panel-2);font-weight:600;font-size:13.5px}table.jv td{font-weight:600}.jn{display:block;font-size:18px;line-height:1.2}
+.ac-report{margin:28px 0 8px;padding:12px 14px;border-radius:6px;background:var(--panel-2);font-size:14.5px;line-height:1.7}
+details.ac-fold{margin:1.2em 0;border-top:1px solid var(--line);padding-top:8px}details.ac-fold>summary{cursor:pointer;font:700 19px/1.5 var(--sans);margin:.6em 0}
+details.ac-fold ul{font-size:15px;line-height:1.75}details.ac-sol{margin:1.2em 0;border:1px solid var(--line);border-radius:8px;padding:6px 14px;background:#FAFBFC}details.ac-sol>summary{cursor:pointer;font-weight:700;color:#16307F;padding:6px 0}details.ac-sol[open]>summary{margin-bottom:6px;border-bottom:1px dashed var(--line)}.ac-refs ul{font-size:15px;line-height:1.75}.ac-refs{margin-top:2.2em;border-top:1px solid var(--line)}.note-art .ac-refs h2{margin-top:.3em}
+.ac-pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:12px;font-size:15px}
+.ac-list{list-style:none;padding:0;margin:8px 0}.ac-list li{margin:0!important;display:grid;grid-template-columns:70px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:16px}
+.ac-list .n{font:500 13px var(--mono);color:var(--muted);padding-top:3px}.ac-list .soon{color:var(--muted)}.ac-list .soon em{font-style:normal;font-size:13px;margin-left:6px;border:1px solid var(--line);border-radius:10px;padding:0 8px}
+.ac-card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:14px 0}.ac-card h2{margin:0 0 4px;border:0;padding:0}
+.ac-dept{display:grid;gap:12px}@media(min-width:620px){.ac-dept{grid-template-columns:1fr 1fr}}.ac-dept div{background:var(--panel-2);border-radius:6px;padding:10px 14px}.ac-dept h3{margin:0 0 4px}
+.ac-dept ul{margin:4px 0;padding-left:18px;font-size:15px}
+.afl{display:flex;flex-direction:column;gap:6px;align-items:stretch}@media(min-width:720px){.afl{flex-direction:row;align-items:stretch}}.afl-b{flex:1;border:1px solid #9DB4F0;border-radius:8px;padding:10px 12px;background:#F4F7FE}.afl-b b{display:block;font-size:15.5px;color:#16307F}.afl-b p{margin:4px 0 0!important;font-size:13.5px;line-height:1.55;color:#2F3842}.afl-b i{color:#6B7580;font-style:normal}.afl-n{font-size:16px;color:#1F4FD8;margin-right:4px}.afl-a{align-self:center;color:#1F4FD8;font-size:20px;line-height:1}@media(max-width:719px){.afl-a{transform:rotate(90deg)}}.afl-back{margin:10px 0 0!important;font-size:13.5px;color:#2F3842;border-top:1px dashed #9DB4F0;padding-top:8px}.afig-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}table.atb{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;line-height:1.5;margin:0}table.atb th,table.atb td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}table.atb tr:first-child th{background:var(--panel-2);font-size:13px}table.atb tr th:first-child{white-space:nowrap;font-weight:700}table.atb-2x2 td{width:44%;line-height:1.6}table.atb-2x2 td i{color:#6B7580;font-style:normal;font-size:13px}@media(max-width:600px){table.atb{min-width:0}table.atb,table.atb tbody,table.atb tr,table.atb th,table.atb td{display:block}table.atb tr:first-child{display:none}table.atb tr{border-bottom:1px solid var(--line);padding:8px 0}table.atb th,table.atb td{border:0;padding:3px 0}table.atb td::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted)}}.afig-tl{min-width:640px}.afig-hint{display:none;margin:0 0 6px!important;font-size:12.5px;color:var(--muted);text-align:center}@media(max-width:699px){.afig-hint{display:block}}.amap-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#2F3842;margin-top:10px}.amap-leg i{display:inline-block;width:18px;height:11px;border-radius:2px;margin-right:6px;vertical-align:middle}.amap-l{columns:2;font-size:13.5px;margin:10px 0 0!important;padding-left:22px}.amap-l li{margin:0 0 2px!important}@media(min-width:620px){.amap-l{columns:4}}.afig-lvw{display:grid;gap:14px;align-items:center}@media(min-width:620px){.afig-lvw{grid-template-columns:260px 1fr}}.afig-lv{width:100%;max-width:260px;margin:0 auto;display:block;font-family:var(--sans)}
+.afig-lvl{margin:0!important;padding-left:0;list-style:none;font-size:15px;line-height:1.6}.afig-lvl li{margin:0 0 10px!important;padding-left:12px;border-left:3px solid #9DB4F0}.afig-lvl b{display:block}
+.ac-dept li{margin:2px 0!important;line-height:1.6}.ac-dept .core{grid-column:1/-1}
+.lang-sw{display:inline-flex;align-items:center;flex:none;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink-2);font-size:14px;text-decoration:none;white-space:nowrap}
+.toggles{display:flex;gap:8px;align-items:center}
+.ac-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+.ac-tbrand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.ac-tbrand svg{width:32px;height:32px}.ac-tbrand b{font:800 20px var(--sans)}.ac-tbrand span{font:600 11.5px var(--mono);color:var(--muted);letter-spacing:.08em}
+.ac-tnav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-right:auto}.ac-tnav a{color:var(--ink-2);text-decoration:none}.ac-tnav a:hover{color:var(--accent)}
+.ac-tside{display:flex;align-items:center;gap:10px}.ac-sw{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 14px 0 6px;border:1px solid #D2D8DE;border-radius:999px;background:#fff;color:#101418;text-decoration:none;white-space:nowrap;flex:none;transition:border-color .15s,box-shadow .15s}.ac-sw:hover{border-color:#1F4FD8;box-shadow:0 1px 6px rgba(31,79,216,.15)}.ac-sw-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#EAF0FD;color:#1F4FD8;flex:none}.ac-sw-tx{display:flex;flex-direction:column;line-height:1.15}.ac-sw b{font-size:13.5px;font-weight:700}.ac-sw small{font-size:11px;font-weight:500;color:#6B7580}@media(max-width:600px){.ac-sw small{display:none}.ac-sw{padding:0 12px 0 5px;gap:7px}}
+@media(max-width:600px){.ac-top{padding:12px 16px}.ac-tnav{order:3;flex:1 1 100%;font-size:14px}.ac-tside{margin-left:auto}.ac-tbrand b{font-size:18px}.ac-tbrand span{display:none}}
+.speaking{background:rgba(31,79,216,.10);box-shadow:0 0 0 5px rgba(31,79,216,.10);border-radius:4px;transition:background .3s,box-shadow .3s}
+.asw{display:inline-flex;align-items:center;height:40px;padding:4px;border-radius:999px;background:#E6E9EE;box-shadow:inset 0 1.5px 3px rgba(16,20,24,.14),inset 0 -1px 0 rgba(255,255,255,.7);flex:none;position:relative;white-space:nowrap}.asw a{position:relative;z-index:1;display:inline-flex;align-items:center;height:32px;padding:0 15px;border-radius:999px;font-size:13.5px;font-weight:700;color:#5B6572;text-decoration:none;letter-spacing:-.01em;transition:color .15s}.asw a:hover{color:#101418}.asw a.on{color:#fff}.asw .asw-k{position:absolute;top:4px;bottom:4px;border-radius:999px;background:linear-gradient(180deg,#3E6BF0 0%,#1F4FD8 100%);box-shadow:0 1px 2px rgba(11,42,134,.45),0 3px 8px rgba(31,79,216,.35),inset 0 1px 0 rgba(255,255,255,.28);z-index:0;transition:left .22s cubic-bezier(.4,0,.2,1),width .22s cubic-bezier(.4,0,.2,1)}@media(max-width:600px){.asw a{padding:0 10px;font-size:13px;flex:1;justify-content:center}.toggles{flex-wrap:wrap}.toggles .asw{order:3;width:100%;margin:0}}.srch-open span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media(max-width:600px){.ac-tside{display:contents}.ac-top .asw{order:5;width:100%}.ac-top .ac-tnav{order:6}}</style>
+<link rel="stylesheet" href="/theme_ac.css?v=09b917e9c0">
+</head>
+<body>
+<header class="ac-top"><a class="ac-tbrand" href="/academy/"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="ach_s" cx="34%" cy="30%" r="78%"><stop offset="0" stop-color="#5B8BFF"/><stop offset=".55" stop-color="#1F4FD8"/><stop offset="1" stop-color="#0B2A86"/></radialGradient><radialGradient id="ach_h" cx="32%" cy="26%" r="38%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="ach_d" cx="38%" cy="34%" r="72%"><stop offset=".45" stop-color="#061a5c" stop-opacity="0"/><stop offset="1" stop-color="#061a5c" stop-opacity=".38"/></radialGradient></defs><clipPath id="ach_c"><circle cx="16" cy="16" r="13.24"/></clipPath><circle cx="16" cy="16" r="13.44" fill="url(#ach_s)"/><g clip-path="url(#ach_c)"><path d="M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z" fill="#C8102E"/><path d="M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z" fill="#F59E0B"/><path d="M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z" fill="#0EA5A4"/><path d="M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z" fill="#D3D8DE"/><circle cx="16" cy="16" r="13.44" fill="url(#ach_d)"/><path d="M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29" fill="none" stroke="#fff" stroke-width="0.60" opacity=".9" stroke-linecap="round"/></g><circle cx="16" cy="16" r="13.44" fill="url(#ach_h)" opacity=".45"/><circle cx="16" cy="16" r="13.44" fill="none" stroke="#0B2A86" stroke-opacity=".35" stroke-width="0.25"/></svg><b>클리사 아카데미</b><span>CLISA ACADEMY</span></a><nav class="ac-tnav"><a href="/academy/">학과와 강좌</a><a href="/academy/ir101/">국제정치 입문</a><a href="/academy/pp101/">정치사상 입문</a><a href="/academy/cp101/">비교정치 입문</a><a href="/academy/kp101/">한국정치 입문</a><a href="/academy/pd101/">정치 자료 읽기</a></nav><div class="ac-tside"><nav class="asw" aria-label="클리사 영역"><a href="/">지오폴리틱스</a><a href="/academy/" class="on" aria-current="page">아카데미</a><a href="/play/">게임</a><span class="asw-k"></span></nav><button type="button" class="ac-th" aria-pressed="false" aria-label="밤 화면으로 보기" title="밤 화면으로 보기"><svg class="i-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg><svg class="i-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button><a class="lang-sw" id="langsw" href="/en/academy/pd101/01/" hreflang="en" lang="en" title="View in English">English</a></div></header>
+<main class="wrap">
+<article class="note-art"><a class="ac-brand" href="/academy/"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="acg_s" cx="34%" cy="30%" r="78%"><stop offset="0" stop-color="#5B8BFF"/><stop offset=".55" stop-color="#1F4FD8"/><stop offset="1" stop-color="#0B2A86"/></radialGradient><radialGradient id="acg_h" cx="32%" cy="26%" r="38%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="acg_d" cx="38%" cy="34%" r="72%"><stop offset=".45" stop-color="#061a5c" stop-opacity="0"/><stop offset="1" stop-color="#061a5c" stop-opacity=".38"/></radialGradient></defs><clipPath id="acg_c"><circle cx="16" cy="16" r="13.24"/></clipPath><circle cx="16" cy="16" r="13.44" fill="url(#acg_s)"/><g clip-path="url(#acg_c)"><path d="M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z" fill="#C8102E"/><path d="M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z" fill="#F59E0B"/><path d="M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z" fill="#0EA5A4"/><path d="M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z" fill="#D3D8DE"/><circle cx="16" cy="16" r="13.44" fill="url(#acg_d)"/><path d="M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29" fill="none" stroke="#fff" stroke-width="0.60" opacity=".9" stroke-linecap="round"/></g><circle cx="16" cy="16" r="13.44" fill="url(#acg_h)" opacity=".45"/><circle cx="16" cy="16" r="13.44" fill="none" stroke="#0B2A86" stroke-opacity=".35" stroke-width="0.25"/></svg><b>클리사 아카데미</b><span>CLISA ACADEMY</span></a><h1>정치 자료 읽기 1회차 — 숫자가 주장이 되기까지: 정치 자료를 보는 순서</h1><p class="byline">지은이 클리사 아카데미(AI 작성·AI와 운영자 검토) · 발행 책임 고재성 · 2026년 12월 초안</p><p class="byline">본보기 강좌: 하버드대 Gov 50 「Data Science for the Social Sciences」(매슈 블랙웰, 2023년 가을) 1주 강의 소개, MIT 17.801 「Political Science Scope and Methods」(채플 로슨, 2017년 가을) 1강 「정치 현상과 과학적 방법」, MIT 17.871 「Political Science Laboratory」(찰스 스튜어트, 2012년 봄) 4강 자료원과 문헌 조사</p><div class="ac-tools"><button type="button" class="ac-btn" id="acListen" aria-pressed="false" data-l="▶ 듣기" data-s="■ 멈춤">▶ 듣기</button></div><details class="ac-toc" open><summary>이 회차의 차례</summary><ol><li><a href="#s1">이번 회차의 질문</a></li><li><a href="#s2">1. 35조 명: 문장이 바뀌면 숫자도 바뀐다</a></li><li><a href="#s3">2. 누가 왜 만들었고 무엇을 헤아렸는가: 이란 전쟁의 사망자</a></li><li><a href="#s4">3. 무엇과 비교했는가: 청해부대 표결의 분모</a></li><li><a href="#s5">4. 무엇이 빠졌는가: 빈칸, 분류하지 못한 것, 묻지 않은 것</a></li><li><a href="#s6">5. 그래서 무엇까지 말할 수 있는가</a></li><li><a href="#s7">6. 고전과 이론: 숫자는 누구의 선택인가</a></li><li><a href="#s8">7. 2026년에 대입하기: 중국이 대만 동쪽에서 '선박 연 205척을 확인했다'는 발표는 무엇을 말하는가</a></li><li><a href="#s9">확인 문제</a></li><li><a href="#s10">토론 질문</a></li><li><a href="#s11">심화</a></li><li><a href="#s12">읽을거리</a></li><li><a href="#s13">출처와 개정 기록</a></li></ol></details><h2 id="s1">이번 회차의 질문</h2>
+<p>2026년 12월 29일 국회는 청해부대의 파견을 연장하고 작전 구역을 오만 남쪽 바다까지 넓히는 동의안을 찬성 215명, 반대 14명, 기권 5명으로 가결했습니다. 이 표결을 두고 다음 3개 문장을 쓸 수 있습니다. "찬성률은 91.9%로 2024년과 비슷했다." "찬성률은 1년 전보다 5%포인트 넘게 떨어졌다." "반대는 1년 전의 3.5배로 늘었다." 셋은 서로 다른 인상을 주지만 모두 사실입니다. 같은 기록에서 어떻게 이렇게 다른 문장이 나옵니까? 어느 문장을 믿어야 합니까?</p>
+<p>숫자는 누군가가 무엇을 헤아릴지 정하고, 비교할 대상을 고르고, 문장으로 옮길 때 주장이 됩니다. 이번 회차는 그 과정을 되짚는 4개의 물음을 소개합니다. 누가 왜 만들었는가, 무엇을 헤아렸는가, 무엇과 비교했는가, 무엇이 빠졌는가.</p>
+<h2 id="s2">1. 35조 명: 문장이 바뀌면 숫자도 바뀐다</h2>
+<p>미국의 사회학자 조엘 베스트(Joel Best)는 2001년의 글에서 역사상 가장 부정확한 사회 통계일지도 모른다며 한 문장을 소개했습니다. 어느 대학원생의 논문 계획서 첫머리에 실린 말입니다. "1950년 이후 해마다 총에 맞아 숨지는 미국 어린이의 수가 2배로 늘었다." 학생은 1995년에 나온 학술지 논문에서 이 문장을 그대로 옮겼습니다.</p>
+<p>1950년의 사망자가 1명이었다고 하고 해마다 2배로 늘려 봅시다. 1960년에는 1,024명, 1980년에는 10억 명을 넘고, 1995년에는 약 35조 1,844억 명이 됩니다.</p>
+<p>베스트가 논문의 저자에게 물어 찾은 출처는 미국 어린이보호기금의 1994년 연감이었습니다. 연감의 문장은 이랬습니다. "해마다 총으로 숨지는 미국 어린이의 수는 1950년 이후 2배가 되었다." 44년 동안 한 번 2배가 되었다는 말이, 옮겨 쓰는 사이에 해마다 2배가 되었다는 말로 바뀐 것입니다. 베스트는 이렇게 옮기는 과정에서 뜻이 바뀐 숫자를 '돌연변이 통계'(mutant statistic)라고 불렀습니다.</p>
+<p>그렇다면 원래 문장은 믿어도 됩니까? 베스트는 같은 기간에 미국의 인구도 크게 늘었다는 점을 지적했습니다. 미국 경제분석국의 자료로 계산하면 1950년부터 1994년까지 73.7% 늘었습니다. 사망자가 정확히 2배가 되었다면 인구 1인당으로는 15% 증가에 그칩니다(이 강의의 계산. 어린이 인구가 아니라 전체 인구로 나눈 값입니다). 베스트는 이어서 '어린이'가 몇 살까지인지, '총으로 숨진' 사람에 자살과 사고가 들어가는지도 물었습니다.</p>
+<p>이 사례에 이 강좌의 4개 물음이 모두 들어 있습니다.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>물음</th>
+<th>확인할 것</th>
+<th>총기 사망 통계에서</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 누가 왜 만들었는가</td>
+<td>만든 기관, 목적, 옮긴 사람과 원래 출처</td>
+<td>어린이 보호 단체의 연감을 논문이 잘못 옮기고 학생이 다시 옮김</td>
+</tr>
+<tr>
+<td>2. 무엇을 헤아렸는가</td>
+<td>낱말의 정의, 헤아리는 단위, 기간</td>
+<td>'어린이'의 나이, 살인·자살·사고의 구분</td>
+</tr>
+<tr>
+<td>3. 무엇과 비교했는가</td>
+<td>기준 시점, 분모, 비교 집단</td>
+<td>1950년과 비교, 인구 증가는 반영하지 않음</td>
+</tr>
+<tr>
+<td>4. 무엇이 빠졌는가</td>
+<td>헤아리지 못한 것, 밝히지 않은 것</td>
+<td>1인당 비율, 정의, 중간 연도의 변화</td>
+</tr>
+</tbody>
+</table></div>
+<p>정의를 모르면 비교가 옳은지 알 수 없고, 비교의 기준을 모르면 무엇이 빠졌는지도 찾기 어렵습니다. 1번 물음(누가 왜 만들었는가)에 답하려면 원래 출처까지 거슬러 올라가야 합니다.</p>
+<h2 id="s3">2. 누가 왜 만들었고 무엇을 헤아렸는가: 이란 전쟁의 사망자</h2>
+<p>2026년 2월 28일 미국과 이스라엘의 공습으로 시작된 이란 전쟁은 4월 8일 휴전 발표로 첫 국면을 마쳤습니다. 이 40일 동안 이란에서 숨진 사람은 몇 명입니까? 널리 인용된 출처 3개의 답은 다음과 같습니다.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>출처</th>
+<th>발표일</th>
+<th>전체</th>
+<th>민간인</th>
+<th>군인</th>
+<th>분류하지 못함</th>
+<th>전체 가운데 민간인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>이란 순교자·상이군인재단(정부 기관)</td>
+<td>4월 26일</td>
+<td>3,468</td>
+<td>1,460</td>
+<td>2,008</td>
+<td>없음</td>
+<td>42.1%</td>
+</tr>
+<tr>
+<td>인권활동가통신(HRANA)</td>
+<td>4월 7일</td>
+<td>3,636</td>
+<td>1,701</td>
+<td>1,221</td>
+<td>714</td>
+<td>46.8%</td>
+</tr>
+<tr>
+<td>헹가우 인권기구(Hengaw)</td>
+<td>4월 8일</td>
+<td>7,650</td>
+<td>1,030</td>
+<td>6,620</td>
+<td>없음</td>
+<td>13.5%</td>
+</tr>
+</tbody>
+</table></div>
+<p>HRANA의 전체 값은 3개 항목을 더한 것이고, 비율은 이 강의가 계산했습니다. 두 인권 단체의 숫자는 '적어도' 이만큼이라는 최소 집계입니다. 공습은 7월에도 있었으므로, 이 표는 2026년 전체가 아니라 첫 40일의 사망자입니다.</p>
+<p><strong>물음 1. 누가 왜 만들었는가.</strong> 첫째 출처는 전쟁의 당사자인 이란의 정부 기관입니다. 민간인 피해는 알리고 군의 손실은 숨기려는 동기가 있을 수 있습니다. HRANA는 미국에 본부를 둔 이란 인권 단체의 통신사이고, 헹가우는 쿠르드 지역을 중심으로 이란의 인권 문제를 기록해 온 단체입니다. 헹가우는 이란 당국이 군의 피해를 체계적으로 숨긴다고 주장합니다.</p>
+<p>동기를 아는 것은 출발점이지 결론이 아닙니다. 이란 정부를 비판해 온 두 단체의 민간인 수는 하나가 정부보다 많고 하나가 적습니다. 헹가우의 민간인 수는 셋 가운데 가장 적고, 공습을 받은 미나브의 초등학교에서도 정부가 학생 120명이 숨졌다고 발표한 것과 달리 자신들은 48명의 신원을 확인했다고 썼습니다.</p>
+<p><strong>물음 2. 무엇을 헤아렸는가.</strong> 전체 사망자는 가장 큰 값이 가장 작은 값의 2.2배입니다. 항목별로 보면 민간인은 1.7배, 군인은 5.4배이므로, 전체의 차이는 주로 군인의 수에서 나왔습니다. 헤아린 대상도 꼭 같지 않습니다. 이란 정부의 수에는 레바논과 파키스탄 등 외국 국적자가 들어 있습니다.</p>
+<p>HRANA의 보고서는 군인의 수가 이렇게 다른 까닭의 일부를 스스로 밝힙니다. 모든 분류는 잠정적이며, 군인 사망자는 보고서의 숫자보다 훨씬 많을 것으로 본다는 것입니다. 714명은 민간인인지 군인인지 확인하지 못했다고 따로 두었습니다. 이들을 어디에 넣느냐에 따라 민간인 비율이 달라집니다. 모두 군인이면 46.8%, 모두 민간인이면 66.4%이고, 분류된 사람만으로 계산하면 58.2%입니다.</p>
+<p><strong>숫자를 옮긴 문장.</strong> 이란 언론은 민간인이 '약 45%'라고 썼습니다. 같은 기사의 숫자로 나누면 1,460 ÷ 3,468 = 42.1%입니다.</p>
+<p><strong>무엇까지 말할 수 있는가.</strong> 첫째, 40일 동안 민간인이 1,000명 넘게 숨졌다는 데에는 3개 출처가 모두 일치합니다. 둘째, 전체 사망자는 모두 3,400명을 넘습니다. 셋째, '숨진 사람의 몇 퍼센트가 민간인인가'는 이 자료로 답할 수 없습니다. 출처별 비율의 차이가 주로 군인으로 헤아린 사망자의 수에서 나왔기 때문입니다. 따라서 "민간인 1,000명 이상이 숨졌다"는 문장은 쓸 수 있지만, "사망자의 절반이 민간인이다"나 "사망자의 대부분이 군인이다"는 출처와 한계를 밝히지 않고는 쓸 수 없습니다(이 강의의 해석).</p>
+<h2 id="s4">3. 무엇과 비교했는가: 청해부대 표결의 분모</h2>
+<p>사망자 수와 달리 국회의 표결 수에는 다툼이 없습니다. 그런데도 찬성률은 하나가 아닙니다. 나누는 수(분모)를 사람이 고르기 때문입니다. 청해부대 파견 연장 동의안의 지난 4년 기록입니다.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>표결일</th>
+<th>재적</th>
+<th>재석</th>
+<th>찬성</th>
+<th>반대</th>
+<th>기권</th>
+<th>표결하지 않음</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023년 11월 30일</td>
+<td>확인하지 못함</td>
+<td>261</td>
+<td>237</td>
+<td>3</td>
+<td>21</td>
+<td>확인하지 못함</td>
+</tr>
+<tr>
+<td>2024년 11월 28일</td>
+<td>300</td>
+<td>222</td>
+<td>203</td>
+<td>4</td>
+<td>15</td>
+<td>78</td>
+</tr>
+<tr>
+<td>2025년 11월 27일</td>
+<td>298</td>
+<td>257</td>
+<td>250</td>
+<td>4</td>
+<td>3</td>
+<td>41</td>
+</tr>
+<tr>
+<td>2026년 12월 29일</td>
+<td>299(추정)</td>
+<td>234</td>
+<td>215</td>
+<td>14</td>
+<td>5</td>
+<td>65(추정)</td>
+</tr>
+</tbody>
+</table></div>
+<p>재적은 그날 의원직을 가진 사람 모두, 재석은 이 표결에서 찬성, 반대, 기권 가운데 하나로 기록된 사람입니다. '표결하지 않음'은 재적에서 재석을 뺀 값입니다. 2026년의 299명은 표결 나흘 전인 12월 25일의 값이며, 표결 당일에도 같았다고 가정했습니다. 찬성 수를 3개의 분모로 나눕니다.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>표결</th>
+<th>찬성 ÷ 재적</th>
+<th>찬성 ÷ 재석</th>
+<th>찬성 ÷ (찬성+반대)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023</td>
+<td>확인하지 못함</td>
+<td>90.8%</td>
+<td>98.8%</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>67.7%</td>
+<td>91.4%</td>
+<td>98.1%</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>83.9%</td>
+<td>97.3%</td>
+<td>98.4%</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>71.9%(추정)</td>
+<td>91.9%</td>
+<td>93.9%</td>
+</tr>
+</tbody>
+</table></div>
+<p>2026년의 찬성률 3개는 모두 맞습니다. 답하는 물음이 다릅니다.</p>
+<ul>
+<li><strong>재석으로 나눈 91.9%</strong>는 '의결되었는가'라는 물음에 맞습니다. 헌법 제49조는 "재적의원 과반수의 출석과 출석의원 과반수의 찬성"을 요구합니다. 2026년에는 150명 이상이 출석하고 재석 234명 가운데 118명 이상이 찬성하면 가결입니다. 이 규칙에서 기권은 분모에 들어가므로, 가결 여부만 놓고 보면 반대와 같은 효과가 있습니다.</li>
+<li><strong>재적으로 나눈 71.9%</strong>는 '국회 전체에서 찬성 의사를 표시한 의원은 얼마인가'라는 물음에 맞습니다. 다만 나머지 28.1%의 대부분은 반대한 의원이 아니라 표결하지 않은 65명입니다.</li>
+<li><strong>찬성과 반대만으로 나눈 93.9%</strong>는 '뜻을 분명히 밝힌 의원 사이에서는 어땠는가'라는 물음에 맞습니다. 기권의 뜻은 사라집니다.</li>
+</ul>
+<p><strong>분모가 바뀌면 추세도 바뀝니다.</strong> 재석으로 나누면 2026년(91.9%)은 2024년(91.4%)과 거의 같습니다. 찬성과 반대만으로 나누면 앞의 3년은 98%대로 비슷하고 2026년만 낮습니다. 까닭은 기권에 있습니다. 찬성하지 않은 표, 곧 반대와 기권의 합은 2024년에도 19표(4+15), 2026년에도 19표(14+5)입니다. 합은 같은데 2024년에는 대부분 기권, 2026년에는 대부분 반대였습니다. 재석으로 나눈 찬성률만 보면 이 변화를 놓칩니다. 다만 2024년에 기권한 바로 그 의원들이 반대로 돌아섰는지는 합계가 아니라 의원별 기록을 보아야 알 수 있습니다.</p>
+<p><strong>비교할 해도 골라야 합니다.</strong> 첫머리의 문장 가운데 "1년 전보다 5%포인트 넘게 떨어졌다"는 맞는 말입니다(97.3%에서 91.9%로 5.4%포인트). 그러나 2025년은 4년 가운데 유난히 높은 해였습니다. 기준을 2024년으로 잡으면 0.4%포인트 올랐다고 써야 합니다.</p>
+<p><strong>같은 안건인가도 물어야 합니다.</strong> 2023년부터 2025년까지는 아덴만 파견을 연장하는 안이었고, 2026년에는 작전 구역을 오만 남쪽 바다까지 넓히고 인원을 320명에서 395명으로 늘리는 안이었습니다. 반대가 는 것이 생각이 바뀌어서인지, 표결에 부친 정책이 달라져서인지는 표결 수만으로 구별할 수 없습니다. 경향신문에 따르면 이 안에는 미국과 이란의 전쟁에 개입하지 않는다는 부대 의견이 붙었고, 조국혁신당·진보당·기본소득당·사회민주당 등의 의원들은 우회 파병이라며 반대했습니다.</p>
+<h2 id="s5">4. 무엇이 빠졌는가: 빈칸, 분류하지 못한 것, 묻지 않은 것</h2>
+<p><strong>헤아리지 않은 사람.</strong> 이 강의가 확인한 2026년 표결 기사에는 찬성, 반대, 기권만 있고 표결하지 않은 65명 안팎(재적의 약 22%)은 없습니다. 시민 단체인 참여연대의 '열려라국회'는 국회 자료로 이 빈칸을 나누어 싣습니다.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>표결</th>
+<th>불참</th>
+<th>출장</th>
+<th>청가</th>
+<th>결석</th>
+<th>합계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024</td>
+<td>74</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>78</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>33</td>
+<td>0</td>
+<td>7</td>
+<td>1</td>
+<td>41</td>
+</tr>
+</tbody>
+</table></div>
+<p>청가는 사유서를 내고 의장의 허가를 받은 경우이고, 불참은 그날 본회의에는 출석했으나 이 안건에는 투표하지 않은 경우입니다. 2024년의 74명이 다른 일정 때문에 자리를 비웠는지, 일부러 투표하지 않았는지는 기록에 없습니다. 불참을 '숨은 반대'로도 '소극적 찬성'으로도 바꾸어 쓸 수 없습니다.</p>
+<p><strong>분류하지 못한 것.</strong> HRANA의 714명이 그런 예입니다. 헹가우와 이란 정부의 표에는 분류하지 못한 사람이 없습니다. 모두 확인했다는 뜻인지, 어느 한쪽에 넣었다는 뜻인지는 발표와 보도만으로 알 수 없습니다.</p>
+<p><strong>처음부터 묻지 않은 것.</strong> 표결은 동의안 전체에 대한 찬반만 묻습니다. 찬성한 의원이 작전 구역 확대까지 원했는지는 알 수 없습니다. 호르무즈 해협은 동의안에 들어 있지도 않았습니다. "재석 의원의 92%가 호르무즈 파병에 찬성했다"고 쓰면 숫자는 맞고 문장은 틀립니다. 돌연변이 통계는 이렇게 만들어집니다.</p>
+<p>빠진 것을 찾는 쉬운 방법은 부분을 더해 전체가 되는지 맞추어 보는 것입니다.</p>
+<h2 id="s6">5. 그래서 무엇까지 말할 수 있는가</h2>
+<p><strong>절대 수와 비율은 서로를 대신하지 못합니다.</strong> 1년 사이 반대표의 변화를 표현하는 방법은 여러 가지입니다. 수로는 4명에서 14명으로 10명 늘었고, 배수로는 3.5배이며, 재석에서 차지하는 비율로는 1.6%에서 6.0%로 늘었습니다. 처음 값이 작으면 배수는 쉽게 커집니다. 배수를 볼 때는 처음 값을, 비율을 볼 때는 분모를 함께 확인해야 합니다.</p>
+<p><strong>퍼센트와 퍼센트포인트는 다릅니다.</strong> 1.6%가 6.0%가 되면 4.4'퍼센트포인트' 늘어난 것입니다. '4.4퍼센트 늘었다'고 쓰면 1.6%가 1.67%가 되었다는 뜻이 됩니다.</p>
+<p><strong>문장의 등급.</strong> 이 강의는 숫자에서 나온 문장을 3가지로 나눕니다.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>등급</th>
+<th>청해부대 표결의 예</th>
+<th>더 필요한 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>자료가 바로 말하는 것</td>
+<td>2026년 반대는 14표로, 확인한 4년 가운데 가장 많았다</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>기준을 밝히면 말할 수 있는 것</td>
+<td>재석 대비 찬성률은 2024년과 비슷하고 2025년보다 낮다</td>
+<td>분모와 비교한 해</td>
+</tr>
+<tr>
+<td>이 자료로는 말할 수 없는 것</td>
+<td>국회의원들이 파병에 부정적으로 바뀌었다</td>
+<td>같은 문항을 되풀이해 물은 조사, 의원의 발언과 토론 기록</td>
+</tr>
+</tbody>
+</table></div>
+<p>첫머리의 3개 문장은 모두 둘째 등급입니다. 클리사 아카데미의 「한국정치 입문」 7회차도 같은 기록을 두고 반대가 3~4표에서 14표로 늘었다고 썼습니다. 틀린 문장은 아니며 해마다의 기권 수도 함께 실었습니다. 그러나 2024년의 기권 15표가 2026년에는 5표로 줄었다는 점은 짚지 않아 변화의 한쪽만 강조했습니다.</p>
+<p><strong>의심에도 끝이 있어야 합니다.</strong> 흠을 찾은 뒤에 물어야 할 것은 '그 흠이 결론을 바꿀 만큼 큰가'입니다. 국회 재적이 299명이 아니라 298명이었다고 해도 71.9%는 72.1%가 될 뿐입니다. 반면 이란 전쟁에서 분류하지 못한 714명은 민간인 비율을 20%포인트 가까이 바꿉니다.</p>
+<p><strong>이 강좌가 이어서 다룰 것.</strong> 2회차부터는 4개의 물음을 하나씩 깊이 들여다봅니다.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>회차</th>
+<th>다룰 것</th>
+<th>중심이 되는 물음</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2·3</td>
+<td>민주주의 지수 같은 측정, 평균과 하루의 값</td>
+<td>무엇을 헤아렸는가</td>
+</tr>
+<tr>
+<td>4</td>
+<td>그림과 지도</td>
+<td>무엇과 비교했는가</td>
+</tr>
+<tr>
+<td>5·6</td>
+<td>여론조사의 표본과 질문</td>
+<td>무엇이 빠졌고 무엇을 물었는가</td>
+</tr>
+<tr>
+<td>7</td>
+<td>득표, 의석, 투표율</td>
+<td>분모는 무엇인가</td>
+</tr>
+<tr>
+<td>8·9</td>
+<td>상관관계와 인과관계, 실험과 자연실험</td>
+<td>비교할 수 있는 것을 비교했는가</td>
+</tr>
+<tr>
+<td>10·11</td>
+<td>회귀분석표, 우연과 확신</td>
+<td>얼마나 확실한가</td>
+</tr>
+<tr>
+<td>12</td>
+<td>확률로 말하는 전망과 클리사의 전망 기록</td>
+<td>맞고 틀림을 어떻게 재는가</td>
+</tr>
+<tr>
+<td>13</td>
+<td>전쟁과 경제의 숫자, 강좌 전체의 점검표</td>
+<td>4개 모두</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s7">6. 고전과 이론: 숫자는 누구의 선택인가</h2>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>학자</th>
+<th>주장</th>
+<th>이 회차의 사실과 만나는 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>베스트(2001)</td>
+<td>모든 통계는 정의, 측정, 표본에 대한 선택의 결과이며, 비판적으로 본다는 것은 냉소가 아니다</td>
+<td>1절의 돌연변이 통계, 5절의 문장 등급</td>
+</tr>
+<tr>
+<td>시어도어 포터(Theodore M. Porter, 1995)</td>
+<td>정량적 엄밀함은 과학에 본래 있는 것이 아니라 정치적·사회적 압력에서 생긴다</td>
+<td>국회의 전자투표 기록과 공개</td>
+</tr>
+<tr>
+<td>피터 앤드리어스(Peter Andreas)·켈리 그린힐(Kelly M. Greenhill) 엮음(2010)</td>
+<td>분쟁과 범죄의 많은 숫자가 정치적으로 만들어지고 되풀이된다</td>
+<td>2절의 전쟁 사망자</td>
+</tr>
+<tr>
+<td>데버라 스톤(Deborah Stone, 2020)</td>
+<td>헤아리는 일은 중립적이지 않으며, 사람의 판단이 숫자를 만든다</td>
+<td>민간인과 군인의 분류</td>
+</tr>
+</tbody>
+</table></div>
+<p>포터의 『숫자에 대한 신뢰』(Trust in Numbers)의 주장을 이 회차에 옮기면 이렇습니다. 국회가 거수나 구두가 아니라 의원별 전자투표를 공개하는 것은 숫자가 더 과학적이어서가 아니라, 표결을 두고 다툼이 생겼을 때 누구나 확인할 수 있어야 하기 때문입니다(이 강의의 해석).</p>
+<p>필립스 샤이블리(W. Phillips Shively)의 『정치학 연구의 기술』은 본보기 강좌인 MIT 17.801의 교재입니다. 쉬운 말로 풀면 정확성(accuracy)은 재려는 것을 제대로 재고 있는가, 정밀성(precision)은 얼마나 잘게 재고 있는가의 문제입니다. '민간인 42.1%'는 정밀하지만, 군인 사망자의 수가 출처마다 5배 넘게 다른 상황에서는 정확하다고 말할 수 없습니다(이 강의의 해석).</p>
+<h2 id="s8">7. 2026년에 대입하기: 중국이 대만 동쪽에서 '선박 연 205척을 확인했다'는 발표는 무엇을 말하는가</h2>
+<p>클리사 지오폴리틱스의 2026년 12월 28일 정세 브리핑에는 중국 교통운수부가 대만 동쪽 해역의 해상 법 집행 작전을 마치면서 지나는 선박 연 205척을 확인했다고 주장했다는 소식이 실렸습니다. 이 숫자를 4단계로 점검합니다.</p>
+<p><strong>1단계. 누가 왜 만들었는가.</strong> 숫자를 만든 곳은 작전을 한 중국 교통운수부이고, 신화통신이 12월 26일 전했습니다. 신화통신은 이 작전이 일본과 필리핀이 발표한 해양 경계 획정 협상에 대한 대응이며 중국의 관할권을 행사한 것이라고 설명했습니다. 205는 '이 바다를 실제로 관할하고 있다'는 주장의 근거로 쓰인 숫자입니다. 제3자의 집계는 찾지 못했습니다.</p>
+<p><strong>2단계. 무엇을 헤아렸는가.</strong> 중국어 원문은 "点验过往船舶205艘次"입니다. '艘次'(소차)는 배의 수가 아니라 횟수의 단위입니다. 같은 배를 두 번 확인했다면 2로 헤아리므로, 서로 다른 배는 205척보다 적을 수 있습니다. 브리핑이 '연 205척'이라고 쓴 것도 이 때문입니다. 그런데 신화통신의 영문 기사는 "205 passing vessels"를 검사했다고 썼습니다. 횟수가 배의 수로 바뀌었습니다.</p>
+<p>'点验'(점검해 확인함)이 무엇을 했다는 뜻인지도 원문에는 없습니다. 무전으로 배 이름을 물은 것인지, 배에 올라 서류를 본 것인지에 따라 뜻이 전혀 다릅니다. 클리사의 브리핑은 대만의 포커스타이완이 신화통신을 인용해 일부 선박에 승선 검사도 했다고 전했으나 중국어 발표에는 승선 언급이 없다고 밝혔습니다. 포커스타이완은 12월 30일, 신화통신의 원문에는 승선 여부가 없었다며 이 대목을 기사에서 빼고 정정했습니다. '확인'이 옮기는 사이에 '승선 검사'가 되었던 것입니다.</p>
+<p><strong>3단계. 무엇과 비교했는가.</strong> 같은 해 6월에 첫 번째 작전이 있었습니다.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>작전</th>
+<th>기간</th>
+<th>항해 거리</th>
+<th>확인</th>
+<th>하루에</th>
+<th>100해리에</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6월 6~10일</td>
+<td>5일</td>
+<td>1,030해리</td>
+<td>연 198척</td>
+<td>39.6</td>
+<td>19.2</td>
+</tr>
+<tr>
+<td>12월 23~26일</td>
+<td>4일</td>
+<td>1,075해리</td>
+<td>연 205척</td>
+<td>51.3</td>
+<td>19.1</td>
+</tr>
+</tbody>
+</table></div>
+<p>총수로는 3.5% 늘었고, 하루 평균으로는 29.4% 늘었고, 항해 거리당으로는 거의 같습니다. 배가 오래 다닐수록 다른 배를 더 만나므로 거리당 값이 가장 공평할 듯합니다. 그런데 6월 발표에는 바다 밑을 조사한 거리 1,025해리가 따로 실렸습니다. 총 항해 거리 1,030해리에 이 거리가 들어 있지 않다면 6월의 거리당 값은 절반으로 줄고, 12월은 그 약 2배가 됩니다. 참가한 배도 6월 4척, 12월 3척으로 다릅니다. 따라서 이 자료로는 단속이 강해졌다고도, 그대로라고도 말할 수 없습니다.</p>
+<p><strong>4단계. 무엇이 빠졌는가.</strong> 가장 중요한 분모가 없습니다. 그 나흘 동안 이 해역을 지난 배가 모두 몇 척인지 발표에 없으므로, 205가 대부분인지 일부인지 알 수 없습니다. 응답한 배와 응답하지 않은 배의 수, 승선한 횟수도 없습니다. 6월 발표에는 위반을 바로잡은 것이 연 3척이라는 항목이 있었는데 12월 발표에는 없습니다. 대만 해순서는 12월 24일 중국 공무선이 무전으로 부르거나 협조를 요구해도 응답할 필요가 없으며, 주변 선박은 정상적으로 항해했다고 밝혔습니다. 대만 정부도 당사자입니다.</p>
+<p><strong>그래서 무엇까지 말할 수 있는가.</strong> 중국 정부가 2026년에 두 번, 대만 동쪽 해역에서 지나는 선박을 확인하는 작전을 했고 그 횟수를 6월 198회, 12월 205회로 발표했다는 것까지는 말할 수 있습니다. '중국이 대만 동쪽에서 205척을 검문했다'고는 쓸 수 없습니다. '통항을 통제했다'고 쓰려면 배를 멈추게 했거나 항로를 바꾸게 했거나 허가를 강제한 사례가 필요한데, 205라는 숫자에는 그런 정보가 없습니다. 아래의 첫째 전망이 바로 그 사례가 확인되는지를 묻습니다.</p>
+<p><strong>검증표.</strong> 아래 전망은 클리사 지오폴리틱스의 '전망과 검증' 탭에 실린 것입니다. 표의 확률은 2026년 12월 31일 이 강의를 쓸 때의 값이며, 현재 확률은 같은 탭에서 보실 수 있습니다.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>전망</th>
+<th>기한</th>
+<th>확률</th>
+<th>이 틀에서 보는 의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2027년 말까지 중국 해경이나 해사 당국이 대만 선박 또는 대만행 선박을 검문·억류하거나 통항 허가를 강제한 사례가 확인된다 (f24)</td>
+<td>2027년 12월 31일</td>
+<td>32%</td>
+<td>'연 205척'은 이 전망이 실현되었다는 증거가 아닙니다. 어떤 배였는지, 무엇을 했는지가 확인되어야 합니다(이 강의의 해석)</td>
+</tr>
+<tr>
+<td>2027년 6월 말까지 청해부대의 작전 구역이 호르무즈 해협 인근으로 공식 확대된다 (f31)</td>
+<td>2027년 6월 30일</td>
+<td>15%</td>
+<td>찬성률 91.9%는 이 전망의 근거가 되지 않습니다. 가결된 동의안에 해협이 없기 때문입니다. 클리사는 이 확률을 45%로 두었다가 12월 26일에야 15%로 낮추었습니다. 해협을 제외한다는 대통령의 발언과 국방위원회의 의결은 한 달 전인 11월 25일과 26일에 있었습니다</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s9">확인 문제</h2>
+<ol>
+<li>정치 자료를 볼 때 던지는 4개의 물음은 무엇이며, 정의를 비교보다 먼저 묻는 까닭은 무엇입니까?</li>
+<li>"1950년 이후 2배가 되었다"가 "1950년 이후 해마다 2배가 되었다"로 바뀌면 45년 뒤의 숫자는 어떻게 달라집니까? 베스트는 이런 숫자를 무엇이라고 불렀습니까?</li>
+<li>2026년 청해부대 표결의 찬성률 71.9%, 91.9%, 93.9%는 각각 무엇을 분모로 삼았고 어떤 물음에 답합니까?</li>
+<li>이란 전쟁 사망자에 대한 3개 출처가 가장 크게 다른 항목은 무엇입니까? 그럼에도 공통으로 말할 수 있는 것은 무엇입니까?</li>
+</ol>
+<h2 id="s10">토론 질문</h2>
+<ol>
+<li>표결 기사에 표결하지 않은 의원의 수를 반드시 싣도록 한다면 독자에게 도움이 됩니까, 오해를 낳습니까?</li>
+<li>전쟁 중의 언론은 확인되지 않은 사망자 수를 출처를 밝히고 보도해야 합니까, 확인될 때까지 기다려야 합니까?</li>
+<li>자기 생각과 맞는 숫자일수록 4개의 물음을 건너뛰기 쉽습니다. 이것을 막으려면 어떤 습관이 필요합니까?</li>
+</ol>
+<h2 id="s11">심화</h2>
+<p>베스트의 글 두 대목을 읽고, 실제 선거 결과와 만든 예로 분모를 연습합니다.</p>
+<h3>원전 읽기</h3>
+<p><strong>대목 1. 통계는 선택의 결과다(베스트, 「빌어먹을 거짓말과 통계에 대해 진실 말하기」, 『크로니클 오브 하이어 에듀케이션』, 2001년 5월 4일)</strong></p>
+<blockquote>
+<p>모든 통계는 선택의 산물이다. 범주를 넓게 정의할지 좁게 정의할지, 어떤 측정 방법을 고를지, 어떤 표본을 고를지에 대한 선택이다. … 모든 통계는 여러 선택 사이의 타협이다.</p>
+</blockquote>
+<p><em>해설.</em> 베스트는 바로 뒤에서 모든 통계에는 흠이 있으며, 문제는 그 흠이 쓸모를 해칠 만큼 심각한가라고 썼습니다.</p>
+<p><strong>대목 2. 비판과 냉소의 차이(같은 글)</strong></p>
+<blockquote>
+<p>나쁜 통계라는 문제의 해결책은 모든 통계를 무시하거나 모든 숫자가 거짓이라고 가정하는 것이 아니다. 어떤 통계는 나쁘지만 어떤 통계는 꽤 좋으며, 사회 문제를 분별 있게 이야기하려면 통계가, 좋은 통계가 필요하다.</p>
+</blockquote>
+<p><em>해설.</em> 모두 의심하는 사람과 모두 믿는 사람은 좋은 숫자와 나쁜 숫자를 구별하지 않는다는 점에서 같습니다.</p>
+<h3>직접 풀어 보기</h3>
+<p><strong>문제 1. 84.82%의 승리(실제 자료).</strong> 2026년 12월 27일 세르비아 대통령 선거에서 학생운동이 지지한 라도미르 사이치치 후보가 크게 이겼습니다. 9월에 물러난 부치치 전 대통령의 세르비아진보당은 후보를 내지 않았고, 부치치는 당원들에게 투표일에 집에 머물라고 했습니다. 2026년의 수는 선거관리위원회가 28일 저녁 투표소 8,307곳 가운데 8,235곳을 집계한 예비 결과입니다.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>선거</th>
+<th>선거인</th>
+<th>투표</th>
+<th>무효표</th>
+<th>당선자의 표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026년 사이치치</td>
+<td>6,448,150</td>
+<td>2,122,879</td>
+<td>54,029</td>
+<td>1,800,550</td>
+</tr>
+<tr>
+<td>2022년 부치치</td>
+<td>6,502,307</td>
+<td>3,797,612</td>
+<td>문제에 쓰지 않음</td>
+<td>2,224,914</td>
+</tr>
+</tbody>
+</table></div>
+<p>(1) 사이치치의 득표율을 유효표, 투표수, 선거인 수로 각각 나누어 구하십시오. (2) 2022년 부치치의 득표율을 투표수와 선거인 수로 나누어 구하고 비교하십시오. (3) 이 숫자로 무엇까지 말할 수 있습니까?</p>
+<p><strong>문제 2. 선거 폭력 신고(이 강의가 만든 예).</strong> 어느 나라 선거 당국이 "후보에 대한 폭력 신고가 4년 만에 50% 늘었다"고 발표했습니다. 신고는 2022년 400건, 2026년 600건입니다. 보고서를 찾아보니 2026년부터 온라인 협박을 폭력에 포함했고 그 수가 210건이었습니다. 후보는 2022년 2,000명, 2026년 2,600명이었습니다. (1) 발표한 증가율은 맞습니까? (2) 2022년과 같은 정의로 비교하면 어떻습니까? (3) 같은 정의로 후보 1,000명당 신고를 구하십시오. (4) 그렇다면 이 나라의 선거는 더 안전해졌습니까?</p>
+<details class="ac-sol"><summary>풀이 보기</summary>
+<p><strong>문제 1.</strong></p>
+<ol>
+<li>유효표 2,068,850표로 나누면 87.0%, 투표수로 나누면 84.82%, 선거인 수로 나누면 27.9%입니다. 선거관리위원회가 발표한 84.82%는 무효표까지 넣은 투표수가 분모입니다.</li>
+<li>부치치는 투표수의 58.59%, 선거인의 34.2%를 얻었습니다. 투표수로 나누면 사이치치가 26%포인트 넘게 높고, 선거인으로 나누면 부치치가 약 6%포인트 높습니다. 투표소 72곳이 아직 집계되지 않았으므로 최종 결과는 조금 달라질 수 있습니다.</li>
+<li>투표한 사람 가운데 압도적 다수가 사이치치를 골랐다는 것은 말할 수 있습니다. '국민의 85%가 지지했다'고는 쓸 수 없습니다. '국민의 72%가 반대했다'고도 쓸 수 없습니다. 투표하지 않은 까닭은 기록에 없기 때문입니다. 주요 정당이 빠진 선거와 경쟁한 선거를 같은 조건으로 비교할 수도 없습니다.</li>
+</ol>
+<p><strong>문제 2.</strong></p>
+<ol>
+<li>600 ÷ 400 = 1.5이므로 산수는 맞습니다.</li>
+<li>600 − 210 = 390건입니다. 400건에서 2.5% 줄었습니다.</li>
+<li>2022년은 400 ÷ 2,000 × 1,000 = 200건, 2026년은 390 ÷ 2,600 × 1,000 = 150건으로 25% 줄었습니다.</li>
+<li>알 수 없습니다. 당국에 대한 믿음이 떨어져 신고하지 않은 후보가 늘었어도 숫자는 줄어듭니다. 잘못은 정의가 바뀐 사실을 밝히지 않고 앞의 해와 비교한 것입니다.</li>
+</ol>
+</details><h3>실증 연구와 반론</h3>
+<p><strong>전쟁 사망자는 실제의 3분의 1만 집계되었는가.</strong> 지아드 오버마이어(Ziad Obermeyer), 크리스토퍼 머리(Christopher J. L. Murray), 에마누엘라 가키두(Emmanuela Gakidou)는 2008년 『영국의학저널』(BMJ)에서 새로운 방법을 제시했습니다. 13개 나라의 가구 조사에서 형제자매가 전쟁의 부상으로 숨졌는지를 물은 자료로, 1955년부터 2002년까지 약 540만 명(추정 범위 300만~870만 명)이 숨졌다고 추정했습니다. 이들은 전쟁 중의 보고를 모은 기존 자료의 숫자가 1995~2002년에는 자신들의 추정치의 3분의 1에 그쳤으며, 전쟁 사망이 최근 줄었다는 주장도 근거가 없다고 결론지었습니다.</p>
+<p>마이클 스파갓(Michael Spagat)과 앤드루 맥(Andrew Mack) 등은 2009년 『저널 오브 컨플릭트 레절루션』에서 반박했습니다. 이 비교는 같은 것끼리 비교하지 않았다("fails to compare like with like")는 것입니다. 또 자료가 있어서 고른 13개 나라의 편향된 표본에서 추세를 끌어냈고, 1994년 이후의 자료를 무시했다고 비판했습니다.</p>
+<p>누구도 숫자를 지어내지 않았더라도 헤아리는 방법에 따라 이렇게 큰 차이가 날 수 있습니다(이 강의의 해석).</p>
+<p><strong>4개의 물음으로 충분한가.</strong> 베스트는 점검 목록에 회의적이었습니다. 목적은 목록을 외우는 것이 아니라 생각하는 태도를 기르는 것이라고 썼습니다. '우연히 나온 결과는 아닌가'(11회차)와 '원인과 결과가 바뀌지는 않았는가'(8회차)는 이 강좌의 4개 물음만으로 답하기 어렵습니다.</p>
+<section class="ac-refs"><h2 id="s12">읽을거리</h2>
+<ul>
+<li>Joel Best, <em>Damned Lies and Statistics: Untangling Numbers from the Media, Politicians, and Activists</em>, updated edition (University of California Press, 2012)</li>
+<li>Joel Best, "Telling the Truth About Damned Lies and Statistics," <em>The Chronicle of Higher Education</em>, May 4, 2001</li>
+<li>W. Phillips Shively and James W. Endersby, <em>The Craft of Political Research</em>, 11th edition (Routledge, 2025)</li>
+<li>Theodore M. Porter, <em>Trust in Numbers: The Pursuit of Objectivity in Science and Public Life</em> (Princeton University Press, 1995)</li>
+<li>Peter Andreas and Kelly M. Greenhill, eds., <em>Sex, Drugs, and Body Counts: The Politics of Numbers in Global Crime and Conflict</em> (Cornell University Press, 2010)</li>
+<li>Deborah Stone, <em>Counting: How We Use Numbers to Decide What Matters</em> (Liveright, 2020)</li>
+<li>Ziad Obermeyer, Christopher J. L. Murray, and Emmanuela Gakidou, "Fifty Years of Violent War Deaths from Vietnam to Bosnia," <em>BMJ</em> 336, no. 7659 (2008): 1482–1486, https://doi.org/10.1136/bmj.a137 (심화)</li>
+<li>Michael Spagat, Andrew Mack, Tara Cooper, and Joakim Kreutz, "Estimating War Deaths: An Arena of Contestation," <em>Journal of Conflict Resolution</em> 53, no. 6 (2009): 934–950 (심화)</li>
+<li>참여연대 '열려라국회'(watch.peoplepower21.org): 본회의 표결의 의원별 기록</li>
+</ul>
+</section><section class="ac-refs"><h2 id="s13">출처와 개정 기록</h2>
+<ul>
+<li>계산: 비율, 배수, 합계, 하루 평균은 모두 이 강의가 계산했습니다. 자료는 2026년 12월 31일에 내려받거나 조회했습니다.</li>
+<li>청해부대 표결: 2023~2025년의 찬성·반대·기권은 「한국정치 입문」 7회차가 열린국회정보에서 확인한 값입니다. 2024년과 2025년은 '열려라국회'의 의안 쪽(의안번호 2204496, 2212470)과 다시 대조해 같음을 확인했고, 재적(총원)과 불참·출장·청가·결석의 수도 여기서 옮겼습니다. 2026년 표결 수는 경향신문·헤럴드경제(12월 29일) 보도이고, 국회의 원자료와는 아직 대조하지 못했습니다. 2026년의 재적 299명은 12월 22일 본회의의 총원과 12월 25일 열린국회정보의 값이며, 29일 당일의 기록은 아닙니다. 그래서 이 값이 들어간 계산에는 '추정'이라고 표시했습니다.</li>
+<li>이란 전쟁 사망자: 헹가우는 4월 8일 보고서 원문, HRANA는 4월 7일 보고서(39일째)의 사망자 집계와 단서 문장을 확인했습니다. 이란 정부의 값은 이란 국영 통신을 인용한 유나이티드 뉴스 오브 방글라데시(UNB)와 테헤란타임스의 보도로 확인했으며 재단의 발표 원문은 보지 못했습니다. 민간인과 군인을 나눈 기준은 확인한 자료에 없습니다.</li>
+<li>총기 사망 통계: 베스트의 2001년 글을 메일링 리스트 보관소에 옮겨 실린 글로 읽었습니다. 『크로니클 오브 하이어 에듀케이션』의 원래 지면, 1995년 논문, 어린이보호기금의 연감은 보지 못했습니다. 인구는 미국 경제분석국의 연간 인구(세인트루이스 연방준비은행 FRED, B230RC0A052NBEA)입니다.</li>
+<li>중국의 해상 작전: 신화통신 중국어 기사(6월 10일, 12월 26일)와 영문 기사(12월 26일), 대만 중앙통신(12월 24일), 포커스타이완(12월 27·28일 기사, 12월 30일 정정), 클리사 정세 브리핑(12월 28일)으로 확인했습니다.</li>
+<li>세르비아 대통령 선거: 2026년은 세르비아 정부 홈페이지가 12월 28일 전한 선거관리위원회의 예비 결과이고, 최종 결과가 아닙니다. 선거인 수는 세르비아 공영방송(RTS), 2022년 결과는 선거관리위원회 제70차 회의 기록으로 확인했습니다. 세르비아진보당의 불참 결정과 부치치의 발언은 세르비아 N1 방송과 오스트리아 ORF 방송(12월 3일)의 보도로 확인했습니다.</li>
+<li>학술 문헌: 오버마이어 외(2008)와 스파갓 외(2009)는 초록만 확인했습니다. 포터(1995)와 앤드리어스·그린힐은 출판사의 소개, 스톤(2020)은 『퍼블리셔스 위클리』의 서평, 샤이블리의 교재는 출판사의 서지와 차례만 확인했습니다. 정확성과 정밀성의 풀이는 이 강의의 설명입니다. 베스트의 책은 서지만 확인했습니다. 인용문과 책·글 제목의 한국어 번역은 이 강의의 것입니다.</li>
+<li>전망 f24·f31: 클리사 지오폴리틱스 '전망과 검증' 공개 자료에서 글자 그대로 옮겼습니다. f31은 「한국정치 입문」 1회차와 7회차에 45%로 실려 있으나 12월 26일 15%로 낮아졌습니다.</li>
+<li>본보기 강좌: 4개의 물음은 베스트의 물음을 바탕으로 이 강의가 줄여 정리한 것입니다.</li>
+<li>개정 기록: 2026년 12월 초안.</li>
+<li>2026년 12월 31일 독립 검토 20건 반영(재적 추정 표시, 6월 측량 거리와 승선 보도 정정, 세르비아 언론 확인, 숫자가 많은 문단을 표로 옮김 등).</li>
+</ul></section><p class="ac-report">잘못된 내용을 발견하시면 <a href="mailto:academy@clisa.ai">academy@clisa.ai</a>로 알려 주십시오. 수정한 내용은 개정 기록에 남깁니다.</p></article><nav class="ac-pn"><span></span><a href="/academy/pd101/">강좌 목록</a><span><a href="/academy/pd101/02/">다음 회차 →</a></span></nav><script>(function(){var b=document.getElementById('acListen');if(!b)return;var S=window.speechSynthesis;if(!S){b.hidden=true;return}
+var L=document.documentElement.lang==='en'?'en-US':'ko-KR',SEL='.note-art h1,.note-art h2,.note-art h3,.note-art h4,.note-art>p,.note-art>blockquote,.note-art>ul>li,.note-art>ol>li,.note-art figcaption,.ac-sol>p,.ac-sol>ol>li,.ac-sol>ul>li',
+SKIP='a,button,summary,input,select,textarea,label',RM=matchMedia('(prefers-reduced-motion: reduce)').matches,q=null,pos=0,on=false,used=false,cur=null,gen=0,hold=0;
+var EN_=/^\s*(?:[\uac00-\ud7a3]|\d{1,2}|[A-Za-z]|[ivxIVX]{1,4}|[①-⑳])\s*$/;function cl(x){x=x.replace(/\s+/g,' ');for(var k=0;k<3;k++)x=x.replace(/\(([^()]*)\)|（[^（）]*）|\[[^\[\]]*\]/g,function(m,y){return y!==undefined&&EN_.test(y)?y.trim()+',':''});x=x.replace(/\b((?:[A-Z]\.){2,})/g,function(m){return m.replace(/\./g,'')}).replace(/\b(e\.g|i\.e|etc|vs|Mr|Mrs|Ms|Dr|St|No|pp?|vol|eds?|Jr|Sr)\./g,'$1').replace(/\b([A-Z])\.\s(?=[A-Z])/g,'$1 ');return x.replace(/\s+([,.;:!?。、])/g,'$1').replace(/\s+/g,' ').trim()}
+var wl=null,wp=false;function wake(x){try{if(x){if(!wl&&!wp&&navigator.wakeLock){wp=true;navigator.wakeLock.request('screen').then(function(w){wp=false;if(!on){w.release();return}wl=w;w.addEventListener('release',function(){wl=null})}).catch(function(){wp=false})}}else if(wl){wl.release();wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&on)wake(true)});
+var SPL=null;try{SPL=new RegExp('(?<=[.!?。])\\s+')}catch(e){}
+function build(){q=[];document.querySelectorAll(SEL).forEach(function(el){if(el.closest('.ac-refs')||el.classList.contains('byline')||el.classList.contains('ac-report'))return;
+var t=cl(el.closest('.ac-sol')?el.textContent:el.innerText);if(!t)return;(SPL?t.split(SPL):(t.match(/[^.!?。]+[.!?。]?/g)||[t])).forEach(function(x){x=x.trim();if(x)q.push({t:x,el:el})})})}
+function mark(el,f){if(cur===el&&!f)return;if(cur&&cur!==el)cur.classList.remove('speaking');cur=el;if(!el)return;el.classList.add('speaking');
+if(Date.now()<hold||!el.offsetParent)return;var big=el.getBoundingClientRect().height>innerHeight*.6;el.scrollIntoView({block:big?'start':'center',behavior:RM?'auto':'smooth'})}
+function ui(x){b.setAttribute('aria-pressed',x?'true':'false');b.textContent=x?b.dataset.s:b.dataset.l}
+function stop(keep){gen++;on=false;wake(false);S.cancel();ui(false);if(!keep){mark(null);}}
+function play(i){if(!q)build();while(i<q.length&&q[i].el.closest('details:not([open])'))i++;if(i>=q.length){stop();pos=0;return}var g=++gen,f=!on;on=true;used=true;ui(true);wake(true);pos=i;mark(q[i].el,f);
+var u=new SpeechSynthesisUtterance(q[i].t);u.lang=L;u.rate=1;u.onend=u.onerror=function(){if(g===gen&&on)play(i+1)};S.cancel();S.speak(u)}
+b.addEventListener('click',function(){if(on){stop(true);return}play(pos)});
+document.addEventListener('click',function(e){if(!used||e.target.closest(SKIP)||String(getSelection?getSelection():'').length)return;
+var el=e.target.closest(SEL);if(!el)return;if(!q)build();for(var i=0;i<q.length;i++)if(q[i].el===el){hold=0;play(i);return}});
+var h=function(){if(on)hold=Date.now()+10000};addEventListener('wheel',h,{passive:true});addEventListener('touchmove',h,{passive:true});
+addEventListener('keydown',function(e){if(/^(PageUp|PageDown|ArrowUp|ArrowDown|Home|End| )$/.test(e.key))h()});
+addEventListener('pagehide',function(){stop()})})();</script>
+</main>
+<footer><p>클리사 아카데미의 강의 노트는 AI(Anthropic의 Claude)가 쓰고, 다른 AI와 운영자가 사실과 인용을 독립적으로 검토합니다. 다만 이 검토는 완벽한 검수가 아니어서 잘못된 내용이 남아 있을 수 있습니다.</p><p>강의 노트는 학습을 위한 자료이며 투자·법률·정책 자문이 아닙니다. 2026년 사안에 대입한 부분의 확률 전망은 클리사 지오폴리틱스가 판단 근거와 함께 제시한 추정치입니다.</p><p>© 2026 고재성 · <a href="/academy/about/">대표 인사말</a> · <a href="/">클리사 지오폴리틱스</a></p><p>클리사 아카데미의 화면·강의 노트와 도표는 저작권법의 보호를 받습니다. 링크 공유와 부분 인용은 가능하며, 인용할 때는 '클리사 아카데미'와 해당 페이지 주소를 출처로 밝혀 주십시오(본문을 40자 이상 복사하면 출처가 자동으로 붙습니다). 전부 또는 상당 부분을 복제·재배포하려면 <a href="mailto:academy@clisa.ai">academy@clisa.ai</a>로 먼저 허락을 받아 주십시오.</p><p><a href="mailto:academy@clisa.ai">academy@clisa.ai</a></p></footer>
+<script>(function(){try{var m=location.search.match(/[?&]nostat=([01])/);if(m){if(m[1]==='1')localStorage.setItem('clisa_nostat','1');else localStorage.removeItem('clisa_nostat');}if(localStorage.getItem('clisa_nostat'))return;}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "58e343ace23448bcb4d24c4bde3a2dd9"}');document.head.appendChild(s);})();</script>
+<script>document.addEventListener("copy",function(e){var s=window.getSelection&&getSelection();if(!s||s.isCollapsed||!e.clipboardData)return;
+var a=document.activeElement;if(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.isContentEditable))return;var t=s.toString();if(t.replace(/\s+/g,"").length<40)return;
+var u=location.origin+location.pathname+location.hash,b=document.createElement("div"),q=function(x){return x.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+for(var i=0;i<s.rangeCount;i++)b.appendChild(s.getRangeAt(i).cloneContents());
+e.clipboardData.setData("text/plain",t.replace(/\s+$/,"")+"\n\n출처: 클리사 아카데미("+u+")");e.clipboardData.setData("text/html",b.innerHTML+'<p>출처: <a href="'+q(u)+'">클리사 아카데미</a>('+q(u)+")</p>");e.preventDefault()});</script>
+<script>(function(){var n=document.querySelector(".asw");if(!n)return;var o=n.querySelector("a.on"),k=n.querySelector(".asw-k");function f(){k.style.left=o.offsetLeft+"px";k.style.width=o.offsetWidth+"px"}f();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventListener("resize",f);addEventListener("load",f);if(window.ResizeObserver)new ResizeObserver(f).observe(n)})();</script>
+<script defer src="/theme_ac.js?v=09b917e9c0"></script>
+</body>
+</html>

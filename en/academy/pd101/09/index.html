@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+<head><script>try{var t=localStorage.getItem("ep.theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiments and natural experiments: making a fair comparison | Clisa Academy</title>
+<meta name="description" content="A turnout experiment, a minimum wage study, and a national border show how researchers make comparisons fair, and what can be said so far about social media bans for children.">
+<link rel="canonical" href="https://clisa.ai/en/academy/pd101/09/">
+<link rel="alternate" hreflang="ko" href="https://clisa.ai/academy/pd101/09/">
+<link rel="alternate" hreflang="en" href="https://clisa.ai/en/academy/pd101/09/">
+<link rel="alternate" hreflang="x-default" href="https://clisa.ai/academy/pd101/09/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3CradialGradient id='f_s' cx='34%25' cy='30%25' r='78%25'%3E%3Cstop offset='0' stop-color='%235B8BFF'/%3E%3Cstop offset='.55' stop-color='%231F4FD8'/%3E%3Cstop offset='1' stop-color='%230B2A86'/%3E%3C/radialGradient%3E%3CradialGradient id='f_h' cx='32%25' cy='26%25' r='38%25'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='f_d' cx='38%25' cy='34%25' r='72%25'%3E%3Cstop offset='.45' stop-color='%23061a5c' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23061a5c' stop-opacity='.38'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='f_c'%3E%3Ccircle cx='16' cy='16' r='13.24'/%3E%3C/clipPath%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_s)'/%3E%3Cg clip-path='url(%23f_c)'%3E%3Cpath d='M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z' fill='%23C8102E'/%3E%3Cpath d='M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z' fill='%23F59E0B'/%3E%3Cpath d='M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z' fill='%230EA5A4'/%3E%3Cpath d='M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z' fill='%23D3D8DE'/%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_d)'/%3E%3Cpath d='M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29' fill='none' stroke='%23fff' stroke-width='1.00' opacity='.9' stroke-linecap='round'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_h)' opacity='.45'/%3E%3Ccircle cx='16' cy='16' r='13.44' fill='none' stroke='%230B2A86' stroke-opacity='.35' stroke-width='0.25'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Clisa Geopolitics">
+<meta property="og:title" content="Experiments and natural experiments: making a fair comparison">
+<meta property="og:description" content="A turnout experiment, a minimum wage study, and a national border show how researchers make comparisons fair, and what can be said so far about social media bans for children.">
+<meta property="og:url" content="https://clisa.ai/en/academy/pd101/09/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://clisa.ai/en/academy/card.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://clisa.ai/en/academy/card.png?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>:root{--bg:#E9ECEF;--panel:#fff;--panel-2:#F2F4F6;--ink:#101418;--ink-2:#2F3842;--muted:#6B7580;--line:#D2D8DE;--accent:#1F4FD8;--accent-soft:rgba(31,79,216,.09);--coop:#0E8A6C;--conflict:#D63A1F;
+--sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent)}.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px 16px 0}.brand{display:flex;align-items:center;gap:10px 12px;text-decoration:none;color:var(--ink);margin-right:auto;min-height:36px}
+.brand svg{width:28px;height:28px;flex:none}.brand b{font:800 21px/1 "Archivo",var(--sans);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}.brand span{font:800 12.5px var(--sans);color:var(--ink);letter-spacing:.18em;margin-left:2px}
+@media(max-width:600px){.brand b{font-size:18px}.brand svg{width:24px;height:24px}.brand span{display:none}}
+@media(max-width:560px){.brand svg{order:1}.brand b{order:2;flex:1 1 calc(100% - 44px);min-width:0;font-size:min(18px,4.6vw)}}
+.top>nav:not(.gnav){display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;padding-bottom:10px}.top>nav:not(.gnav) a{text-decoration:none}
+main.wrap{background:var(--panel);margin:16px auto;border:1px solid var(--line);border-radius:6px;padding:20px 16px 8px}
+@media(min-width:600px){main.wrap{padding:28px 32px 12px}}
+.eyebrow{margin:0;font:500 13px var(--sans);color:var(--accent)}h1{font-size:25px;line-height:1.4;margin:4px 0 8px}h2{font-size:19px;line-height:1.45;margin:28px 0 8px}
+h3{font-size:16px;margin:20px 0 6px;color:var(--ink-2)}.meta,.note{color:var(--muted);font-size:14px}.lead{font-size:17px}
+.go{display:inline-block;margin:6px 0 14px;padding:8px 14px;border:1px solid var(--accent);border-radius:4px;text-decoration:none;font-size:15px;background:var(--accent-soft)}
+article.bi{border-top:1px solid var(--line);padding:6px 0 10px}article.bi:first-of-type{border-top:0}
+.bl{background:var(--panel-2);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 4px 4px 0}.bl b{display:block;font-size:13px;color:var(--accent)}
+dl.tw dt{font-weight:600;color:var(--ink-2);margin-top:14px}dl.tw dd{margin:2px 0 0}
+ul.fcs{list-style:none;padding:0;margin:6px 0}ul.fcs li{border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:8px 0}
+.fq{font-weight:500}.fp{font:500 15px var(--mono);color:var(--accent);white-space:nowrap}.fm{font-size:13px;color:var(--muted)}.fe-up{color:var(--conflict)}.fe-down{color:var(--coop)}
+.fb{font-size:15px;color:var(--ink-2);margin-top:4px}.chips a{display:inline-block;margin:2px 6px 2px 0;padding:2px 10px;border:1px solid var(--line);border-radius:14px;font-size:14px;text-decoration:none}
+details.src{font-size:14px;color:var(--muted);margin:6px 0}details.src ul{margin:4px 0;padding-left:20px}
+.gs3{display:grid;gap:10px}@media(min-width:600px){.gs3{grid-template-columns:1fr 1fr}.gs3 .wide{grid-column:1/-1}}.gs3 div{background:var(--panel-2);border-radius:4px;padding:8px 12px}.gs3 h4{margin:0;font-size:14px}.gs3 ul{margin:4px 0;padding-left:18px}
+ul.tl{list-style:none;padding:0}ul.tl li{display:grid;grid-template-columns:92px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--line)}ul.tl .d{font:13px var(--mono);color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:12px;font-size:15px}
+ul.idx{padding-left:0;list-style:none}ul.idx li{padding:8px 0;border-top:1px solid var(--line)}ul.idx .d{font:13px var(--mono);color:var(--muted);display:block}
+.bw{background:var(--panel-2);border-radius:4px;padding:8px 14px;margin:14px 0}.bw h2{margin-top:6px}.bw1{border-top:1px solid var(--line);padding-top:10px;margin-top:14px}.fch{color:var(--muted)}.fw{border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:8px 0}.fw summary{cursor:pointer}.fw ul{list-style:none;padding:0}.fw li{margin:8px 0}.fw .pp{font:600 13px var(--mono);color:var(--accent)}
+footer{max-width:760px;margin:0 auto 32px;padding:0 16px;font-size:13px;color:var(--muted)}footer p{margin:6px 0}
+.gnav{order:10; flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:flex-end; gap:0 2px; border-bottom:1px solid var(--line); margin-top:-6px}
+.gnav>a,.gmore>summary{display:block; padding:8px 10px 7px; font:500 14px/1.4 var(--sans); color:var(--ink-2); text-decoration:none; border-bottom:2px solid transparent; margin-bottom:-1px; white-space:nowrap; cursor:pointer; list-style:none}
+.gmore>summary::-webkit-details-marker{display:none} .gmore>summary::after{content:"\25BE"; font-size:10px; margin-left:4px; color:var(--muted)}
+.gnav>a:hover,.gmore>summary:hover{color:var(--accent)}
+.gnav>a[],.gmore.cur>summary{color:var(--ink); border-bottom-color:var(--accent); font-weight:600}
+.gmore{position:relative}
+.gmore-m{position:absolute; left:0; top:calc(100% + 2px); z-index:60; background:var(--panel); border:1px solid var(--line); border-radius:8px; box-shadow:0 8px 24px rgba(14,23,38,.12); padding:6px; min-width:168px; display:flex; flex-direction:column}
+.gmore-m a{padding:8px 10px; border-radius:6px; color:var(--ink-2); text-decoration:none; font-size:14px; white-space:nowrap}
+.gmore-m a:hover{background:var(--panel-2)} .gmore-m a[]{color:var(--accent); font-weight:600}
+.gnav .wide-btn{margin-left:auto; border:0; background:none; color:var(--muted); cursor:pointer; padding:8px 6px; font-size:15px; line-height:1}
+.gnav .wide-btn[aria-pressed="true"]{color:var(--accent); font-weight:600}
+@media (max-width:960px){ .gnav .wide-btn{display:none} .gnav>.gx{display:none} }
+@media (min-width:961px){ .gmore{display:none} }
+@media (max-width:600px){ .gnav{margin-top:-4px} .gnav>a,.gmore>summary{padding:8px 6px 7px; font-size:13px} .gmore-m{left:auto; right:0} .gmore{margin-left:auto} }
+/* v3.43e 좁은 화면(폭 375px 이하, 글자 크기를 키운 휴대전화): 메뉴가 한 줄을 넘으면 간격부터, 그다음 글자를 줄인다(gnavFit). 그래도 넘치면 '더 보기'는 오른쪽 끝에 두어 펼친 목록이 화면 안에 들어오게 한다 */
+.gnav.t1>a,.gnav.t1 .gmore>summary{padding-left:4px; padding-right:4px}
+.gnav.t2>a,.gnav.t2 .gmore>summary{padding-left:3px; padding-right:3px; font-size:12px; letter-spacing:-.2px}
+.gnav.t2 .gmore>summary::after{margin-left:2px}
+/* 머리글 윗줄(세계 시각·검색창·띠): 아래는 위쪽 규칙을 그대로 옮겨 둔 사본. 글 쪽도 같은 모양을 쓰도록(고칠 때는 양쪽을 함께) */
+.toggles{display:flex; gap:8px}
+.clocks{display:none; grid-template-columns:repeat(4, auto); grid-template-rows:repeat(2, auto); grid-auto-flow:column; gap:2px 10px; margin:0 6px 0 auto; align-self:center; flex:none}
+@supports (grid-template-columns: subgrid){ .clocks{grid-template-columns:repeat(4, auto auto auto); column-gap:6px} .clocks .clk{display:grid; grid-column:span 3; grid-template-columns:subgrid; align-items:baseline} .clocks .clk .d{min-width:6px} .top.snug .clocks{column-gap:5px} }  /* v3.43h 도시 이름·시각을 열에 맞춘다(한 칸 = 이름|시각|날짜차) */
+.toggles{flex:0 1 auto; min-width:0}
+.clk .t b{font-weight:inherit} .clk .t b.off{opacity:0} @media (prefers-reduced-motion: reduce){ .clk .t b.off{opacity:1} }
+@media (min-width: 1200px){ .clocks:not([hidden]){display:grid} } .clocks.tight{display:none !important}
+.top.snug .brand .ko{letter-spacing:.1em; font-size:12px} .top.snug .srch-open{flex-basis:240px; width:240px} .top.snug .clocks{gap:2px 8px} .top.snug .clk .t{font-size:13px} .top.snug .clk .c{font-size:10.5px}
+.clk{display:flex; align-items:baseline; gap:6px; white-space:nowrap} .clk .c{font:600 11px var(--sans); color:var(--muted)} .clk .t{font:500 14px var(--mono); color:var(--ink); font-variant-numeric:tabular-nums} .clk .d{font:500 10px var(--mono); color:var(--conflict)}
+@media (max-width: 960px){ #astrip{display:none !important} }
+.srch-open{display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--ink-2); font-size:13px; cursor:pointer}
+.srch-open:hover{border-color:var(--ink-2)}
+.srch-open svg{width:14px; height:14px}
+.srch-open kbd{font:11px var(--mono); color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:0 4px}
+@media (max-width: 560px){ .srch-open span, .srch-open kbd{display:none} .srch-open{padding:6px 9px} .srch{padding:calc(12px + env(safe-area-inset-top,0px)) 8px 8px} .srch-box{max-height:calc(100svh - 24px)} .srch-hint{display:none} }
+.srch-open{width:320px; min-width:240px; flex:0 1 320px; height:40px; font-size:14px; padding:0 10px 0 12px; border-radius:8px; justify-content:flex-start; color:var(--muted); box-shadow:inset 0 1px 2px rgba(0,0,0,.04)}
+.srch-open span{flex:1; text-align:left}
+.srch-open svg{width:15px; height:15px; color:var(--ink-2)}
+@media (max-width: 560px){
+  .toggles{width:100%}
+  .srch-open{flex:1; min-width:0; height:40px; padding:0 12px}
+  .srch-open span{display:inline!important}
+  .srch-open kbd{display:none}
+}
+@media (max-width: 560px){
+  .top{gap:8px 10px}
+  .brand{display:contents}
+  .brand .logo{order:1}
+  .brand h1{order:2; flex:1 1 calc(100% - 44px); min-width:0; font-size:min(18px, 4.6vw); white-space:nowrap}
+  .brand .edtag{order:3}
+  .brand .asof{order:4; flex:none; white-space:nowrap; font-size:11px}
+  .toggles{order:5; flex:1; width:auto; min-width:0}
+  .top:not(:has(.asof)) .toggles{flex:1 1 100%} /* v3.20d 공개판은 기준일이 없으므로 검색창이 한 줄을 다 쓴다 */
+}
+.bstrip{order:9; flex:1 1 100%; display:flex; align-items:center; gap:10px; min-width:0; text-align:left; cursor:pointer; background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:6px; padding:7px 12px; color:var(--ink); font:500 13px var(--sans)}
+.bstrip:hover{border-color:var(--accent)}
+.bstrip .bs-k{font-weight:700; color:var(--accent); white-space:nowrap}
+.bstrip .bs-d{font:500 12px var(--mono); color:var(--muted); white-space:nowrap}
+.bstrip .bs-t{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.bstrip .bs-go{color:var(--accent); font-weight:700}
+.bstrip .bs-t{transition:opacity .35s ease} .bstrip .bs-t.fade{opacity:0}
+.bstrip .bs-n{font:500 11.5px var(--mono); color:var(--muted); white-space:nowrap}
+@media (max-width: 560px){ .bstrip{order:9; font-size:12.5px; padding:6px 10px; gap:8px} .bstrip .bs-d{display:none} }
+.strips{order:9; flex:1 1 100%; display:flex; gap:12px; min-width:0} .strips .bstrip{order:0; flex:1 1 0; min-width:0} .astrip{border-left-color:var(--conflict)} .astrip .bs-k{color:var(--conflict)}
+@media (min-width: 961px){ .bstrip{font-size:14.5px} }
+a.bstrip,a.srch-open{text-decoration:none}
+
+.ac-sign{margin-top:28px;font-weight:600;text-align:right}.ac-h1 .ac-brand{margin:0}.ac-h1 .ac-brand b{font-size:26px}.ac-h1 .ac-brand svg{width:40px;height:40px}
+.ac-brand{display:flex;align-items:center;gap:10px;margin:0 0 14px;text-decoration:none;color:var(--ink)}
+.ac-brand svg{width:30px;height:30px}.ac-brand b{font:800 18px var(--sans);letter-spacing:.02em}.ac-brand span{font:600 12px var(--mono);color:var(--muted);letter-spacing:.08em}
+.note-art{font-size:17px;line-height:1.9}
+.note-art p,.note-art li{margin:0 0 1.05em}
+.note-art h1{font-size:26px;line-height:1.45;margin:6px 0 12px}
+.note-art h2{font-size:20.5px;line-height:1.5;margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line)}
+.note-art h2:first-of-type{border-top:0}
+.note-art h3{font-size:18px;line-height:1.5;margin:1.9em 0 .6em;color:#16307F}.note-art h4{font-size:16.5px;line-height:1.5;margin:1.6em 0 .5em;padding-top:.6em;border-top:1px dashed var(--line)}
+.note-art .byline{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 4px}
+.note-art blockquote{margin:1em 0;padding:4px 16px;border-left:3px solid var(--accent);background:var(--panel-2)}
+.note-art table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;margin:1em 0}
+.note-art th,.note-art td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+.note-art th{background:var(--panel-2);font-weight:600}
+.tbl-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ac-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 18px}
+.ac-btn{font:600 14px var(--sans);border:1px solid var(--accent);color:var(--accent);background:var(--accent-soft);border-radius:18px;padding:6px 14px;cursor:pointer}
+.ac-btn[aria-pressed=true]{background:var(--accent);color:#fff}
+details.ac-toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:0 0 18px;font-size:15px;line-height:1.7}
+details.ac-toc summary{cursor:pointer;font-weight:600}details.ac-toc ol{margin:6px 0 4px;padding-left:20px}
+figure.afig{margin:1.6em 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.afig-svg{width:100%;height:auto;display:block;font-family:var(--sans)}
+.afo{font:13.5px/1.5 var(--sans);color:#2F3842}.afo b{color:#101418}
+figure.afig figcaption{font-size:14px;line-height:1.65;color:var(--ink-2);margin-top:10px}figure.afig figcaption b{display:block;color:var(--ink);font-size:15px}figure.afig figcaption span{color:var(--muted)}
+.pays{display:grid;gap:14px}@media(min-width:620px){.pays{grid-template-columns:1fr 1fr}}
+.pay-t{font-weight:700;margin:0 0 6px!important}.pay table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0}
+.pay th,.pay td{border:1px solid var(--line);padding:8px;text-align:center}.pay td.eq{font-weight:800;background:rgba(31,79,216,.10);color:var(--accent)}
+table.jv{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5;margin:0}table.jv th,table.jv td{border:1px solid #fff;padding:12px 10px;vertical-align:middle}
+table.jv th{background:var(--panel-2);font-weight:600;font-size:13.5px}table.jv td{font-weight:600}.jn{display:block;font-size:18px;line-height:1.2}
+.ac-report{margin:28px 0 8px;padding:12px 14px;border-radius:6px;background:var(--panel-2);font-size:14.5px;line-height:1.7}
+details.ac-fold{margin:1.2em 0;border-top:1px solid var(--line);padding-top:8px}details.ac-fold>summary{cursor:pointer;font:700 19px/1.5 var(--sans);margin:.6em 0}
+details.ac-fold ul{font-size:15px;line-height:1.75}details.ac-sol{margin:1.2em 0;border:1px solid var(--line);border-radius:8px;padding:6px 14px;background:#FAFBFC}details.ac-sol>summary{cursor:pointer;font-weight:700;color:#16307F;padding:6px 0}details.ac-sol[open]>summary{margin-bottom:6px;border-bottom:1px dashed var(--line)}.ac-refs ul{font-size:15px;line-height:1.75}.ac-refs{margin-top:2.2em;border-top:1px solid var(--line)}.note-art .ac-refs h2{margin-top:.3em}
+.ac-pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:12px;font-size:15px}
+.ac-list{list-style:none;padding:0;margin:8px 0}.ac-list li{margin:0!important;display:grid;grid-template-columns:70px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:16px}
+.ac-list .n{font:500 13px var(--mono);color:var(--muted);padding-top:3px}.ac-list .soon{color:var(--muted)}.ac-list .soon em{font-style:normal;font-size:13px;margin-left:6px;border:1px solid var(--line);border-radius:10px;padding:0 8px}
+.ac-card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:14px 0}.ac-card h2{margin:0 0 4px;border:0;padding:0}
+.ac-dept{display:grid;gap:12px}@media(min-width:620px){.ac-dept{grid-template-columns:1fr 1fr}}.ac-dept div{background:var(--panel-2);border-radius:6px;padding:10px 14px}.ac-dept h3{margin:0 0 4px}
+.ac-dept ul{margin:4px 0;padding-left:18px;font-size:15px}
+.afl{display:flex;flex-direction:column;gap:6px;align-items:stretch}@media(min-width:720px){.afl{flex-direction:row;align-items:stretch}}.afl-b{flex:1;border:1px solid #9DB4F0;border-radius:8px;padding:10px 12px;background:#F4F7FE}.afl-b b{display:block;font-size:15.5px;color:#16307F}.afl-b p{margin:4px 0 0!important;font-size:13.5px;line-height:1.55;color:#2F3842}.afl-b i{color:#6B7580;font-style:normal}.afl-n{font-size:16px;color:#1F4FD8;margin-right:4px}.afl-a{align-self:center;color:#1F4FD8;font-size:20px;line-height:1}@media(max-width:719px){.afl-a{transform:rotate(90deg)}}.afl-back{margin:10px 0 0!important;font-size:13.5px;color:#2F3842;border-top:1px dashed #9DB4F0;padding-top:8px}.afig-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}table.atb{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;line-height:1.5;margin:0}table.atb th,table.atb td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}table.atb tr:first-child th{background:var(--panel-2);font-size:13px}table.atb tr th:first-child{white-space:nowrap;font-weight:700}table.atb-2x2 td{width:44%;line-height:1.6}table.atb-2x2 td i{color:#6B7580;font-style:normal;font-size:13px}@media(max-width:600px){table.atb{min-width:0}table.atb,table.atb tbody,table.atb tr,table.atb th,table.atb td{display:block}table.atb tr:first-child{display:none}table.atb tr{border-bottom:1px solid var(--line);padding:8px 0}table.atb th,table.atb td{border:0;padding:3px 0}table.atb td::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted)}}.afig-tl{min-width:640px}.afig-hint{display:none;margin:0 0 6px!important;font-size:12.5px;color:var(--muted);text-align:center}@media(max-width:699px){.afig-hint{display:block}}.amap-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#2F3842;margin-top:10px}.amap-leg i{display:inline-block;width:18px;height:11px;border-radius:2px;margin-right:6px;vertical-align:middle}.amap-l{columns:2;font-size:13.5px;margin:10px 0 0!important;padding-left:22px}.amap-l li{margin:0 0 2px!important}@media(min-width:620px){.amap-l{columns:4}}.afig-lvw{display:grid;gap:14px;align-items:center}@media(min-width:620px){.afig-lvw{grid-template-columns:260px 1fr}}.afig-lv{width:100%;max-width:260px;margin:0 auto;display:block;font-family:var(--sans)}
+.afig-lvl{margin:0!important;padding-left:0;list-style:none;font-size:15px;line-height:1.6}.afig-lvl li{margin:0 0 10px!important;padding-left:12px;border-left:3px solid #9DB4F0}.afig-lvl b{display:block}
+.ac-dept li{margin:2px 0!important;line-height:1.6}.ac-dept .core{grid-column:1/-1}
+.lang-sw{display:inline-flex;align-items:center;flex:none;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink-2);font-size:14px;text-decoration:none;white-space:nowrap}
+.toggles{display:flex;gap:8px;align-items:center}
+.ac-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+.ac-tbrand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.ac-tbrand svg{width:32px;height:32px}.ac-tbrand b{font:800 20px var(--sans)}.ac-tbrand span{font:600 11.5px var(--mono);color:var(--muted);letter-spacing:.08em}
+.ac-tnav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-right:auto}.ac-tnav a{color:var(--ink-2);text-decoration:none}.ac-tnav a:hover{color:var(--accent)}
+.ac-tside{display:flex;align-items:center;gap:10px}.ac-sw{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 14px 0 6px;border:1px solid #D2D8DE;border-radius:999px;background:#fff;color:#101418;text-decoration:none;white-space:nowrap;flex:none;transition:border-color .15s,box-shadow .15s}.ac-sw:hover{border-color:#1F4FD8;box-shadow:0 1px 6px rgba(31,79,216,.15)}.ac-sw-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#EAF0FD;color:#1F4FD8;flex:none}.ac-sw-tx{display:flex;flex-direction:column;line-height:1.15}.ac-sw b{font-size:13.5px;font-weight:700}.ac-sw small{font-size:11px;font-weight:500;color:#6B7580}@media(max-width:600px){.ac-sw small{display:none}.ac-sw{padding:0 12px 0 5px;gap:7px}}
+@media(max-width:600px){.ac-top{padding:12px 16px}.ac-tnav{order:3;flex:1 1 100%;font-size:14px}.ac-tside{margin-left:auto}.ac-tbrand b{font-size:18px}.ac-tbrand span{display:none}}
+.speaking{background:rgba(31,79,216,.10);box-shadow:0 0 0 5px rgba(31,79,216,.10);border-radius:4px;transition:background .3s,box-shadow .3s}
+.asw{display:inline-flex;align-items:center;height:40px;padding:4px;border-radius:999px;background:#E6E9EE;box-shadow:inset 0 1.5px 3px rgba(16,20,24,.14),inset 0 -1px 0 rgba(255,255,255,.7);flex:none;position:relative;white-space:nowrap}.asw a{position:relative;z-index:1;display:inline-flex;align-items:center;height:32px;padding:0 15px;border-radius:999px;font-size:13.5px;font-weight:700;color:#5B6572;text-decoration:none;letter-spacing:-.01em;transition:color .15s}.asw a:hover{color:#101418}.asw a.on{color:#fff}.asw .asw-k{position:absolute;top:4px;bottom:4px;border-radius:999px;background:linear-gradient(180deg,#3E6BF0 0%,#1F4FD8 100%);box-shadow:0 1px 2px rgba(11,42,134,.45),0 3px 8px rgba(31,79,216,.35),inset 0 1px 0 rgba(255,255,255,.28);z-index:0;transition:left .22s cubic-bezier(.4,0,.2,1),width .22s cubic-bezier(.4,0,.2,1)}@media(max-width:600px){.asw a{padding:0 10px;font-size:13px;flex:1;justify-content:center}.toggles{flex-wrap:wrap}.toggles .asw{order:3;width:100%;margin:0}}.srch-open span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media(max-width:600px){.ac-tside{display:contents}.ac-top .asw{order:5;width:100%}.ac-top .ac-tnav{order:6}}</style>
+<link rel="stylesheet" href="/theme_ac.css?v=09b917e9c0">
+</head>
+<body>
+<header class="ac-top"><a class="ac-tbrand" href="/en/academy/"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="ach_s" cx="34%" cy="30%" r="78%"><stop offset="0" stop-color="#5B8BFF"/><stop offset=".55" stop-color="#1F4FD8"/><stop offset="1" stop-color="#0B2A86"/></radialGradient><radialGradient id="ach_h" cx="32%" cy="26%" r="38%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="ach_d" cx="38%" cy="34%" r="72%"><stop offset=".45" stop-color="#061a5c" stop-opacity="0"/><stop offset="1" stop-color="#061a5c" stop-opacity=".38"/></radialGradient></defs><clipPath id="ach_c"><circle cx="16" cy="16" r="13.24"/></clipPath><circle cx="16" cy="16" r="13.44" fill="url(#ach_s)"/><g clip-path="url(#ach_c)"><path d="M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z" fill="#C8102E"/><path d="M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z" fill="#F59E0B"/><path d="M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z" fill="#0EA5A4"/><path d="M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z" fill="#D3D8DE"/><circle cx="16" cy="16" r="13.44" fill="url(#ach_d)"/><path d="M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29" fill="none" stroke="#fff" stroke-width="0.60" opacity=".9" stroke-linecap="round"/></g><circle cx="16" cy="16" r="13.44" fill="url(#ach_h)" opacity=".45"/><circle cx="16" cy="16" r="13.44" fill="none" stroke="#0B2A86" stroke-opacity=".35" stroke-width="0.25"/></svg><b>Clisa Academy</b></a><nav class="ac-tnav"><a href="/en/academy/">Departments and courses</a><a href="/en/academy/ir101/">Introduction to International Relations</a><a href="/en/academy/pp101/">Introduction to Political Philosophy</a><a href="/en/academy/cp101/">Introduction to Comparative Politics</a><a href="/en/academy/kp101/">Introduction to Korean Politics</a><a href="/en/academy/pd101/">Reading Political Data</a></nav><div class="ac-tside"><nav class="asw" aria-label="Clisa sections" lang="en"><a href="/en/">Geopolitics</a><a href="/en/academy/" class="on" aria-current="page">Academy</a><a href="/en/play/">Game</a><span class="asw-k"></span></nav><button type="button" class="ac-th" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg class="i-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg><svg class="i-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button><a class="lang-sw" id="langsw" href="/academy/pd101/09/" hreflang="ko" lang="ko" title="한국어판으로 보기">한국어</a></div></header>
+<main class="wrap">
+<article class="note-art"><a class="ac-brand" href="/en/academy/"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="acg_s" cx="34%" cy="30%" r="78%"><stop offset="0" stop-color="#5B8BFF"/><stop offset=".55" stop-color="#1F4FD8"/><stop offset="1" stop-color="#0B2A86"/></radialGradient><radialGradient id="acg_h" cx="32%" cy="26%" r="38%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="acg_d" cx="38%" cy="34%" r="72%"><stop offset=".45" stop-color="#061a5c" stop-opacity="0"/><stop offset="1" stop-color="#061a5c" stop-opacity=".38"/></radialGradient></defs><clipPath id="acg_c"><circle cx="16" cy="16" r="13.24"/></clipPath><circle cx="16" cy="16" r="13.44" fill="url(#acg_s)"/><g clip-path="url(#acg_c)"><path d="M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z" fill="#C8102E"/><path d="M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z" fill="#F59E0B"/><path d="M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z" fill="#0EA5A4"/><path d="M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z" fill="#D3D8DE"/><circle cx="16" cy="16" r="13.44" fill="url(#acg_d)"/><path d="M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29" fill="none" stroke="#fff" stroke-width="0.60" opacity=".9" stroke-linecap="round"/></g><circle cx="16" cy="16" r="13.44" fill="url(#acg_h)" opacity=".45"/><circle cx="16" cy="16" r="13.44" fill="none" stroke="#0B2A86" stroke-opacity=".35" stroke-width="0.25"/></svg><b>Clisa Academy</b></a><h1>Reading Political Data, session 9: Experiments and natural experiments: making a fair comparison</h1><p class="byline">By Clisa Academy (written by AI, reviewed by AI and the operator) · Publisher: Jae-Seong Ko · Draft, December 2026</p><p class="byline">Model courses: Harvard Gov 50, Data Science for the Social Sciences (Matthew Blackwell, Fall 2023), week 4, causal inference, randomized experiments, and observational studies; MIT 17.801, Political Science Scope and Methods (Chappell Lawson, Fall 2017), session 3, “Experimental Work and Its Challenges”; Kangwon National University, Research Methods in Political Science (Sanghoon Park, Spring 2026), week 5, research design</p><div class="ac-tools"><button type="button" class="ac-btn" id="acListen" aria-pressed="false" data-l="▶ Listen" data-s="■ Stop">▶ Listen</button></div><details class="ac-toc" open><summary>In this session</summary><ol><li><a href="#s1">The question for this session</a></li><li><a href="#s2">1. The voter no one can see</a></li><li><a href="#s3">2. The Michigan experiment: what if the neighbors knew?</a></li><li><a href="#s4">3. What the lottery does</a></li><li><a href="#s5">4. When a lottery is impossible: subtracting twice</a></li><li><a href="#s6">5. Borders and birthdays: lines drawn by chance</a></li><li><a href="#s7">6. Classics and theory: how far can an experiment be trusted?</a></li><li><a href="#s8">7. Applying it to 2026: is Australia’s social media ban for under-16s “working”?</a></li><li><a href="#s9">Check your understanding</a></li><li><a href="#s10">Discussion questions</a></li><li><a href="#s11">Going deeper</a></li><li><a href="#s12">Further reading</a></li><li><a href="#s13">Sources and revision history</a></li></ol></details><h2 id="s1">The question for this session</h2>
+<p>Shortly before Michigan’s primary election of August 2006, some voters received a letter urging them to vote. In the August 2004 primary, 40.7 percent of them had turned out. In 2006, letter in hand, 37.8 percent did. The letters went out, and turnout fell by 2.9 percentage points. Did they backfire?</p>
+<p>Quite the opposite. The letter raised turnout by about 8 points. Over the same two years, turnout among people who received no letter fell by more than 10. The wrong answer compares these voters with their former selves. The right one compares them with similar people who never got the letter.</p>
+<p>Everything turns on the word “similar.” Session 8 showed why two numbers that move together cannot simply be called cause and effect; the task now is to make the comparison fair. One way is to divide people into two groups by lottery. Where that is impossible, researchers borrow what they can: a neighboring state, a national border, a birthday.</p>
+<h2 id="s2">1. The voter no one can see</h2>
+<p>The letter’s effect on a voter is the difference between what that person did after receiving it and what the same person would have done without it. One of the two can never be seen. In a 1986 article, the statistician Paul W. Holland called this the “Fundamental Problem of Causal Inference.”</p>
+<p>Policy runs into the same wall. No archive records what would have happened in a city without the policy it adopted. Every claim about a policy’s effect therefore contains a stand-in for something nobody observed, and every stand-in hides an assumption. Three stand-ins give Michigan’s letter three different effects.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Stand-in</th>
+<th>Hidden assumption</th>
+<th>Result for the Michigan letter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The same group in the past</td>
+<td>Nothing else changed in the meantime</td>
+<td>Effect of −2.9 percentage points</td>
+</tr>
+<tr>
+<td>A group that got no letter</td>
+<td>Apart from the letter, the two groups are alike</td>
+<td>Effect of +8.1 percentage points</td>
+</tr>
+<tr>
+<td>The change in the group that got no letter</td>
+<td>Without the letter, both groups would have changed by the same amount</td>
+<td>Effect of +7.5 percentage points</td>
+</tr>
+</tbody>
+</table></div>
+<p>In these data the first assumption is false. The two primaries had different candidates and different issues, and in 2006, the study notes, the candidates for governor in both parties ran unopposed. Whether the second and third can be believed depends on how the two groups were formed. So the first question to put to any study is this: <strong>What was compared with what, and why are the two comparable?</strong></p>
+<h2 id="s3">2. The Michigan experiment: what if the neighbors knew?</h2>
+<p>Do people vote out of duty, or because someone might be watching? To find out, Alan S. Gerber, Donald P. Green, and Christopher W. Larimer divided 180,002 Michigan households into five groups by lottery and, 11 days before the election, mailed a different letter to each of four of them. All four letters carried the words “DO YOUR CIVIC DUTY” and “VOTE!” Each was designed to make recipients feel more watched than the one before.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>What the letter said</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control</td>
+<td>No letter</td>
+</tr>
+<tr>
+<td>Civic Duty</td>
+<td>Remember your rights and responsibilities as a citizen</td>
+</tr>
+<tr>
+<td>Hawthorne (being observed)</td>
+<td>You are being studied, and public records will show whether you voted</td>
+</tr>
+<tr>
+<td>Self (own household)</td>
+<td>A chart of whether each registered voter in the household had voted in past elections, with a promise to mail an updated chart after the election</td>
+</tr>
+<tr>
+<td>Neighbors</td>
+<td>A chart, by name, of whether members of the household and their neighbors had voted, with a promise to mail an updated chart after the election</td>
+</tr>
+</tbody>
+</table></div>
+<p>In Michigan, how people vote is secret, but whether they voted is a matter of public record. The researchers could therefore rely on official records instead of a survey, which spared them the people who say they voted when they did not (session 6). The harder a letter pressed the point that voters were being watched, the higher its recipients’ turnout. The figures below, for 305,866 people, were recalculated from the textbook data of Kosuke Imai of Harvard, which leave out the Self group.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>People</th>
+<th>Voted in 2006</th>
+<th>Turnout</th>
+<th>Difference from control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control</td>
+<td>191,243</td>
+<td>56,730</td>
+<td>29.7%</td>
+<td>Baseline</td>
+</tr>
+<tr>
+<td>Civic Duty</td>
+<td>38,218</td>
+<td>12,021</td>
+<td>31.5%</td>
+<td>+1.8 percentage points</td>
+</tr>
+<tr>
+<td>Hawthorne</td>
+<td>38,204</td>
+<td>12,316</td>
+<td>32.2%</td>
+<td>+2.6 percentage points</td>
+</tr>
+<tr>
+<td>Neighbors</td>
+<td>38,201</td>
+<td>14,438</td>
+<td>37.8%</td>
+<td>+8.1 percentage points</td>
+</tr>
+</tbody>
+</table></div>
+<p>(The differences were computed before rounding.) In the article’s own table, the Self letter brought turnout to 34.5 percent, 4.9 points above the control group. The Neighbors letter, the authors write, rivaled the effect of canvassers who go door to door asking people to vote. That sheet of paper, by their account, did about as well as a knock.</p>
+<p>Even a lottery leaves room for luck. The standard error reported in the article gives the Neighbors letter a 95 percent confidence interval (session 5) of 7.5 to 8.7 percentage points, far enough from zero that chance alone is an unlikely explanation (session 11 shows how to measure its role).</p>
+<p>The data therefore support this sentence: in Michigan in August 2006, among the voters in this experiment, the Neighbors letter raised turnout by about 8 percentage points. “Raised” is a verb that no figure in session 8 could support. What earns it here is not the size of the number but the lottery that decided who was in which group.</p>
+<h2 id="s4">3. What the lottery does</h2>
+<p>Suppose the letter had gone only to people who asked for it. More of the requests would have come from people interested in politics, who would have voted anyway. The control group, which received nothing, shows how badly that could mislead: 38.6 percent of those who had voted in the 2004 primary voted again in 2006, against 23.7 percent of those who had not. That gap of 14.9 points, with no letter at all, is larger than the effect of the Neighbors letter. When people choose their own group, a gap of this kind can pass for an effect.</p>
+<p>A lottery cares nothing for how interested people are or for what the researcher thinks of them. Dividing people this way, known as <strong>random assignment</strong>, does a different job from the random sampling of session 5. One lottery decides who will be asked, the other who will get the letter. The first makes a sample represent the whole. The second makes two groups resemble each other, and data from before the mailing show how well it succeeded.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Before the mailing</th>
+<th>Control</th>
+<th>Civic Duty</th>
+<th>Hawthorne</th>
+<th>Neighbors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Turnout in the 2004 primary</td>
+<td>40.0%</td>
+<td>39.9%</td>
+<td>40.3%</td>
+<td>40.7%</td>
+</tr>
+<tr>
+<td>Share of women</td>
+<td>49.9%</td>
+<td>50.0%</td>
+<td>49.9%</td>
+<td>50.0%</td>
+</tr>
+<tr>
+<td>Average age</td>
+<td>49.8</td>
+<td>49.7</td>
+<td>49.7</td>
+<td>49.9</td>
+</tr>
+<tr>
+<td>Average number of voters in the household</td>
+<td>2.18</td>
+<td>2.19</td>
+<td>2.18</td>
+<td>2.19</td>
+</tr>
+</tbody>
+</table></div>
+<p>There is one blemish. Back in 2004, turnout in the Neighbors group was already 0.6 points higher than in the control group (before rounding). Could that account for part of the 8.1? Comparing 2004 voters only with other 2004 voters, and nonvoters only with nonvoters, and then combining the two results gives an effect of 8.0 points. Having found a flaw, always ask whether it is big enough to change the conclusion (session 1).</p>
+<p>A lottery also evens out traits that appear in no table, such as interest in politics or relations with the neighbors. But <strong>it takes large numbers.</strong> Draw two groups at random from the control group, where nobody received a letter, and any gap between them in 2004 turnout is pure chance. The table shows how wide it runs over 2,000 drawings of each size.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>People in each group</th>
+<th>Median gap between the two groups</th>
+<th>One time in 20, the gap is at least</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>10.0 percentage points</td>
+<td>30.0 percentage points</td>
+</tr>
+<tr>
+<td>200</td>
+<td>3.5 percentage points</td>
+<td>10.0 percentage points</td>
+</tr>
+<tr>
+<td>2,000</td>
+<td>1.1 percentage points</td>
+<td>3.1 percentage points</td>
+</tr>
+<tr>
+<td>20,000</td>
+<td>0.3 percentage points</td>
+<td>1.0 percentage point</td>
+</tr>
+</tbody>
+</table></div>
+<p>With 20 people in each group, turnout commonly differs by 10 percentage points when nothing whatever has been done. Two questions therefore belong together: how many people were there, and were the groups alike once they had been divided?</p>
+<h2 id="s5">4. When a lottery is impossible: subtracting twice</h2>
+<p>No legislature sets the minimum wage by lottery. But in April 1992, New Jersey raised its minimum from $4.25 to $5.05 an hour, while Pennsylvania, next door, left its own unchanged. David Card and Alan B. Krueger surveyed 410 fast-food restaurants in the two states, mostly by telephone, just before the increase and again seven to eight months later, asking how many people each employed. The averages per restaurant below, recalculated from the raw data that Card has made public, are full-time equivalents, with each part-timer counted as half.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Before</th>
+<th>After</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New Jersey (minimum wage raised)</td>
+<td>20.44</td>
+<td>21.03</td>
+<td>+0.59</td>
+</tr>
+<tr>
+<td>Pennsylvania (unchanged)</td>
+<td>23.33</td>
+<td>21.17</td>
+<td>−2.17</td>
+</tr>
+<tr>
+<td>New Jersey minus Pennsylvania</td>
+<td>−2.89</td>
+<td>−0.14</td>
+<td><strong>+2.75</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>One table, three answers. After the increase, New Jersey trails its neighbor slightly. Against its own past, it gained a little. Once Pennsylvania’s change is subtracted from New Jersey’s, the gain relative to Pennsylvania is nearly three employees per restaurant. That last method, <strong>difference-in-differences</strong>, stands on one assumption: <strong>without the increase, employment in the two states would have moved in parallel.</strong> The first subtraction removes each state’s starting level. The second removes the effect of the economic slump of the time, but only if both states felt it equally. The 7.5 points in section 1 came from the same arithmetic.</p>
+<p>The assumption cannot be proved, but it can be probed. Card and Krueger looked separately at New Jersey restaurants that already paid $5.00 or more and so had little to adjust to. These lost an average of about two employees each, much as the Pennsylvania restaurants did. When a different comparison group gives a similar answer, the assumption becomes easier to believe.</p>
+<p>The 2.75 comes with error too. The 95 percent confidence interval calculated from the article’s figures runs all the way from 0.1 more employees to 5.4 more. Even so, the result contradicted the common belief that raising the minimum wage reduces employment, and it set off a major controversy.</p>
+<p><strong>The challenge was to the data.</strong> David Neumark and William Wascher suspected that head counts given over the telephone were inaccurate, and they collected payroll records from some 230 restaurants. The telephone survey, they pointed out, showed far more erratic changes in employment than the payrolls did. By the payroll records, they reported in the <em>American Economic Review</em> in 2000, employment in New Jersey had fallen by 3.9 to 4.0 percent relative to Pennsylvania.</p>
+<p>Card and Krueger replied in the same issue with a new source, employment records filed with the government. By that measure, they reported, employment in New Jersey had grown at a rate similar to Pennsylvania’s or slightly faster, and they argued that their critics’ result was driven by data on 23 restaurants supplied by a single Pennsylvania franchisee. They also stated their own conclusion with care: not that employment had risen, but that the increase had had little or no systematic effect on total employment.</p>
+<p>Both sides compared the same two states by the same method. What divided them was how to count an employee (session 2) and which restaurants to count (session 5).</p>
+<h2 id="s6">5. Borders and birthdays: lines drawn by chance</h2>
+<p>In 1891, the British South Africa Company drew a boundary along the watershed of a range of hills, without regard to who lived there. It is now the border between Zambia and Malawi, and the Chewa and Tumbuka peoples live on both sides of it, differing from each other in language and custom in the same ways on either side. No researcher made that division, but it resembles a lottery, and a study that exploits such a line is called a <strong>natural experiment</strong>. In 2001, the American political scientist Daniel N. Posner interviewed 180 people in four villages that face each other across the border. The cultural difference was the same on both sides. The distance people kept was not.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Zambian side</th>
+<th>Malawian side</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Would not vote for a presidential candidate from the other group</td>
+<td>24%</td>
+<td>45%</td>
+</tr>
+<tr>
+<td>Would not marry a member of the other group</td>
+<td>24%</td>
+<td>55%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cultural difference alone, then, cannot explain the conflict. Posner’s explanation is group size. In Malawi, Chewas and Tumbukas make up 28 and 12 percent of the population, enough for politicians to find each group worth mobilizing. In Zambia they make up only 7 and 4 percent, too few to be useful as separate blocs.</p>
+<p>The comparison shows directly that the same cultural difference can go with different degrees of political conflict. By itself it does not show that group size is the reason. The two sides of the border also differ in the history of their parties and in their leaders, and Posner had to work through rival explanations, such as missionary education, one at a time. <strong>A natural experiment supplies two comparable groups but does not say which of the differences in their circumstances did the work.</strong></p>
+<p>A birthday can serve as a border. If something is permitted only from the age of 16, a child a few days short of that birthday and one a few days past it are nearly the same child, yet the rule applies to only one of them. Comparing people just on either side of such a <strong>threshold</strong> is called a regression discontinuity design. Its weakness is that the answer applies only to people near the line. What is true around 16 may not be true at 12.</p>
+<p>Each method has its own way of making a comparison fair, and its own way of failing.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Comparison</th>
+<th>What to ask every time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Randomized experiment</td>
+<td>A control group chosen by lottery</td>
+<td>How many people were there? Were the groups alike once divided? Did anyone drop out along the way?</td>
+</tr>
+<tr>
+<td>Difference-in-differences</td>
+<td>The change where there was no policy</td>
+<td>Would the two have moved in parallel without the policy? Did anything else happen on only one side at the time?</td>
+</tr>
+<tr>
+<td>Natural experiment (a border, for example)</td>
+<td>People who happened to land on the other side</td>
+<td>Was the division really accidental? What else differs between the two sides?</td>
+</tr>
+<tr>
+<td>Threshold</td>
+<td>People just across the line</td>
+<td>Does anything else change at the same threshold? Does the answer hold for people far from it?</td>
+</tr>
+</tbody>
+</table></div>
+<p>For natural experiments, Thad Dunning’s 2012 book on the subject says where to start: before any analysis of the data, examine the claim that people were divided as if at random.</p>
+<h2 id="s7">6. Classics and theory: how far can an experiment be trusted?</h2>
+<p><strong>Campbell: treat policy as an experiment.</strong> In 1955, Connecticut cracked down on speeding. Traffic deaths fell from 324 to 284 in a year, and the governor cited the 12.3 percent reduction and declared the program “definitely worthwhile.” The American psychologist Donald T. Campbell took up the case in “Reforms as Experiments,” a 1969 article proposing that governments treat their reforms as experiments, and he laid out the record year by year. Traffic deaths had swung widely even in years without a crackdown, and this one had begun after a year of record fatalities. The year after an unusually bad one tends to be less bad even if nothing is done, a pattern known as <strong>regression to the mean</strong>. Only after comparing Connecticut with neighboring states did he conclude that the crackdown had had some effect. A bad comparison does not make a bad policy.</p>
+<p>His advice was to use a lottery wherever possible and, where it is not, to use the next-best comparison and be open about its weaknesses.</p>
+<p><strong>Deaton and Cartwright: random assignment is not magic.</strong> In a 2018 article, the economist Angus Deaton and the philosopher Nancy Cartwright criticized excessive faith in randomized experiments. First, a lottery does not make two groups identical in any single experiment (section 3). Second, an experiment’s answer is an answer about the people who took part in it. Without knowing why something worked, no one can tell whether it will work elsewhere.</p>
+<p><strong>Does it travel?</strong> With more than 300,000 people in the Michigan data, the first problem is small, but the second is large. The experiment included only people who had voted in the 2004 presidential election, and it left out households judged likely to choose the Democratic primary, households likely to vote absentee, and blocks with many apartments.</p>
+<p>In a 2014 experiment covering about 1.96 million people in 17 states, Gerber and others found that in high-profile elections a letter of the Self type raised turnout by 0.7 percentage points, one-seventh of the 4.9 it had produced in Michigan. The authors concluded that the effects of social pressure can be generalized. The size is another matter. Nobody should promise a different election five extra points on the strength of Michigan.</p>
+<p><strong>Is it right?</strong> Many recipients of the Neighbors letter called the number printed on it and demanded to be taken off the mailing list. A Yale committee had reviewed the study, but the article says nothing of having asked recipients for their consent in advance. In 2014, researchers at Stanford and Dartmouth sent more than 100,000 Montana voters a mailer charting the ideological leanings of candidates for the state supreme court. It bore the official state seal and admitted only in small print to being part of a study. The Stanford researchers had not gone through their university’s ethics review. Both universities apologized, and the following year the state’s commissioner of political practices, who oversees elections, concluded that the researchers had violated campaign disclosure requirements.</p>
+<p>Two limits remain. An experiment on voting can change the result of an election. And many questions, about wars or coups, for instance, cannot be put to an experiment at all.</p>
+<h2 id="s8">7. Applying it to 2026: is Australia’s social media ban for under-16s “working”?</h2>
+<p>Since December 10, 2025, Australia has required social media companies to keep children under 16 from holding accounts. On the first anniversary, Prime Minister Anthony Albanese wrote in a newspaper op-ed that the plan “is working.” The evidence offered was a survey by a government research institute that found a drop of more than 30 percent in the prevalence of children receiving sexual messages and “a significant fall” in the number bullied online. The British government has announced that it will introduce a similar system starting in May 2027. Five steps show how far the evidence goes.</p>
+<p><strong>Step 1. What is said to have changed?</strong> The published before-and-after figures come from two surveys. The eSafety Commissioner, Australia’s online safety regulator, questioned the same 1,427 children aged 10–15 twice. The Australian Institute of Criminology, whose survey the prime minister cited, questioned parents of children aged 9–15, and not the same parents before and after. Accounts and reported harms went down. Use of the platforms barely moved.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Survey</th>
+<th>Measure</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>eSafety Commissioner</td>
+<td>Child has an account on an age-restricted platform</td>
+<td>49.3%</td>
+<td>42.3%</td>
+</tr>
+<tr>
+<td>eSafety Commissioner</td>
+<td>Child used an age-restricted platform in the past four weeks</td>
+<td>83.9%</td>
+<td>81.0% (not a clear change)</td>
+</tr>
+<tr>
+<td>eSafety Commissioner</td>
+<td>Child was exposed to content associated with harm</td>
+<td>37.9%</td>
+<td>29.9%</td>
+</tr>
+<tr>
+<td>Australian Institute of Criminology</td>
+<td>Child was bullied online, according to a parent</td>
+<td>16.2%</td>
+<td>11.7%</td>
+</tr>
+<tr>
+<td>Australian Institute of Criminology</td>
+<td>Child received a sexual message, according to a parent</td>
+<td>8.1%</td>
+<td>5.2%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Some children use the platforms without an account, which is how one figure can fall while the other stands almost still. The drop of “more than 30 percent” is the last row of the table, stated as a relative change. To say that the figure fell by 2.9 percentage points would be equally accurate and leave a very different impression (session 1). And because the institute asked parents, harm that parents do not know about is missing.</p>
+<p><strong>Step 2. Compared with what?</strong> Both surveys compare Australia after the law with Australia before it, the very kind of comparison that made the Michigan letter look like a failure. Other things changed in the meantime, and they do not all push the same way.</p>
+<p>One of them could hide an effect. The children whom eSafety surveyed twice were more than half a year older the second time, and social media use tends to rise with age, so aging on its own would make the comparison understate what the law did. Others could exaggerate it. Separate rules protecting children from pornography and other material took effect in the same period, and the news was full of stories about online dangers. eSafety’s own guidance note says that the data cannot show whether the changes happened because of the restrictions.</p>
+<p>The institute’s survey, according to press reports, contains a clue. Use of the restricted apps fell, but so, by broadly similar amounts, did use of services that are not restricted. Something else may have been at work as well.</p>
+<p><strong>Step 3. Is there a better comparison?</strong> The rule does not apply to those 16 and older, so they can provide one. In a study published in the <em>BMJ</em> in June 2026, Courtney Barnes of the University of Newcastle in Australia and others surveyed 436 young people aged 12 to 16 just before the law took effect and 408 of them again about three months later. The table below subtracts twice, as in section 4: first the change within each age group, then the difference between the two changes. The calculation is this lecture’s, made from the article’s tables, and not the authors’ own analysis.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Share using daily</th>
+<th>That age group, before to after</th>
+<th>16 and older, before to after</th>
+<th>Difference between the two changes (percentage points, from unrounded figures)</th>
+<th>Approximate 95% range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All social media, ages 14–15</td>
+<td>77.7% to 69.3%</td>
+<td>80.0% to 88.7%</td>
+<td>−17.1</td>
+<td>−30.5 to −3.6</td>
+</tr>
+<tr>
+<td>All social media, ages 12–13</td>
+<td>51.1% to 49.2%</td>
+<td>80.0% to 88.7%</td>
+<td>−10.5</td>
+<td>−26.1 to +5.1</td>
+</tr>
+<tr>
+<td>Restricted platforms, ages 14–15</td>
+<td>77.1% to 64.9%</td>
+<td>89.0% to 84.8%</td>
+<td>−8.0</td>
+<td>−21.1 to +5.0</td>
+</tr>
+<tr>
+<td>Restricted platforms, ages 12–13</td>
+<td>59.8% to 52.4%</td>
+<td>89.0% to 84.8%</td>
+<td>−3.3</td>
+<td>−18.6 to +12.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>(Some shares for restricted platforms exceed those for all social media because they come from two separate survey items: one asked in a single question how often a person used social media, the other whether a person used any one of the restricted platforms daily.)</p>
+<p>The first row looks dramatic. Daily use fell by 8.4 percentage points among those aged 14 and 15 but rose among those 16 and older, which widens the difference to 17.1 points. It is too early to call that a large effect. The answer changes greatly with the age group and the measure, and in three of the four rows the range of error includes zero. (The ranges ignore that the same young people were asked twice and so may be too wide.) And the assumption beneath it all, that the two age groups would have moved in parallel without the rule, cannot be checked with only one survey from before the law took effect.</p>
+<p><strong>Step 4. What did the researchers do, and what did they say?</strong> The authors had decided in advance on a narrower comparison: young people just on either side of the 16th birthday, the kind of threshold described in section 5. They found insufficient evidence of a clear break in daily use at that line. But the comparison rested on only 87 people, and its 95 percent confidence interval runs from a decrease of 92 percentage points to an increase of 83. That is closer to “these data cannot say” than to “there was no effect.”</p>
+<p>The authors chose their words accordingly: “little evidence was found of immediate substantive reductions” in use, but, given the small sample, a modest but meaningful reduction could not be ruled out. Nor, as the article points out, is the ban the only thing that changes at 16. That is also the age at which Australians can get a learner’s permit to drive.</p>
+<p><strong>Step 5. What is missing?</strong> Of the 4,121 young people whom eSafety surveyed before the law took effect, 1,860 answered again six months later. The 55 percent who dropped out may differ from those who stayed. The report then left out the 433 who were by that time 16 or older, the very people who could have served as a comparison group. The answer on cause and effect must wait for a comprehensive report due in 2028.</p>
+<p><strong>What can be said, then?</strong></p>
+<ul>
+<li>What can be said: Since the law took effect, fewer children under 16 have accounts, and reports of harm have fallen in both surveys. Yet of the children aged 10–15 whom eSafety surveyed, four in ten still had an account on an age-restricted platform, and eight in ten had used one in the past four weeks.</li>
+<li>What these data cannot say: That “the ban cut harm by 30 percent,” or that “the ban has failed.” The words the Australian Institute of Criminology chose were that the restrictions “may have reduced” some forms of harm. “It is working” and “it is useless” are both far stronger claims.</li>
+<li>What is still needed: The same questions put to those 16 and older and to young people in other countries, records of actual use, and trends over several years before the law.</li>
+</ul>
+<p><strong>Forecast table.</strong> The forecast below appears on the Forecasts and Track Record tab of Clisa Geopolitics. The probability shown is that of December 31, 2026, when this lecture was written; the current probability is on that tab.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Forecast</th>
+<th>Deadline</th>
+<th>Probability</th>
+<th>What it means in this framework</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>South Korea’s total fertility rate for 2026 is 0.90 or higher (f86)</td>
+<td>February 28, 2027</td>
+<td>50%</td>
+<td>Even if this happens, it cannot by itself be credited to policies meant to raise the birth rate. South Korea’s Ministry of Data and Statistics has pointed to several factors together: a rise in marriages over the past two years, a larger number of women in their 30s, and changing attitudes. The fertility rate without those policies cannot be observed, so the comparison to make is between changes in areas that received support earlier or in larger amounts and changes in areas that did not (this lecture’s interpretation)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s9">Check your understanding</h2>
+<ol>
+<li>Turnout among people who received the Neighbors letter was lower than in 2004. Why can the letter nevertheless be said to have raised turnout?</li>
+<li>What is random sampling for, and what is random assignment for?</li>
+<li>On New Jersey’s minimum wage increase, what answer comes from comparing the two states only after the increase, from comparing New Jersey only with its own past, and from subtracting twice? Why do the three differ?</li>
+<li>What needs to be checked before the before-and-after differences in Australia can be called the effect of the policy?</li>
+</ol>
+<h2 id="s10">Discussion questions</h2>
+<ol>
+<li>If a government chose by lottery which areas would receive a new welfare program in its first year, would that be fair? What about first come, first served?</li>
+<li>If an experiment to raise turnout could end up helping a particular candidate, what rules should researchers observe?</li>
+<li>If waiting for conclusive evidence could allow harm to grow, in what words can a government describe its policy honestly?</li>
+</ol>
+<h2 id="s11">Going deeper</h2>
+<p>Both passages are given in the original English.</p>
+<h3>Reading the original</h3>
+<p><strong>Passage 1. What cannot be seen (Holland, “Statistics and Causal Inference,” 1986, p. 947)</strong></p>
+<blockquote>
+<p>It is impossible to observe the value of Yt(u) and Yc(u) on the same unit and, therefore, it is impossible to observe the effect of t on u.</p>
+</blockquote>
+<p><em>How to read it.</em> Here u is the unit, a single voter, say. Yt(u) is the outcome for that unit with the cause, and Yc(u) is the outcome without it (t and c are subscripts in the original). The effect on one person can never be seen. But when many people are divided into groups, the difference between the averages can be calculated.</p>
+<p><strong>Passage 2. What an honest politician would say (Campbell, “Reforms as Experiments,” 1969, p. 410)</strong></p>
+<blockquote>
+<p>This is a serious problem. We propose to initiate Policy A on an experimental basis. If after five years there has been no significant improvement, we will shift to Policy B.</p>
+</blockquote>
+<p><em>How to read it.</em> Campbell thought that politicians should stake their case on the seriousness of the problem, not on a particular solution. Those who promise success in advance find it hard to allow an evaluation that might reveal failure.</p>
+<h3>Working it out</h3>
+<p><strong>Problem 1. Who responded more? (real data)</strong> The data from section 2 are divided here according to whether people voted in the 2004 primary.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>2004 primary</th>
+<th>Control, people</th>
+<th>Control, voted</th>
+<th>Neighbors, people</th>
+<th>Neighbors, voted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Did not vote</td>
+<td>114,681</td>
+<td>27,192</td>
+<td>22,666</td>
+<td>6,945</td>
+</tr>
+<tr>
+<td>Voted</td>
+<td>76,562</td>
+<td>29,538</td>
+<td>15,535</td>
+<td>7,493</td>
+</tr>
+</tbody>
+</table></div>
+<p>(1) For each row, find the effect of the letter in percentage points. (2) Divide turnout among those who got the letter by turnout in the control group. What is the ratio? (3) On whom did the letter have the greater effect? (4) In the control group, people who voted in 2004 were also more likely to vote in 2006. Does that show that voting once makes it a habit?</p>
+<p><strong>Problem 2. Speed cameras (an invented example).</strong> After an unusually bad year with 120 traffic accidents, City A installed speed cameras, and the next year it had 84. Over the same period, accidents in neighboring City B, which installed no cameras, fell from 80 to 64. (1) By what percentage would City A announce that the cameras had reduced accidents? (2) Subtracting twice, in numbers of accidents, how large is the effect? (3) If City A’s accidents would have fallen by the same percentage as City B’s without the cameras, how large is the effect? (4) Which answer is right? (5) What else should arouse suspicion?</p>
+<details class="ac-sol"><summary>Show solutions</summary>
+<p><strong>Problem 1.</strong></p>
+<ol>
+<li>For those who had not voted, 30.6 − 23.7 = 6.9 percentage points; for those who had, 48.2 − 38.6 = 9.7 percentage points (calculated before rounding).</li>
+<li>The ratios are 1.29 and 1.25, respectively.</li>
+<li>In percentage points, the effect was greater on those who had voted; as a ratio, it was greater on those who had not. To find out how many votes were added, use percentage points.</li>
+<li>Not from this comparison. No lottery decided who voted in 2004. People interested in politics may have voted both times for that reason.</li>
+</ol>
+<p><strong>Problem 2.</strong></p>
+<ol>
+<li>(84 − 120) ÷ 120 = −30 percent.</li>
+<li>−36 − (−16) = −20, or 20 fewer accidents.</li>
+<li>City B’s accidents fell by 20 percent. A 20 percent fall in City A would have left 96, so the effect is 84 − 96 = −12, or 12 fewer accidents.</li>
+<li>The numbers alone cannot settle it. The effect is 20 accidents or 12, depending on whether “moving in parallel” means the same number or the same percentage. Records from several years before the cameras went up would help show which assumption fits better.</li>
+<li>Regression to the mean, since the cameras went up after an unusually bad year.</li>
+</ol>
+</details><h3>Evidence and counterarguments</h3>
+<p><strong>From one comparison to 138.</strong> A comparison of only two states offers no way to separate the policy from something else that happened in just one of them. In a 2019 article, Doruk Cengiz, Arindrajit Dube, Attila Lindner, and Ben Zipperer brought together 138 large state minimum wage increases in the United States between 1979 and 2016 and compared them using difference-in-differences. They concluded that the total number of low-wage jobs stayed essentially unchanged over the five years after an increase. They also reported some evidence, however, that employment fell in industries exposed to international trade. Nor do the findings speak for other countries, or for much larger increases.</p>
+<section class="ac-refs"><h2 id="s12">Further reading</h2>
+<ul>
+<li>Alan S. Gerber, Donald P. Green, and Christopher W. Larimer, “Social Pressure and Voter Turnout: Evidence from a Large-Scale Field Experiment,” <em>American Political Science Review</em> 102, no. 1 (2008): 33–48</li>
+<li>David Card and Alan B. Krueger, “Minimum Wages and Employment: A Case Study of the Fast-Food Industry in New Jersey and Pennsylvania,” <em>American Economic Review</em> 84, no. 4 (1994): 772–793</li>
+<li>David Neumark and William Wascher, “Minimum Wages and Employment: … Comment,” <em>American Economic Review</em> 90, no. 5 (2000): 1362–1396; David Card and Alan B. Krueger, “… Reply,” same issue, 1397–1420</li>
+<li>Daniel N. Posner, “The Political Salience of Cultural Difference: Why Chewas and Tumbukas Are Allies in Zambia and Adversaries in Malawi,” <em>American Political Science Review</em> 98, no. 4 (2004): 529–545</li>
+<li>Thad Dunning, <em>Natural Experiments in the Social Sciences: A Design-Based Approach</em> (Cambridge University Press, 2012)</li>
+<li>Donald T. Campbell, “Reforms as Experiments,” <em>American Psychologist</em> 24, no. 4 (1969): 409–429</li>
+<li>Angus Deaton and Nancy Cartwright, “Understanding and Misunderstanding Randomized Controlled Trials,” <em>Social Science &amp; Medicine</em> 210 (2018): 2–21</li>
+<li>Paul W. Holland, “Statistics and Causal Inference,” <em>Journal of the American Statistical Association</em> 81 (1986): 945–960 (Going deeper)</li>
+<li>Alan S. Gerber, Gregory A. Huber, Albert H. Fang, and Andrew Gooch, “The Generalizability of Social Pressure Effects on Turnout Across High-Salience Electoral Contexts,” <em>American Politics Research</em> (2017) (Going deeper)</li>
+<li>Doruk Cengiz et al., “The Effect of Minimum Wages on Low-Wage Jobs,” <em>Quarterly Journal of Economics</em> 134, no. 3 (2019): 1405–1454 (Going deeper)</li>
+<li>Courtney Barnes et al., “Assessing Early Effects of Australia’s Social Media Minimum Age Act on Adolescents’ Social Media Use,” <em>BMJ</em> 393 (2026): e363695</li>
+</ul>
+</section><section class="ac-refs"><h2 id="s13">Sources and revision history</h2>
+<ul>
+<li>Michigan experiment: the data for Imai’s textbook <em>Quantitative Social Science</em> (github.com/kosukeimai/qss, CAUSALITY/social.csv) were downloaded on December 31, 2026 (variables messages, primary2004, primary2006, sex, yearofbirth, hhsize). Figures for the Self group, which is not in this file, come from table 2 of the article. The article’s text puts the effect of the Hawthorne letter at 2.5 percentage points. The range of 7.5 to 8.7 was calculated from the standard error of 0.3 percentage points in its table 3.</li>
+<li>Minimum wage: calculated from the raw data made public by Card (davidcard.berkeley.edu, public.dat in njmin.zip). Managers count as full-time employees, and restaurants that closed permanently as having none. The article’s own figure is 2.76 (t = 2.03), and the range of 0.1 to 5.4 employees was calculated from it.</li>
+<li>Neumark and Wascher: the 2000 comment could not be consulted directly. The figures of 3.9 and 4.0 percent are as reported by Saul D. Hoffman and Diane M. Trace (<em>Eastern Economic Journal</em> 35, 2009). The abstract of the 1995 working paper (National Bureau of Economic Research, no. 5224) gives 230 restaurants and 4.6 percent. Card and Krueger’s reply (2000) was read in full and is paraphrased here; the data they reanalyzed covered 235 restaurants.</li>
+<li>Works read in the original: Gerber et al. (2008); the relevant parts of Card and Krueger (1994), Posner (2004), and Campbell (1969); p. 947 of Holland (1986); and Barnes et al. (2026). For Deaton and Cartwright, only parts of the article and the abstract were checked; for Gerber et al. (2017) and Cengiz et al. (2019), the abstracts; and for Dunning (2012), only the publisher’s summary of chapter 8.</li>
+<li>Montana mailer: from the 2015 final decision of the state’s commissioner of political practices and reports by NPR and KSL.</li>
+<li>Australia: the prime minister’s article is on the Prime Minister’s website (December 10, 2026), and the eSafety figures come from its six-month report and guidance note. The figures of 83.9 and 81.0 percent come from coverage of the report by PPC Land and GSM Global News. Only the abstract of the Australian Institute of Criminology’s Statistical Bulletin no. 55 was read; the percentages and sample sizes (1,596 before, 1,560 after) come from reports by the news site Region and others, and the decline in unrestricted services from the AAP news agency. The British plan is as reported by The Record, and the effective dates of the other rules, December 2025 for search services and March 2026 for app stores and others, are from a briefing by the law firm Herbert Smith Freehills Kramer.</li>
+<li>Double subtraction from Barnes et al. (2026): calculated from the numbers of people in tables 2 and 4. Ages are those at the time of the follow-up survey. The ranges are approximate 95 percent ranges that treat the answers at the two times as unrelated.</li>
+<li>Fertility rate: the explanation by the Ministry of Data and Statistics is as reported in the <em>Herald Business</em> of December 23, 2026. Forecast f86 is reproduced verbatim from the public Forecasts and Track Record data of Clisa Geopolitics.</li>
+<li>Revision history: draft, December 31, 2026.</li>
+<li>December 31, 2026: 18 corrections from independent review (the figures from the published version of Neumark and Wascher; the Australian usage rates and survey design; the added age group and ranges of error in the difference-in-differences table; the explanation of the confidence interval).</li>
+</ul></section><p class="ac-report">If you find an error, please write to <a href="mailto:academy@clisa.ai">academy@clisa.ai</a>. Corrections are recorded in the revision history.</p></article><nav class="ac-pn"><span><a href="/en/academy/pd101/08/">← Previous session</a></span><a href="/en/academy/pd101/">Course page</a><span><a href="/en/academy/pd101/10/">Next session →</a></span></nav><script>(function(){var b=document.getElementById('acListen');if(!b)return;var S=window.speechSynthesis;if(!S){b.hidden=true;return}
+var L=document.documentElement.lang==='en'?'en-US':'ko-KR',SEL='.note-art h1,.note-art h2,.note-art h3,.note-art h4,.note-art>p,.note-art>blockquote,.note-art>ul>li,.note-art>ol>li,.note-art figcaption,.ac-sol>p,.ac-sol>ol>li,.ac-sol>ul>li',
+SKIP='a,button,summary,input,select,textarea,label',RM=matchMedia('(prefers-reduced-motion: reduce)').matches,q=null,pos=0,on=false,used=false,cur=null,gen=0,hold=0;
+var EN_=/^\s*(?:[\uac00-\ud7a3]|\d{1,2}|[A-Za-z]|[ivxIVX]{1,4}|[①-⑳])\s*$/;function cl(x){x=x.replace(/\s+/g,' ');for(var k=0;k<3;k++)x=x.replace(/\(([^()]*)\)|（[^（）]*）|\[[^\[\]]*\]/g,function(m,y){return y!==undefined&&EN_.test(y)?y.trim()+',':''});x=x.replace(/\b((?:[A-Z]\.){2,})/g,function(m){return m.replace(/\./g,'')}).replace(/\b(e\.g|i\.e|etc|vs|Mr|Mrs|Ms|Dr|St|No|pp?|vol|eds?|Jr|Sr)\./g,'$1').replace(/\b([A-Z])\.\s(?=[A-Z])/g,'$1 ');return x.replace(/\s+([,.;:!?。、])/g,'$1').replace(/\s+/g,' ').trim()}
+var wl=null,wp=false;function wake(x){try{if(x){if(!wl&&!wp&&navigator.wakeLock){wp=true;navigator.wakeLock.request('screen').then(function(w){wp=false;if(!on){w.release();return}wl=w;w.addEventListener('release',function(){wl=null})}).catch(function(){wp=false})}}else if(wl){wl.release();wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&on)wake(true)});
+var SPL=null;try{SPL=new RegExp('(?<=[.!?。])\\s+')}catch(e){}
+function build(){q=[];document.querySelectorAll(SEL).forEach(function(el){if(el.closest('.ac-refs')||el.classList.contains('byline')||el.classList.contains('ac-report'))return;
+var t=cl(el.closest('.ac-sol')?el.textContent:el.innerText);if(!t)return;(SPL?t.split(SPL):(t.match(/[^.!?。]+[.!?。]?/g)||[t])).forEach(function(x){x=x.trim();if(x)q.push({t:x,el:el})})})}
+function mark(el,f){if(cur===el&&!f)return;if(cur&&cur!==el)cur.classList.remove('speaking');cur=el;if(!el)return;el.classList.add('speaking');
+if(Date.now()<hold||!el.offsetParent)return;var big=el.getBoundingClientRect().height>innerHeight*.6;el.scrollIntoView({block:big?'start':'center',behavior:RM?'auto':'smooth'})}
+function ui(x){b.setAttribute('aria-pressed',x?'true':'false');b.textContent=x?b.dataset.s:b.dataset.l}
+function stop(keep){gen++;on=false;wake(false);S.cancel();ui(false);if(!keep){mark(null);}}
+function play(i){if(!q)build();while(i<q.length&&q[i].el.closest('details:not([open])'))i++;if(i>=q.length){stop();pos=0;return}var g=++gen,f=!on;on=true;used=true;ui(true);wake(true);pos=i;mark(q[i].el,f);
+var u=new SpeechSynthesisUtterance(q[i].t);u.lang=L;u.rate=1;u.onend=u.onerror=function(){if(g===gen&&on)play(i+1)};S.cancel();S.speak(u)}
+b.addEventListener('click',function(){if(on){stop(true);return}play(pos)});
+document.addEventListener('click',function(e){if(!used||e.target.closest(SKIP)||String(getSelection?getSelection():'').length)return;
+var el=e.target.closest(SEL);if(!el)return;if(!q)build();for(var i=0;i<q.length;i++)if(q[i].el===el){hold=0;play(i);return}});
+var h=function(){if(on)hold=Date.now()+10000};addEventListener('wheel',h,{passive:true});addEventListener('touchmove',h,{passive:true});
+addEventListener('keydown',function(e){if(/^(PageUp|PageDown|ArrowUp|ArrowDown|Home|End| )$/.test(e.key))h()});
+addEventListener('pagehide',function(){stop()})})();</script>
+</main>
+<footer><p>Clisa Academy lecture notes are written by AI (Anthropic's Claude), and their facts and citations are independently checked by a separate AI and by the operator. This review is not exhaustive, and errors may remain.</p><p>The lecture notes are educational material, not investment, legal, or policy advice. Probabilistic forecasts cited where a session applies theory to 2026 are estimates that Clisa Geopolitics presents together with its reasoning.</p><p>© 2026 Jae-Seong Ko · <a href="/en/academy/about/">A Note from the Founder</a> · <a href="/en/">Clisa Geopolitics</a></p><p>The design, lecture notes, and figures of Clisa Academy are protected by copyright. Sharing links and quoting parts are permitted; when quoting, please cite “Clisa Academy” and the page address as the source (copying 40 or more characters of text adds the source automatically). To reproduce or redistribute all or a substantial part, please ask for permission first at <a href="mailto:academy@clisa.ai">academy@clisa.ai</a>.</p><p><a href="mailto:academy@clisa.ai">academy@clisa.ai</a></p></footer>
+<script defer src="/en/shell.js?v=db5eaa7835"></script>
+<script>(function(){try{var m=location.search.match(/[?&]nostat=([01])/);if(m){if(m[1]==='1')localStorage.setItem('clisa_nostat','1');else localStorage.removeItem('clisa_nostat');}if(localStorage.getItem('clisa_nostat'))return;}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "58e343ace23448bcb4d24c4bde3a2dd9"}');document.head.appendChild(s);})();</script>
+<script>document.addEventListener("copy",function(e){var s=window.getSelection&&getSelection();if(!s||s.isCollapsed||!e.clipboardData)return;
+var a=document.activeElement;if(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.isContentEditable))return;var t=s.toString();if(t.replace(/\s+/g,"").length<40)return;
+var u=location.origin+location.pathname+location.hash,b=document.createElement("div"),q=function(x){return x.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+for(var i=0;i<s.rangeCount;i++)b.appendChild(s.getRangeAt(i).cloneContents());
+e.clipboardData.setData("text/plain",t.replace(/\s+$/,"")+"\n\nSource: Clisa Academy ("+u+")");e.clipboardData.setData("text/html",b.innerHTML+'<p>Source: <a href="'+q(u)+'">Clisa Academy</a> ('+q(u)+")</p>");e.preventDefault()});</script>
+<script>(function(){var n=document.querySelector(".asw");if(!n)return;var o=n.querySelector("a.on"),k=n.querySelector(".asw-k");function f(){k.style.left=o.offsetLeft+"px";k.style.width=o.offsetWidth+"px"}f();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventListener("resize",f);addEventListener("load",f);if(window.ResizeObserver)new ResizeObserver(f).observe(n)})();</script>
+<script defer src="/theme_ac.js?v=09b917e9c0"></script>
+</body>
+</html>

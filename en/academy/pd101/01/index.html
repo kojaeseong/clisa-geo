@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head><script>try{var t=localStorage.getItem("ep.theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a number becomes a claim: questions to ask of political data | Clisa Academy</title>
+<meta name="description" content="One vote in parliament, three true statements that seem to disagree. Four questions to ask of any political number: who made it, what was counted, compared with what, and what is missing.">
+<link rel="canonical" href="https://clisa.ai/en/academy/pd101/01/">
+<link rel="alternate" hreflang="ko" href="https://clisa.ai/academy/pd101/01/">
+<link rel="alternate" hreflang="en" href="https://clisa.ai/en/academy/pd101/01/">
+<link rel="alternate" hreflang="x-default" href="https://clisa.ai/academy/pd101/01/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3CradialGradient id='f_s' cx='34%25' cy='30%25' r='78%25'%3E%3Cstop offset='0' stop-color='%235B8BFF'/%3E%3Cstop offset='.55' stop-color='%231F4FD8'/%3E%3Cstop offset='1' stop-color='%230B2A86'/%3E%3C/radialGradient%3E%3CradialGradient id='f_h' cx='32%25' cy='26%25' r='38%25'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='f_d' cx='38%25' cy='34%25' r='72%25'%3E%3Cstop offset='.45' stop-color='%23061a5c' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23061a5c' stop-opacity='.38'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='f_c'%3E%3Ccircle cx='16' cy='16' r='13.24'/%3E%3C/clipPath%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_s)'/%3E%3Cg clip-path='url(%23f_c)'%3E%3Cpath d='M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z' fill='%23C8102E'/%3E%3Cpath d='M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z' fill='%23F59E0B'/%3E%3Cpath d='M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z' fill='%230EA5A4'/%3E%3Cpath d='M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z' fill='%23D3D8DE'/%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_d)'/%3E%3Cpath d='M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29' fill='none' stroke='%23fff' stroke-width='1.00' opacity='.9' stroke-linecap='round'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='13.44' fill='url(%23f_h)' opacity='.45'/%3E%3Ccircle cx='16' cy='16' r='13.44' fill='none' stroke='%230B2A86' stroke-opacity='.35' stroke-width='0.25'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Clisa Geopolitics">
+<meta property="og:title" content="How a number becomes a claim: questions to ask of political data">
+<meta property="og:description" content="One vote in parliament, three true statements that seem to disagree. Four questions to ask of any political number: who made it, what was counted, compared with what, and what is missing.">
+<meta property="og:url" content="https://clisa.ai/en/academy/pd101/01/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://clisa.ai/en/academy/card.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://clisa.ai/en/academy/card.png?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>:root{--bg:#E9ECEF;--panel:#fff;--panel-2:#F2F4F6;--ink:#101418;--ink-2:#2F3842;--muted:#6B7580;--line:#D2D8DE;--accent:#1F4FD8;--accent-soft:rgba(31,79,216,.09);--coop:#0E8A6C;--conflict:#D63A1F;
+--sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--accent)}.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px 16px 0}.brand{display:flex;align-items:center;gap:10px 12px;text-decoration:none;color:var(--ink);margin-right:auto;min-height:36px}
+.brand svg{width:28px;height:28px;flex:none}.brand b{font:800 21px/1 "Archivo",var(--sans);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}.brand span{font:800 12.5px var(--sans);color:var(--ink);letter-spacing:.18em;margin-left:2px}
+@media(max-width:600px){.brand b{font-size:18px}.brand svg{width:24px;height:24px}.brand span{display:none}}
+@media(max-width:560px){.brand svg{order:1}.brand b{order:2;flex:1 1 calc(100% - 44px);min-width:0;font-size:min(18px,4.6vw)}}
+.top>nav:not(.gnav){display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;padding-bottom:10px}.top>nav:not(.gnav) a{text-decoration:none}
+main.wrap{background:var(--panel);margin:16px auto;border:1px solid var(--line);border-radius:6px;padding:20px 16px 8px}
+@media(min-width:600px){main.wrap{padding:28px 32px 12px}}
+.eyebrow{margin:0;font:500 13px var(--sans);color:var(--accent)}h1{font-size:25px;line-height:1.4;margin:4px 0 8px}h2{font-size:19px;line-height:1.45;margin:28px 0 8px}
+h3{font-size:16px;margin:20px 0 6px;color:var(--ink-2)}.meta,.note{color:var(--muted);font-size:14px}.lead{font-size:17px}
+.go{display:inline-block;margin:6px 0 14px;padding:8px 14px;border:1px solid var(--accent);border-radius:4px;text-decoration:none;font-size:15px;background:var(--accent-soft)}
+article.bi{border-top:1px solid var(--line);padding:6px 0 10px}article.bi:first-of-type{border-top:0}
+.bl{background:var(--panel-2);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 4px 4px 0}.bl b{display:block;font-size:13px;color:var(--accent)}
+dl.tw dt{font-weight:600;color:var(--ink-2);margin-top:14px}dl.tw dd{margin:2px 0 0}
+ul.fcs{list-style:none;padding:0;margin:6px 0}ul.fcs li{border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:8px 0}
+.fq{font-weight:500}.fp{font:500 15px var(--mono);color:var(--accent);white-space:nowrap}.fm{font-size:13px;color:var(--muted)}.fe-up{color:var(--conflict)}.fe-down{color:var(--coop)}
+.fb{font-size:15px;color:var(--ink-2);margin-top:4px}.chips a{display:inline-block;margin:2px 6px 2px 0;padding:2px 10px;border:1px solid var(--line);border-radius:14px;font-size:14px;text-decoration:none}
+details.src{font-size:14px;color:var(--muted);margin:6px 0}details.src ul{margin:4px 0;padding-left:20px}
+.gs3{display:grid;gap:10px}@media(min-width:600px){.gs3{grid-template-columns:1fr 1fr}.gs3 .wide{grid-column:1/-1}}.gs3 div{background:var(--panel-2);border-radius:4px;padding:8px 12px}.gs3 h4{margin:0;font-size:14px}.gs3 ul{margin:4px 0;padding-left:18px}
+ul.tl{list-style:none;padding:0}ul.tl li{display:grid;grid-template-columns:92px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--line)}ul.tl .d{font:13px var(--mono);color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:12px;font-size:15px}
+ul.idx{padding-left:0;list-style:none}ul.idx li{padding:8px 0;border-top:1px solid var(--line)}ul.idx .d{font:13px var(--mono);color:var(--muted);display:block}
+.bw{background:var(--panel-2);border-radius:4px;padding:8px 14px;margin:14px 0}.bw h2{margin-top:6px}.bw1{border-top:1px solid var(--line);padding-top:10px;margin-top:14px}.fch{color:var(--muted)}.fw{border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:8px 0}.fw summary{cursor:pointer}.fw ul{list-style:none;padding:0}.fw li{margin:8px 0}.fw .pp{font:600 13px var(--mono);color:var(--accent)}
+footer{max-width:760px;margin:0 auto 32px;padding:0 16px;font-size:13px;color:var(--muted)}footer p{margin:6px 0}
+.gnav{order:10; flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:flex-end; gap:0 2px; border-bottom:1px solid var(--line); margin-top:-6px}
+.gnav>a,.gmore>summary{display:block; padding:8px 10px 7px; font:500 14px/1.4 var(--sans); color:var(--ink-2); text-decoration:none; border-bottom:2px solid transparent; margin-bottom:-1px; white-space:nowrap; cursor:pointer; list-style:none}
+.gmore>summary::-webkit-details-marker{display:none} .gmore>summary::after{content:"\25BE"; font-size:10px; margin-left:4px; color:var(--muted)}
+.gnav>a:hover,.gmore>summary:hover{color:var(--accent)}
+.gnav>a[],.gmore.cur>summary{color:var(--ink); border-bottom-color:var(--accent); font-weight:600}
+.gmore{position:relative}
+.gmore-m{position:absolute; left:0; top:calc(100% + 2px); z-index:60; background:var(--panel); border:1px solid var(--line); border-radius:8px; box-shadow:0 8px 24px rgba(14,23,38,.12); padding:6px; min-width:168px; display:flex; flex-direction:column}
+.gmore-m a{padding:8px 10px; border-radius:6px; color:var(--ink-2); text-decoration:none; font-size:14px; white-space:nowrap}
+.gmore-m a:hover{background:var(--panel-2)} .gmore-m a[]{color:var(--accent); font-weight:600}
+.gnav .wide-btn{margin-left:auto; border:0; background:none; color:var(--muted); cursor:pointer; padding:8px 6px; font-size:15px; line-height:1}
+.gnav .wide-btn[aria-pressed="true"]{color:var(--accent); font-weight:600}
+@media (max-width:960px){ .gnav .wide-btn{display:none} .gnav>.gx{display:none} }
+@media (min-width:961px){ .gmore{display:none} }
+@media (max-width:600px){ .gnav{margin-top:-4px} .gnav>a,.gmore>summary{padding:8px 6px 7px; font-size:13px} .gmore-m{left:auto; right:0} .gmore{margin-left:auto} }
+/* v3.43e 좁은 화면(폭 375px 이하, 글자 크기를 키운 휴대전화): 메뉴가 한 줄을 넘으면 간격부터, 그다음 글자를 줄인다(gnavFit). 그래도 넘치면 '더 보기'는 오른쪽 끝에 두어 펼친 목록이 화면 안에 들어오게 한다 */
+.gnav.t1>a,.gnav.t1 .gmore>summary{padding-left:4px; padding-right:4px}
+.gnav.t2>a,.gnav.t2 .gmore>summary{padding-left:3px; padding-right:3px; font-size:12px; letter-spacing:-.2px}
+.gnav.t2 .gmore>summary::after{margin-left:2px}
+/* 머리글 윗줄(세계 시각·검색창·띠): 아래는 위쪽 규칙을 그대로 옮겨 둔 사본. 글 쪽도 같은 모양을 쓰도록(고칠 때는 양쪽을 함께) */
+.toggles{display:flex; gap:8px}
+.clocks{display:none; grid-template-columns:repeat(4, auto); grid-template-rows:repeat(2, auto); grid-auto-flow:column; gap:2px 10px; margin:0 6px 0 auto; align-self:center; flex:none}
+@supports (grid-template-columns: subgrid){ .clocks{grid-template-columns:repeat(4, auto auto auto); column-gap:6px} .clocks .clk{display:grid; grid-column:span 3; grid-template-columns:subgrid; align-items:baseline} .clocks .clk .d{min-width:6px} .top.snug .clocks{column-gap:5px} }  /* v3.43h 도시 이름·시각을 열에 맞춘다(한 칸 = 이름|시각|날짜차) */
+.toggles{flex:0 1 auto; min-width:0}
+.clk .t b{font-weight:inherit} .clk .t b.off{opacity:0} @media (prefers-reduced-motion: reduce){ .clk .t b.off{opacity:1} }
+@media (min-width: 1200px){ .clocks:not([hidden]){display:grid} } .clocks.tight{display:none !important}
+.top.snug .brand .ko{letter-spacing:.1em; font-size:12px} .top.snug .srch-open{flex-basis:240px; width:240px} .top.snug .clocks{gap:2px 8px} .top.snug .clk .t{font-size:13px} .top.snug .clk .c{font-size:10.5px}
+.clk{display:flex; align-items:baseline; gap:6px; white-space:nowrap} .clk .c{font:600 11px var(--sans); color:var(--muted)} .clk .t{font:500 14px var(--mono); color:var(--ink); font-variant-numeric:tabular-nums} .clk .d{font:500 10px var(--mono); color:var(--conflict)}
+@media (max-width: 960px){ #astrip{display:none !important} }
+.srch-open{display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--ink-2); font-size:13px; cursor:pointer}
+.srch-open:hover{border-color:var(--ink-2)}
+.srch-open svg{width:14px; height:14px}
+.srch-open kbd{font:11px var(--mono); color:var(--muted); border:1px solid var(--line); border-radius:4px; padding:0 4px}
+@media (max-width: 560px){ .srch-open span, .srch-open kbd{display:none} .srch-open{padding:6px 9px} .srch{padding:calc(12px + env(safe-area-inset-top,0px)) 8px 8px} .srch-box{max-height:calc(100svh - 24px)} .srch-hint{display:none} }
+.srch-open{width:320px; min-width:240px; flex:0 1 320px; height:40px; font-size:14px; padding:0 10px 0 12px; border-radius:8px; justify-content:flex-start; color:var(--muted); box-shadow:inset 0 1px 2px rgba(0,0,0,.04)}
+.srch-open span{flex:1; text-align:left}
+.srch-open svg{width:15px; height:15px; color:var(--ink-2)}
+@media (max-width: 560px){
+  .toggles{width:100%}
+  .srch-open{flex:1; min-width:0; height:40px; padding:0 12px}
+  .srch-open span{display:inline!important}
+  .srch-open kbd{display:none}
+}
+@media (max-width: 560px){
+  .top{gap:8px 10px}
+  .brand{display:contents}
+  .brand .logo{order:1}
+  .brand h1{order:2; flex:1 1 calc(100% - 44px); min-width:0; font-size:min(18px, 4.6vw); white-space:nowrap}
+  .brand .edtag{order:3}
+  .brand .asof{order:4; flex:none; white-space:nowrap; font-size:11px}
+  .toggles{order:5; flex:1; width:auto; min-width:0}
+  .top:not(:has(.asof)) .toggles{flex:1 1 100%} /* v3.20d 공개판은 기준일이 없으므로 검색창이 한 줄을 다 쓴다 */
+}
+.bstrip{order:9; flex:1 1 100%; display:flex; align-items:center; gap:10px; min-width:0; text-align:left; cursor:pointer; background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:6px; padding:7px 12px; color:var(--ink); font:500 13px var(--sans)}
+.bstrip:hover{border-color:var(--accent)}
+.bstrip .bs-k{font-weight:700; color:var(--accent); white-space:nowrap}
+.bstrip .bs-d{font:500 12px var(--mono); color:var(--muted); white-space:nowrap}
+.bstrip .bs-t{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.bstrip .bs-go{color:var(--accent); font-weight:700}
+.bstrip .bs-t{transition:opacity .35s ease} .bstrip .bs-t.fade{opacity:0}
+.bstrip .bs-n{font:500 11.5px var(--mono); color:var(--muted); white-space:nowrap}
+@media (max-width: 560px){ .bstrip{order:9; font-size:12.5px; padding:6px 10px; gap:8px} .bstrip .bs-d{display:none} }
+.strips{order:9; flex:1 1 100%; display:flex; gap:12px; min-width:0} .strips .bstrip{order:0; flex:1 1 0; min-width:0} .astrip{border-left-color:var(--conflict)} .astrip .bs-k{color:var(--conflict)}
+@media (min-width: 961px){ .bstrip{font-size:14.5px} }
+a.bstrip,a.srch-open{text-decoration:none}
+
+.ac-sign{margin-top:28px;font-weight:600;text-align:right}.ac-h1 .ac-brand{margin:0}.ac-h1 .ac-brand b{font-size:26px}.ac-h1 .ac-brand svg{width:40px;height:40px}
+.ac-brand{display:flex;align-items:center;gap:10px;margin:0 0 14px;text-decoration:none;color:var(--ink)}
+.ac-brand svg{width:30px;height:30px}.ac-brand b{font:800 18px var(--sans);letter-spacing:.02em}.ac-brand span{font:600 12px var(--mono);color:var(--muted);letter-spacing:.08em}
+.note-art{font-size:17px;line-height:1.9}
+.note-art p,.note-art li{margin:0 0 1.05em}
+.note-art h1{font-size:26px;line-height:1.45;margin:6px 0 12px}
+.note-art h2{font-size:20.5px;line-height:1.5;margin:2.2em 0 .7em;padding-top:.6em;border-top:1px solid var(--line)}
+.note-art h2:first-of-type{border-top:0}
+.note-art h3{font-size:18px;line-height:1.5;margin:1.9em 0 .6em;color:#16307F}.note-art h4{font-size:16.5px;line-height:1.5;margin:1.6em 0 .5em;padding-top:.6em;border-top:1px dashed var(--line)}
+.note-art .byline{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 4px}
+.note-art blockquote{margin:1em 0;padding:4px 16px;border-left:3px solid var(--accent);background:var(--panel-2)}
+.note-art table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;margin:1em 0}
+.note-art th,.note-art td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+.note-art th{background:var(--panel-2);font-weight:600}
+.tbl-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ac-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 18px}
+.ac-btn{font:600 14px var(--sans);border:1px solid var(--accent);color:var(--accent);background:var(--accent-soft);border-radius:18px;padding:6px 14px;cursor:pointer}
+.ac-btn[aria-pressed=true]{background:var(--accent);color:#fff}
+details.ac-toc{border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:0 0 18px;font-size:15px;line-height:1.7}
+details.ac-toc summary{cursor:pointer;font-weight:600}details.ac-toc ol{margin:6px 0 4px;padding-left:20px}
+figure.afig{margin:1.6em 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.afig-svg{width:100%;height:auto;display:block;font-family:var(--sans)}
+.afo{font:13.5px/1.5 var(--sans);color:#2F3842}.afo b{color:#101418}
+figure.afig figcaption{font-size:14px;line-height:1.65;color:var(--ink-2);margin-top:10px}figure.afig figcaption b{display:block;color:var(--ink);font-size:15px}figure.afig figcaption span{color:var(--muted)}
+.pays{display:grid;gap:14px}@media(min-width:620px){.pays{grid-template-columns:1fr 1fr}}
+.pay-t{font-weight:700;margin:0 0 6px!important}.pay table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0}
+.pay th,.pay td{border:1px solid var(--line);padding:8px;text-align:center}.pay td.eq{font-weight:800;background:rgba(31,79,216,.10);color:var(--accent)}
+table.jv{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5;margin:0}table.jv th,table.jv td{border:1px solid #fff;padding:12px 10px;vertical-align:middle}
+table.jv th{background:var(--panel-2);font-weight:600;font-size:13.5px}table.jv td{font-weight:600}.jn{display:block;font-size:18px;line-height:1.2}
+.ac-report{margin:28px 0 8px;padding:12px 14px;border-radius:6px;background:var(--panel-2);font-size:14.5px;line-height:1.7}
+details.ac-fold{margin:1.2em 0;border-top:1px solid var(--line);padding-top:8px}details.ac-fold>summary{cursor:pointer;font:700 19px/1.5 var(--sans);margin:.6em 0}
+details.ac-fold ul{font-size:15px;line-height:1.75}details.ac-sol{margin:1.2em 0;border:1px solid var(--line);border-radius:8px;padding:6px 14px;background:#FAFBFC}details.ac-sol>summary{cursor:pointer;font-weight:700;color:#16307F;padding:6px 0}details.ac-sol[open]>summary{margin-bottom:6px;border-bottom:1px dashed var(--line)}.ac-refs ul{font-size:15px;line-height:1.75}.ac-refs{margin-top:2.2em;border-top:1px solid var(--line)}.note-art .ac-refs h2{margin-top:.3em}
+.ac-pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:12px;font-size:15px}
+.ac-list{list-style:none;padding:0;margin:8px 0}.ac-list li{margin:0!important;display:grid;grid-template-columns:70px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:16px}
+.ac-list .n{font:500 13px var(--mono);color:var(--muted);padding-top:3px}.ac-list .soon{color:var(--muted)}.ac-list .soon em{font-style:normal;font-size:13px;margin-left:6px;border:1px solid var(--line);border-radius:10px;padding:0 8px}
+.ac-card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:14px 0}.ac-card h2{margin:0 0 4px;border:0;padding:0}
+.ac-dept{display:grid;gap:12px}@media(min-width:620px){.ac-dept{grid-template-columns:1fr 1fr}}.ac-dept div{background:var(--panel-2);border-radius:6px;padding:10px 14px}.ac-dept h3{margin:0 0 4px}
+.ac-dept ul{margin:4px 0;padding-left:18px;font-size:15px}
+.afl{display:flex;flex-direction:column;gap:6px;align-items:stretch}@media(min-width:720px){.afl{flex-direction:row;align-items:stretch}}.afl-b{flex:1;border:1px solid #9DB4F0;border-radius:8px;padding:10px 12px;background:#F4F7FE}.afl-b b{display:block;font-size:15.5px;color:#16307F}.afl-b p{margin:4px 0 0!important;font-size:13.5px;line-height:1.55;color:#2F3842}.afl-b i{color:#6B7580;font-style:normal}.afl-n{font-size:16px;color:#1F4FD8;margin-right:4px}.afl-a{align-self:center;color:#1F4FD8;font-size:20px;line-height:1}@media(max-width:719px){.afl-a{transform:rotate(90deg)}}.afl-back{margin:10px 0 0!important;font-size:13.5px;color:#2F3842;border-top:1px dashed #9DB4F0;padding-top:8px}.afig-tw{overflow-x:auto;-webkit-overflow-scrolling:touch}table.atb{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;line-height:1.5;margin:0}table.atb th,table.atb td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}table.atb tr:first-child th{background:var(--panel-2);font-size:13px}table.atb tr th:first-child{white-space:nowrap;font-weight:700}table.atb-2x2 td{width:44%;line-height:1.6}table.atb-2x2 td i{color:#6B7580;font-style:normal;font-size:13px}@media(max-width:600px){table.atb{min-width:0}table.atb,table.atb tbody,table.atb tr,table.atb th,table.atb td{display:block}table.atb tr:first-child{display:none}table.atb tr{border-bottom:1px solid var(--line);padding:8px 0}table.atb th,table.atb td{border:0;padding:3px 0}table.atb td::before{content:attr(data-l);display:block;font-size:12px;color:var(--muted)}}.afig-tl{min-width:640px}.afig-hint{display:none;margin:0 0 6px!important;font-size:12.5px;color:var(--muted);text-align:center}@media(max-width:699px){.afig-hint{display:block}}.amap-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#2F3842;margin-top:10px}.amap-leg i{display:inline-block;width:18px;height:11px;border-radius:2px;margin-right:6px;vertical-align:middle}.amap-l{columns:2;font-size:13.5px;margin:10px 0 0!important;padding-left:22px}.amap-l li{margin:0 0 2px!important}@media(min-width:620px){.amap-l{columns:4}}.afig-lvw{display:grid;gap:14px;align-items:center}@media(min-width:620px){.afig-lvw{grid-template-columns:260px 1fr}}.afig-lv{width:100%;max-width:260px;margin:0 auto;display:block;font-family:var(--sans)}
+.afig-lvl{margin:0!important;padding-left:0;list-style:none;font-size:15px;line-height:1.6}.afig-lvl li{margin:0 0 10px!important;padding-left:12px;border-left:3px solid #9DB4F0}.afig-lvl b{display:block}
+.ac-dept li{margin:2px 0!important;line-height:1.6}.ac-dept .core{grid-column:1/-1}
+.lang-sw{display:inline-flex;align-items:center;flex:none;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink-2);font-size:14px;text-decoration:none;white-space:nowrap}
+.toggles{display:flex;gap:8px;align-items:center}
+.ac-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+.ac-tbrand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.ac-tbrand svg{width:32px;height:32px}.ac-tbrand b{font:800 20px var(--sans)}.ac-tbrand span{font:600 11.5px var(--mono);color:var(--muted);letter-spacing:.08em}
+.ac-tnav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-right:auto}.ac-tnav a{color:var(--ink-2);text-decoration:none}.ac-tnav a:hover{color:var(--accent)}
+.ac-tside{display:flex;align-items:center;gap:10px}.ac-sw{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 14px 0 6px;border:1px solid #D2D8DE;border-radius:999px;background:#fff;color:#101418;text-decoration:none;white-space:nowrap;flex:none;transition:border-color .15s,box-shadow .15s}.ac-sw:hover{border-color:#1F4FD8;box-shadow:0 1px 6px rgba(31,79,216,.15)}.ac-sw-ic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#EAF0FD;color:#1F4FD8;flex:none}.ac-sw-tx{display:flex;flex-direction:column;line-height:1.15}.ac-sw b{font-size:13.5px;font-weight:700}.ac-sw small{font-size:11px;font-weight:500;color:#6B7580}@media(max-width:600px){.ac-sw small{display:none}.ac-sw{padding:0 12px 0 5px;gap:7px}}
+@media(max-width:600px){.ac-top{padding:12px 16px}.ac-tnav{order:3;flex:1 1 100%;font-size:14px}.ac-tside{margin-left:auto}.ac-tbrand b{font-size:18px}.ac-tbrand span{display:none}}
+.speaking{background:rgba(31,79,216,.10);box-shadow:0 0 0 5px rgba(31,79,216,.10);border-radius:4px;transition:background .3s,box-shadow .3s}
+.asw{display:inline-flex;align-items:center;height:40px;padding:4px;border-radius:999px;background:#E6E9EE;box-shadow:inset 0 1.5px 3px rgba(16,20,24,.14),inset 0 -1px 0 rgba(255,255,255,.7);flex:none;position:relative;white-space:nowrap}.asw a{position:relative;z-index:1;display:inline-flex;align-items:center;height:32px;padding:0 15px;border-radius:999px;font-size:13.5px;font-weight:700;color:#5B6572;text-decoration:none;letter-spacing:-.01em;transition:color .15s}.asw a:hover{color:#101418}.asw a.on{color:#fff}.asw .asw-k{position:absolute;top:4px;bottom:4px;border-radius:999px;background:linear-gradient(180deg,#3E6BF0 0%,#1F4FD8 100%);box-shadow:0 1px 2px rgba(11,42,134,.45),0 3px 8px rgba(31,79,216,.35),inset 0 1px 0 rgba(255,255,255,.28);z-index:0;transition:left .22s cubic-bezier(.4,0,.2,1),width .22s cubic-bezier(.4,0,.2,1)}@media(max-width:600px){.asw a{padding:0 10px;font-size:13px;flex:1;justify-content:center}.toggles{flex-wrap:wrap}.toggles .asw{order:3;width:100%;margin:0}}.srch-open span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media(max-width:600px){.ac-tside{display:contents}.ac-top .asw{order:5;width:100%}.ac-top .ac-tnav{order:6}}</style>
+<link rel="stylesheet" href="/theme_ac.css?v=09b917e9c0">
+</head>
+<body>
+<header class="ac-top"><a class="ac-tbrand" href="/en/academy/"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="ach_s" cx="34%" cy="30%" r="78%"><stop offset="0" stop-color="#5B8BFF"/><stop offset=".55" stop-color="#1F4FD8"/><stop offset="1" stop-color="#0B2A86"/></radialGradient><radialGradient id="ach_h" cx="32%" cy="26%" r="38%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="ach_d" cx="38%" cy="34%" r="72%"><stop offset=".45" stop-color="#061a5c" stop-opacity="0"/><stop offset="1" stop-color="#061a5c" stop-opacity=".38"/></radialGradient></defs><clipPath id="ach_c"><circle cx="16" cy="16" r="13.24"/></clipPath><circle cx="16" cy="16" r="13.44" fill="url(#ach_s)"/><g clip-path="url(#ach_c)"><path d="M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z" fill="#C8102E"/><path d="M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z" fill="#F59E0B"/><path d="M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z" fill="#0EA5A4"/><path d="M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z" fill="#D3D8DE"/><circle cx="16" cy="16" r="13.44" fill="url(#ach_d)"/><path d="M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29" fill="none" stroke="#fff" stroke-width="0.60" opacity=".9" stroke-linecap="round"/></g><circle cx="16" cy="16" r="13.44" fill="url(#ach_h)" opacity=".45"/><circle cx="16" cy="16" r="13.44" fill="none" stroke="#0B2A86" stroke-opacity=".35" stroke-width="0.25"/></svg><b>Clisa Academy</b></a><nav class="ac-tnav"><a href="/en/academy/">Departments and courses</a><a href="/en/academy/ir101/">Introduction to International Relations</a><a href="/en/academy/pp101/">Introduction to Political Philosophy</a><a href="/en/academy/cp101/">Introduction to Comparative Politics</a><a href="/en/academy/kp101/">Introduction to Korean Politics</a><a href="/en/academy/pd101/">Reading Political Data</a></nav><div class="ac-tside"><nav class="asw" aria-label="Clisa sections" lang="en"><a href="/en/">Geopolitics</a><a href="/en/academy/" class="on" aria-current="page">Academy</a><a href="/en/play/">Game</a><span class="asw-k"></span></nav><button type="button" class="ac-th" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg class="i-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg><svg class="i-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7"/></svg></button><a class="lang-sw" id="langsw" href="/academy/pd101/01/" hreflang="ko" lang="ko" title="한국어판으로 보기">한국어</a></div></header>
+<main class="wrap">
+<article class="note-art"><a class="ac-brand" href="/en/academy/"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="acg_s" cx="34%" cy="30%" r="78%"><stop offset="0" stop-color="#5B8BFF"/><stop offset=".55" stop-color="#1F4FD8"/><stop offset="1" stop-color="#0B2A86"/></radialGradient><radialGradient id="acg_h" cx="32%" cy="26%" r="38%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="acg_d" cx="38%" cy="34%" r="72%"><stop offset=".45" stop-color="#061a5c" stop-opacity="0"/><stop offset="1" stop-color="#061a5c" stop-opacity=".38"/></radialGradient></defs><clipPath id="acg_c"><circle cx="16" cy="16" r="13.24"/></clipPath><circle cx="16" cy="16" r="13.44" fill="url(#acg_s)"/><g clip-path="url(#acg_c)"><path d="M11.6 3.72 L13.03 3.91 L14.07 4.14 L16.92 5 L15.89 6.26 L15.17 7.3 L13.78 9.73 L11.59 9.03 L10.11 8.63 L8.3 8.25 L6.93 8.09 L7.7 7 L8.79 5.77 L10.01 4.72 L10.92 4.1 L11.6 3.72Z" fill="#C8102E"/><path d="M6.93 8.09 L8.3 8.25 L10.11 8.63 L11.59 9.03 L13.78 9.73 L13.05 11.24 L12.38 12.83 L11.71 14.64 L11.23 16.15 L8.07 15.18 L6.45 14.81 L4.7 14.58 L4.98 12.85 L5.4 11.33 L6.11 9.57 L6.93 8.09Z" fill="#F59E0B"/><path d="M4.7 14.58 L6.45 14.81 L8.07 15.18 L11.23 16.15 L10.81 17.65 L10.4 19.45 L10.15 20.87 L9.96 22.52 L7.45 21.77 L6.39 21.55 L5.49 21.45 L4.93 19.46 L4.67 17.74 L4.61 15.81 L4.7 14.58Z" fill="#0EA5A4"/><path d="M5.49 21.45 L6.39 21.55 L7.45 21.77 L9.96 22.52 L9.89 24.5 L10.05 26.17 L10.39 27.36 L10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45Z" fill="#D3D8DE"/><circle cx="16" cy="16" r="13.44" fill="url(#acg_d)"/><path d="M12.71 23.59 L14.35 24.34 L16.12 25.26 L17.84 26.31 L18.69 26.93 L19.44 27.6 L19.87 28.17 L19.96 28.48 L19.93 28.67 L19.81 28.83 L19.52 28.97M4.13 22.31 L4.04 22 L4.07 21.81 L4.39 21.54 L4.92 21.44 L6.19 21.52 L7.45 21.77 L9.43 22.34 L11.33 23.02 L12.71 23.59M15.26 17.72 L17.25 18.62 L19.52 19.77 L21.56 20.93 L23.53 22.24 L24.6 23.1 L25.56 24.15 L25.84 24.76 L25.81 25.14 L25.7 25.3M2.58 15.29 L2.72 14.95 L2.88 14.82 L3.22 14.68 L3.68 14.59 L4.25 14.56 L5.19 14.62 L6.6 14.84 L8.6 15.32 L10.45 15.88 L12.42 16.57 L15.26 17.72M18 11.38 L20.09 12.33 L22.47 13.53 L24.61 14.75 L26.13 15.74 L27.38 16.67 L28.45 17.68 L28.96 18.39 L29.1 18.97M4.87 8.48 L5.38 8.19 L6.47 8.07 L7.45 8.13 L9.59 8.51 L11.02 8.87 L13.37 9.59 L15.87 10.5 L18 11.38M20.21 6.28 L22.78 7.48 L23.98 8.11 L25.84 9.21 L27.14 10.11 L27.82 10.67 L28.44 11.3 L28.78 11.84M10.29 3.84 L10.77 3.73 L11.6 3.72 L12.43 3.81 L13.93 4.11 L15.67 4.59 L17.24 5.11 L20.21 6.28M10.78 28.07 L11.67 27.83 L12.55 27.37 L13.13 26.97 L14.49 25.8 L15.64 24.58 L17.19 22.62 L18.32 20.96 L19.51 18.97 L20.59 16.89 L21.7 14.37 L22.5 12.11 L22.98 10.37 L23.33 8.44 L23.41 6.78 L23.34 6.01 L23.22 5.46 L23.04 4.98 L22.81 4.59 L22.59 4.34 L22.27 4.11M10.78 28.07 L12.6 28.44 L13.44 28.51 L14.72 28.5 L16.02 28.35 L17.1 28.12 L19.01 27.48 L20.05 27 L21.06 26.44 L22.76 25.23 L23.98 24.13 L24.46 23.62 L25.91 21.78 L26.95 19.97 L27.33 19.13 L27.79 17.85 L28.21 16.1 L28.35 15.01 L28.39 13.71 L28.24 12.02 L28.02 11 L27.64 9.83 L27.22 8.9 L26.72 8.03 L26.14 7.22 L25.34 6.34M10.78 28.07 L11.84 28.52 L13.38 28.99 L14.73 29.24 L16.09 29.34 L17.68 29.28 L19.02 29.07 L20.55 28.64 L21.8 28.12M10.78 28.07 L11.81 28.7 L12.79 29.05M10.78 28.07 L10.66 28.33M10.78 28.07 L9.75 27.8 L8.68 27.27M10.78 28.07 L9.52 27.5 L8.52 26.93 L7.22 25.99 L6.21 25.07 L5.03 23.68 L4.4 22.74 L3.67 21.34 L3.19 20.07M10.78 28.07 L9.58 27.26 L9.1 26.86 L8.48 26.28 L7.63 25.32 L7.11 24.62 L6.41 23.5 L5.91 22.5 L5.49 21.45 L4.93 19.46 L4.64 17.39 L4.65 15.04 L4.79 13.88 L5.06 12.51 L5.38 11.39 L5.78 10.31 L6.26 9.27 L6.81 8.28 L7.57 7.17 L8.12 6.49 L9.51 5.12 L11.05 4.02 L12.15 3.45 L13.1 3.08 L14.07 2.81 L15.06 2.64 L16.65 2.58M10.78 28.07 L10.52 27.65 L10.23 26.92 L9.95 25.45 L9.89 23.81 L9.99 22.13 L10.28 20.09 L10.74 17.92 L11.58 15.03 L12.38 12.83 L13.29 10.73 L14.18 8.97 L15.43 6.9 L16.39 5.61 L17.45 4.47 L18.16 3.88 L18.65 3.57 L19.03 3.39 L19.57 3.24 L19.9 3.21 L20.37 3.29" fill="none" stroke="#fff" stroke-width="0.60" opacity=".9" stroke-linecap="round"/></g><circle cx="16" cy="16" r="13.44" fill="url(#acg_h)" opacity=".45"/><circle cx="16" cy="16" r="13.44" fill="none" stroke="#0B2A86" stroke-opacity=".35" stroke-width="0.25"/></svg><b>Clisa Academy</b></a><h1>Reading Political Data, session 1: How a number becomes a claim: questions to ask of political data</h1><p class="byline">By Clisa Academy (written by AI, reviewed by AI and the operator) · Publisher: Jae-Seong Ko · Draft, December 2026</p><p class="byline">Model courses: Harvard Gov 50, Data Science for the Social Sciences (Matthew Blackwell, Fall 2023), week 1, introduction; MIT 17.801, Political Science Scope and Methods (Chappell Lawson, Fall 2017), session 1, “The Scientific Method as Applied to Political Outcomes”; MIT 17.871, Political Science Laboratory (Charles Stewart, Spring 2012), session 4, “Data resources and library research”</p><div class="ac-tools"><button type="button" class="ac-btn" id="acListen" aria-pressed="false" data-l="▶ Listen" data-s="■ Stop">▶ Listen</button></div><details class="ac-toc" open><summary>In this session</summary><ol><li><a href="#s1">The question for this session</a></li><li><a href="#s2">1. Thirty-five trillion children: change the sentence, change the number</a></li><li><a href="#s3">2. The dead of the Iran war: who made the number, and what did it count?</a></li><li><a href="#s4">3. The Cheonghae vote: divided by what?</a></li><li><a href="#s5">4. What is missing: the blank, the unclassified, and the unasked</a></li><li><a href="#s6">5. What can be said, then?</a></li><li><a href="#s7">6. Classics and theory: whose choices make the number?</a></li><li><a href="#s8">7. Applying it to 2026: what do China’s 205 ship checks east of Taiwan show?</a></li><li><a href="#s9">Check your understanding</a></li><li><a href="#s10">Discussion questions</a></li><li><a href="#s11">Going deeper</a></li><li><a href="#s12">Further reading</a></li><li><a href="#s13">Sources and revision history</a></li></ol></details><h2 id="s1">The question for this session</h2>
+<p>Three sentences about one vote: “At 91.9 percent, support was about the same as in 2024.” “Support fell by more than five percentage points in a year.” “The number of votes against was three and a half times last year’s.” The first suggests calm, the second erosion, the third revolt, and all three are true. The vote took place on December 29, 2026, when South Korea’s National Assembly agreed, with 215 in favor, 14 against, and 5 abstaining, to extend the deployment of the Cheonghae Unit, the navy’s antipiracy force in the Gulf of Aden, and to widen its area of operations to the waters south of Oman. How can one record yield such different sentences? And which of them should a reader believe?</p>
+<p>A number becomes a claim when someone decides what to count, chooses what to compare it with, and puts the result into words. Four questions retrace those steps: who made it and why, what was counted, what was it compared with, and what is missing?</p>
+<h2 id="s2">1. Thirty-five trillion children: change the sentence, change the number</h2>
+<p>In 2001 the American sociologist Joel Best nominated one sentence as possibly the most inaccurate social statistic ever. It opened a graduate student’s dissertation prospectus: “Every year since 1950, the number of American children gunned down has doubled.” The student had copied it, word for word, from an article published in an academic journal in 1995.</p>
+<p>Try the arithmetic. Start with one child killed in 1950 and double the figure every year. By 1960 the toll is 1,024. By 1980 it has passed 1 billion. By 1995 it stands at about 35.1844 trillion.</p>
+<p>Best wrote to the article’s author, and the trail led to the 1994 yearbook of an American advocacy group, the Children’s Defense Fund, which had said something else: “The number of American children killed each year by guns has doubled since 1950.” One doubling in 44 years had become a doubling every year. Best’s name for a figure whose meaning changes as it is passed along is a “mutant statistic.”</p>
+<p>Was the original sentence sound, then? Best had questions about that one too. The U.S. population had also grown a great deal, he pointed out, and he asked how old a “child” could be and whether those “killed by guns” included suicides and accidents. U.S. Bureau of Economic Analysis figures bear out the first point: from 1950 to 1994 the population rose 73.7 percent. If deaths exactly doubled, deaths per person rose by only 15 percent (counting the whole population, not children alone).</p>
+<p>A single sentence, and all four of this course’s questions are already in play.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>What to check</th>
+<th>In the gun-death statistic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Who made it and why?</td>
+<td>The organization behind it, its purpose, who passed it on, and the original source</td>
+<td>A child advocacy group’s yearbook, misquoted by an article, which a student then copied</td>
+</tr>
+<tr>
+<td>2. What was counted?</td>
+<td>Definitions, the unit of counting, the period</td>
+<td>The age limit for a “child”; whether homicides, suicides, and accidents are separated</td>
+</tr>
+<tr>
+<td>3. What was it compared with?</td>
+<td>The starting point, the denominator, the comparison group</td>
+<td>Compared with 1950, with no allowance for population growth</td>
+</tr>
+<tr>
+<td>4. What is missing?</td>
+<td>What could not be counted, what was not disclosed</td>
+<td>The rate per person, the definitions, the changes in the years between</td>
+</tr>
+</tbody>
+</table></div>
+<p>The questions lean on one another. Without the definition, you cannot tell whether the comparison is sound; without the basis of comparison, you will struggle to see what has been left out. And the first question sends you all the way back to the original source, which is where Best caught the mutation.</p>
+<h2 id="s3">2. The dead of the Iran war: who made the number, and what did it count?</h2>
+<p>The Iran war began on February 28, 2026, with U.S. and Israeli airstrikes, and its first phase ended when a ceasefire was announced on April 8. How many people died in Iran in those 40 days? Three widely cited sources give totals that differ by a factor of 2.2, and they differ even more over how many of the dead were soldiers.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Released</th>
+<th>Total</th>
+<th>Civilians</th>
+<th>Military</th>
+<th>Unclassified</th>
+<th>Civilians as a share of the total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Iran’s Foundation of Martyrs and Veterans Affairs (a government body)</td>
+<td>April 26</td>
+<td>3,468</td>
+<td>1,460</td>
+<td>2,008</td>
+<td>None</td>
+<td>42.1%</td>
+</tr>
+<tr>
+<td>Human Rights Activists News Agency (HRANA)</td>
+<td>April 7</td>
+<td>3,636</td>
+<td>1,701</td>
+<td>1,221</td>
+<td>714</td>
+<td>46.8%</td>
+</tr>
+<tr>
+<td>Hengaw Organization for Human Rights</td>
+<td>April 8</td>
+<td>7,650</td>
+<td>1,030</td>
+<td>6,620</td>
+<td>None</td>
+<td>13.5%</td>
+</tr>
+</tbody>
+</table></div>
+<p>HRANA’s total is the sum of its three categories. Both human rights groups present their figures as minimums: “at least” this many. The table stops at 40 days; there were airstrikes in July as well.</p>
+<p><strong>Who made it, and why?</strong> The foundation is an agency of the Iranian government, a party to the war, which may have a motive to publicize harm to civilians and to conceal military losses. HRANA is the news agency of an Iranian human rights organization based in the United States. Hengaw has documented human rights problems in Iran, with a focus on the Kurdish region, and maintains that the authorities systematically conceal military losses.</p>
+<p>Knowing the motive is where the inquiry starts, not where it ends. Both human rights groups have been critical of the government, yet one counts more civilian dead than the government does and the other, Hengaw, counts the fewest of all. When an airstrike hit a primary school in Minab, the government announced that 120 students had died; Hengaw wrote that it had confirmed the identities of 48. A source’s politics alone will not tell you which way its numbers lean.</p>
+<p><strong>What was counted?</strong> The disagreement is mostly about soldiers. The highest civilian count is 1.7 times the lowest; the highest military count, 5.4 times. Nor were the three counting exactly the same people: the government’s figure includes foreign nationals, among them Lebanese and Pakistanis.</p>
+<p>HRANA’s own report explains part of the military gap. All its classifications are provisional, it says, and it expects the true number of military dead to be far higher than the number it gives. It set 714 people aside because it could not confirm whether they were civilians or soldiers, and a great deal depends on where they are placed. If all of them were soldiers, civilians make up 46.8 percent of the dead. If all of them were civilians, the share is 66.4 percent. With the 714 left out, it is 58.2.</p>
+<p><strong>From number to sentence.</strong> Iranian media put civilians at around 45 percent of the dead. The figures in the same report, 1,460 out of 3,468, come to 42.1 percent.</p>
+<p><strong>What survives the disagreement.</strong> All three sources put the civilian dead above 1,000 and the total above 3,400. What they cannot settle is the percentage of the dead who were civilians, because that depends mainly on how many each source counted as military. The evidence, then, will bear the sentence “More than 1,000 civilians were killed.” It will not bear “Half of the dead were civilians” or “Most of the dead were soldiers,” unless the writer names the source and its limits in the same breath.</p>
+<h2 id="s4">3. The Cheonghae vote: divided by what?</h2>
+<p>Nobody disputes the tally of a National Assembly vote. The share in favor is another matter, because someone has to choose the denominator, the number to divide by. Four years of votes on extending the Cheonghae Unit’s deployment show how much rides on the choice.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Date of vote</th>
+<th>All sitting members</th>
+<th>Recorded as voting</th>
+<th>In favor</th>
+<th>Against</th>
+<th>Abstaining</th>
+<th>Did not vote</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>November 30, 2023</td>
+<td>Not confirmed</td>
+<td>261</td>
+<td>237</td>
+<td>3</td>
+<td>21</td>
+<td>Not confirmed</td>
+</tr>
+<tr>
+<td>November 28, 2024</td>
+<td>300</td>
+<td>222</td>
+<td>203</td>
+<td>4</td>
+<td>15</td>
+<td>78</td>
+</tr>
+<tr>
+<td>November 27, 2025</td>
+<td>298</td>
+<td>257</td>
+<td>250</td>
+<td>4</td>
+<td>3</td>
+<td>41</td>
+</tr>
+<tr>
+<td>December 29, 2026</td>
+<td>299 (est.)</td>
+<td>234</td>
+<td>215</td>
+<td>14</td>
+<td>5</td>
+<td>65 (est.)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Members “recorded as voting” were entered as in favor, against, or abstaining; those who “did not vote” are everyone else who held a seat that day. The 299 for 2026 is the figure for December 25, four days earlier, and is assumed to have held. Now divide the votes in favor by three different denominators.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Votes in favor divided by</th>
+<th>2023</th>
+<th>2024</th>
+<th>2025</th>
+<th>2026</th>
+<th>The question it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All sitting members</td>
+<td>Not confirmed</td>
+<td>67.7%</td>
+<td>83.9%</td>
+<td>71.9% (est.)</td>
+<td>How much of the whole Assembly expressed support?</td>
+</tr>
+<tr>
+<td>Members recorded as voting</td>
+<td>90.8%</td>
+<td>91.4%</td>
+<td>97.3%</td>
+<td>91.9%</td>
+<td>Did the motion pass?</td>
+</tr>
+<tr>
+<td>Votes for and against only</td>
+<td>98.8%</td>
+<td>98.1%</td>
+<td>98.4%</td>
+<td>93.9%</td>
+<td>How did those who took a clear position divide?</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>All three figures for 2026 are correct.</strong> The 91.9 percent matches the test for passage. Article 49 of the Constitution requires “the attendance of a majority of the total members, and the concurrent vote of a majority of the members present,” which in 2026 meant at least 150 members present and, with 234 recorded as voting, at least 118 in favor. Under that rule, abstaining does as much to sink a motion as voting no. The 71.9 percent measures support across the whole chamber, but do not mistake the other 28.1 percent for opponents: most of them are the 65 members who did not vote. The 93.9 percent shows how those who took a side divided, at the price of erasing everyone who abstained.</p>
+<p><strong>Change the denominator and the trend changes too.</strong> Among members recorded as voting, support in 2026 looks almost the same as in 2024. Among votes for and against, 2026 stands alone, below three years that all came in between 98 and 99 percent. Abstentions explain the difference. In both 2024 and 2026, 19 of the members recorded as voting did not support the motion. In 2024, 15 of them abstained and 4 voted no; in 2026, 5 abstained and 14 voted no. The middle row hides that shift. Whether the abstainers of 2024 became the opponents of 2026 is another matter. Totals cannot show it; only the member-by-member record can.</p>
+<p><strong>The comparison year is a choice as well.</strong> Support did fall by more than five percentage points in a year: from 97.3 percent to 91.9, a drop of 5.4. But 2025 was unusually high among the four years. Measured from 2024, support rose by 0.4 points.</p>
+<p><strong>Was it even the same motion?</strong> From 2023 through 2025, members were voting to extend the deployment to the Gulf of Aden. In 2026 they were voting to widen the area of operations to the waters south of Oman and to raise the unit’s strength from 320 to 395. According to the <em>Kyunghyang Shinmun</em>, a Seoul daily, the motion carried an attached opinion stating that the unit would not intervene in the war between the United States and Iran, and members of several parties opposed it, calling it a backdoor deployment. Did opposition grow because minds changed, or because the motion did? The tally alone cannot say.</p>
+<h2 id="s5">4. What is missing: the blank, the unclassified, and the unasked</h2>
+<p><strong>People nobody counted.</strong> The news reports on the 2026 vote consulted for this lecture give the numbers for, against, and abstaining but not the 65 or so members, about 22 percent of the Assembly, who did not vote. A website whose name translates as “Open Up, National Assembly,” run by the civic group People’s Solidarity for Participatory Democracy, uses the Assembly’s data to break that blank down.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Vote</th>
+<th>Did not take part</th>
+<th>Official travel</th>
+<th>Approved leave</th>
+<th>Absent</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024</td>
+<td>74</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>78</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>33</td>
+<td>0</td>
+<td>7</td>
+<td>1</td>
+<td>41</td>
+</tr>
+</tbody>
+</table></div>
+<p>Members on approved leave had submitted a reason and received the Speaker’s permission. Those who “did not take part” attended the plenary session that day but cast no vote on this motion. Had the 74 of 2024 left for other engagements, or were they deliberately declining to vote? The record does not say, and their silence cannot be rewritten as “hidden opposition,” nor as “passive support.”</p>
+<p><strong>People nobody could classify.</strong> HRANA left 714 of the dead unclassified. Hengaw and the Iranian government list none at all. That could mean that they confirmed every case, or that they put the doubtful ones on one side or the other; the announcements and press reports alone do not say which.</p>
+<p><strong>Questions nobody asked.</strong> A floor vote asks for a yes or no on the motion as a whole. It does not reveal whether a member who voted yes also wanted the wider area of operations. And the Strait of Hormuz was not in the motion at all. Write that “92 percent of members voting supported sending troops to Hormuz,” and the number is right and the sentence is wrong. That is how mutant statistics are made.</p>
+<p>There is an easy way to look for what is missing: add up the parts, and see whether they make the whole.</p>
+<h2 id="s6">5. What can be said, then?</h2>
+<p><strong>A count and a rate cannot stand in for each other.</strong> Over the past year, votes against rose by 10, from 4 to 14. They also reached 3.5 times their former number, and went from 1.6 to 6.0 percent of members recorded as voting. When the starting number is small, multiples come cheap. So ask of any multiple where it started, and of any percentage what it was divided by.</p>
+<p><strong>Nor can percent stand in for percentage points.</strong> When 1.6 percent becomes 6.0 percent, it has risen by 4.4 percentage points. Had it risen by 4.4 percent, it would have reached only 1.67 percent.</p>
+<p><strong>Sentences can be graded.</strong> This course sorts sentences built on numbers into three grades.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Strength of support</th>
+<th>Example from the Cheonghae vote</th>
+<th>What else is needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What the data say directly</td>
+<td>There were 14 votes against in 2026, the most in the four years checked</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td>What can be said once the basis is stated</td>
+<td>Support among members recorded as voting was about the same as in 2024 and lower than in 2025</td>
+<td>The denominator and the year used for comparison</td>
+</tr>
+<tr>
+<td>What these data cannot say</td>
+<td>Members of the Assembly have turned against sending troops abroad</td>
+<td>Surveys that repeat the same question; the record of members’ statements and debates</td>
+</tr>
+</tbody>
+</table></div>
+<p>All three of the sentences that opened this session belong to the second grade. Clisa Academy is not exempt from the test: session 7 of Introduction to Korean Politics reported, from the same record, that votes against had risen from 3 or 4 to 14. The sentence is not wrong, and the session did give each year’s abstentions. But it did not point out that they had fallen from 15 in 2024 to 5 in 2026, and so it stressed only one side of the change.</p>
+<p><strong>Doubt needs a stopping point.</strong> Once you have found a flaw, ask whether it is large enough to change the conclusion. If the Assembly had 298 sitting members rather than 299, the 71.9 percent would become 72.1 percent, and nothing more. The 714 unclassified dead of the Iran war move the civilian share by nearly 20 percentage points. The first is a footnote. The second changes what can be said.</p>
+<p><strong>Where the course goes from here.</strong> The remaining sessions take up the four questions one at a time and in depth.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Subject</th>
+<th>The question at its center</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2, 3</td>
+<td>Measurements such as democracy indexes; averages and single-day values</td>
+<td>What was counted?</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Charts and maps</td>
+<td>What was it compared with?</td>
+</tr>
+<tr>
+<td>5, 6</td>
+<td>Samples and questions in opinion polls</td>
+<td>What is missing, and what was asked?</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Votes, seats, and turnout</td>
+<td>What is the denominator?</td>
+</tr>
+<tr>
+<td>8, 9</td>
+<td>Correlation and causation; experiments and natural experiments</td>
+<td>Were comparable things compared?</td>
+</tr>
+<tr>
+<td>10, 11</td>
+<td>Regression tables; chance and confidence</td>
+<td>How certain is it?</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Forecasts stated as probabilities, and Clisa’s own forecasting record</td>
+<td>How are right and wrong measured?</td>
+</tr>
+<tr>
+<td>13</td>
+<td>The numbers of war and the economy; a checklist for the whole course</td>
+<td>All four</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s7">6. Classics and theory: whose choices make the number?</h2>
+<p>Best is not alone in looking for the people behind the figures. Each work below bears on a case already met.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Scholar</th>
+<th>Argument</th>
+<th>Where it comes up in this session</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Joel Best (2001)</td>
+<td>Every statistic results from choices about definition, measurement, and sample, and to be critical is not to be cynical</td>
+<td>The mutant statistic in section 1; the grades of sentence in section 5</td>
+</tr>
+<tr>
+<td>Theodore M. Porter (1995)</td>
+<td>Quantitative rigor is not inherent in science; it arises from political and social pressure</td>
+<td>The Assembly’s electronic voting records and their publication</td>
+</tr>
+<tr>
+<td>Peter Andreas and Kelly M. Greenhill, eds. (2010)</td>
+<td>Many of the numbers attached to conflict and crime are politically produced and then repeated</td>
+<td>The war dead in section 2</td>
+</tr>
+<tr>
+<td>Deborah Stone (2020)</td>
+<td>Counting is not neutral; human judgment makes the numbers</td>
+<td>The sorting of the dead into civilians and soldiers</td>
+</tr>
+</tbody>
+</table></div>
+<p>Porter’s argument in <em>Trust in Numbers</em> suggests one way to see the Cheonghae vote. The National Assembly publishes electronic votes member by member, rather than relying on a show of hands or a voice vote, not because numbers are more scientific but because, when a vote is disputed, anyone must be able to check it.</p>
+<p>W. Phillips Shively’s <em>The Craft of Political Research</em>, a textbook for one of the model courses, MIT 17.801, points to another useful distinction. In plain words, accuracy asks whether a measurement captures what it is supposed to capture; precision asks how finely it is graduated. “Civilians, 42.1 percent” is precise. But while the sources’ counts of the military dead differ by more than a factor of five, it cannot be called accurate. A decimal point is no proof of accuracy.</p>
+<h2 id="s8">7. Applying it to 2026: what do China’s 205 ship checks east of Taiwan show?</h2>
+<p>In late December 2026, China’s Ministry of Transport completed a maritime law enforcement operation in the waters east of Taiwan and claimed to have checked passing vessels 205 times. The Clisa Geopolitics briefing of December 28 carried the news. How much weight can the number bear?</p>
+<p><strong>Step 1. Who made it and why?</strong> The ministry that ran the operation also did the counting, and the state news agency Xinhua carried the result on December 26. Xinhua described the operation as a response to the announcement by Japan and the Philippines of talks on maritime delimitation, and as an exercise of China’s jurisdiction. The 205, in other words, serves as evidence for a claim: that China actually administers these waters. No third-party count turned up in the search for this session.</p>
+<p><strong>Step 2. What was counted?</strong> Occasions, not ships. The original Chinese reads “点验过往船舶205艘次,” and the unit, 艘次 (<em>sōucì</em>), counts a vessel checked twice as two, so the number of different ships may be lower than 205. That is why the Clisa briefing, in its Korean original, worded the figure as a cumulative count. Xinhua’s English report, however, said that the operation had inspected “205 passing vessels.” On the way into English, occasions had turned into ships.</p>
+<p>Nor does the original say what 点验 (to check and verify) involved, and asking a ship’s name over the radio is an entirely different act from boarding it to examine its papers. Focus Taiwan, an English-language news site in Taiwan, citing Xinhua, reported that some vessels had also been boarded for inspection; the Clisa briefing relayed the report but noted that the Chinese-language announcement did not mention boarding. On December 30, Focus Taiwan removed the passage and issued a correction: the original Xinhua report had not specified whether anyone boarded the ships. In the retelling, “checked” had become “boarded and inspected.”</p>
+<p><strong>Step 3. What was it compared with?</strong> The natural yardstick is a first operation, held in June of the same year.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Duration</th>
+<th>Distance sailed</th>
+<th>Checks</th>
+<th>Per day</th>
+<th>Per 100 nautical miles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>June 6–10</td>
+<td>5 days</td>
+<td>1,030 nautical miles</td>
+<td>198</td>
+<td>39.6</td>
+<td>19.2</td>
+</tr>
+<tr>
+<td>December 23–26</td>
+<td>4 days</td>
+<td>1,075 nautical miles</td>
+<td>205</td>
+<td>51.3</td>
+<td>19.1</td>
+</tr>
+</tbody>
+</table></div>
+<p>The total rose by 3.5 percent and the daily average by 29.4 percent; the rate per distance sailed barely moved. Distance might seem the fairest basis, since ships that sail farther meet more vessels. But the June announcement listed separately 1,025 nautical miles of seabed surveying. If the 1,030 nautical miles sailed do not include that distance, June’s rate falls by half, and December’s becomes about twice as high as June’s. Nor was the fleet the same: four ships in June, three in December. Has enforcement intensified, or stayed the same? These data can show neither.</p>
+<p><strong>Step 4. What is missing?</strong> The most important denominator of all. The announcement does not say how many ships passed through these waters in those four days, so 205 could be most of the traffic or a fraction of it. Nor does it say how many ships responded, how many did not, or how many were boarded. June’s announcement listed three corrections of violations, again a cumulative count; December’s has no such entry. Taiwan’s Coast Guard Administration said on December 24 that ships had no need to respond when Chinese government vessels hailed them by radio or demanded their cooperation, and that shipping in the area was proceeding normally. Taiwan’s government, too, is a party to the dispute.</p>
+<p><strong>What 205 will support.</strong> This much: twice in 2026, the Chinese government ran operations to check passing vessels in the waters east of Taiwan, and it reported 198 checks in June and 205 in December. It will not support “China stopped and inspected 205 ships east of Taiwan.” To write that China “controlled passage,” you would need cases in which it made a ship stop, made one change course, or enforced a permit requirement, and the number contains no such information. Whether such a case is confirmed is exactly what the first forecast below asks.</p>
+<p><strong>Forecast table.</strong> The forecasts below appear on the Forecasts and Track Record tab of Clisa Geopolitics. The probabilities shown are those of December 31, 2026, when this lecture was written; current probabilities are on that tab.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Forecast</th>
+<th>Deadline</th>
+<th>Probability</th>
+<th>What it means in this framework</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>By the end of 2027, a case is confirmed in which China’s coast guard or maritime authorities inspect or detain a Taiwanese ship or a ship bound for Taiwan, or enforce navigation permits (f24)</td>
+<td>December 31, 2027</td>
+<td>32%</td>
+<td>This lecture does not read the 205 checks as evidence that the forecast has come true. Which ships they were and what was done to them would have to be confirmed</td>
+</tr>
+<tr>
+<td>By the end of June 2027, the Cheonghae Unit’s area of operations is formally extended to the vicinity of the Strait of Hormuz (f31)</td>
+<td>June 30, 2027</td>
+<td>15%</td>
+<td>The 91.9% in favor does not support this forecast, because the strait is not in the motion that passed. Clisa kept the probability at 45% and lowered it to 15% only on December 26. The president’s statement that the strait would be excluded and the National Defense Committee’s vote had come a month earlier, on November 25 and 26</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s9">Check your understanding</h2>
+<ol>
+<li>What are the four questions to ask of political data, and why does the question about definition come before the question about comparison?</li>
+<li>When “has doubled since 1950” turns into “has doubled every year since 1950,” what happens to the number 45 years later? What did Best call numbers of this kind?</li>
+<li>For the 2026 Cheonghae vote, what is the denominator behind each of the three shares in favor, 71.9 percent, 91.9 percent, and 93.9 percent, and what question does each answer?</li>
+<li>In which category do the three sources on deaths in the Iran war differ most? What can nonetheless be said on the strength of all three?</li>
+</ol>
+<h2 id="s10">Discussion questions</h2>
+<ol>
+<li>If news reports on a floor vote were required to give the number of members who did not vote, would that help readers or mislead them?</li>
+<li>In wartime, should the media report unconfirmed death tolls with their sources, or wait until they are confirmed?</li>
+<li>The better a number fits what people already think, the easier it is to skip the four questions. What habits would guard against that?</li>
+</ol>
+<h2 id="s11">Going deeper</h2>
+<p>Two passages from Best’s essay come first, then practice with denominators, using a real election result and an invented example.</p>
+<h3>Reading the original</h3>
+<p><strong>Passage 1. Statistics are the product of choices (Joel Best, “Telling the Truth About Damned Lies and Statistics,” <em>The Chronicle of Higher Education</em>, May 4, 2001)</strong></p>
+<blockquote>
+<p>[E]very statistic is the product of choices – the choice between defining a category broadly or narrowly, the choice of one measurement over another, the choice of a sample. ... Every statistic is a compromise among choices.</p>
+</blockquote>
+<p><em>How to read it.</em> Shortly afterward, Best adds that every statistic has flaws, and that the issue is whether they are serious enough to damage its usefulness.</p>
+<p><strong>Passage 2. Criticism is not cynicism (from the same essay)</strong></p>
+<blockquote>
+<p>The solution to the problem of bad statistics is not to ignore all statistics, or to assume that every number is false. Some statistics are bad, but others are pretty good, and we need statistics – good statistics – to talk sensibly about social problems.</p>
+</blockquote>
+<p><em>How to read it.</em> Those who doubt everything and those who believe everything have one thing in common: neither tells good numbers from bad.</p>
+<h3>Working it out</h3>
+<p><strong>Problem 1. An 84.82 percent victory (real data).</strong> On December 27, 2026, Radomir Saicic, the candidate backed by the student movement, won Serbia’s presidential election by a wide margin. The Serbian Progressive Party of former President Aleksandar Vucic, who had stepped down in September, fielded no candidate, and Vucic told party members to stay home on election day. The 2026 figures are the election commission’s preliminary results as of the evening of December 28, with 8,235 of 8,307 polling stations counted.</p>
+<div class="tbl-x"><table>
+<thead>
+<tr>
+<th>Election</th>
+<th>Registered voters</th>
+<th>Ballots cast</th>
+<th>Invalid ballots</th>
+<th>Winner’s votes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026, Saicic</td>
+<td>6,448,150</td>
+<td>2,122,879</td>
+<td>54,029</td>
+<td>1,800,550</td>
+</tr>
+<tr>
+<td>2022, Vucic</td>
+<td>6,502,307</td>
+<td>3,797,612</td>
+<td>Not used in this problem</td>
+<td>2,224,914</td>
+</tr>
+</tbody>
+</table></div>
+<p>(1) Find Saicic’s share of the vote three ways, dividing by valid votes, by ballots cast, and by registered voters. (2) Find Vucic’s 2022 share, dividing by ballots cast and by registered voters, and compare. (3) How much can be said on the basis of these numbers?</p>
+<p><strong>Problem 2. Reports of election violence (an invented example).</strong> A country’s election authority announces that “reports of violence against candidates have risen 50 percent in four years.” There were 400 reports in 2022 and 600 in 2026. The full report reveals that online threats were counted as violence for the first time in 2026, and that they numbered 210. There were 2,000 candidates in 2022 and 2,600 in 2026. (1) Is the announced rate of increase correct? (2) What does a comparison using the 2022 definition show? (3) Using that same definition, find the number of reports per 1,000 candidates. (4) Have this country’s elections become safer, then?</p>
+<details class="ac-sol"><summary>Show solutions</summary>
+<p><strong>Problem 1.</strong></p>
+<ol>
+<li>Divided by the 2,068,850 valid votes, his share is 87.0 percent; by ballots cast, 84.82 percent; by registered voters, 27.9 percent. The 84.82 percent announced by the election commission takes as its denominator all ballots cast, invalid ones included.</li>
+<li>Vucic won 58.59 percent of ballots cast, or the votes of 34.2 percent of registered voters. Measured against ballots cast, Saicic is more than 26 percentage points higher; measured against registered voters, Vucic is about 6 percentage points higher. With 72 polling stations still uncounted, the final result may differ slightly.</li>
+<li>The numbers do show that an overwhelming majority of those who voted chose Saicic. They do not show that “85 percent of the people supported him,” nor that “72 percent of the people opposed him,” because the record does not show why people did not vote. Nor can an election that a major party sat out be compared on equal terms with a contested one.</li>
+</ol>
+<p><strong>Problem 2.</strong></p>
+<ol>
+<li>600 ÷ 400 = 1.5, so the arithmetic is correct.</li>
+<li>600 − 210 = 390 reports, a decrease of 2.5 percent from 400.</li>
+<li>In 2022, 400 ÷ 2,000 × 1,000 = 200 reports; in 2026, 390 ÷ 2,600 × 1,000 = 150 reports, a decrease of 25 percent.</li>
+<li>There is no way to know. If candidates lost faith in the authorities and more of them stopped reporting, the number would fall as well. The authority’s mistake was to compare the two years without disclosing that the definition had changed.</li>
+</ol>
+</details><h3>Evidence and counterarguments</h3>
+<p><strong>Are only a third of war deaths being counted?</strong> In 2008, Ziad Obermeyer, Christopher J. L. Murray, and Emmanuela Gakidou proposed a new method in the <em>BMJ</em> (the <em>British Medical Journal</em>). They turned to household surveys in 13 countries that had asked people whether their siblings had died of war injuries, and from the answers they estimated that about 5.4 million people (with an estimated range of 3.0 million to 8.7 million) were killed from 1955 to 2002. The existing data, compiled from reports made during the wars, came to only a third of their own estimate for 1995–2002, and they concluded that there was no evidence for the claim that war deaths had recently declined.</p>
+<p>Michael Spagat, Andrew Mack, and their coauthors replied in the <em>Journal of Conflict Resolution</em> the next year. The comparison, they wrote, “fails to compare like with like.” They also objected that the article drew its trends from a biased sample of 13 countries, chosen because data on them were available, and that it ignored data for the years after 1994.</p>
+<p>One lesson to draw from the exchange is that nobody has to make up a number for two numbers to end up this far apart. The method of counting can do it alone.</p>
+<p><strong>Are four questions enough?</strong> Best was skeptical of checklists. The goal, he wrote, is not to memorize a list but to develop a thoughtful approach. And this course’s four questions, taken alone, do not easily answer two others: “Could this result be due to chance?” (session 11) and “Have cause and effect been reversed?” (session 8).</p>
+<section class="ac-refs"><h2 id="s12">Further reading</h2>
+<ul>
+<li>Joel Best, <em>Damned Lies and Statistics: Untangling Numbers from the Media, Politicians, and Activists</em>, updated edition (University of California Press, 2012)</li>
+<li>Joel Best, “Telling the Truth About Damned Lies and Statistics,” <em>The Chronicle of Higher Education</em>, May 4, 2001</li>
+<li>W. Phillips Shively and James W. Endersby, <em>The Craft of Political Research</em>, 11th edition (Routledge, 2025)</li>
+<li>Theodore M. Porter, <em>Trust in Numbers: The Pursuit of Objectivity in Science and Public Life</em> (Princeton University Press, 1995)</li>
+<li>Peter Andreas and Kelly M. Greenhill, eds., <em>Sex, Drugs, and Body Counts: The Politics of Numbers in Global Crime and Conflict</em> (Cornell University Press, 2010)</li>
+<li>Deborah Stone, <em>Counting: How We Use Numbers to Decide What Matters</em> (Liveright, 2020)</li>
+<li>Ziad Obermeyer, Christopher J. L. Murray, and Emmanuela Gakidou, “Fifty Years of Violent War Deaths from Vietnam to Bosnia,” <em>BMJ</em> 336, no. 7659 (2008): 1482–1486, https://doi.org/10.1136/bmj.a137 (Going deeper)</li>
+<li>Michael Spagat, Andrew Mack, Tara Cooper, and Joakim Kreutz, “Estimating War Deaths: An Arena of Contestation,” <em>Journal of Conflict Resolution</em> 53, no. 6 (2009): 934–950 (Going deeper)</li>
+<li>People’s Solidarity for Participatory Democracy, [Open Up, National Assembly] (watch.peoplepower21.org): member-by-member records of plenary votes (in Korean)</li>
+</ul>
+</section><section class="ac-refs"><h2 id="s13">Sources and revision history</h2>
+<ul>
+<li>Calculations: all percentages, multiples, totals, and daily averages are this lecture’s own, from data downloaded or consulted on December 31, 2026.</li>
+<li>Cheonghae Unit votes: the numbers in favor, against, and abstaining for 2023–2025 are those confirmed in Open National Assembly Information for session 7 of Introduction to Korean Politics. Those for 2024 and 2025 also match the pages for the two motions (bill nos. 2204496 and 2212470) on [Open Up, National Assembly], the source for the number of sitting members and the breakdown of those who did not vote. The 2026 tally comes from reports in the <em>Kyunghyang Shinmun</em> and the <em>Herald Business</em> (December 29) and has not yet been checked against the Assembly’s own data. The members the <em>Kyunghyang Shinmun</em> reported as calling the 2026 motion a backdoor deployment belonged to the Rebuilding Korea Party, the Progressive Party, the Basic Income Party, the Social Democratic Party, and others. The 299 sitting members for 2026 is the membership at the plenary session of December 22 and in Open National Assembly Information on December 25, not the record for December 29 itself, so calculations that use it are marked as estimates.</li>
+<li>Deaths in the Iran war: for Hengaw, the original report of April 8 was consulted; for HRANA, the casualty tally and caveats in its report of April 7 (day 39). The Iranian government’s figures come from reports by United News of Bangladesh (UNB), citing Iran’s state news agency, and the <em>Tehran Times</em>, not from the foundation’s original announcement. None of these materials states how civilians were separated from the military.</li>
+<li>Gun-death statistic: Best’s 2001 essay is quoted as reproduced in a mailing-list archive, with its double hyphens printed as dashes; the original pages of <em>The Chronicle of Higher Education</em>, the 1995 article, and the yearbook were not seen. Population figures are the annual series of the U.S. Bureau of Economic Analysis (Federal Reserve Bank of St. Louis, FRED, B230RC0A052NBEA).</li>
+<li>China’s maritime operations: confirmed through Xinhua’s Chinese-language reports (June 10 and December 26) and English-language report (December 26), Taiwan’s Central News Agency (December 24), Focus Taiwan (articles of December 27 and 28; correction of December 30), and the Clisa Geopolitics Briefing, December 28, 2026.</li>
+<li>Serbia’s presidential election: the 2026 figures are the election commission’s preliminary results as reported on the Serbian government’s website on December 28, not final results. The number of registered voters comes from the Serbian public broadcaster RTS, and the 2022 results from the record of the election commission’s 70th session. The Serbian Progressive Party’s decision not to take part and Vucic’s remarks were reported by the Serbian broadcaster N1 and the Austrian broadcaster ORF (December 3).</li>
+<li>Scholarly literature: for Obermeyer et al. (2008) and Spagat et al. (2009), only the abstracts were checked. Porter (1995) and Andreas and Greenhill (2010) were confirmed only through the publishers’ descriptions, Stone (2020) through a review in <em>Publishers Weekly</em>, Shively’s textbook through the publisher’s bibliographic details and table of contents, and Best’s book through its bibliographic details. The explanation of accuracy and precision is this lecture’s own. Translations from Korean and Chinese, including the title in square brackets, are this lecture’s own; the English of Article 49 of the Constitution is the official translation.</li>
+<li>Forecasts f24 and f31: reproduced verbatim from the public Forecasts and Track Record data of Clisa Geopolitics. Forecast f31 appears at 45% in sessions 1 and 7 of Introduction to Korean Politics but was lowered to 15% on December 26.</li>
+<li>Model courses: the four questions are this lecture’s own condensation, based on the questions Best asks.</li>
+<li>Revision history: draft, December 2026.</li>
+<li>December 31, 2026: 20 corrections from independent review (among them, marking the number of sitting members as an estimate, correcting the June survey distance and the reports of boarding, checking Serbian media, and moving number-heavy paragraphs into tables).</li>
+</ul></section><p class="ac-report">If you find an error, please write to <a href="mailto:academy@clisa.ai">academy@clisa.ai</a>. Corrections are recorded in the revision history.</p></article><nav class="ac-pn"><span></span><a href="/en/academy/pd101/">Course page</a><span><a href="/en/academy/pd101/02/">Next session →</a></span></nav><script>(function(){var b=document.getElementById('acListen');if(!b)return;var S=window.speechSynthesis;if(!S){b.hidden=true;return}
+var L=document.documentElement.lang==='en'?'en-US':'ko-KR',SEL='.note-art h1,.note-art h2,.note-art h3,.note-art h4,.note-art>p,.note-art>blockquote,.note-art>ul>li,.note-art>ol>li,.note-art figcaption,.ac-sol>p,.ac-sol>ol>li,.ac-sol>ul>li',
+SKIP='a,button,summary,input,select,textarea,label',RM=matchMedia('(prefers-reduced-motion: reduce)').matches,q=null,pos=0,on=false,used=false,cur=null,gen=0,hold=0;
+var EN_=/^\s*(?:[\uac00-\ud7a3]|\d{1,2}|[A-Za-z]|[ivxIVX]{1,4}|[①-⑳])\s*$/;function cl(x){x=x.replace(/\s+/g,' ');for(var k=0;k<3;k++)x=x.replace(/\(([^()]*)\)|（[^（）]*）|\[[^\[\]]*\]/g,function(m,y){return y!==undefined&&EN_.test(y)?y.trim()+',':''});x=x.replace(/\b((?:[A-Z]\.){2,})/g,function(m){return m.replace(/\./g,'')}).replace(/\b(e\.g|i\.e|etc|vs|Mr|Mrs|Ms|Dr|St|No|pp?|vol|eds?|Jr|Sr)\./g,'$1').replace(/\b([A-Z])\.\s(?=[A-Z])/g,'$1 ');return x.replace(/\s+([,.;:!?。、])/g,'$1').replace(/\s+/g,' ').trim()}
+var wl=null,wp=false;function wake(x){try{if(x){if(!wl&&!wp&&navigator.wakeLock){wp=true;navigator.wakeLock.request('screen').then(function(w){wp=false;if(!on){w.release();return}wl=w;w.addEventListener('release',function(){wl=null})}).catch(function(){wp=false})}}else if(wl){wl.release();wl=null}}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&on)wake(true)});
+var SPL=null;try{SPL=new RegExp('(?<=[.!?。])\\s+')}catch(e){}
+function build(){q=[];document.querySelectorAll(SEL).forEach(function(el){if(el.closest('.ac-refs')||el.classList.contains('byline')||el.classList.contains('ac-report'))return;
+var t=cl(el.closest('.ac-sol')?el.textContent:el.innerText);if(!t)return;(SPL?t.split(SPL):(t.match(/[^.!?。]+[.!?。]?/g)||[t])).forEach(function(x){x=x.trim();if(x)q.push({t:x,el:el})})})}
+function mark(el,f){if(cur===el&&!f)return;if(cur&&cur!==el)cur.classList.remove('speaking');cur=el;if(!el)return;el.classList.add('speaking');
+if(Date.now()<hold||!el.offsetParent)return;var big=el.getBoundingClientRect().height>innerHeight*.6;el.scrollIntoView({block:big?'start':'center',behavior:RM?'auto':'smooth'})}
+function ui(x){b.setAttribute('aria-pressed',x?'true':'false');b.textContent=x?b.dataset.s:b.dataset.l}
+function stop(keep){gen++;on=false;wake(false);S.cancel();ui(false);if(!keep){mark(null);}}
+function play(i){if(!q)build();while(i<q.length&&q[i].el.closest('details:not([open])'))i++;if(i>=q.length){stop();pos=0;return}var g=++gen,f=!on;on=true;used=true;ui(true);wake(true);pos=i;mark(q[i].el,f);
+var u=new SpeechSynthesisUtterance(q[i].t);u.lang=L;u.rate=1;u.onend=u.onerror=function(){if(g===gen&&on)play(i+1)};S.cancel();S.speak(u)}
+b.addEventListener('click',function(){if(on){stop(true);return}play(pos)});
+document.addEventListener('click',function(e){if(!used||e.target.closest(SKIP)||String(getSelection?getSelection():'').length)return;
+var el=e.target.closest(SEL);if(!el)return;if(!q)build();for(var i=0;i<q.length;i++)if(q[i].el===el){hold=0;play(i);return}});
+var h=function(){if(on)hold=Date.now()+10000};addEventListener('wheel',h,{passive:true});addEventListener('touchmove',h,{passive:true});
+addEventListener('keydown',function(e){if(/^(PageUp|PageDown|ArrowUp|ArrowDown|Home|End| )$/.test(e.key))h()});
+addEventListener('pagehide',function(){stop()})})();</script>
+</main>
+<footer><p>Clisa Academy lecture notes are written by AI (Anthropic's Claude), and their facts and citations are independently checked by a separate AI and by the operator. This review is not exhaustive, and errors may remain.</p><p>The lecture notes are educational material, not investment, legal, or policy advice. Probabilistic forecasts cited where a session applies theory to 2026 are estimates that Clisa Geopolitics presents together with its reasoning.</p><p>© 2026 Jae-Seong Ko · <a href="/en/academy/about/">A Note from the Founder</a> · <a href="/en/">Clisa Geopolitics</a></p><p>The design, lecture notes, and figures of Clisa Academy are protected by copyright. Sharing links and quoting parts are permitted; when quoting, please cite “Clisa Academy” and the page address as the source (copying 40 or more characters of text adds the source automatically). To reproduce or redistribute all or a substantial part, please ask for permission first at <a href="mailto:academy@clisa.ai">academy@clisa.ai</a>.</p><p><a href="mailto:academy@clisa.ai">academy@clisa.ai</a></p></footer>
+<script defer src="/en/shell.js?v=db5eaa7835"></script>
+<script>(function(){try{var m=location.search.match(/[?&]nostat=([01])/);if(m){if(m[1]==='1')localStorage.setItem('clisa_nostat','1');else localStorage.removeItem('clisa_nostat');}if(localStorage.getItem('clisa_nostat'))return;}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "58e343ace23448bcb4d24c4bde3a2dd9"}');document.head.appendChild(s);})();</script>
+<script>document.addEventListener("copy",function(e){var s=window.getSelection&&getSelection();if(!s||s.isCollapsed||!e.clipboardData)return;
+var a=document.activeElement;if(a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.isContentEditable))return;var t=s.toString();if(t.replace(/\s+/g,"").length<40)return;
+var u=location.origin+location.pathname+location.hash,b=document.createElement("div"),q=function(x){return x.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+for(var i=0;i<s.rangeCount;i++)b.appendChild(s.getRangeAt(i).cloneContents());
+e.clipboardData.setData("text/plain",t.replace(/\s+$/,"")+"\n\nSource: Clisa Academy ("+u+")");e.clipboardData.setData("text/html",b.innerHTML+'<p>Source: <a href="'+q(u)+'">Clisa Academy</a> ('+q(u)+")</p>");e.preventDefault()});</script>
+<script>(function(){var n=document.querySelector(".asw");if(!n)return;var o=n.querySelector("a.on"),k=n.querySelector(".asw-k");function f(){k.style.left=o.offsetLeft+"px";k.style.width=o.offsetWidth+"px"}f();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventListener("resize",f);addEventListener("load",f);if(window.ResizeObserver)new ResizeObserver(f).observe(n)})();</script>
+<script defer src="/theme_ac.js?v=09b917e9c0"></script>
+</body>
+</html>
