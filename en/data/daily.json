@@ -1,6 +1,264 @@
 {
  "issues": [
   {
+   "date": "2027-01-01",
+   "items": [
+    {
+     "case": "iran",
+     "h": "Trump says “nothing imminent” on Iran as he weighs resuming strikes with security team",
+     "fact": "The New York Times and Axios reported that President Trump is considering resuming large-scale strikes on Iran; Trump met with his national security team at Mar-a-Lago on December 30. On December 31, Trump said there was “nothing imminent” and that “they are misbehaving,” adding that he had not made a decision. Iranian Foreign Minister Abbas Araghchi warned on December 30 that Iran’s forces were “locked and loaded.”",
+     "fc": [
+      {
+       "id": "f89",
+       "e": "up"
+      },
+      {
+       "id": "f38",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [
+      [
+       "iran",
+       "R",
+       "미국의 봉쇄·공습 압박"
+      ]
+     ],
+     "src": [
+      "https://www.rferl.org/a/trump-says-nothing-imminent-on-iran-as-regional-powers-prepare-to-meet/33931687.html",
+      "https://www.yahoo.com/news/politics/articles/trump-says-nothing-imminent-iran-025808782.html",
+      "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran",
+      "https://www.al-monitor.com/originals/2026/12/trump-aides-meet-iran-next-steps-possibly-cuba-sources-say"
+     ],
+     "loc": {
+      "lat": 26.68,
+      "lon": -80.04,
+      "place": "Palm Beach (U.S.)",
+      "isos": [
+       "USA",
+       "IRN"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "Brent jumps 7 percent on the year’s last day to $90.33, up 48 percent for 2026",
+     "fact": "Brent for March delivery rose $6.01, or 7.13 percent, to settle at $90.33 a barrel on December 31, leaving it up about 48 percent for 2026. Al Jazeera and other outlets attributed the rally to reports that Trump is considering renewed strikes on Iran.",
+     "fc": [
+      {
+       "id": "f13",
+       "e": "down"
+      },
+      {
+       "id": "f91",
+       "e": "up"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran",
+      "https://startupfortune.com/oil-jumps-7-to-90-as-trump-weighs-new-strikes-on-iran/",
+      "https://edgeconsultancykw.com/annual-commodities-summary-2026/",
+      "https://squawknews.com/news/1175023-brent-crude-futures-settle-at-90-33-bbl-up-6-01-7-13"
+     ],
+     "loc": {
+      "isos": [
+       "GBR",
+       "USA"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "U.S. chip export control law set to become law January 1 without president’s signature",
+     "fact": "The Export Controls Modernization Act, which the Senate passed on December 20 and the House approved 331-0 on December 21, is set to become law without a signature on January 1, U.S. time, because Trump neither signed nor vetoed it. The law bars licenses for exports of top-tier AI chips to China, requires licenses for remote access as well, and raises fines for violations to as much as four times the value of a transaction.",
+     "fc": [
+      {
+       "id": "f53",
+       "e": "down"
+      }
+     ],
+     "fp": [
+      "chips-fabs"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.troutman.com/insights/the-export-controls-modernization-act-is-not-just-a-chip-law-quadrupled-penalties-a-10-year-look-back-and-new-remote-access-authority/",
+      "https://www.outlookindia.com/international/us-ai-chip-ban-china-ecma-2026-law-donald-trump-rare-earth-export-ban-us-china-trade",
+      "https://www.vlsi.kr/en/daily-silicon-2027-01-01-en/",
+      "https://www.techtimes.com/articles/333108/20261229/trump-will-let-nvidia-blackwell-china-chip-ban-become-law-cloud-tracking-rules-wait.htm"
+     ],
+     "loc": {
+      "isos": [
+       "USA",
+       "CHN"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "U.S. bans sales of China-linked vehicles until at least 2042; Beijing vows “resolute countermeasures”",
+     "fact": "Trump on December 30 signed the Connected Vehicle Security Act, which bans the import, manufacture and sale of vehicles and related technology linked to China, Russia, Iran and North Korea for at least 15 years. A Chinese Commerce Ministry spokesperson said on January 1 that Beijing would take resolute countermeasures and announce the specific measures in due course.",
+     "fc": [
+      {
+       "id": "f39",
+       "e": "none"
+      }
+     ],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://www.usnews.com/news/top-news/articles/2027-01-01/china-vows-countermeasures-over-us-law-banning-chinese-cars",
+      "https://thehill.com/homenews/administration/6310107-trump-chinese-car-ban-national-security/",
+      "https://www.france24.com/en/live-news/20270101-beijing-vows-countermeasures-after-us-bans-chinese-car-sales"
+     ],
+     "loc": {
+      "lat": 39.9,
+      "lon": 116.4,
+      "place": "Beijing (China)",
+      "isos": [
+       "CHN",
+       "USA"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "Russia and Ukraine trade truce-violation charges; final 700-for-700 prisoner swap completed",
+     "fact": "After a 48-hour New Year truce took effect at 11:01 p.m. Kyiv time on December 30, Ukraine’s General Staff reported 3,940 Russian violations and three people killed, while Russia’s Defense Ministry accused Ukraine of 420 violations. The two sides exchanged 350 prisoners each on December 30 and again on December 31, completing the agreed swap of 1,702 each.",
+     "fc": [
+      {
+       "id": "f01",
+       "e": "none"
+      },
+      {
+       "id": "f28",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "ukraine",
+       "L",
+       "미국의 3자 회담 중재"
+      ]
+     ],
+     "src": [
+      "https://www.rferl.org/a/ukraine-russia-holiday-ceasefire-violations-prisoner-exchange/33931418.html",
+      "https://www.abc.net.au/news/2027-01-01/russia-ukraine-truce-accusations-pows-new-year/107549294",
+      "https://kyivindependent.com/ukraine-russia-swap-350-pows-each-in-first-stage-of-new-years-exchange/"
+     ],
+     "loc": {
+      "isos": [
+       "RUS",
+       "UKR"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "U.S. Embassy in Havana tells Americans to consider leaving Cuba",
+     "fact": "In a December 31 security alert, the U.S. Embassy in Havana said the security environment was complex and could change quickly, urging Americans to keep a low profile in public and consider leaving the country. Its December 30 alert had advised Americans to stay where they were and, if they wished to depart, to consider commercial flights, including those routed through third countries.",
+     "fc": [
+      {
+       "id": "f88",
+       "e": "up"
+      }
+     ],
+     "fp": [
+      "us-cuba-blockade"
+     ],
+     "pull": [],
+     "src": [
+      "https://en.cibercuba.com/noticias/2027-01-01-u1-e208933-s27061-nid349860-embajada-eeuu-pide-estadounidenses-cuba-mantener",
+      "https://www.cubaheadlines.com/articles/349614"
+     ],
+     "loc": {
+      "lat": 23.14,
+      "lon": -82.36,
+      "place": "Havana (Cuba)",
+      "isos": [
+       "USA",
+       "CUB"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "Houthis claim attacks on Saudi power plant and ports; coalition says it intercepted missile aimed at Riyadh",
+     "fact": "Yemen’s Houthis claimed on December 30 that they struck Riyadh’s Power Station No. 8, the ports of Jeddah and Jazan, and Abha International Airport; Saudi authorities did not confirm the claims. Saudi-led coalition spokesman Turki al-Maliki said the coalition intercepted a Houthi missile aimed at Riyadh early on December 31, and Saudi civil defense issued a danger warning for the capital before giving the all-clear.",
+     "fc": [
+      {
+       "id": "f75",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "red-sea-bab-el-mandeb"
+     ],
+     "pull": [],
+     "src": [
+      "https://thedefensepost.com/2026/12/31/saudi-houthi-missile-riyadh/",
+      "https://www.middleeasteye.net/live-blog/live-blog-update/houthis-say-they-attacked-four-sites-across-saudi-arabia"
+     ],
+     "loc": {
+      "lat": 24.71,
+      "lon": 46.68,
+      "place": "Riyadh (Saudi Arabia)",
+      "isos": [
+       "YEM",
+       "SAU"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "Iranian Foreign Ministry spokesman Esmaeil Baghaei said the foreign ministers of Turkey, Saudi Arabia, Qatar, Egypt and Pakistan will meet in Tehran on January 3 to discuss a framework for regional security.",
+     "src": [
+      "https://www.rferl.org/a/trump-says-nothing-imminent-on-iran-as-regional-powers-prepare-to-meet/33931687.html"
+     ],
+     "case": "iran",
+     "fp": [
+      "iran-war"
+     ],
+     "pull": []
+    },
+    {
+     "t": "KCNA reported on December 31 that Kim Jong Un, in a New Year letter to Putin, pledged “unshakable political support and all possible support” to Russia under the two countries’ comprehensive strategic partnership treaty.",
+     "src": [
+      "https://koreatimes.co.kr/foreignaffairs/northkorea/20261231/n-koreas-kim-vows-unshakable-support-for-putin-ahead-of-new-year",
+      "https://sg.news.yahoo.com/north-korea-kim-jong-un-090646110.html"
+     ],
+     "case": "ukraine",
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": []
+    },
+    {
+     "t": "Palestinian health officials said on January 1 that Israeli attacks in Gaza had killed nine people, Reuters reported.",
+     "src": [
+      "https://www.nbcnews.com/world/gaza/israeli-strikes-gaza-kill-9-new-years-day-palestinian-officials-say-rcna617334"
+     ],
+     "case": null,
+     "fp": [
+      "levant"
+     ],
+     "pull": []
+    }
+   ]
+  },
+  {
    "date": "2026-12-30",
    "items": [
     {
@@ -705,7 +963,7 @@
     {
      "case": "taiwan",
      "h": "China ends “law enforcement” operation east of Taiwan; U.S. calls it “intentionally coercive”",
-     "fact": "China’s Transport Ministry on December 26 wrapped up a maritime law enforcement operation it had begun east of Taiwan on December 23, claiming to have made 205 checks of passing vessels. Focus Taiwan, citing Xinhua, reported that some ships were boarded and inspected, but Xinhua’s Chinese-language announcement does not mention boardings. A U.S. State Department spokesperson told Taiwan’s Central News Agency on December 27 that Washington opposes the operation and called China’s actions “intentionally coercive and destabilizing.” (Added December 31: On December 30, Focus Taiwan issued a correction saying the boarding claim was wrong and removed the passage.)",
+     "fact": "China’s Transport Ministry on December 26 wrapped up a maritime law enforcement operation it had begun east of Taiwan on December 23, claiming to have made 205 checks of passing vessels. Focus Taiwan, citing Xinhua, reported that some ships were boarded and inspected, but Xinhua’s Chinese-language announcement does not mention boardings. A U.S. State Department spokesperson told Taiwan’s Central News Agency on December 27 that Washington opposes the operation and called China’s actions “intentionally coercive and destabilizing.”",
      "fc": [
       {
        "id": "f24",
@@ -6058,294 +6316,6 @@
      "fp": [
       "rus-ukr"
      ],
-     "pull": []
-    }
-   ]
-  },
-  {
-   "date": "2026-11-25",
-   "items": [
-    {
-     "case": null,
-     "h": "U.S. prepares tariff hikes on China, the EU and 14 other economies, AP reports",
-     "fact": "AP reported on November 24, U.S. time, citing two people familiar with the matter, that the Trump administration would soon announce plans to raise tariffs on China, the European Union, and 14 other economies over subsidized excess production. The move follows a U.S. Trade Representative investigation into industrial subsidies; the timing could still change, and the White House and USTR did not respond to requests for comment.",
-     "fc": [
-      {
-       "id": "f39",
-       "e": "down"
-      },
-      {
-       "id": "f11",
-       "e": "down"
-      }
-     ],
-     "fp": [],
-     "pull": [],
-     "src": [
-      "https://www.wsls.com/news/politics/2026/11/25/us-ready-to-slap-tariffs-on-china-eu-and-others-over-subsidized-production-ap-sources-say/"
-     ],
-     "loc": {
-      "isos": [
-       "USA",
-       "CHN",
-       "EUR"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "h": "Saudi-led coalition strikes Yemen's Hodeidah port; Houthis threaten Saudi Red Sea ports",
-     "fact": "The Saudi-led coalition said it struck Houthi military capabilities at the Houthi-held port of Hodeidah in the early hours of November 25, local time, after telling civilians to evacuate the port. The Houthis warned that if Hodeidah were attacked, they would strike Jeddah and all other Saudi Red Sea ports (Al Jazeera, The Jerusalem Post). On November 24, Saudi Arabia's Civil Defense Directorate said 11 people were injured when a Houthi attack hit the headquarters building of the Public Investment Fund, the kingdom's sovereign wealth fund, in Riyadh's financial district; the Houthis did not claim responsibility (Al-Monitor).",
-     "fc": [
-      {
-       "id": "f75",
-       "e": "up"
-      }
-     ],
-     "fp": [
-      "red-sea-bab-el-mandeb",
-      "iran-war"
-     ],
-     "pull": [],
-     "src": [
-      "https://www.aljazeera.com/news/liveblog/2026/11/25/iran-war-live-houthis-threaten-saudi-ports-over-coalitions-hodeidah-order",
-      "https://www.jpost.com/middle-east/article-916028",
-      "https://www.al-monitor.com/originals/2026/11/least-11-injured-houthi-attack-saudi-pif-tower-what-know"
-     ],
-     "loc": {
-      "lat": 14.8,
-      "lon": 42.95,
-      "place": "Hodeidah (Yemen)",
-      "isos": [
-       "SAU",
-       "YEM"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "h": "NBC reports Trump officials are debating whether to target Iran's top leaders",
-     "fact": "NBC News reported on November 24, U.S. time, citing an unnamed U.S. official and a source familiar with the discussions, that Trump administration officials were debating internally whether the U.S. military should target Iran's top leaders, with supporters arguing it would help end the war. The report did not name any specific targets (via Political Wire, Antiwar.com).",
-     "fc": [
-      {
-       "id": "f04",
-       "e": "up"
-      }
-     ],
-     "fp": [
-      "iran-war"
-     ],
-     "pull": [],
-     "src": [
-      "https://politicalwire.com/2026/11/24/trump-officials-debating-targeting-irans-leaders/",
-      "https://news.antiwar.com/2026/11/24/report-trump-officials-discuss-killing-more-iranian-leaders/"
-     ],
-     "loc": {
-      "isos": [
-       "USA",
-       "IRN"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "h": "China suspends part of its gallium and germanium export ban on the U.S. until January 2027",
-     "fact": "China's Ministry of Commerce said on November 24 that it would suspend, from November 28 through January 27, 2027, Clause 2 of its Announcement No. 46 of 2024, which in principle bars exports to the U.S. of dual-use items related to gallium, germanium, antimony, and superhard materials. Clause 1, which bans such exports to U.S. military users or for military end uses, remains in force (National Business Daily, 10jqka).",
-     "fc": [
-      {
-       "id": "f39",
-       "e": "none"
-      },
-      {
-       "id": "f50",
-       "e": "none"
-      }
-     ],
-     "fp": [
-      "chips-fabs"
-     ],
-     "pull": [
-      [
-       "taiwan",
-       "L",
-       "미중 정상외교"
-      ]
-     ],
-     "src": [
-      "https://www.nbd.com.cn/articles/2026-11-24/4657274.html",
-      "http://news.10jqka.com.cn/20261125/c682186539.shtml"
-     ],
-     "loc": {
-      "lat": 39.9,
-      "lon": 116.41,
-      "place": "Beijing (China)",
-      "isos": [
-       "CHN",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "h": "U.S. jury finds Huawei guilty on 10 counts, including Iran sanctions and trade secret charges",
-     "fact": "On November 24, a federal jury in Brooklyn found China's Huawei guilty on 10 of 12 counts, including bank fraud and sanctions violations tied to its Iran business and conspiracy to steal trade secrets, while acquitting it of racketeering conspiracy and conspiracy to obstruct justice (Reuters). Huawei's lawyer said the company would appeal, and sentencing is set for September 14, 2027.",
-     "fc": [],
-     "fp": [],
-     "pull": [],
-     "src": [
-      "https://www.tbsnews.net/worldbiz/usa/chinas-huawei-convicted-sprawling-us-criminal-trial-over-iran-business-1613186",
-      "https://www.business-standard.com/world-news/huawei-us-conviction-iran-sanctions-bank-fraud-trade-secrets-126112500078_1.html"
-     ],
-     "loc": {
-      "lat": 40.69,
-      "lon": -73.99,
-      "place": "Brooklyn (New York, U.S.)",
-      "isos": [
-       "USA",
-       "CHN"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "h": "Solomon Islands names Australia its primary security partner in a treaty barring foreign military bases",
-     "fact": "Australian Prime Minister Anthony Albanese and Solomon Islands Prime Minister Matthew Wale signed a treaty in Canberra on November 25 under which the Solomon Islands chose Australia as its primary security partner and agreed not to host foreign military or security bases (joint statement, Australian Prime Minister's Office). Wale did not confirm whether his country's security pact with China would be renewed, and China's Foreign Ministry said on November 24 that it followed the principle of mutual respect and equality in its relations with the Solomon Islands (AP).",
-     "fc": [],
-     "fp": [],
-     "pull": [],
-     "src": [
-      "https://www.pm.gov.au/media/signing-australia-solomon-islands-treaty",
-      "https://www.ksat.com/news/world/2026/11/25/solomon-islands-names-australia-as-its-primary-security-partner-in-a-new-treaty-that-excludes-china"
-     ],
-     "loc": {
-      "lat": -35.31,
-      "lon": 149.13,
-      "place": "Canberra (Australia)",
-      "isos": [
-       "AUS",
-       "CHN"
-      ]
-     }
-    },
-    {
-     "case": "poland",
-     "h": "Polish defense ministry calls Russian drone's airspace incursion deliberate",
-     "fact": "Poland's Operational Command said a Russian drone briefly violated Polish airspace on the night of November 23, local time, during a Russian attack on western Ukraine, and that it authorized a shootdown but did not fire after the drone turned east, citing the risk of harm to civilians (ABC, Wirtualna Polska). Deputy Defense Minister Paweł Zalewski said on November 24 that the incident was hard to see as accidental and that Polish authorities regarded it as deliberate (European Pravda).",
-     "fc": [
-      {
-       "id": "f66",
-       "e": "none"
-      },
-      {
-       "id": "f63",
-       "e": "none"
-      }
-     ],
-     "fp": [
-      "baltic-kaliningrad-suwalki",
-      "rus-ukr"
-     ],
-     "pull": [
-      [
-       "poland",
-       "R",
-       "러시아의 문턱 아래 공격"
-      ]
-     ],
-     "src": [
-      "https://www.eurointegration.com.ua/eng/news/2026/11/24/7250664/",
-      "https://abcnews.com/International/russian-drone-flies-poland-overnight-strikes-ukraine-warsaw/story?id=138403724",
-      "https://wiadomosci.wp.pl/wojsko-wydalo-nowy-komunikat-rosyjski-dron-naruszyl-polska-przestrzen-7354262578300928a"
-     ],
-     "loc": {
-      "isos": [
-       "RUS",
-       "POL"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "h": "Zelensky cites delays in delivering 48 Patriot interceptors and continuing Starshield restrictions",
-     "fact": "Ukrainian President Volodymyr Zelensky said in Berehove on November 24 that approval to deliver 48 Patriot interceptors, already funded through NATO's PURL mechanism, awaited only the signature of U.S. Defense Secretary Pete Hegseth, and confirmed that restrictions on the Ukrainian military's use of Starshield satellite communications remained in place (Kyiv Post).",
-     "fc": [],
-     "fp": [
-      "rus-ukr"
-     ],
-     "pull": [],
-     "src": [
-      "https://www.kyivpost.com/post/91107"
-     ],
-     "loc": {
-      "lat": 48.21,
-      "lon": 22.64,
-      "place": "Berehove (Ukraine)",
-      "isos": [
-       "UKR",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "h": "Zelensky and Hungary's Magyar meet in Zakarpattia, agree on energy and other key areas",
-     "fact": "Ukrainian President Volodymyr Zelensky said he and Hungarian Prime Minister Péter Magyar reached agreement on key areas of bilateral cooperation, including energy, at a meeting in Ukraine's Zakarpattia region on November 24, where they also discussed supplies of diesel and other petroleum products, expanding rail links, and rebuilding border crossings (UNN). It was the first visit to Ukraine by a Hungarian prime minister since 2015 (RBC-Ukraine).",
-     "fc": [
-      {
-       "id": "f73",
-       "e": "none"
-      }
-     ],
-     "fp": [],
-     "pull": [],
-     "src": [
-      "https://unn.ua/en/news/we-reached-agreement-on-all-key-areas-zelenskyy-summarizes-meeting-with-magyar",
-      "https://newsukraine.rbc.ua/news/zelenskyy-reveals-whether-he-will-visit-hungary-1795555755.html"
-     ],
-     "loc": {
-      "isos": [
-       "UKR",
-       "HUN"
-      ]
-     }
-    }
-   ],
-   "more": [
-    {
-     "t": "Iran's army claimed that two tankers caught fire and came to a halt after hitting mines in the Strait of Hormuz on the morning of November 24; neither the ships' names nor the extent of the damage could be confirmed (Gulf News).",
-     "src": [
-      "https://gulfnews.com/world/mena/middle-east-conflict-us-investigates-iran-over-cyberattacks-on-50-ships-as-fresh-sanctions-target-irans-shadow-banking-network-1.500758688"
-     ],
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "pull": [
-      [
-       "iran",
-       "R",
-       "이란의 호르무즈 카드"
-      ]
-     ]
-    },
-    {
-     "t": "The Israeli military and the Shin Bet security service said on November 24 that they had killed Naim Abu Nahal, Hamas's internal security chief, in the Gaza Strip (Gulf News).",
-     "src": [
-      "https://gulfnews.com/world/mena/middle-east-conflict-us-investigates-iran-over-cyberattacks-on-50-ships-as-fresh-sanctions-target-irans-shadow-banking-network-1.500758688"
-     ],
-     "case": null,
-     "fp": [
-      "levant"
-     ],
-     "pull": []
-    },
-    {
-     "t": "Israel's Democrats, led by Yair Golan, said on November 24 that they were halting coalition talks with Yashar, the party of former military chief of staff Gadi Eisenkot, and Yashar said the same day that it had signed a coalition agreement with Yisrael Beytenu (The Times of Israel).",
-     "src": [
-      "https://www.timesofisrael.com/liveblog-november-24-2026/"
-     ],
-     "case": null,
-     "fp": [],
      "pull": []
     }
    ]

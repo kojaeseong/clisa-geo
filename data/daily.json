@@ -1,6 +1,264 @@
 {
  "issues": [
   {
+   "date": "2027-01-01",
+   "items": [
+    {
+     "case": "iran",
+     "h": "트럼프 \"임박한 것은 없다\"…이란 공습 재개 놓고 안보팀 논의",
+     "fact": "뉴욕타임스와 악시오스는 트럼프 대통령이 이란에 대한 대규모 공습 재개를 검토하고 있다고 보도했고, 트럼프 대통령은 30일 마러라고에서 안보팀과 회의했습니다. 트럼프 대통령은 31일 \"임박한 것은 없다\", \"그들이 잘못 행동하고 있다\"며 아직 결정하지 않았다고 말했고, 아락치 이란 외무장관은 30일 이란군이 대응 태세를 마쳤다고 경고했습니다.",
+     "fc": [
+      {
+       "id": "f89",
+       "e": "up"
+      },
+      {
+       "id": "f38",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [
+      [
+       "iran",
+       "R",
+       "미국의 봉쇄·공습 압박"
+      ]
+     ],
+     "src": [
+      "https://www.rferl.org/a/trump-says-nothing-imminent-on-iran-as-regional-powers-prepare-to-meet/33931687.html",
+      "https://www.yahoo.com/news/politics/articles/trump-says-nothing-imminent-iran-025808782.html",
+      "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran",
+      "https://www.al-monitor.com/originals/2026/12/trump-aides-meet-iran-next-steps-possibly-cuba-sources-say"
+     ],
+     "loc": {
+      "lat": 26.68,
+      "lon": -80.04,
+      "place": "팜비치(미국)",
+      "isos": [
+       "USA",
+       "IRN"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "브렌트유, 연말 하루 7% 급등해 90.33달러…한 해 48% 상승",
+     "fact": "브렌트유 3월물은 31일 배럴당 6.01달러(7.13%) 오른 90.33달러에 정산돼 2026년 한 해 약 48% 올랐습니다. 알자지라 등은 트럼프 대통령이 이란 공습 재개를 검토한다는 보도가 상승을 이끌었다고 전했습니다.",
+     "fc": [
+      {
+       "id": "f13",
+       "e": "down"
+      },
+      {
+       "id": "f91",
+       "e": "up"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran",
+      "https://startupfortune.com/oil-jumps-7-to-90-as-trump-weighs-new-strikes-on-iran/",
+      "https://edgeconsultancykw.com/annual-commodities-summary-2026/",
+      "https://squawknews.com/news/1175023-brent-crude-futures-settle-at-90-33-bbl-up-6-01-7-13"
+     ],
+     "loc": {
+      "isos": [
+       "GBR",
+       "USA"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "미국 반도체 수출통제 현대화법, 1일 대통령 서명 없이 법률로 성립 예정",
+     "fact": "상원이 12월 20일, 하원이 21일 331 대 0으로 통과시킨 수출통제 현대화법은 트럼프 대통령이 서명도 거부권 행사도 하지 않아 미국 시각 1일 서명 없이 법률로 성립합니다. 이 법은 최고 등급 인공지능 칩의 중국 수출 허가를 금지하고, 원격 접속에도 허가를 요구하도록 했으며, 위반 벌금을 거래액의 4배까지로 올립니다.",
+     "fc": [
+      {
+       "id": "f53",
+       "e": "down"
+      }
+     ],
+     "fp": [
+      "chips-fabs"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.troutman.com/insights/the-export-controls-modernization-act-is-not-just-a-chip-law-quadrupled-penalties-a-10-year-look-back-and-new-remote-access-authority/",
+      "https://www.outlookindia.com/international/us-ai-chip-ban-china-ecma-2026-law-donald-trump-rare-earth-export-ban-us-china-trade",
+      "https://www.vlsi.kr/en/daily-silicon-2027-01-01-en/",
+      "https://www.techtimes.com/articles/333108/20261229/trump-will-let-nvidia-blackwell-china-chip-ban-become-law-cloud-tracking-rules-wait.htm"
+     ],
+     "loc": {
+      "isos": [
+       "USA",
+       "CHN"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "미국, 중국 연계 차량 판매 최소 2042년까지 금지…중국 \"단호한 대응 조치\"",
+     "fact": "트럼프 대통령은 12월 30일 중국, 러시아, 이란, 북한과 연계된 차량과 관련 기술의 수입, 생산, 판매를 최소 15년 동안 금지하는 커넥티드 차량 보안법에 서명했습니다. 중국 상무부 대변인은 1일 단호한 대응 조치를 취하겠다며 구체적 조치는 적절한 때 발표하겠다고 밝혔습니다.",
+     "fc": [
+      {
+       "id": "f39",
+       "e": "none"
+      }
+     ],
+     "fp": [],
+     "pull": [],
+     "src": [
+      "https://www.usnews.com/news/top-news/articles/2027-01-01/china-vows-countermeasures-over-us-law-banning-chinese-cars",
+      "https://thehill.com/homenews/administration/6310107-trump-chinese-car-ban-national-security/",
+      "https://www.france24.com/en/live-news/20270101-beijing-vows-countermeasures-after-us-bans-chinese-car-sales"
+     ],
+     "loc": {
+      "lat": 39.9,
+      "lon": 116.4,
+      "place": "베이징(중국)",
+      "isos": [
+       "CHN",
+       "USA"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "러-우, 새해 휴전 속 위반 공방…포로 700명씩 교환 마무리",
+     "fact": "48시간 새해 휴전이 12월 30일 오후 11시 1분(키이우 시각)에 시작된 뒤 우크라이나군 총참모부는 러시아의 위반이 3,940건이고 3명이 숨졌다고 밝혔고, 러시아 국방부는 우크라이나의 위반이 420건이라고 주장했습니다. 양측은 30일과 31일 350명씩 포로를 교환해 이번 합의에 따른 1,702명씩의 교환을 마쳤습니다.",
+     "fc": [
+      {
+       "id": "f01",
+       "e": "none"
+      },
+      {
+       "id": "f28",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [
+      [
+       "ukraine",
+       "L",
+       "미국의 3자 회담 중재"
+      ]
+     ],
+     "src": [
+      "https://www.rferl.org/a/ukraine-russia-holiday-ceasefire-violations-prisoner-exchange/33931418.html",
+      "https://www.abc.net.au/news/2027-01-01/russia-ukraine-truce-accusations-pows-new-year/107549294",
+      "https://kyivindependent.com/ukraine-russia-swap-350-pows-each-in-first-stage-of-new-years-exchange/"
+     ],
+     "loc": {
+      "isos": [
+       "RUS",
+       "UKR"
+      ]
+     }
+    },
+    {
+     "case": null,
+     "h": "주쿠바 미국 대사관 \"쿠바를 떠나는 것을 고려하라\"",
+     "fact": "주쿠바 미국 대사관은 31일 보안 경보에서 쿠바의 보안 환경이 복잡하고 빠르게 바뀔 수 있다며 미국인들에게 공공장소에서 눈에 띄지 않게 하고 쿠바를 떠나는 것을 고려하라고 권고했습니다. 30일 경보는 있는 곳에 머물되 출국을 원하면 제3국 경유편을 포함한 상용 항공편을 고려하라고 했습니다.",
+     "fc": [
+      {
+       "id": "f88",
+       "e": "up"
+      }
+     ],
+     "fp": [
+      "us-cuba-blockade"
+     ],
+     "pull": [],
+     "src": [
+      "https://en.cibercuba.com/noticias/2027-01-01-u1-e208933-s27061-nid349860-embajada-eeuu-pide-estadounidenses-cuba-mantener",
+      "https://www.cubaheadlines.com/articles/349614"
+     ],
+     "loc": {
+      "lat": 23.14,
+      "lon": -82.36,
+      "place": "아바나(쿠바)",
+      "isos": [
+       "USA",
+       "CUB"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "후티, 사우디 발전소와 항만 공격 주장…연합군 \"리야드 향한 미사일 요격\"",
+     "fact": "예멘 후티는 30일 리야드 제8발전소와 제다, 지잔 항만, 아브하 국제공항을 공격했다고 주장했으나 사우디 당국은 확인하지 않았습니다. 사우디 주도 연합군의 말리키 대변인은 31일 새벽 리야드를 향한 후티의 미사일을 요격했다고 밝혔고, 사우디 민방위는 리야드에 위험 경보를 냈다가 해제했습니다.",
+     "fc": [
+      {
+       "id": "f75",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "red-sea-bab-el-mandeb"
+     ],
+     "pull": [],
+     "src": [
+      "https://thedefensepost.com/2026/12/31/saudi-houthi-missile-riyadh/",
+      "https://www.middleeasteye.net/live-blog/live-blog-update/houthis-say-they-attacked-four-sites-across-saudi-arabia"
+     ],
+     "loc": {
+      "lat": 24.71,
+      "lon": 46.68,
+      "place": "리야드(사우디아라비아)",
+      "isos": [
+       "YEM",
+       "SAU"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "바가이 이란 외무부 대변인은 튀르키예, 사우디아라비아, 카타르, 이집트, 파키스탄 외무장관들이 3일 테헤란에서 만나 지역 안보 틀을 논의한다고 밝혔습니다.",
+     "src": [
+      "https://www.rferl.org/a/trump-says-nothing-imminent-on-iran-as-regional-powers-prepare-to-meet/33931687.html"
+     ],
+     "case": "iran",
+     "fp": [
+      "iran-war"
+     ],
+     "pull": []
+    },
+    {
+     "t": "조선중앙통신은 김정은 위원장이 새해를 앞두고 푸틴 대통령에게 보낸 편지에서 북러 포괄적 전략 동반자 조약에 따라 러시아에 흔들림 없는 정치적 지지와 가능한 모든 지원을 하겠다고 밝혔다고 31일 보도했습니다.",
+     "src": [
+      "https://koreatimes.co.kr/foreignaffairs/northkorea/20261231/n-koreas-kim-vows-unshakable-support-for-putin-ahead-of-new-year",
+      "https://sg.news.yahoo.com/north-korea-kim-jong-un-090646110.html"
+     ],
+     "case": "ukraine",
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": []
+    },
+    {
+     "t": "팔레스타인 보건 당국은 1일 이스라엘의 가자지구 공격으로 9명이 숨졌다고 밝혔습니다(로이터).",
+     "src": [
+      "https://www.nbcnews.com/world/gaza/israeli-strikes-gaza-kill-9-new-years-day-palestinian-officials-say-rcna617334"
+     ],
+     "case": null,
+     "fp": [
+      "levant"
+     ],
+     "pull": []
+    }
+   ]
+  },
+  {
    "date": "2026-12-30",
    "items": [
     {
@@ -6058,294 +6316,6 @@
      "fp": [
       "rus-ukr"
      ],
-     "pull": []
-    }
-   ]
-  },
-  {
-   "date": "2026-11-25",
-   "items": [
-    {
-     "case": null,
-     "h": "미국, 중국·EU 등 16개 경제권 관세 인상 준비(AP 보도)",
-     "fact": "AP는 24일(미국 시각) 소식통 2명을 인용해 트럼프 행정부가 보조금에 기댄 과잉 생산을 이유로 중국과 유럽연합(EU) 등 16개 경제권의 관세를 올리는 계획을 곧 발표할 것이라고 보도했습니다. 미 무역대표부(USTR)의 산업 보조금 조사에 따른 조치로, 발표 시기는 바뀔 수 있으며 백악관과 무역대표부는 논평 요청에 답하지 않았습니다(AP).",
-     "fc": [
-      {
-       "id": "f39",
-       "e": "down"
-      },
-      {
-       "id": "f11",
-       "e": "down"
-      }
-     ],
-     "fp": [],
-     "pull": [],
-     "src": [
-      "https://www.wsls.com/news/politics/2026/11/25/us-ready-to-slap-tariffs-on-china-eu-and-others-over-subsidized-production-ap-sources-say/"
-     ],
-     "loc": {
-      "isos": [
-       "USA",
-       "CHN",
-       "EUR"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "h": "사우디 주도 연합군, 예멘 호데이다항 공습…후티, 제다 등 사우디 홍해 항구 공격 경고",
-     "fact": "사우디 주도 연합군은 호데이다항의 민간인 대피를 요구한 뒤 25일 새벽(현지 시각) 후티가 장악한 이 항구의 군사 능력을 공습했다고 밝혔고, 후티는 호데이다가 공격받으면 제다를 비롯한 사우디 홍해 항구를 모두 공격하겠다고 경고했습니다(알자지라·예루살렘포스트). 앞서 24일 사우디 민방위청은 리야드 금융지구의 국부펀드(PIF) 본부 건물이 후티의 공격을 받아 11명이 다쳤다고 밝혔으며, 후티는 책임을 주장하지 않았습니다(알모니터).",
-     "fc": [
-      {
-       "id": "f75",
-       "e": "up"
-      }
-     ],
-     "fp": [
-      "red-sea-bab-el-mandeb",
-      "iran-war"
-     ],
-     "pull": [],
-     "src": [
-      "https://www.aljazeera.com/news/liveblog/2026/11/25/iran-war-live-houthis-threaten-saudi-ports-over-coalitions-hodeidah-order",
-      "https://www.jpost.com/middle-east/article-916028",
-      "https://www.al-monitor.com/originals/2026/11/least-11-injured-houthi-attack-saudi-pif-tower-what-know"
-     ],
-     "loc": {
-      "lat": 14.8,
-      "lon": 42.95,
-      "place": "호데이다(예멘)",
-      "isos": [
-       "SAU",
-       "YEM"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "h": "NBC, 트럼프 행정부의 이란 최고위 지도자 표적 공격 논의 보도",
-     "fact": "NBC 방송은 24일(미국 시각) 익명의 미국 관리와 논의 사정을 아는 소식통을 인용해 트럼프 행정부 관리들이 미군이 이란 최고위 지도자들을 표적으로 삼을지를 내부에서 논의하고 있으며, 찬성하는 쪽은 이것이 전쟁을 끝내는 데 도움이 된다고 본다고 보도했습니다. 보도는 구체적인 대상 인물을 밝히지 않았습니다(폴리티컬와이어·안티워닷컴 인용).",
-     "fc": [
-      {
-       "id": "f04",
-       "e": "up"
-      }
-     ],
-     "fp": [
-      "iran-war"
-     ],
-     "pull": [],
-     "src": [
-      "https://politicalwire.com/2026/11/24/trump-officials-debating-targeting-irans-leaders/",
-      "https://news.antiwar.com/2026/11/24/report-trump-officials-discuss-killing-more-iranian-leaders/"
-     ],
-     "loc": {
-      "isos": [
-       "USA",
-       "IRN"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "h": "중국 상무부, 갈륨·게르마늄 등 대미 수출 불허 조항 유예…2027년 1월 27일까지",
-     "fact": "중국 상무부는 24일 갈륨·게르마늄·안티몬·초경질 재료 관련 이중용도 품목의 대미 수출을 원칙적으로 허가하지 않도록 한 2024년 제46호 공고 제2항의 시행을 11월 28일부터 2027년 1월 27일까지 중단한다고 발표했습니다. 미국 군사 사용자나 군사 용도로의 수출을 금지한 제1항은 그대로 시행됩니다(중국 매일경제신문·퉁화순).",
-     "fc": [
-      {
-       "id": "f39",
-       "e": "none"
-      },
-      {
-       "id": "f50",
-       "e": "none"
-      }
-     ],
-     "fp": [
-      "chips-fabs"
-     ],
-     "pull": [
-      [
-       "taiwan",
-       "L",
-       "미중 정상외교"
-      ]
-     ],
-     "src": [
-      "https://www.nbd.com.cn/articles/2026-11-24/4657274.html",
-      "http://news.10jqka.com.cn/20261125/c682186539.shtml"
-     ],
-     "loc": {
-      "lat": 39.9,
-      "lon": 116.41,
-      "place": "베이징(중국)",
-      "isos": [
-       "CHN",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "h": "미 배심원단, 화웨이에 이란 제재 위반·영업비밀 절취 공모 등 10개 혐의 유죄 평결",
-     "fact": "뉴욕 브루클린 연방법원 배심원단은 24일 중국 화웨이가 이란 사업과 관련한 은행 사기·제재 위반과 영업비밀 절취 공모 등 12개 혐의 가운데 10개에서 유죄라고 평결했고, 공갈 공모와 사법 방해 공모는 무죄로 봤습니다(로이터). 화웨이 측 변호인은 항소할 것이라고 밝혔고, 선고는 2027년 9월 14일로 잡혔습니다.",
-     "fc": [],
-     "fp": [],
-     "pull": [],
-     "src": [
-      "https://www.tbsnews.net/worldbiz/usa/chinas-huawei-convicted-sprawling-us-criminal-trial-over-iran-business-1613186",
-      "https://www.business-standard.com/world-news/huawei-us-conviction-iran-sanctions-bank-fraud-trade-secrets-126112500078_1.html"
-     ],
-     "loc": {
-      "lat": 40.69,
-      "lon": -73.99,
-      "place": "브루클린(미국 뉴욕주)",
-      "isos": [
-       "USA",
-       "CHN"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "h": "솔로몬제도, 호주를 주된 안보 동반자로…\"외국 군사기지 두지 않는다\" 조약 서명",
-     "fact": "앤서니 앨버니지 호주 총리와 매슈 웨일 솔로몬제도 총리는 25일 캔버라에서 솔로몬제도가 호주를 주된 안보 동반자로 택하고 자국에 외국 군사·안보 기지를 두지 않는다는 내용의 조약에 서명했습니다(호주 총리실 공동성명). 웨일 총리는 중국과 맺은 안보 협정의 갱신 여부를 확인하지 않았고, 중국 외교부는 24일 솔로몬제도와의 관계에서 상호 존중과 평등의 원칙을 따른다고 밝혔습니다(AP).",
-     "fc": [],
-     "fp": [],
-     "pull": [],
-     "src": [
-      "https://www.pm.gov.au/media/signing-australia-solomon-islands-treaty",
-      "https://www.ksat.com/news/world/2026/11/25/solomon-islands-names-australia-as-its-primary-security-partner-in-a-new-treaty-that-excludes-china"
-     ],
-     "loc": {
-      "lat": -35.31,
-      "lon": 149.13,
-      "place": "캔버라(호주)",
-      "isos": [
-       "AUS",
-       "CHN"
-      ]
-     }
-    },
-    {
-     "case": "poland",
-     "h": "폴란드 국방부, 러시아 드론의 영공 침범을 고의로 판단",
-     "fact": "폴란드군 작전사령부는 23일 밤(현지 시각) 러시아의 우크라이나 서부 공습 중 러시아 무인기가 폴란드 영공을 잠시 침범했고, 격추를 승인했으나 무인기가 동쪽으로 방향을 바꾼 뒤 민간 피해 위험을 고려해 사격하지 않았다고 밝혔습니다(ABC·비르투알나 폴스카). 파베우 잘레프스키 국방차관은 24일 이 사건을 우연으로 보기 어려우며 폴란드 당국은 고의적 행위로 본다고 말했습니다(유럽프라우다).",
-     "fc": [
-      {
-       "id": "f66",
-       "e": "none"
-      },
-      {
-       "id": "f63",
-       "e": "none"
-      }
-     ],
-     "fp": [
-      "baltic-kaliningrad-suwalki",
-      "rus-ukr"
-     ],
-     "pull": [
-      [
-       "poland",
-       "R",
-       "러시아의 문턱 아래 공격"
-      ]
-     ],
-     "src": [
-      "https://www.eurointegration.com.ua/eng/news/2026/11/24/7250664/",
-      "https://abcnews.com/International/russian-drone-flies-poland-overnight-strikes-ukraine-warsaw/story?id=138403724",
-      "https://wiadomosci.wp.pl/wojsko-wydalo-nowy-komunikat-rosyjski-dron-naruszyl-polska-przestrzen-7354262578300928a"
-     ],
-     "loc": {
-      "isos": [
-       "RUS",
-       "POL"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "h": "젤렌스키, 패트리엇 48발 인도 지연과 스타실드 사용 제한 지속 지적",
-     "fact": "볼로디미르 젤렌스키 대통령은 24일 베레호베에서 NATO의 PURL 방식으로 자금이 확보된 패트리엇 요격미사일 48발의 인도 승인이 피트 헤그세스 미 국방장관의 서명만 남았다고 말했고, 우크라이나군의 스타실드 위성통신 사용 제한이 계속되고 있다고 확인했습니다(키이우포스트).",
-     "fc": [],
-     "fp": [
-      "rus-ukr"
-     ],
-     "pull": [],
-     "src": [
-      "https://www.kyivpost.com/post/91107"
-     ],
-     "loc": {
-      "lat": 48.21,
-      "lon": 22.64,
-      "place": "베레호베(우크라이나)",
-      "isos": [
-       "UKR",
-       "USA"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "h": "젤렌스키·머저르 헝가리 총리, 자카르파티아서 회담…에너지 등 핵심 분야 합의",
-     "fact": "볼로디미르 젤렌스키 대통령은 24일 자카르파티아주에서 머저르 페테르 헝가리 총리와 회담을 열어 에너지를 비롯한 양국 협력의 핵심 분야에서 합의했다고 밝혔고, 경유 등 석유제품 공급과 철도 연결 확대, 국경 통과소 재건 등을 논의했습니다(UNN). 헝가리 총리의 우크라이나 방문은 2015년 뒤 처음입니다(RBC-우크라이나).",
-     "fc": [
-      {
-       "id": "f73",
-       "e": "none"
-      }
-     ],
-     "fp": [],
-     "pull": [],
-     "src": [
-      "https://unn.ua/en/news/we-reached-agreement-on-all-key-areas-zelenskyy-summarizes-meeting-with-magyar",
-      "https://newsukraine.rbc.ua/news/zelenskyy-reveals-whether-he-will-visit-hungary-1795555755.html"
-     ],
-     "loc": {
-      "isos": [
-       "UKR",
-       "HUN"
-      ]
-     }
-    }
-   ],
-   "more": [
-    {
-     "t": "이란 육군은 24일 아침 유조선 2척이 호르무즈 해협에서 기뢰에 부딪혀 화재가 발생하고 멈춰 섰다고 주장했으나, 선박 이름과 피해는 확인되지 않았습니다(걸프뉴스).",
-     "src": [
-      "https://gulfnews.com/world/mena/middle-east-conflict-us-investigates-iran-over-cyberattacks-on-50-ships-as-fresh-sanctions-target-irans-shadow-banking-network-1.500758688"
-     ],
-     "case": "iran",
-     "fp": [
-      "iran-war"
-     ],
-     "pull": [
-      [
-       "iran",
-       "R",
-       "이란의 호르무즈 카드"
-      ]
-     ]
-    },
-    {
-     "t": "이스라엘군과 신베트는 24일 가자지구에서 하마스 내부보안 책임자 나임 아부 나할을 제거했다고 밝혔습니다(걸프뉴스).",
-     "src": [
-      "https://gulfnews.com/world/mena/middle-east-conflict-us-investigates-iran-over-cyberattacks-on-50-ships-as-fresh-sanctions-target-irans-shadow-banking-network-1.500758688"
-     ],
-     "case": null,
-     "fp": [
-      "levant"
-     ],
-     "pull": []
-    },
-    {
-     "t": "야이르 골란 대표가 이끄는 이스라엘 민주당은 24일 가디 아이젠코트 전 참모총장의 정당 야샤르와 벌이던 연정 협상을 중단한다고 밝혔고, 야샤르는 같은 날 이스라엘 베이테누와 연정 합의에 서명했다고 밝혔습니다(타임스오브이스라엘).",
-     "src": [
-      "https://www.timesofisrael.com/liveblog-november-24-2026/"
-     ],
-     "case": null,
-     "fp": [],
      "pull": []
     }
    ]
