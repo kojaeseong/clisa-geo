@@ -1,6 +1,197 @@
 {
  "issues": [
   {
+   "date": "2027-01-02",
+   "items": [
+    {
+     "case": "iran",
+     "h": "미국·이스라엘, 이란 공습 재개…미 중부사령부 \"혁명수비대 상대 주요 전투 작전 개시\"",
+     "fact": "미국 중부사령부는 1일 저녁(미국 동부 시각) X에 \"최고사령관의 지시에 따라 이란 혁명수비대에 대한 주요 전투 작전을 시작했으며 작전은 진행 중\"이라며 이란 민간인에게 실내에 머물고 혁명수비대와 거리를 두라고 권고했고, 이스라엘군은 미국과 합동 작전을 시작했다며 이란 중부와 서부의 군 지휘관, 미사일 발사 기지, 방공망을 공격했다고 밝혔습니다. 이란 국영 매체는 2일 새벽 테헤란 등 여러 도시에서 폭발이 있었다고 보도했고, 국영 방송은 이란이 이스라엘을 향해 '첫 번째 파상' 미사일을 발사했다고 밝혔습니다.",
+     "fc": [
+      {
+       "id": "f89",
+       "e": "up"
+      },
+      {
+       "id": "f38",
+       "e": "down"
+      },
+      {
+       "id": "f43",
+       "e": "down"
+      },
+      {
+       "id": "f70",
+       "e": "down"
+      },
+      {
+       "id": "f91",
+       "e": "up"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [
+      [
+       "iran",
+       "R",
+       "미국의 봉쇄·공습 압박"
+      ]
+     ],
+     "src": [
+      "https://www.middleeasteye.net/live-blog/live-blog-update/centcom-says-major-combat-operations-against-irgc-underway",
+      "https://www.dvidshub.net/video/1034784/centcom-initiates-major-combat-operations-against-irans-islamic-revolutionary-guard-corps-irgc",
+      "https://www.opb.org/article/2027/01/01/the-us-and-israel-launch-new-joint-strikes-on-iran-tehran-fires-missiles-and-other-mideast-news/",
+      "https://www.ksat.com/news/world/2027/01/01/the-latest-us-and-israel-have-launched-joint-campaign-against-iran/",
+      "https://www.navytimes.com/news/your-navy/2027/01/01/us-israel-launch-new-airstrikes-against-iran-after-months-long-lull-in-fighting/"
+     ],
+     "loc": {
+      "lat": 35.69,
+      "lon": 51.39,
+      "place": "테헤란(이란)",
+      "isos": [
+       "USA",
+       "ISR",
+       "IRN"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "사우디 \"알카르지 향한 이란 탄도미사일 5발 요격\"",
+     "fact": "사우디아라비아 국방부는 2일(현지 시각) 이란에서 알카르지 지역을 향해 발사된 탄도미사일 5발을 요격해 파괴했다고 X에 밝혔습니다. 알카르지에는 미군이 주둔하는 프린스술탄 공군기지가 있습니다.",
+     "fc": [
+      {
+       "id": "f75",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-defence-ministry-says-five-missiles-launched-iran-intercepted"
+     ],
+     "loc": {
+      "lat": 24.15,
+      "lon": 47.31,
+      "place": "알카르지(사우디아라비아)",
+      "isos": [
+       "IRN",
+       "SAU"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "이란 해군 \"호르무즈 해협 동쪽서 유조선 2척, 기뢰에 부딪혀 화재\"",
+     "fact": "이란 육군 해군은 1일 식별 장치를 끄고 사전 조율 없이 호르무즈 해협 동쪽의 제한 구역에 들어온 유조선 2척이 기뢰에 부딪혀 화재가 발생했다고 주장했습니다. 이란 육군 해군은 호르무즈 해협이 이란군의 관리 아래 있다며 선주들에게 통항을 이란군과 사전에 조율하라고 거듭 경고했습니다.",
+     "fc": [
+      {
+       "id": "f37",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [
+      [
+       "iran",
+       "R",
+       "이란의 호르무즈 카드"
+      ]
+     ],
+     "src": [
+      "https://www.tehrantimes.com/news/533708/Two-tankers-catch-fire-in-eastern-part-of-Hormuz-Strait-Iranian",
+      "https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-caught-fire-after-striking-naval-mine-in-strait-of-hormuz/4177853",
+      "https://en.mehrnews.com/news/250516/Iran-Navy-reports-two-other-tankers-catch-fire-in-Hormuz"
+     ],
+     "loc": {
+      "isos": [
+       "IRN"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "러-우 새해 휴전 종료…우크라이나 \"휴전 중 민간인 6명 사망\"",
+     "fact": "48시간 새해 휴전이 1일 오후 11시 1분(키이우 시각)에 끝났고, 우크라이나군 총참모부는 휴전이 시작된 12월 30일 밤부터 러시아의 공격으로 민간인 6명이 숨지고 15명이 다쳤다고 밝혔습니다. 우크라이나군 총참모부는 러시아의 휴전 위반이 5,700건을 넘는다고, 러시아 국방부는 우크라이나의 위반이 4,007건이라고 서로 주장했습니다.",
+     "fc": [
+      {
+       "id": "f28",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.nation.com.pk/02-Jan-2027/russia-ukraine-accuse-thousands-new-year-truce-violations",
+      "https://www.wsls.com/news/world/2027/01/01/ukraine-says-russian-attacks-kill-6-as-both-sides-trade-accusations-of-ceasefire-violations/",
+      "https://www.aljazeera.com/news/2027/1/1/missile-alerts-issued-across-ukraine-after-new-year-ceasefire-ends"
+     ],
+     "loc": {
+      "isos": [
+       "RUS",
+       "UKR"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "로이터는 사정을 아는 소식통들을 인용해 모즈타바 하메네이 최고지도자의 생사가 알려지지 않았다고 보도했고, 걸프뉴스는 이번 공격이 그를 포함한 이란 최고 지도부를 겨냥했다고 전했습니다.",
+     "src": [
+      "https://gulfnews.com/world/mena/khameneis-fate-unknown-as-us-israel-target-irans-top-leadership-1.500802919",
+      "https://www.navytimes.com/news/your-navy/2027/01/01/us-israel-launch-new-airstrikes-against-iran-after-months-long-lull-in-fighting/"
+     ],
+     "case": "iran",
+     "fp": [
+      "iran-war"
+     ],
+     "pull": []
+    },
+    {
+     "t": "버넘 영국 총리는 1일 트럼프 대통령과 통화하며 모든 당사자의 자제를 촉구했고, 영국은 같은 날 예방 조치로 이란 주재 외교 직원을 일시 철수시켰습니다.",
+     "src": [
+      "https://www.ksat.com/news/world/2027/01/01/the-latest-us-and-israel-have-launched-joint-campaign-against-iran/",
+      "https://www.opb.org/article/2027/01/01/the-us-and-israel-launch-new-joint-strikes-on-iran-tehran-fires-missiles-and-other-mideast-news/"
+     ],
+     "case": "iran",
+     "fp": [
+      "iran-war"
+     ],
+     "pull": []
+    },
+    {
+     "t": "가자지구 보건 당국은 1일 이스라엘의 공격으로 어린이를 포함해 최소 18명이 숨졌다고 밝혔습니다(AP).",
+     "src": [
+      "https://www.opb.org/article/2027/01/01/the-us-and-israel-launch-new-joint-strikes-on-iran-tehran-fires-missiles-and-other-mideast-news/"
+     ],
+     "case": null,
+     "fp": [
+      "levant"
+     ],
+     "pull": []
+    },
+    {
+     "t": "예멘 후티 측 보건부는 1일 암란주 공습으로 어린이 1명을 포함해 11명이 숨졌다며 사우디아라비아를 비난했습니다(AP).",
+     "src": [
+      "https://www.opb.org/article/2027/01/01/the-us-and-israel-launch-new-joint-strikes-on-iran-tehran-fires-missiles-and-other-mideast-news/"
+     ],
+     "case": null,
+     "fp": [
+      "red-sea-bab-el-mandeb"
+     ],
+     "pull": []
+    }
+   ]
+  },
+  {
    "date": "2027-01-01",
    "items": [
     {
@@ -6010,311 +6201,6 @@
      "case": "korea",
      "fp": [
       "korea"
-     ],
-     "pull": []
-    }
-   ]
-  },
-  {
-   "date": "2026-11-26",
-   "items": [
-    {
-     "case": "iran",
-     "h": "후티, 사우디 라스타누라 정유시설 공격…브렌트유 3.5% 올라 94.61달러",
-     "fact": "후티 군 대변인 야히야 사리는 25일 사우디아라비아 동부 라스타누라 정유시설(하루 55만 배럴 정제)을 공격해 화재가 발생했다고 주장했고, 사정을 아는 소식통은 정유시설이 공격받았다고 로이터에 확인했습니다. 사우디 정부와 아람코는 로이터의 논평 요청에 즉시 응답하지 않았으며, 이날 브렌트유 선물은 3.5% 오른 배럴당 94.61달러에 마감했습니다(로이터).",
-     "fc": [
-      {
-       "id": "f13",
-       "e": "down"
-      }
-     ],
-     "fp": [
-      "red-sea-bab-el-mandeb",
-      "iran-war"
-     ],
-     "pull": [],
-     "src": [
-      "https://www.al-monitor.com/originals/2026/11/yemens-houthis-say-they-attacked-saudi-arabias-ras-tanura-refinery",
-      "https://www.nationthailand.com/news/world/40073934"
-     ],
-     "loc": {
-      "lat": 26.64,
-      "lon": 50.16,
-      "place": "라스타누라(사우디아라비아)",
-      "isos": [
-       "YEM",
-       "SAU"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "h": "사우디 연합군, 후티 발사체에 지잔항 피격·제다항 인근 드론 격추 발표",
-     "fact": "사우디 주도 연합군의 투르키 알말리키 대변인은 25일 후티가 쏜 발사체에 지잔항이 피격돼 경미한 피해가 났으나 민간인 사상자는 없었고, 제다 이슬람항 인근에서 드론 1대를 파괴했다고 밝혔습니다(신화통신). 후티의 야히야 사리 대변인은 제다·지잔 항구를 공격했다고 주장했으며, 앞서 후티는 호데이다항이 공격받으면 사우디 홍해 항구들을 공격하겠다고 경고한 바 있습니다(신화통신·알자지라).",
-     "fc": [
-      {
-       "id": "f75",
-       "e": "up"
-      }
-     ],
-     "fp": [
-      "red-sea-bab-el-mandeb",
-      "iran-war"
-     ],
-     "pull": [],
-     "src": [
-      "https://english.news.cn/20261126/b7ff386069fe4137ab3e11b3af10156a/c.html",
-      "https://www.aljazeera.com/news/2026/11/25/houthis-target-saudi-arabias-red-sea-ports-as-strikes-escalate"
-     ],
-     "loc": {
-      "lat": 16.89,
-      "lon": 42.55,
-      "place": "지잔(사우디아라비아)",
-      "isos": [
-       "YEM",
-       "SAU"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "h": "미 무역대표부, 중국·EU 등 14개 경제권에 '과잉 생산' 301조 관세안 발표",
-     "fact": "미 무역대표부(USTR)는 25일(미국 시각) 구조적 과잉 생산능력에 관한 301조 조사 결과를 발표하고 중국에 최대 20%, EU에 15%, 한국·일본·대만·스위스에 최대 15%, 베트남에 최대 35%의 관세를 제안했습니다. 의견 제출 마감은 2027년 1월 5일, 공청회는 1월 25일부터이며 조사한 16개 경제권 가운데 멕시코와 노르웨이는 판단을 내리지 않았습니다(USTR).",
-     "fc": [
-      {
-       "id": "f39",
-       "e": "down"
-      },
-      {
-       "id": "f11",
-       "e": "down"
-      }
-     ],
-     "fp": [],
-     "pull": [],
-     "src": [
-      "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural",
-      "https://www.aljazeera.com/news/2026/11/25/trump-announces-new-trade-tariffs-which-countries-will-they-target"
-     ],
-     "loc": {
-      "isos": [
-       "USA",
-       "CHN",
-       "EUR",
-       "KOR",
-       "JPN",
-       "TWN",
-       "VNM"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "h": "이란, 호르무즈서 선박 기뢰 화재 잇단 주장…통항 제한 명단 266척으로",
-     "fact": "이란 혁명수비대와 육군은 25일 허가 없이 항로를 지나던 유조선들과 LNG 운반선이 기뢰에 부딪혀 화재가 발생했다고 주장했고, 육군 대변인은 이란과 조율하지 않고 지나는 선박의 위험이 더 커졌다고 말했습니다. 선박 이름과 국적은 밝히지 않아 확인되지 않았으며(로이터), 같은 날 이란 당국은 예인선 등 26척을 통항 제한 명단에 더해 모두 266척으로 늘렸습니다(타스님통신).",
-     "fc": [
-      {
-       "id": "f03",
-       "e": "none"
-      }
-     ],
-     "fp": [
-      "iran-war"
-     ],
-     "pull": [
-      [
-       "iran",
-       "R",
-       "이란의 호르무즈 카드"
-      ]
-     ],
-     "src": [
-      "https://www.arabnews.com/middle-east/iran-says-ships-hit-mines-in-hormuz-warns-vessels-to-coordinate-passage-3013942",
-      "https://www.insurancejournal.com/news/international/2026/11/25/893726.htm"
-     ],
-     "loc": {
-      "lat": 26.57,
-      "lon": 56.25,
-      "place": "호르무즈 해협",
-      "isos": [
-       "IRN"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "h": "러시아, 키이우에 탄도미사일 공격…4명 부상",
-     "fact": "러시아군은 25일 밤(현지 시각) 탄도미사일로 키이우 데스냔스키 구역의 산업 시설과 쇼핑센터 등을 공격해 최소 4명이 다쳤다고 비탈리 클리치코 키이우 시장이 밝혔습니다. 러시아 국방부는 26일 정밀 무기와 드론으로 키이우의 방산 기업들을 대규모로 타격했다고 주장했습니다.",
-     "fc": [],
-     "fp": [
-      "rus-ukr"
-     ],
-     "pull": [
-      [
-       "ukraine",
-       "R",
-       "러시아의 공습 지속"
-      ]
-     ],
-     "src": [
-      "https://lb.ua/society/2026/11/26/783772_rosiyani_vdarili_balistikoyu.html",
-      "https://news.mail.ru/society/73241570/"
-     ],
-     "loc": {
-      "lat": 50.52,
-      "lon": 30.6,
-      "place": "키이우(우크라이나)",
-      "isos": [
-       "RUS",
-       "UKR"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "h": "EU 특별 정상회의 26일 시작…우크라이나 450억 유로 대출 결정은 12월로 밀릴 듯",
-     "fact": "EU 정상들은 26일 브뤼셀에서 시작해 27일까지 이어질 수 있는 특별 정상회의에서 앞으로 7년의 장기 예산과 집행위원회가 제안한 2027년 우크라이나 지원 450억 유로 대출을 논의합니다. 슬로바키아·체코·헝가리·불가리아가 대출 참여를 원하지 않는 가운데 프리드리히 메르츠 독일 총리는 우크라이나 지원에 27개국이 모두 합의하지 않으면 예산을 거부하겠다고 경고했고(유로뉴스), 자유유럽방송은 외교관들을 인용해 최종 결정이 12월 17~18일 정상회의로 넘어갈 것으로 보인다고 보도했습니다(UA뉴스 전재).",
-     "fc": [
-      {
-       "id": "f73",
-       "e": "none"
-      }
-     ],
-     "fp": [
-      "rus-ukr"
-     ],
-     "pull": [],
-     "src": [
-      "https://www.euronews.com/2026/11/26/eu-budget-and-ukraine-aid-headed-for-collision-at-turbulent-summit",
-      "https://ua.news/en/world/evrosoiuz-vidklav-na-gruden-obgovorennia-novogo-kreditu-dlia-ukrayini"
-     ],
-     "loc": {
-      "lat": 50.84,
-      "lon": 4.38,
-      "place": "브뤼셀(벨기에)",
-      "isos": [
-       "EUR",
-       "UKR",
-       "DEU",
-       "HUN"
-      ]
-     }
-    },
-    {
-     "case": "poland",
-     "h": "폴란드, 우크라이나 접경 10km 넘는 비행 금지 구역 추진",
-     "fact": "체자리 톰치크 폴란드 국방차관은 25일 우크라이나 국경을 따라 폭 10km가 넘는 비행 금지 구역을 두는 규정을 12월 말이나 1월 초에 시행할 계획이라고 밝혔고, 우크라이나 상공의 러시아 미사일을 요격해 달라는 폴란드의 요청에 NATO가 지지하지 않는다고 말했습니다(키이우인디펜던트).",
-     "fc": [
-      {
-       "id": "f66",
-       "e": "none"
-      },
-      {
-       "id": "f63",
-       "e": "none"
-      }
-     ],
-     "fp": [
-      "baltic-kaliningrad-suwalki",
-      "rus-ukr"
-     ],
-     "pull": [],
-     "src": [
-      "https://kyivindependent.com/ukraine-war-latest-poland-plans-no-fly-zone-near-ukraine-border-asks-nato-to-intercept-russian-missiles-over-ukraine/"
-     ],
-     "loc": {
-      "isos": [
-       "POL",
-       "UKR"
-      ]
-     }
-    },
-    {
-     "case": "poland",
-     "h": "트럼프·뤼터 NATO 사무총장 \"러시아, 전쟁 확대하는 행동 피하는 것 중요\"",
-     "fact": "도널드 트럼프 대통령과 마르크 뤼터 NATO 사무총장은 마러라고에서 회동한 뒤 25일 낸 공동성명에서 러시아가 의도적이든 의도치 않게든 전쟁을 확대하는 어떤 행동도 피하는 것의 중요성을 논의했다고 밝혔습니다(AFP). 피트 헤그세스 국방장관은 몇 주 안에 유럽 주둔 미군 태세 검토를 발표할 것으로 알려졌습니다.",
-     "fc": [
-      {
-       "id": "f60",
-       "e": "none"
-      }
-     ],
-     "fp": [
-      "rus-ukr"
-     ],
-     "pull": [],
-     "src": [
-      "https://www.arabnews.com/world/trump-nato-chief-urge-russia-not-to-expand-ukraine-war-3014079"
-     ],
-     "loc": {
-      "lat": 26.68,
-      "lon": -80.04,
-      "place": "팜비치(미국 플로리다주)",
-      "isos": [
-       "USA",
-       "RUS"
-      ]
-     }
-    }
-   ],
-   "more": [
-    {
-     "t": "조선중앙통신은 26일 김정은 국무위원장이 핵물질 생산 시설과 연구소를 현지 지도하며 다양한 임무의 전술핵을 여러 영역에서 활용하는 데 주목해야 한다고 말하고 핵물질 생산 능력을 체계적으로 늘리고 있다고 밝혔다고 보도했으며, 한국 국방부는 같은 날 우려를 표명하고 유엔 안보리 결의 준수를 촉구했습니다(연합뉴스·코리아헤럴드).",
-     "src": [
-      "https://www.koreaherald.com/article/10950253",
-      "https://www.koreaherald.com/article/10950465"
-     ],
-     "case": "korea",
-     "fp": [
-      "korea"
-     ],
-     "pull": [
-      [
-       "korea",
-       "R",
-       "북한의 핵 기정사실화"
-      ]
-     ]
-    },
-    {
-     "t": "수단 인권단체 '응급변호사들'은 25일 신속지원군(RSF)이 24일 청나일주에서 벌인 드론 공격으로 다마진에서 민간인 최소 19명이 숨지고 다마진과 로세이레스에서 20명이 다쳤다고 밝혔으며, 신속지원군은 논평하지 않았습니다(로이터).",
-     "src": [
-      "https://www.timeslive.co.za/news/africa/2026-11-25-drone-strikes-kill-at-least-19-civilians-in-sudan-says-rights-group/"
-     ],
-     "case": null,
-     "fp": [
-      "sudan-civil-war"
-     ],
-     "pull": []
-    },
-    {
-     "t": "EU-서발칸 정상회의가 25일 브뤼셀에서 열렸으나 세르비아는 새 의회 구성 회기를 이유로 참석하지 않았습니다(유로뉴스).",
-     "src": [
-      "https://www.euronews.com/2026/11/25/serbias-no-show-at-eu-western-balkan-summit-postpones-foreign-policy-test"
-     ],
-     "case": null,
-     "fp": [
-      "balkans-serbia-bosnia-kosovo"
-     ],
-     "pull": []
-    },
-    {
-     "t": "이스라엘 법원 재판부는 25일 베냐민 네타냐후 총리 부패 재판의 '4000번 사건' 기소 철회를 검토하라고 검찰총장에게 권고했고, 야당 대표 가디 아이젠코트는 12월 2일까지 정부를 구성하기를 바란다고 이스라엘 언론이 보도했습니다(ABC 호주).",
-     "src": [
-      "https://www.abc.net.au/news/2026-11-26/eisenkot-vows-to-form-israeli-government-by-end-of-week/107429976"
-     ],
-     "case": null,
-     "fp": [],
-     "pull": []
-    },
-    {
-     "t": "화학무기금지기구(OPCW) 회원 34개국과 EU는 25일 공동성명에서 러시아에 우크라이나에서의 독성 화학물질과 폭동진압제 사용을 즉시 멈추라고 촉구했습니다(키이우인디펜던트).",
-     "src": [
-      "https://kyivindependent.com/over-30-countries-demand-russia-stop-using-chemical-agents-as-weapons-of-war-in-ukraine/"
-     ],
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
      ],
      "pull": []
     }

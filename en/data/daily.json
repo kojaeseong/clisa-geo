@@ -1,6 +1,197 @@
 {
  "issues": [
   {
+   "date": "2027-01-02",
+   "items": [
+    {
+     "case": "iran",
+     "h": "U.S. and Israel resume strikes on Iran; CENTCOM says “major combat operations” against IRGC have begun",
+     "fact": "U.S. Central Command said on X on the evening of January 1, Eastern time, that “at the direction of the Commander in Chief” it had “initiated major combat operations” against Iran’s Islamic Revolutionary Guard Corps and that the operations were ongoing, urging Iranian civilians to stay indoors and away from the IRGC; the Israeli military said it had begun a joint operation with the U.S. and struck military commanders, missile launch sites and air defenses in central and western Iran. Iranian state media reported explosions in Tehran and several other cities early on January 2, and state television said Iran had fired “the first wave” of missiles toward Israel.",
+     "fc": [
+      {
+       "id": "f89",
+       "e": "up"
+      },
+      {
+       "id": "f38",
+       "e": "down"
+      },
+      {
+       "id": "f43",
+       "e": "down"
+      },
+      {
+       "id": "f70",
+       "e": "down"
+      },
+      {
+       "id": "f91",
+       "e": "up"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [
+      [
+       "iran",
+       "R",
+       "미국의 봉쇄·공습 압박"
+      ]
+     ],
+     "src": [
+      "https://www.middleeasteye.net/live-blog/live-blog-update/centcom-says-major-combat-operations-against-irgc-underway",
+      "https://www.dvidshub.net/video/1034784/centcom-initiates-major-combat-operations-against-irans-islamic-revolutionary-guard-corps-irgc",
+      "https://www.opb.org/article/2027/01/01/the-us-and-israel-launch-new-joint-strikes-on-iran-tehran-fires-missiles-and-other-mideast-news/",
+      "https://www.ksat.com/news/world/2027/01/01/the-latest-us-and-israel-have-launched-joint-campaign-against-iran/",
+      "https://www.navytimes.com/news/your-navy/2027/01/01/us-israel-launch-new-airstrikes-against-iran-after-months-long-lull-in-fighting/"
+     ],
+     "loc": {
+      "lat": 35.69,
+      "lon": 51.39,
+      "place": "Tehran (Iran)",
+      "isos": [
+       "USA",
+       "ISR",
+       "IRN"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "Saudi Arabia says it intercepted five Iranian ballistic missiles aimed at Al-Kharj",
+     "fact": "Saudi Arabia’s Defense Ministry said on X on January 2 that it had intercepted and destroyed five ballistic missiles fired from Iran toward the Al-Kharj area. Al-Kharj is home to Prince Sultan Air Base, which hosts U.S. military personnel.",
+     "fc": [
+      {
+       "id": "f75",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-defence-ministry-says-five-missiles-launched-iran-intercepted"
+     ],
+     "loc": {
+      "lat": 24.15,
+      "lon": 47.31,
+      "place": "Al-Kharj (Saudi Arabia)",
+      "isos": [
+       "IRN",
+       "SAU"
+      ]
+     }
+    },
+    {
+     "case": "iran",
+     "h": "Iran’s navy says two tankers caught fire after hitting mines east of the Strait of Hormuz",
+     "fact": "The navy of Iran’s regular army claimed on January 1 that two oil tankers caught fire after striking naval mines in a restricted zone east of the Strait of Hormuz, saying the vessels had entered with their identification systems switched off and without coordinating with Iranian forces. The navy said the strait is under the control of Iran’s armed forces and renewed its warning that shipowners must coordinate transits with the military in advance.",
+     "fc": [
+      {
+       "id": "f37",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "iran-war"
+     ],
+     "pull": [
+      [
+       "iran",
+       "R",
+       "이란의 호르무즈 카드"
+      ]
+     ],
+     "src": [
+      "https://www.tehrantimes.com/news/533708/Two-tankers-catch-fire-in-eastern-part-of-Hormuz-Strait-Iranian",
+      "https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-caught-fire-after-striking-naval-mine-in-strait-of-hormuz/4177853",
+      "https://en.mehrnews.com/news/250516/Iran-Navy-reports-two-other-tankers-catch-fire-in-Hormuz"
+     ],
+     "loc": {
+      "isos": [
+       "IRN"
+      ]
+     }
+    },
+    {
+     "case": "ukraine",
+     "h": "Russia-Ukraine New Year truce ends; Ukraine says six civilians were killed during the truce",
+     "fact": "The 48-hour New Year truce ended at 11:01 p.m. Kyiv time on January 1, and Ukraine’s General Staff said Russian attacks had killed six civilians and wounded 15 since it began late on December 30. The General Staff accused Russia of more than 5,700 violations, while Russia’s Defense Ministry accused Ukraine of 4,007.",
+     "fc": [
+      {
+       "id": "f28",
+       "e": "none"
+      }
+     ],
+     "fp": [
+      "rus-ukr"
+     ],
+     "pull": [],
+     "src": [
+      "https://www.nation.com.pk/02-Jan-2027/russia-ukraine-accuse-thousands-new-year-truce-violations",
+      "https://www.wsls.com/news/world/2027/01/01/ukraine-says-russian-attacks-kill-6-as-both-sides-trade-accusations-of-ceasefire-violations/",
+      "https://www.aljazeera.com/news/2027/1/1/missile-alerts-issued-across-ukraine-after-new-year-ceasefire-ends"
+     ],
+     "loc": {
+      "isos": [
+       "RUS",
+       "UKR"
+      ]
+     }
+    }
+   ],
+   "more": [
+    {
+     "t": "Reuters, citing sources familiar with the matter, reported that Supreme Leader Mojtaba Khamenei’s fate was unknown; Gulf News said the strikes targeted Iran’s top leadership, including Khamenei.",
+     "src": [
+      "https://gulfnews.com/world/mena/khameneis-fate-unknown-as-us-israel-target-irans-top-leadership-1.500802919",
+      "https://www.navytimes.com/news/your-navy/2027/01/01/us-israel-launch-new-airstrikes-against-iran-after-months-long-lull-in-fighting/"
+     ],
+     "case": "iran",
+     "fp": [
+      "iran-war"
+     ],
+     "pull": []
+    },
+    {
+     "t": "British Prime Minister Andy Burnham spoke with Trump on January 1 and urged restraint on all sides; the U.K. temporarily withdrew diplomatic staff from Iran the same day as a precaution.",
+     "src": [
+      "https://www.ksat.com/news/world/2027/01/01/the-latest-us-and-israel-have-launched-joint-campaign-against-iran/",
+      "https://www.opb.org/article/2027/01/01/the-us-and-israel-launch-new-joint-strikes-on-iran-tehran-fires-missiles-and-other-mideast-news/"
+     ],
+     "case": "iran",
+     "fp": [
+      "iran-war"
+     ],
+     "pull": []
+    },
+    {
+     "t": "Gaza health officials said Israeli strikes killed at least 18 people, including children, on January 1 (AP).",
+     "src": [
+      "https://www.opb.org/article/2027/01/01/the-us-and-israel-launch-new-joint-strikes-on-iran-tehran-fires-missiles-and-other-mideast-news/"
+     ],
+     "case": null,
+     "fp": [
+      "levant"
+     ],
+     "pull": []
+    },
+    {
+     "t": "The Houthi-run health ministry in Yemen said airstrikes in Amran province on January 1 killed 11 people, including a child, and blamed Saudi Arabia (AP).",
+     "src": [
+      "https://www.opb.org/article/2027/01/01/the-us-and-israel-launch-new-joint-strikes-on-iran-tehran-fires-missiles-and-other-mideast-news/"
+     ],
+     "case": null,
+     "fp": [
+      "red-sea-bab-el-mandeb"
+     ],
+     "pull": []
+    }
+   ]
+  },
+  {
    "date": "2027-01-01",
    "items": [
     {
@@ -6010,311 +6201,6 @@
      "case": "korea",
      "fp": [
       "korea"
-     ],
-     "pull": []
-    }
-   ]
-  },
-  {
-   "date": "2026-11-26",
-   "items": [
-    {
-     "case": "iran",
-     "h": "Houthis attack Saudi Arabia's Ras Tanura refinery; Brent jumps 3.5 percent to $94.61",
-     "fact": "Houthi military spokesman Yahya Saree claimed on November 25 that the group had attacked Saudi Arabia's Ras Tanura refinery in eastern Saudi Arabia, which processes 550,000 barrels a day, and set it on fire; a person familiar with the matter confirmed to Reuters that the refinery had been attacked. The Saudi government and Aramco did not immediately respond to Reuters' requests for comment, and Brent futures settled up 3.5 percent that day at $94.61 a barrel (Reuters).",
-     "fc": [
-      {
-       "id": "f13",
-       "e": "down"
-      }
-     ],
-     "fp": [
-      "red-sea-bab-el-mandeb",
-      "iran-war"
-     ],
-     "pull": [],
-     "src": [
-      "https://www.al-monitor.com/originals/2026/11/yemens-houthis-say-they-attacked-saudi-arabias-ras-tanura-refinery",
-      "https://www.nationthailand.com/news/world/40073934"
-     ],
-     "loc": {
-      "lat": 26.64,
-      "lon": 50.16,
-      "place": "Ras Tanura (Saudi Arabia)",
-      "isos": [
-       "YEM",
-       "SAU"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "h": "Saudi-led coalition says Houthi projectile hit Jazan port, drone downed near Jeddah port",
-     "fact": "Turki al-Maliki, spokesman for the Saudi-led coalition, said on November 25 that a projectile fired by the Houthis hit Jazan port, causing minor damage and no civilian casualties, and that coalition forces destroyed a drone near Jeddah Islamic Port (Xinhua). Houthi spokesman Yahya Saree claimed the group had attacked the ports of Jeddah and Jazan; the Houthis had earlier warned they would strike Saudi Red Sea ports if Hodeidah port were attacked (Xinhua, Al Jazeera).",
-     "fc": [
-      {
-       "id": "f75",
-       "e": "up"
-      }
-     ],
-     "fp": [
-      "red-sea-bab-el-mandeb",
-      "iran-war"
-     ],
-     "pull": [],
-     "src": [
-      "https://english.news.cn/20261126/b7ff386069fe4137ab3e11b3af10156a/c.html",
-      "https://www.aljazeera.com/news/2026/11/25/houthis-target-saudi-arabias-red-sea-ports-as-strikes-escalate"
-     ],
-     "loc": {
-      "lat": 16.89,
-      "lon": 42.55,
-      "place": "Jazan (Saudi Arabia)",
-      "isos": [
-       "YEM",
-       "SAU"
-      ]
-     }
-    },
-    {
-     "case": null,
-     "h": "USTR proposes Section 301 tariffs on China, the EU and 12 other economies over excess capacity",
-     "fact": "The Office of the U.S. Trade Representative released on November 25 (U.S. time) the findings of its Section 301 investigations into structural excess capacity and proposed tariffs of up to 20 percent on China, 15 percent on the EU, up to 15 percent on South Korea, Japan, Taiwan, and Switzerland, and up to 35 percent on Vietnam. Comments are due January 5, 2027, hearings begin January 25, and of the 16 economies investigated, USTR made no determinations for Mexico and Norway (USTR).",
-     "fc": [
-      {
-       "id": "f39",
-       "e": "down"
-      },
-      {
-       "id": "f11",
-       "e": "down"
-      }
-     ],
-     "fp": [],
-     "pull": [],
-     "src": [
-      "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural",
-      "https://www.aljazeera.com/news/2026/11/25/trump-announces-new-trade-tariffs-which-countries-will-they-target"
-     ],
-     "loc": {
-      "isos": [
-       "USA",
-       "CHN",
-       "EUR",
-       "KOR",
-       "JPN",
-       "TWN",
-       "VNM"
-      ]
-     }
-    },
-    {
-     "case": "iran",
-     "h": "Iran claims more mine fires in Hormuz and expands shipping blacklist to 266 vessels",
-     "fact": "Iran's Revolutionary Guards and army claimed on November 25 that oil tankers and an LNG carrier using unauthorized routes had hit mines and caught fire, and an army spokesman said ships passing without coordinating with Iran faced greater risks. Iran did not name the ships or their flags, and the claims could not be verified (Reuters); the same day, Iranian authorities added 26 vessels, including tugboats, to their shipping blacklist, bringing the total to 266 (Tasnim).",
-     "fc": [
-      {
-       "id": "f03",
-       "e": "none"
-      }
-     ],
-     "fp": [
-      "iran-war"
-     ],
-     "pull": [
-      [
-       "iran",
-       "R",
-       "이란의 호르무즈 카드"
-      ]
-     ],
-     "src": [
-      "https://www.arabnews.com/middle-east/iran-says-ships-hit-mines-in-hormuz-warns-vessels-to-coordinate-passage-3013942",
-      "https://www.insurancejournal.com/news/international/2026/11/25/893726.htm"
-     ],
-     "loc": {
-      "lat": 26.57,
-      "lon": 56.25,
-      "place": "Strait of Hormuz",
-      "isos": [
-       "IRN"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "h": "Russia strikes Kyiv with ballistic missiles, injuring four",
-     "fact": "Russian forces struck industrial facilities, a shopping center, and other sites in Kyiv's Desnianskyi district with ballistic missiles on the night of November 25, local time, injuring at least four people, Kyiv Mayor Vitali Klitschko said. Russia's Defense Ministry claimed on November 26 that it had carried out a large-scale strike on defense-industry enterprises in Kyiv using precision weapons and drones.",
-     "fc": [],
-     "fp": [
-      "rus-ukr"
-     ],
-     "pull": [
-      [
-       "ukraine",
-       "R",
-       "러시아의 공습 지속"
-      ]
-     ],
-     "src": [
-      "https://lb.ua/society/2026/11/26/783772_rosiyani_vdarili_balistikoyu.html",
-      "https://news.mail.ru/society/73241570/"
-     ],
-     "loc": {
-      "lat": 50.52,
-      "lon": 30.6,
-      "place": "Kyiv (Ukraine)",
-      "isos": [
-       "RUS",
-       "UKR"
-      ]
-     }
-    },
-    {
-     "case": "ukraine",
-     "h": "EU special summit opens November 26; decision on €45 billion Ukraine loan likely to slip to December",
-     "fact": "EU leaders are meeting in Brussels at a special summit that opens November 26 and could run into November 27 to discuss the bloc's next seven-year budget and a Commission proposal for a €45 billion loan to fund Ukraine in 2027. With Slovakia, Czechia, Hungary, and Bulgaria unwilling to take part in the loan, German Chancellor Friedrich Merz warned he would veto the budget unless all 27 members agreed on support for Ukraine (Euronews), and Radio Free Europe/Radio Liberty, citing diplomats, reported that a final decision was likely to be pushed to the December 17–18 summit (as carried by UA.News).",
-     "fc": [
-      {
-       "id": "f73",
-       "e": "none"
-      }
-     ],
-     "fp": [
-      "rus-ukr"
-     ],
-     "pull": [],
-     "src": [
-      "https://www.euronews.com/2026/11/26/eu-budget-and-ukraine-aid-headed-for-collision-at-turbulent-summit",
-      "https://ua.news/en/world/evrosoiuz-vidklav-na-gruden-obgovorennia-novogo-kreditu-dlia-ukrayini"
-     ],
-     "loc": {
-      "lat": 50.84,
-      "lon": 4.38,
-      "place": "Brussels (Belgium)",
-      "isos": [
-       "EUR",
-       "UKR",
-       "DEU",
-       "HUN"
-      ]
-     }
-    },
-    {
-     "case": "poland",
-     "h": "Poland plans no-fly zone more than 10 km deep along the Ukrainian border",
-     "fact": "Polish Deputy Defense Minister Cezary Tomczyk said on November 25 that Poland planned to introduce a regulation in late December or early January creating a no-fly zone more than 10 kilometers deep along the Ukrainian border, and that NATO did not support Poland's request that it intercept Russian missiles over Ukraine (Kyiv Independent).",
-     "fc": [
-      {
-       "id": "f66",
-       "e": "none"
-      },
-      {
-       "id": "f63",
-       "e": "none"
-      }
-     ],
-     "fp": [
-      "baltic-kaliningrad-suwalki",
-      "rus-ukr"
-     ],
-     "pull": [],
-     "src": [
-      "https://kyivindependent.com/ukraine-war-latest-poland-plans-no-fly-zone-near-ukraine-border-asks-nato-to-intercept-russian-missiles-over-ukraine/"
-     ],
-     "loc": {
-      "isos": [
-       "POL",
-       "UKR"
-      ]
-     }
-    },
-    {
-     "case": "poland",
-     "h": "Trump and NATO's Rutte discuss importance of Russia not expanding the war",
-     "fact": "In a joint statement issued on November 25 after they met at Mar-a-Lago, President Donald Trump and NATO Secretary General Mark Rutte said they had discussed “the importance of Russia avoiding any actions that intentionally, or unintentionally, expand the war” (AFP). Defense Secretary Pete Hegseth is reportedly expected to announce a review of the U.S. force posture in Europe in the coming weeks.",
-     "fc": [
-      {
-       "id": "f60",
-       "e": "none"
-      }
-     ],
-     "fp": [
-      "rus-ukr"
-     ],
-     "pull": [],
-     "src": [
-      "https://www.arabnews.com/world/trump-nato-chief-urge-russia-not-to-expand-ukraine-war-3014079"
-     ],
-     "loc": {
-      "lat": 26.68,
-      "lon": -80.04,
-      "place": "Palm Beach (Florida, U.S.)",
-      "isos": [
-       "USA",
-       "RUS"
-      ]
-     }
-    }
-   ],
-   "more": [
-    {
-     "t": "KCNA reported on November 26 that Kim Jong Un, chairman of the State Affairs Commission, had inspected nuclear-material production facilities and a research institute, saying attention should be paid to using tactical nuclear weapons for various missions across multiple domains and that nuclear-material production capacity was being systematically expanded; South Korea's Ministry of National Defense expressed concern the same day and urged Pyongyang to comply with UN Security Council resolutions (Yonhap, The Korea Herald).",
-     "src": [
-      "https://www.koreaherald.com/article/10950253",
-      "https://www.koreaherald.com/article/10950465"
-     ],
-     "case": "korea",
-     "fp": [
-      "korea"
-     ],
-     "pull": [
-      [
-       "korea",
-       "R",
-       "북한의 핵 기정사실화"
-      ]
-     ]
-    },
-    {
-     "t": "The Sudanese rights group Emergency Lawyers said on November 25 that drone strikes by the Rapid Support Forces in Blue Nile state on November 24 killed at least 19 civilians in Damazin and injured 20 in Damazin and Roseires; the RSF did not comment (Reuters).",
-     "src": [
-      "https://www.timeslive.co.za/news/africa/2026-11-25-drone-strikes-kill-at-least-19-civilians-in-sudan-says-rights-group/"
-     ],
-     "case": null,
-     "fp": [
-      "sudan-civil-war"
-     ],
-     "pull": []
-    },
-    {
-     "t": "The EU–Western Balkans summit was held in Brussels on November 25, but Serbia stayed away, citing the constitutive session of its new parliament (Euronews).",
-     "src": [
-      "https://www.euronews.com/2026/11/25/serbias-no-show-at-eu-western-balkan-summit-postpones-foreign-policy-test"
-     ],
-     "case": null,
-     "fp": [
-      "balkans-serbia-bosnia-kosovo"
-     ],
-     "pull": []
-    },
-    {
-     "t": "Judges in Prime Minister Benjamin Netanyahu's corruption trial recommended on November 25 that the attorney general consider dropping the charges in Case 4000, and opposition leader Gadi Eisenkot hoped to form a government by December 2, Israeli media reported (ABC Australia).",
-     "src": [
-      "https://www.abc.net.au/news/2026-11-26/eisenkot-vows-to-form-israeli-government-by-end-of-week/107429976"
-     ],
-     "case": null,
-     "fp": [],
-     "pull": []
-    },
-    {
-     "t": "Thirty-four member states of the Organisation for the Prohibition of Chemical Weapons and the EU called on Russia in a joint statement on November 25 to immediately stop using toxic chemicals and riot control agents in Ukraine (Kyiv Independent).",
-     "src": [
-      "https://kyivindependent.com/over-30-countries-demand-russia-stop-using-chemical-agents-as-weapons-of-war-in-ukraine/"
-     ],
-     "case": "ukraine",
-     "fp": [
-      "rus-ukr"
      ],
      "pull": []
     }
